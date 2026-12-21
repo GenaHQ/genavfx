@@ -5,13 +5,7 @@ import { MathUtils as M, PerspectiveCamera, Spherical, Vector3 } from "three";
 // adds a relative move without writing animation back to OrbitControls.
 export function attackCamera(orbit: PerspectiveCamera, center: Vector3) {
 	const view = new PerspectiveCamera();
-	const base = center.clone();
-	const initial = new Spherical().setFromVector3(
-		orbit.position.clone().sub(base),
-	);
-	const offset = new Spherical();
-	const direction = new Vector3();
-	const aim = new Vector3();
+	const { base, aim, initial, compose } = relativeCamera(orbit, center);
 	const contact = new Vector3();
 	return (
 		attack: Attack,
@@ -103,27 +97,7 @@ export function attackCamera(orbit: PerspectiveCamera, center: Vector3) {
 					recover,
 				);
 			}
-			offset.setFromVector3(direction.subVectors(orbit.position, center));
-			const yaw = arc + offset.theta - initial.theta;
-			const elevation = M.clamp(
-				Math.asin(height / distance) + initial.phi - offset.phi,
-				-0.15,
-				1.54,
-			);
-			const range = (distance * offset.radius) / initial.radius;
-			aim.add(center).sub(base);
-			view.position
-				.setFromSphericalCoords(range, Math.PI / 2 - elevation, yaw)
-				.add(aim);
-			// Lift low shots before the lens crosses the arena rail at radius 7.86.
-			const radius = Math.hypot(view.position.x, view.position.z);
-			const clear = M.smoothstep(radius, 6.4, 7.8);
-			view.position.y = Math.max(
-				0.18 + clear * (1.22 + Math.max(0, radius - 8) * 0.16),
-				view.position.y,
-			);
-			view.lookAt(aim);
-			view.rotateZ(tilt);
+			compose(view, arc, height, distance, tilt);
 		}
 		if (shake && age >= 0) {
 			const kick =
@@ -139,4 +113,44 @@ function impactKick(attack: Attack) {
 	return attack === "Meteor Hammer" || attack === "Solar Furnace"
 		? 0.015
 		: 0.009;
+}
+
+export function relativeCamera(orbit: PerspectiveCamera, center: Vector3) {
+	const base = center.clone();
+	const initial = new Spherical().setFromVector3(
+		orbit.position.clone().sub(base),
+	);
+	const offset = new Spherical();
+	const direction = new Vector3();
+	const aim = new Vector3();
+	function compose(
+		view: PerspectiveCamera,
+		arc: number,
+		height: number,
+		distance: number,
+		tilt: number,
+	) {
+		offset.setFromVector3(direction.subVectors(orbit.position, center));
+		const yaw = arc + offset.theta - initial.theta;
+		const elevation = M.clamp(
+			Math.asin(height / distance) + initial.phi - offset.phi,
+			-0.15,
+			1.54,
+		);
+		const range = (distance * offset.radius) / initial.radius;
+		aim.add(center).sub(base);
+		view.position
+			.setFromSphericalCoords(range, Math.PI / 2 - elevation, yaw)
+			.add(aim);
+		// Lift low shots before the lens crosses the arena rail at radius 7.86.
+		const radius = Math.hypot(view.position.x, view.position.z);
+		const clear = M.smoothstep(radius, 6.4, 7.8);
+		view.position.y = Math.max(
+			0.18 + clear * (1.22 + Math.max(0, radius - 8) * 0.16),
+			view.position.y,
+		);
+		view.lookAt(aim);
+		view.rotateZ(tilt);
+	}
+	return { base, aim, initial, compose };
 }

@@ -18,7 +18,7 @@
     "test-workspaces": "node tests/workspaces.mjs && node tests/scenes.mjs",
     "test-lab": "node tests/lab-ui.mjs && node tests/laboratory.mjs",
     "benchmark-lab": "node tests/laboratory.mjs --benchmark",
-    "test-combat": "node tests/combat.mjs",
+    "test-combat": "node tests/combat.mjs && node tests/combo.mjs",
     "test": "bun test tests/integration",
     "benchmark": "node tools/benchmark/report.mjs",
     "compare": "node tests/visual/compare.mjs",

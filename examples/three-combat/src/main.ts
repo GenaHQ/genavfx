@@ -17,6 +17,7 @@ import {
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { Arena, weapons } from "./arena";
 import { attackCamera } from "./attack-camera";
+import { comboPlayer } from "./combo-player";
 import { Effects, preset, type Sample } from "./effects";
 import "./combat.css";
 
@@ -51,12 +52,7 @@ async function start() {
 	controls.update();
 	const shot = attackCamera(camera, controls.target);
 	const mode = el<HTMLButtonElement>("cinema");
-	mode.onclick = () => {
-		const cinema = mode.getAttribute("aria-pressed") !== "true";
-		mode.setAttribute("aria-pressed", String(cinema));
-		mode.textContent = cinema ? "Cinema" : "Side";
-		draw();
-	};
+
 	const renderer = new WebGLRenderer({ canvas, antialias: true });
 	renderer.shadowMap.enabled = true;
 	renderer.shadowMap.type = PCFShadowMap;
@@ -77,6 +73,12 @@ async function start() {
 	let t = reduced ? 1.8 : 0,
 		playing = !reduced,
 		hold = 0;
+	const combo = comboPlayer(camera, controls, renderer, markers, restart);
+	function restart() {
+		t = hold = 0;
+		playing = true;
+		configure();
+	}
 	const offsets = ["X", "Y", "Z"].map((axis) => {
 		const label = el("offsets").appendChild(document.createElement("label"));
 		label.textContent = axis;
@@ -102,14 +104,20 @@ async function start() {
 		b.style.setProperty("--color", preset(name).color);
 		b.onclick = () => {
 			attack = name;
-			t = 0;
-			playing = true;
-			configure();
+			restart();
 		};
 		return b;
 	});
 	function configure() {
 		hold = 0;
+		for (const [i, b] of buttons.entries())
+			b.setAttribute("aria-pressed", String(attacks[i] === attack));
+		combo.prepare(attack);
+		slider.max = String(combo.plan?.duration ?? 4);
+		if (combo.plan) {
+			draw();
+			return;
+		}
 		count = Number(el("count").value);
 		arena.weapon = weapons[selector.selectedIndex];
 		const blocked = el("shield").checked;
@@ -144,8 +152,7 @@ async function start() {
 			}
 		}
 		el("name").textContent = attack;
-		for (const [i, b] of buttons.entries())
-			b.setAttribute("aria-pressed", String(attacks[i] === attack));
+
 		const hit = clip.impacts[0].time;
 		el("phases").replaceChildren(
 			...[0, 0.45, 1.05, 1.25, hit, hit + 0.15, 3].map((a, i, starts) => {
@@ -159,7 +166,7 @@ async function start() {
 		draw();
 	}
 
-	function draw() {
+	function drawSingle() {
 		const hit = clip.impacts[0],
 			age = t - hit.time;
 		arena.update(t, attack, count, hit.blocked);
@@ -189,7 +196,17 @@ async function start() {
 		el("phase").textContent = phase;
 		for (const node of el("phases").children)
 			node.classList.toggle("active", node.textContent === phase);
-		el("clock").textContent = `${t.toFixed(2)} / 4.00 s`;
+	}
+	function draw() {
+		if (combo.plan)
+			combo.draw(
+				t,
+				mode.getAttribute("aria-pressed") === "true",
+				el("shake").checked,
+			);
+		else drawSingle();
+		el("clock").textContent =
+			`${t.toFixed(2)} / ${(combo.plan?.duration ?? 4).toFixed(2)} s`;
 		play.textContent = playing ? "Pause" : "Play";
 		slider.value = String(t);
 	}
@@ -210,6 +227,12 @@ async function start() {
 		draw();
 	});
 	configure();
+	mode.onclick = () => {
+		const cinema = mode.getAttribute("aria-pressed") !== "true";
+		mode.setAttribute("aria-pressed", String(cinema));
+		mode.textContent = cinema ? "Cinema" : "Side";
+		draw();
+	};
 	controls.addEventListener("change", draw);
 	resize.observe(canvas);
 	for (const name of ["shield", "count", "weapon", "origin"])
@@ -262,11 +285,11 @@ async function start() {
 			if (hold > 0) hold -= dt;
 			else {
 				const next = t + dt * Number(el("speed").value);
-				const crossed = clip.events(t, next);
+				const crossed = (combo.plan ?? clip).events(t, next);
 				if (crossed.length && el("stop").checked) {
 					t = crossed[0].time;
 					hold = 0.075;
-				} else t = next % 4;
+				} else t = next % (combo.plan?.duration ?? 4);
 				for (const event of crossed)
 					canvas.dispatchEvent(
 						new CustomEvent("impact", { detail: event, bubbles: true }),
@@ -284,6 +307,7 @@ async function start() {
 		resize.disconnect();
 		controls.dispose();
 		effects.dispose();
+		combo.dispose();
 		arena.dispose();
 		renderer.dispose();
 	});

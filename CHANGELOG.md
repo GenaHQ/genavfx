@@ -17,3 +17,5 @@ Added Scenes with two original 3D duels, act and shot navigation, cinematic and 
 Reworked the two duels with articulated casting, aerial footwork, layered magic and shot-specific camera paths. Removed the outer pillars and high wall from the Combat arena for clear orbit views.
 
 Updated all six Combat attacks with articulated motion, weapon-specific trails, hit and shield responses, and a Side/Cinema camera toggle.
+
+Added two to six strike Combat combos with a sparring opponent, scripted dodge, guard and counter beats, a seekable timeline and shot tracking in Cinema.

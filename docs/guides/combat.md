@@ -13,7 +13,16 @@ Drag to orbit the scene through 360°, right-drag to pan and scroll to zoom. On 
 - Change playback speed to inspect the seven phases. Hit stop pauses for 75 ms at contact. Markers and recoil visualize the result. There is no health simulation.
 - Import a self-contained glTF or GLB to replace the primary dummy. The model is centered and scaled to the target height. Contact points remain those of the training rig. External dependencies and character animation retargeting are unsupported.
 
+## Combos
+
+Select **2–6** under Combo for a duel. The number counts attacks by the blue knight. The red opponent replies twice. The blue knight dodges the first reply, blocks the second and counters with the last selected attack. The Dodge and Block segments are additional beats. Switch Side to Cinema to follow each exchange, or drag to adjust the angle. The entire sequence supports replay, speed changes and timeline scrubbing.
+
+Select **1** to return to the four-second training clip with your previous target, model and attachments. Duels use the built-in rival and the weapon paired with the selected attack. Defensive actions follow the timeline automatically.
+
 ## Workspace API
+
+The combat package exports `Combo(attack, length)` as a class. Sample `at(seconds)` for the active beat and normalized progress. The `events(from, to)` interval is open on the left and closed on the right. Target 0 is the blue knight, target 1 the rival. A dodge emits no impact. A block emits a blocked impact.
+
 
 The [combat package](../../packages/combat/src/index.ts) samples world-space points independently of the renderer. Bind a name to a function returning a column-major 4×4 transform. Rebind to change the offset or bone.
 

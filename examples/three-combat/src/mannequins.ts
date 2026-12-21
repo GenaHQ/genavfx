@@ -22,13 +22,13 @@ function limb(
 	};
 }
 
-export function knight(parent: T.Group) {
+export function knight(parent: T.Group, rival = false) {
 	const root = group(parent);
-	const ivory = solid(0xdbe8f8),
+	const ivory = solid(rival ? 0xb73b48 : 0xdbe8f8),
 		suit = solid(0x19233a),
 		gold = solid(0xffbc59),
-		cyan = lit(0x6dfaff),
-		blue = solid(0x047798);
+		cyan = lit(rival ? 0xffb348 : 0x6dfaff),
+		blue = solid(rival ? 0xfa3422 : 0x047798);
 	const spine = group(root);
 	tube(spine, suit, 0.224, 0.192, 0.68, 0.28).scale.z = 1.26;
 	tube(spine, ivory, 0.29, 0.197, 0.35, 0.474, 8).scale.set(0.82, 1, 1.18);

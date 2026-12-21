@@ -6,7 +6,7 @@ Xem [hướng dẫn cài đặt và kiểm thử](README.md) và [giới hạn h
 
 Xem [hướng dẫn kết xuất đa nền tảng](docs/guides/cross-engine.md) để thử PixiJS, wgpu và xuất ảnh động dạng sprite sheet theo 1, 4, 8 hoặc 16 hướng.
 
-Mở `examples/three-combat/dist/GenaVFX-Combat.html` để thử sáu đòn đánh với hình nhân tập luyện. Nhấn Side để chuyển sang Cinema và xem camera bám theo từng đòn. Nhấn Cinema để trở về góc nhìn ban đầu. Bật khiên để thử chặn đòn hoặc chọn Solar Furnace và ba mục tiêu để xem sát thương diện rộng. Xem [hướng dẫn](docs/guides/combat.md).
+Mở `examples/three-combat/dist/GenaVFX-Combat.html` để thử sáu đòn đánh với hình nhân tập luyện. Nhấn Side để chuyển sang Cinema và xem camera bám theo từng đòn. Nhấn Cinema để trở về góc nhìn ban đầu. Trong Combo, chọn 2–6 để đấu với đối thủ đỏ. Nhân vật xanh tự né, đỡ và phản công. Chọn 1 để trở lại chế độ hình nhân. Bật khiên để thử chặn đòn hoặc chọn Solar Furnace và ba mục tiêu để xem sát thương diện rộng. Xem [hướng dẫn](docs/guides/combat.md).
 
 Mở `apps/studio/dist/GenaVFX-Lab.html` hoặc truy cập [/lab](http://localhost:4285/lab) khi chạy Studio. [Phòng thử nghiệm](docs/guides/laboratory.md) có 20 thành phần và 5 hiệu ứng nhiều lớp. Dùng Save và Load để lưu và mở lại tệp JSON.
 

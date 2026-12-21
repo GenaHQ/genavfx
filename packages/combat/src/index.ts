@@ -149,3 +149,5 @@ export function trail(
 	}
 	return packets;
 }
+
+export { type Beat, Combo, contactPhase, releasePhase } from "./combo";

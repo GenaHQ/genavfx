@@ -351,3 +351,24 @@ footer nav {
 		flex-wrap: wrap;
 	}
 }
+
+#combo {
+	display: grid;
+	grid-template-columns: repeat(6, 1fr);
+	gap: 4px;
+}
+#combo button[aria-pressed="true"] {
+	background: var(--accent);
+	color: #211b11;
+}
+#training {
+	margin-top: 10px;
+	border-top: 1px solid var(--edge);
+}
+.models [hidden] {
+	display: none;
+}
+
+.models .in-combo {
+	display: none;
+}

@@ -1,7 +1,7 @@
 import type { Attack } from "@genavfx/combat";
 import * as T from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
-import { equip, type Weapon } from "./armory";
+import { equip, poseBowString, type Weapon } from "./armory";
 import { motion } from "./knight-motion";
 import { dummy, knight } from "./mannequins";
 import { group, stage } from "./stage";
@@ -16,7 +16,7 @@ const defaults: Record<Attack, Weapon> = {
 	"Static Fang": "Staff",
 	"Solar Furnace": "Orb",
 };
-function release(root: T.Object3D) {
+export function release(root: T.Object3D) {
 	const materials = new Set<T.Material>();
 	const textures = new Set<T.Texture>();
 	root.traverse((node) => {
@@ -92,13 +92,7 @@ export class Arena {
 		}
 		const m = motion(time, attack, choice, blocked, this.tip, this.hand);
 		this.pose(m, time);
-		this.strings.forEach((part, i) => {
-			const side = i === 0 ? 1 : -1;
-			const pull = m.draw * 0.41;
-			part.position.set(-0.286 - pull / 2, side * 0.3725, 0);
-			part.rotation.z = -side * Math.atan2(pull, 0.745);
-			part.scale.y = Math.hypot(pull, 0.745) / 1.49;
-		});
+		poseBowString(this.strings, m.draw);
 		const age = time - 2;
 
 		const force =

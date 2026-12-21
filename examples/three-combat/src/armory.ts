@@ -115,3 +115,13 @@ export function equip(g: T.Group, type: Weapon) {
 	}
 	return 1.42;
 }
+
+export function poseBowString(parts: T.Object3D[], draw: number) {
+	parts.forEach((part, i) => {
+		const side = i === 0 ? 1 : -1;
+		const pull = draw * 0.41;
+		part.position.set(-0.286 - pull / 2, side * 0.3725, 0);
+		part.rotation.z = -side * Math.atan2(pull, 0.745);
+		part.scale.y = Math.hypot(pull, 0.745) / 1.49;
+	});
+}
