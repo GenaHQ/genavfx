@@ -1,0 +1,10 @@
+{
+  "name": "@genavfx/core",
+  "version": "0.1.0-alpha.1",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "dependencies": {},
+  "exports": "./src/index.ts",
+  "sideEffects": false
+}

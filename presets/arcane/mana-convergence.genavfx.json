@@ -1,0 +1,13 @@
+{
+  "schemaVersion": "1.0",
+  "id": "mana-convergence",
+  "name": "Mana Convergence",
+  "category": "arcane",
+  "duration": 3,
+  "loop": true,
+  "seed": 2035,
+  "color": "#ff57ac",
+  "intensity": 1,
+  "emission": 600,
+  "shape": "seal"
+}

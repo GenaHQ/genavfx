@@ -1,0 +1,80 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "id",
+    "name",
+    "category",
+    "duration",
+    "loop",
+    "seed",
+    "color",
+    "intensity",
+    "emission",
+    "shape"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]{1,64}$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80,
+      "pattern": "\\S"
+    },
+    "category": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80,
+      "pattern": "\\S"
+    },
+    "duration": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 60
+    },
+    "loop": {
+      "type": "boolean"
+    },
+    "seed": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295
+    },
+    "color": {
+      "type": "string",
+      "pattern": "^#[a-fA-F0-9]{6}$"
+    },
+    "intensity": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 3
+    },
+    "emission": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2000
+    },
+    "shape": {
+      "enum": [
+        "arc",
+        "needle",
+        "ascension",
+        "burst",
+        "vortex",
+        "halo",
+        "rift",
+        "fountain",
+        "cyclone",
+        "seal"
+      ]
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "schemaVersion": "1.0",
+  "id": "frost-needle",
+  "name": "Frost Needle",
+  "category": "ice",
+  "duration": 3,
+  "loop": true,
+  "seed": 2027,
+  "color": "#57caff",
+  "intensity": 1,
+  "emission": 600,
+  "shape": "needle"
+}

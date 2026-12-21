@@ -1,0 +1,31 @@
+{
+  "name": "genavfx",
+  "version": "0.1.0-alpha.1",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "dependencies": {},
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "wasm": "cargo build --release --target wasm32-unknown-unknown -p genavfx-wasm && wasm-bindgen --target web --out-dir packages/core/src/generated target/wasm32-unknown-unknown/release/genavfx_wasm.wasm",
+    "dev": "vite apps/studio --port 4285 --strictPort",
+    "build": "tsc && vite build apps/studio && node tools/offline.mjs",
+    "test": "bun test tests/integration",
+    "smoke": "node tests/browser.mjs",
+    "lint": "biome lint apps/studio/src packages/*/src/*.ts"
+  },
+  "devDependencies": {
+    "typescript": "latest",
+    "vite": "8.4.4",
+    "playwright": "latest",
+    "@biomejs/biome": "latest",
+    "@types/three": "latest",
+    "@types/react": "latest",
+    "@types/react-dom": "latest",
+    "ajv": "latest",
+    "pngjs": "latest"
+  }
+}

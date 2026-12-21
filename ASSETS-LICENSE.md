@@ -1,0 +1,3 @@
+# Artistic assets
+
+The original creative preset content under presets/ is offered under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) where copyright applies. Each document's id identifies the work, name supplies its title and path in this repository supplies its source. Author and attribution for each is “GenaVFX contributors”. Initial version created here, subsequent changes tracked by Git. Credit the title and author, link to the license and source and identify modifications. No external textures or meshes are bundled. Using Studio does not change ownership of user-created effects. Source code including shaders is Apache-2.0.

@@ -1,0 +1,13 @@
+{
+  "schemaVersion": "1.0",
+  "id": "mist-fountain",
+  "name": "Mist Fountain",
+  "category": "water",
+  "duration": 3,
+  "loop": true,
+  "seed": 2033,
+  "color": "#23aeff",
+  "intensity": 1,
+  "emission": 600,
+  "shape": "fountain"
+}

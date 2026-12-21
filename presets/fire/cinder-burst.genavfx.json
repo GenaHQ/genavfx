@@ -1,0 +1,13 @@
+{
+  "schemaVersion": "1.0",
+  "id": "cinder-burst",
+  "name": "Cinder Burst",
+  "category": "fire",
+  "duration": 3,
+  "loop": true,
+  "seed": 2029,
+  "color": "#ff3820",
+  "intensity": 1,
+  "emission": 600,
+  "shape": "burst"
+}

@@ -1,0 +1,6 @@
+.local/
+node_modules/
+dist/
+target/
+packages/core/src/generated/
+test-results/

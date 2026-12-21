@@ -1,0 +1,13 @@
+{
+  "schemaVersion": "1.0",
+  "id": "void-rift",
+  "name": "Void Rift",
+  "category": "shadow",
+  "duration": 3,
+  "loop": true,
+  "seed": 2032,
+  "color": "#c451ff",
+  "intensity": 1,
+  "emission": 600,
+  "shape": "rift"
+}

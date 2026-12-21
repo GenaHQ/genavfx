@@ -1,0 +1,154 @@
+import {
+	BufferAttribute,
+	BufferGeometry,
+	DynamicDrawUsage,
+	Group,
+	InstancedBufferGeometry,
+	InstancedInterleavedBuffer,
+	InterleavedBuffer,
+	InterleavedBufferAttribute,
+	Mesh,
+} from "three";
+import { luminousMaterial } from "./material";
+
+const stride = 10;
+
+function particles(count: number) {
+	const geometry = new InstancedBufferGeometry();
+	geometry.setAttribute(
+		"position",
+		new BufferAttribute(
+			new Float32Array([-1, -1, 0, 1, -1, 0, 1, 1, 0, -1, 1, 0]),
+			3,
+		),
+	);
+	geometry.setIndex([0, 1, 2, 0, 2, 3]);
+	const buffer = new InstancedInterleavedBuffer(new Float32Array(count * 8), 8);
+	buffer.setUsage(DynamicDrawUsage);
+	geometry.setAttribute(
+		"centerSize",
+		new InterleavedBufferAttribute(buffer, 4, 0),
+	);
+	geometry.setAttribute("tint", new InterleavedBufferAttribute(buffer, 4, 4));
+	geometry.instanceCount = 0;
+	return { geometry, buffer };
+}
+
+function strips(count: number) {
+	const geometry = new BufferGeometry();
+	const buffer = new InterleavedBuffer(
+		new Float32Array(count * stride),
+		stride,
+	);
+	buffer.setUsage(DynamicDrawUsage);
+	geometry.setAttribute(
+		"position",
+		new InterleavedBufferAttribute(buffer, 3, 0),
+	);
+	geometry.setAttribute("edge", new InterleavedBufferAttribute(buffer, 1, 3));
+	geometry.setAttribute("tint", new InterleavedBufferAttribute(buffer, 4, 4));
+	geometry.setAttribute("kindU", new InterleavedBufferAttribute(buffer, 2, 8));
+	const index = new BufferAttribute(new Uint32Array(count * 3), 1).setUsage(
+		DynamicDrawUsage,
+	);
+	geometry.setIndex(index);
+	geometry.setDrawRange(0, 0);
+	return { geometry, buffer, index };
+}
+
+function upload(
+	attribute: InterleavedBuffer | BufferAttribute,
+	length: number,
+) {
+	attribute.clearUpdateRanges();
+	if (length) {
+		attribute.addUpdateRange(0, length);
+		attribute.needsUpdate = true;
+	}
+}
+
+/** Attach object to a host scene and upload a complete frame before rendering. */
+export class ThreeAdapter {
+	readonly object = new Group();
+	private dots = particles(0);
+	private bands = strips(0);
+	private readonly billboards = new Mesh(
+		this.dots.geometry,
+		luminousMaterial(true),
+	);
+	private readonly surfaces = new Mesh(
+		this.bands.geometry,
+		luminousMaterial(false),
+	);
+
+	constructor() {
+		this.billboards.frustumCulled = this.surfaces.frustumCulled = false;
+		this.object.add(this.billboards, this.surfaces);
+	}
+
+	update(data: Float32Array) {
+		if (data.length % stride)
+			throw new Error("Incomplete Genavfx render packet");
+		let count = 0;
+		for (let i = 8; i < data.length; i += stride) {
+			if (data[i] === 0) count++;
+			else if (data[i] !== 1 && data[i] !== 2)
+				throw new Error("Unknown packet kind");
+		}
+		const vertices = data.length / stride - count;
+		if (vertices % 2) throw new Error("Unpaired strip vertex");
+		if (count > this.dots.buffer.count) {
+			this.dots.geometry.dispose();
+			this.dots = particles(2 ** Math.ceil(Math.log2(count)));
+			this.billboards.geometry = this.dots.geometry;
+		}
+		if (vertices > this.bands.buffer.count) {
+			this.bands.geometry.dispose();
+			this.bands = strips(2 ** Math.ceil(Math.log2(vertices)));
+			this.surfaces.geometry = this.bands.geometry;
+		}
+
+		const dots = this.dots.buffer.array;
+		const bands = this.bands.buffer.array;
+		const indices = this.bands.index.array;
+		let p = 0,
+			v = 0,
+			k = 0;
+		for (let i = 0; i < data.length; i += stride) {
+			if (data[i + 8] === 0) {
+				for (let j = 0; j < 8; j++) dots[p++] = data[i + j];
+				continue;
+			}
+			const offset = v * stride;
+			for (let j = 0; j < stride; j++) bands[offset + j] = data[i + j];
+			// Strip size is already baked into the positions. Reuse its slot for UV.
+			bands[offset + 3] = v % 2 ? 1 : -1;
+			if (v % 2 === 0 && data[i + 9] !== 0) {
+				if (v < 2) throw new Error("Missing strip origin");
+				indices[k++] = v - 2;
+				indices[k++] = v - 1;
+				indices[k++] = v;
+				indices[k++] = v;
+				indices[k++] = v - 1;
+				indices[k++] = v + 1;
+			}
+			v++;
+		}
+		this.billboards.visible = count > 0;
+		this.surfaces.visible = k > 0;
+		this.dots.geometry.instanceCount = count;
+		this.bands.geometry.setDrawRange(0, k);
+		upload(this.dots.buffer, p);
+		upload(this.bands.buffer, v * stride);
+		upload(this.bands.index, k);
+	}
+
+	dispose() {
+		this.object.removeFromParent();
+		this.object.clear();
+		this.billboards.material.dispose();
+		this.surfaces.material.dispose();
+		this.dots.geometry.dispose();
+		this.bands.geometry.dispose();
+	}
+}

@@ -1,0 +1,13 @@
+{
+  "schemaVersion": "1.0",
+  "id": "ember-arc",
+  "name": "Ember Arc",
+  "category": "fire",
+  "duration": 3,
+  "loop": true,
+  "seed": 2026,
+  "color": "#ff6118",
+  "intensity": 1,
+  "emission": 600,
+  "shape": "arc"
+}
