@@ -39,6 +39,35 @@ try {
 	assert.ok(Number(await range.inputValue()) > 37);
 	await range.fill("39.4");
 	await photo("Vault");
+	// Seeking backwards must reconstruct the staff, shield, sparks and camera.
+	const sample = async (value) => {
+		await range.fill(value);
+		return page.locator("canvas").evaluate(async (canvas) => {
+			await new Promise((resolve) =>
+				requestAnimationFrame(() => requestAnimationFrame(resolve)),
+			);
+			const ctx = canvas.getContext("webgl2");
+			const bytes = new Uint8Array(4 * canvas.width * canvas.height);
+			ctx.readPixels(
+				0,
+				0,
+				canvas.width,
+				canvas.height,
+				ctx.RGBA,
+				ctx.UNSIGNED_BYTE,
+				bytes,
+			);
+			let hash = 0;
+			for (let i = 0; i < bytes.length; i += 17)
+				hash = (Math.imul(hash, 31) + bytes[i]) | 0;
+			return hash;
+		});
+	};
+	const ward = await sample("2.34");
+	await photo("VaultWard");
+	assert.notEqual(ward, await sample("1.34"));
+	assert.equal(ward, await sample("2.34"));
+	await range.fill("39.4");
 	await button("Previous shot").click();
 	assert.ok(Number(await range.inputValue()) < 39.4);
 	await button("Next shot").click();
@@ -57,6 +86,8 @@ try {
 	await button("Saved").click();
 	await page.locator(".scene-card").getByText("Play").click();
 	await button("Pause").click();
+	await range.fill("19.15");
+	await photo("AfterglowParry");
 	await range.fill("54.4");
 	await photo("Afterglow");
 	await page.getByLabel("Style").selectOption("Ink");

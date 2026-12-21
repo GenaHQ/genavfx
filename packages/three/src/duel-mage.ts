@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { createFootwork } from "./duel-mage-footwork";
 
 export function createDuelMage(color: number, side: 1 | -1) {
 	const root = new THREE.Group();
@@ -85,24 +86,18 @@ export function createDuelMage(color: number, side: 1 | -1) {
 	// Model faces local +Z. Leave the root transform free for scene placement.
 	const stance = joint(root, 0, 0, 0);
 	stance.rotation.y = -side * 1.08;
-	for (const sign of [-1, 1]) {
-		detail(
-			stance,
-			leather,
-			sign * 0.135,
-			0.085,
-			0.065 + sign * side * 0.15,
-		).scale.set(0.105, 0.085, 0.17);
-	}
-	taper(stance, cloak, 0.55, 0.195, 0.39, 0.86);
-	taper(stance, gold, 0.17, 0.381, 0.39, 0.034);
-	taper(stance, mantle, 0.25, 0.358, 0.374, 0.065);
-	const sash = joint(stance, 0, 0.96, 0.2);
-	sash.rotation.x = -0.23;
-	detail(sash, gold, 0, -0.37, 0, true).scale.set(0.132, 0.46, 0.037);
-	detail(sash, mantle, 0, -0.37, 0.014, true).scale.set(0.112, 0.414, 0.04);
-
-	const body = joint(stance, 0, 0.94, 0);
+	const { hips, move } = createFootwork(
+		stance,
+		side,
+		cloak,
+		mantle,
+		leather,
+		gold,
+	);
+	const sash = joint(hips, 0, 0, 0.21);
+	detail(sash, gold, 0, -0.25, 0, true).scale.set(0.132, 0.34, 0.037);
+	detail(sash, mantle, 0, -0.25, 0.014, true).scale.set(0.112, 0.31, 0.04);
+	const body = joint(hips, 0, 0, 0);
 	taper(body, cloak, 0.216, 0.265, 0.185, 0.46).scale.z = 0.78;
 	taper(body, leather, 0.034, 0.213, 0.217, 0.12);
 	taper(body, gold, 0.04, 0.22, 0.22, 0.022);
@@ -155,26 +150,94 @@ export function createDuelMage(color: number, side: 1 | -1) {
 	const gem = detail(tip, jewel, 0, 0, 0, true);
 	gem.scale.set(0.087, 0.127, 0.087);
 
-	function pose(time: number, cast: number, hit: number, guard: number) {
+	const aim = new THREE.Euler();
+	const orientation = new THREE.Quaternion();
+	function pose(
+		time: number,
+		cast: number,
+		hit: number,
+		guard: number,
+		windup = 0,
+		air = 0,
+		stride = 0,
+	) {
+		move(time, cast, hit, guard, windup, air, stride);
 		const breath = Math.sin(time * 2.4 + side) * 0.025;
-		body.rotation.x = 0.06 + breath + cast * 0.18 - hit * 0.37 - guard * 0.09;
-		hood.rotation.x = -body.rotation.x * 0.62 + hit * 0.12;
-		hood.rotation.y = -side * 0.18;
-		free.shoulder.rotation.x = -0.24 - guard * 1.11 + cast * 0.55 + hit * 0.29;
-		free.elbow.rotation.x = -0.71 - guard * 0.57;
-		wand.shoulder.rotation.x = -0.58 - cast * 0.87 + hit * 0.4;
-		wand.elbow.rotation.x = -1.18 + cast * 0.82 - guard * 0.33;
-		// Counter-rotate the arm chain to aim the staff independently of the grip.
-		staff.rotation.x =
-			0.23 +
-			cast * 1.12 -
-			guard * 0.34 -
-			hit * 0.61 -
-			body.rotation.x -
-			wand.shoulder.rotation.x -
-			wand.elbow.rotation.x;
+		const sway = Math.sin(time * 8 + side) * stride * (1 - air);
+		const drift = Math.sin(time * 3 + side) * air;
+		sash.rotation.x =
+			-0.36 -
+			air * 0.58 -
+			0.32 * cast -
+			0.25 * windup -
+			0.14 * Math.abs(sway) -
+			0.11 * drift;
+		sash.rotation.z = side * (0.12 * sway + 0.15 * drift - 0.22 * hit);
+		// Load the rear hip, then drive the casting shoulder forward.
+		body.rotation.set(
+			0.085 +
+				breath +
+				0.32 * cast -
+				0.19 * windup -
+				0.48 * hit +
+				0.12 * guard +
+				0.12 * stride +
+				0.06 * drift,
+			side *
+				(0.54 * windup - 0.44 * cast + 0.26 * guard - 0.21 * hit + 0.12 * sway),
+			side * (0.12 * windup - 0.09 * cast - 0.14 * hit + 0.06 * drift),
+			"YXZ",
+		);
+		hood.rotation.x = -body.rotation.x * 0.76 + 0.16 * windup - 0.18 * hit;
+		hood.rotation.y = -side * 0.19 - body.rotation.y * 0.81;
+		hood.rotation.z = -body.rotation.z * 0.52;
+		free.shoulder.rotation.set(
+			-0.32 -
+				guard * 1.25 +
+				cast * 0.92 +
+				hit * 0.52 -
+				windup * 0.86 +
+				0.24 * sway,
+			side * (0.31 * guard + 0.22 * windup),
+			-side * (0.16 + 0.38 * air + 0.31 * cast + 0.43 * hit),
+			"ZXY",
+		);
+		free.elbow.rotation.x = -0.79 - guard * 0.22 + 0.38 * cast - 0.48 * windup;
+		wand.shoulder.rotation.set(
+			-0.68 -
+				cast * 1.17 +
+				0.94 * windup +
+				0.32 * hit -
+				0.23 * guard -
+				0.12 * sway,
+			0,
+			side * (0.12 + 0.63 * windup + 0.37 * hit + 0.12 * air),
+			"ZXY",
+		);
+		wand.elbow.rotation.x =
+			-1.21 + cast * 1.02 - guard * 0.41 - windup * 1.12 - hit * 0.37;
+		// Cancel the local arm chain before aiming, preserving scene yaw and root motion.
+		staff.quaternion
+			.copy(body.quaternion)
+			.multiply(wand.shoulder.quaternion)
+			.multiply(wand.elbow.quaternion)
+			.invert();
+		aim.set(
+			0.24 +
+				cast * 1.22 -
+				windup * 1.18 -
+				guard * 0.28 -
+				hit * 0.8 +
+				breath +
+				0.07 * drift,
+			-side * (0.19 + 0.25 * cast),
+			side * (guard * 0.64 - windup * 0.52 - hit * 0.38),
+			"YXZ",
+		);
+		staff.quaternion.multiply(orientation.setFromEuler(aim));
 		gem.rotation.y = time * 1.7;
-		jewel.emissiveIntensity = 1.2 + 3 * cast + guard + breath * 6;
+		jewel.emissiveIntensity =
+			1.2 + 3 * cast + 1.8 * windup + guard + breath * 6;
 	}
 	pose(0, 0, 0, 0);
 	return { root, tip, pose };

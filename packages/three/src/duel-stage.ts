@@ -1,7 +1,8 @@
 import * as T from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { type Action, action } from "./duel-action";
+import { director } from "./duel-camera";
 import { createDuelMage } from "./duel-mage";
-import { cue, duels } from "./duel-script";
 import { createDuelSet } from "./duel-sets";
 import { createSpell } from "./duel-spell";
 
@@ -44,7 +45,22 @@ export function createDuelStage(canvas: HTMLCanvasElement, index: number) {
 	});
 	for (const mage of cast) scene.add(mage.root);
 	for (const spell of spells) scene.add(spell.root);
-	const tips = [new T.Vector3(), new T.Vector3()];
+	const positions = cast.map((m) => m.root.position);
+	const origin = new T.Vector3(),
+		end = new T.Vector3();
+	const direct = director(camera, index);
+	function pose(frame: Action, at: number) {
+		const states = positions.map((p, i) => frame.place(i, p));
+		const yaw = -Math.atan2(
+			positions[1].z - positions[0].z,
+			positions[1].x - positions[0].x,
+		);
+		for (const [i, m] of cast.entries()) {
+			const a = states[i];
+			m.root.rotation.y = yaw;
+			m.pose(at, a.cast, a.hit, a.guard, a.windup, a.air, a.stride);
+		}
+	}
 	const target = new T.Vector3();
 	let dirty = true;
 	const invalidate = () => {
@@ -87,84 +103,49 @@ export function createDuelStage(canvas: HTMLCanvasElement, index: number) {
 		previousMist = mist;
 		previousZoom = zoom;
 		scene.fog = mist ? fog : null;
-		const { act, phase, cut, cuts, local } = cue(index, time);
-		const last = duels[index].acts.length - 1;
-		const clash = act >= last - 1 || (!index && act === 4);
-		const volley = index ? [1, 4, 9].includes(act) : [5, 9].includes(act);
-		const t = volley ? (phase * 2) % 1 : phase;
-		const attacker = (act + index) % 2;
-		const block = act % 3 !== 1 && !clash;
-		const air =
-			T.MathUtils.smoothstep(act + phase, 2, 3) *
-			(1 - T.MathUtils.smoothstep(act + phase, 5, 6));
-		const close = index
-			? T.MathUtils.smoothstep(act + phase, 5, 6) *
-				(1 - T.MathUtils.smoothstep(act + phase, 7, 9))
-			: 0;
-		const distance = 4 - close * 1.95;
-		const power = Math.sin(t * Math.PI);
-		const hit = t < 0.66 ? 0 : Math.sin(((t - 0.66) * Math.PI) / 0.34);
-		const guard = block
-			? T.MathUtils.smoothstep(t, 0.3, 0.58) *
-				(1 - T.MathUtils.smoothstep(t, 0.75, 1))
-			: 0;
-		for (const [i, mage] of cast.entries()) {
-			const active = clash || i === attacker;
-			const recoil = active ? 0 : hit;
-			mage.root.position.set(
-				(i ? 1 : -1) *
-					(distance + 0.55 * recoil - 0.28 * power * Number(active)),
-				air * (1.9 + Math.sin(time * 1.65 + i * 3) * 0.75),
-				0,
-			);
-			shadows[i].position.set(mage.root.position.x, 0.018, 0);
-			shadows[i].material.uniforms.strength.value = 0.68 - 0.48 * air;
-			mage.pose(
-				time,
-				active ? power : 0,
-				recoil * (block ? 0.4 : 1),
-				active ? 0 : guard,
-			);
-			mage.tip.getWorldPosition(tips[i]);
+		const frame = action(index, time);
+		const { attacker, clash, t, arc, guard, block, finale, launch, impact } =
+			frame;
+		// A detached bolt must not be dragged by the caster's follow-through.
+		if (!clash && t > 0.24) {
+			pose(action(index, launch), launch);
+			cast[attacker].tip.getWorldPosition(origin);
 		}
-		target.copy(cast[1 - attacker].root.position);
-		target.y += 1.18;
-		target.x += (attacker ? 1 : -1) * (block ? 0.94 : 0.15);
-		if (clash) target.set(0.42 * Math.sin(time * 4) * power, 1.55 + 2 * air, 0);
+		pose(frame, time);
+		for (const [i, p] of positions.entries()) {
+			shadows[i].position.set(p.x, 0.018, p.z);
+			shadows[i].material.uniforms.strength.value = 0.68 / (1 + p.y * 1.55);
+		}
+		const victim = 1 - attacker;
+		if (clash) {
+			target.lerpVectors(positions[0], positions[1], 0.5);
+			target.y += 1.42;
+			target.x += 0.52 * Math.sin(time * 4) * Math.sin(Math.PI * t);
+		} else {
+			// Lead a moving defender, then keep the ward attached as they recoil.
+			if (t < 0.66 && !block) action(index, impact).place(victim, target);
+			else target.copy(positions[victim]);
+			target.y += 1.18;
+			// The contact point lies between the two actors, even on diagonal approaches.
+			const dx = positions[attacker].x - target.x,
+				dz = positions[attacker].z - target.z;
+			const fraction =
+				(block ? 1.08 : 0.12) / Math.max(1.08, Math.hypot(dx, dz));
+			target.x += dx * fraction;
+			target.z += dz * fraction;
+		}
 		for (const [i, s] of spells.entries()) {
 			s.root.visible = clash || i === attacker;
-			if (s.root.visible)
-				s.draw(
-					tips[i],
-					target,
-					t,
-					clash ? 0 : volley ? 0.38 : (act % 3) * 0.65,
-					clash,
-					guard,
-				);
+			if (!s.root.visible) continue;
+			const from =
+				clash || t <= 0.24
+					? cast[i].tip.getWorldPosition(i === attacker ? origin : end)
+					: origin;
+			s.draw(from, target, t, arc, clash, guard, time, finale);
 		}
 		controls.enabled = !cinema;
-		if (cinema) {
-			const side = attacker ? 1 : -1;
-			const focus = cut === 0 ? cast[attacker].root.position : target;
-			const wide =
-				clash || (cut === 1 && cuts === 3) || (act === 0 && cut === 0);
-			const aim = wide ? 0 : focus.x * 0.78;
-			const height = wide ? 1.5 + air * 1.8 : focus.y + (cut === 0 ? 1.25 : 0);
-			const angle = wide
-				? 0.24 * Math.sin(time * 0.74)
-				: side * (cut === 0 ? 0.66 : -0.54) + local * 0.26;
-			const r = Math.min(
-				14,
-				((wide ? 11 : 5.2) * (1.07 - 0.12 * local)) / zoom,
-			);
-			camera.position.set(
-				aim + Math.sin(angle) * r,
-				height + (act % 3 === 2 ? 0.44 : 0.13) * r,
-				Math.cos(angle) * r,
-			);
-			camera.lookAt(aim, height, 0);
-		} else controls.update();
+		if (cinema) direct(frame, positions, origin, target, time, zoom);
+		else controls.update();
 		renderer.render(scene, camera);
 		dirty = false;
 	}
