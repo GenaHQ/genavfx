@@ -3,6 +3,7 @@ import {
 	Dices,
 	Library,
 	Minus,
+	Play,
 	Plus,
 	RotateCcw,
 	Search,
@@ -21,16 +22,22 @@ export function LibraryPanel({
 	select: (e: Effect) => void;
 }) {
 	const [filter, setFilter] = useState("");
-	const matches = presets.filter((e) =>
-		`${e.name} ${e.category} ${e.metadata?.tags.join(" ") ?? ""}`
-			.toLowerCase()
-			.includes(filter.toLowerCase()),
-	);
+	const [category, setCategory] = useState("");
+	const matches = presets
+		.filter((e) => !category || e.category === category)
+		.filter((e) =>
+			`${e.name} ${e.category} ${e.metadata?.tags.join(" ") ?? ""}`
+				.toLowerCase()
+				.includes(filter.toLowerCase()),
+		);
 	return (
-		<aside>
+		<aside className="catalog-library">
 			<h2>
 				<Library />
-				Effect library<small>{matches.length}</small>
+				Effects
+				<small>
+					{matches.length} / {presets.length}
+				</small>
 			</h2>
 			<label className="search">
 				<Search />
@@ -42,6 +49,18 @@ export function LibraryPanel({
 					onChange={(e) => setFilter(e.target.value)}
 				/>
 			</label>
+			<select
+				aria-label="Category"
+				value={category}
+				onChange={(e) => setCategory(e.target.value)}
+			>
+				<option value="">All</option>
+				{[...new Set(presets.map((p) => p.category))].map((c) => (
+					<option value={c} key={c}>
+						{c}
+					</option>
+				))}
+			</select>
 			<div className="library">
 				{matches.map((effect) => (
 					<button
@@ -51,7 +70,13 @@ export function LibraryPanel({
 						onClick={() => select(effect)}
 					>
 						<img src={images[effect.id]} alt="" />
-						{effect.name}
+						<span>
+							{effect.name}
+							<small>
+								{effect.category} · {effect.duration}s
+							</small>
+						</span>
+						<Play fill="currentColor" />
 					</button>
 				))}
 			</div>
@@ -59,6 +84,33 @@ export function LibraryPanel({
 	);
 }
 
+export function SeedControl({ effect, edit }: Pick<Props, "effect" | "edit">) {
+	return (
+		<div className="row">
+			Seed{" "}
+			<Numeric
+				name="Seed"
+				min={0}
+				max={4294967295}
+				step={1}
+				value={effect.seed}
+				change={(seed) => edit({ ...effect, seed })}
+			/>
+			<button
+				type="button"
+				title="Randomize seed"
+				onClick={() =>
+					edit({
+						...effect,
+						seed: crypto.getRandomValues(new Uint32Array(1))[0],
+					})
+				}
+			>
+				<Dices /> Roll
+			</button>
+		</div>
+	);
+}
 function Numeric({
 	name,
 	value,
@@ -164,29 +216,6 @@ export function Inspector({ effect, edit, double, toggle }: Props) {
 						</div>
 					);
 				})}
-				<div className="row">
-					Seed{" "}
-					<Numeric
-						name="Seed"
-						min={0}
-						max={4294967295}
-						step={1}
-						value={effect.seed}
-						change={(seed) => edit({ ...effect, seed })}
-					/>
-					<button
-						type="button"
-						title="Randomize seed"
-						onClick={() =>
-							edit({
-								...effect,
-								seed: crypto.getRandomValues(new Uint32Array(1))[0],
-							})
-						}
-					>
-						<Dices />
-					</button>
-				</div>
 			</section>
 			<PerformanceDashboard>
 				<button type="button" className="secondary" onClick={toggle}>

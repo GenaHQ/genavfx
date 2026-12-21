@@ -44,6 +44,17 @@ export class Preview {
 		this.controls.addEventListener("change", redraw);
 	}
 
+	resetView() {
+		this.controls?.reset();
+		this.controls?.update();
+	}
+	zoomBy(factor: number) {
+		if (!Number.isFinite(factor) || factor <= 0)
+			throw RangeError("Expected positive zoom");
+		this.camera.zoom = Math.max(0.1, Math.min(12, this.camera.zoom * factor));
+		this.camera.updateProjectionMatrix();
+		this.controls?.update();
+	}
 	private resize() {
 		const canvas = this.renderer.domElement;
 		const scale =

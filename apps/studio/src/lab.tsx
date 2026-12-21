@@ -8,7 +8,9 @@ import {
 import { LabRenderer } from "@genavfx/three";
 import {
 	Box,
+	BoxSelect,
 	Download,
+	Grid3X3,
 	Layers,
 	Pause,
 	Play,
@@ -21,9 +23,11 @@ import {
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { showcases } from "./showcases";
+import { WorkspaceNav } from "./workspace-nav";
 import "./lab.css";
 
 type View = {
+	grid: boolean;
 	wireframe: boolean;
 	bounds: boolean;
 	background: string;
@@ -31,6 +35,19 @@ type View = {
 };
 function duration(doc: DocumentVFX) {
 	return Math.max(...doc.layers.map((l) => l.delay + l.duration));
+}
+
+function layerKey(layers: Layer[], i: number) {
+	const kind = layers[i].kind;
+	return `${kind}-${layers.slice(0, i).filter((other) => other.kind === kind).length}`;
+}
+
+function bandStyle(layer: Layer, total: number) {
+	return {
+		marginLeft: `${(100 * layer.delay) / total}%`,
+		width: `${(100 * layer.duration) / total}%`,
+		background: `linear-gradient(to right,${layer.color},${layer.endColor})`,
+	};
 }
 
 function Preview({
@@ -46,6 +63,7 @@ function Preview({
 }) {
 	const canvas = useRef<HTMLCanvasElement>(null);
 	const timeline = useRef<HTMLInputElement>(null);
+	const cursor = useRef<HTMLDivElement>(null);
 	const readout = useRef<HTMLSpanElement>(null);
 	const stats = useRef<HTMLDivElement>(null);
 	const [playing, setPlaying] = useState(
@@ -111,6 +129,8 @@ function Preview({
 			) {
 				if (state.playing) state.time = (state.time + dt / 1000) % state.end;
 				timeline.current.value = String(state.time);
+				if (cursor.current)
+					cursor.current.style.left = `${(100 * state.time) / state.end}%`;
 				readout.current.textContent = state.time.toFixed(2);
 				try {
 					const result = renderer.render(
@@ -147,41 +167,62 @@ function Preview({
 					title="Estimated geometry, instance and render target memory"
 				/>
 			</div>
-			<div className="lab-row lab-transport">
-				<button
-					type="button"
-					className="play"
-					aria-label={playing ? "Pause" : "Play"}
-					onClick={() => setPlaying(!playing)}
-				>
-					{playing ? <Pause /> : <Play />}
-				</button>
-				<button
-					type="button"
-					title="Restart"
-					aria-label="Restart"
-					onClick={() => {
-						clock.current.time = 0;
-						setPlaying(true);
-					}}
-				>
-					<RotateCcw />
-				</button>
-				<input
-					type="range"
-					ref={timeline}
-					aria-label="Time"
-					min={0}
-					max={end}
-					step="any"
-					onInput={(e) => {
-						setPlaying(false);
-						clock.current.time = e.currentTarget.valueAsNumber;
-					}}
-				/>
-				<code>
-					<span className="lab-time" ref={readout} /> / {end.toFixed(2)} s
-				</code>
+			<div className="lab-timeline">
+				<div className="lab-row lab-transport">
+					<button
+						type="button"
+						className="play"
+						aria-label={playing ? "Pause" : "Play"}
+						onClick={() => setPlaying(!playing)}
+					>
+						{playing ? <Pause /> : <Play />}
+					</button>
+					<button
+						type="button"
+						title="Restart"
+						aria-label="Restart"
+						onClick={() => {
+							clock.current.time = 0;
+							setPlaying(true);
+						}}
+					>
+						<RotateCcw />
+					</button>
+					<code>
+						<span className="lab-time" ref={readout} /> / {end.toFixed(2)} s
+					</code>
+					<h2 title={doc.name}>{doc.name}</h2>
+				</div>
+				<div className="lab-track-scroll">
+					<div className="lab-tracks">
+						<div className="lab-scale">
+							{[0, 1, 2, 3, 4, 5, 6, 7, 8].map((tick) => (
+								<code key={tick}>{((end * tick) / 8).toFixed(2)}</code>
+							))}
+						</div>
+						{doc.layers.map((layer, index) => (
+							<div className="lab-band" key={layerKey(doc.layers, index)}>
+								<span>{layer.kind}</span>
+								<i style={bandStyle(layer, end)} />
+							</div>
+						))}
+						<div className="lab-scrub">
+							<div ref={cursor} className="lab-cursor" />
+							<input
+								type="range"
+								ref={timeline}
+								aria-label="Time"
+								min={0}
+								max={end}
+								step="any"
+								onInput={(e) => {
+									setPlaying(false);
+									clock.current.time = e.currentTarget.valueAsNumber;
+								}}
+							/>
+						</div>
+					</div>
+				</div>
 			</div>
 		</div>
 	);
@@ -347,9 +388,10 @@ export function Lab() {
 	const [kind, pick] = useState<Layer["kind"]>(kinds[0]);
 	const [error, report] = useState("");
 	const [view, setView] = useState<View>({
+		grid: true,
 		wireframe: false,
 		bounds: false,
-		background: "#090b10",
+		background: "#111f27",
 		copies: 1,
 	});
 	const file = useRef<HTMLInputElement>(null);
@@ -400,11 +442,7 @@ export function Lab() {
 	return (
 		<main className="lab">
 			<header>
-				<strong>
-					<Box />
-					GenaVFX
-				</strong>
-				<h1>Lab</h1>
+				<WorkspaceNav current="Lab" />
 				<div className="grow" />
 				<input
 					ref={file}
@@ -417,18 +455,20 @@ export function Lab() {
 						e.target.value = "";
 					}}
 				/>
-				<button
-					type="button"
-					className="secondary"
-					onClick={() => file.current?.click()}
-				>
-					<Upload />
-					Load
-				</button>
-				<button type="button" className="primary" onClick={save}>
-					<Download />
-					Save
-				</button>
+				<div className="lab-row lab-files">
+					<button
+						type="button"
+						className="secondary"
+						onClick={() => file.current?.click()}
+					>
+						<Upload />
+						Load
+					</button>
+					<button type="button" className="primary" onClick={save}>
+						<Download />
+						Save
+					</button>
+				</div>
 			</header>
 			<aside>
 				<div className="lab-fields">
@@ -478,20 +518,14 @@ export function Lab() {
 					{layers.map((l, i) => (
 						<button
 							type="button"
-							key={`${l.kind}-${layers.slice(0, i).filter((other) => other.kind === l.kind).length}`}
+							key={layerKey(layers, i)}
 							aria-pressed={index === i}
 							onClick={() => select(i)}
 						>
 							<code>{String(i + 1).padStart(2, "0")}</code>
 							{l.kind}
 							<span>
-								<i
-									style={{
-										marginLeft: `${(100 * l.delay) / total}%`,
-										width: `${(100 * l.duration) / total}%`,
-										background: `linear-gradient(to right,${l.color},${l.endColor})`,
-									}}
-								/>
+								<i style={bandStyle(l, total)} />
 							</span>
 						</button>
 					))}
@@ -539,7 +573,15 @@ export function Lab() {
 			</aside>
 			<div className="lab-center">
 				<div className="lab-row lab-toolbar">
-					<h2 title={doc.name}>{doc.name}</h2>
+					<button
+						type="button"
+						title="Grid"
+						aria-pressed={view.grid}
+						onClick={() => setView({ ...view, grid: !view.grid })}
+					>
+						<Grid3X3 />
+						Grid
+					</button>
 					<label>
 						Background
 						<input
@@ -554,14 +596,14 @@ export function Lab() {
 						aria-pressed={view.wireframe}
 						onClick={() => setView({ ...view, wireframe: !view.wireframe })}
 					>
-						Wireframe
+						<Box /> Wireframe
 					</button>
 					<button
 						type="button"
 						aria-pressed={view.bounds}
 						onClick={() => setView({ ...view, bounds: !view.bounds })}
 					>
-						Bounds
+						<BoxSelect /> Bounds
 					</button>
 				</div>
 				<Preview revision={revision} doc={doc} view={view} report={report} />

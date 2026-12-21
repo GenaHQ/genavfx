@@ -1,0 +1,568 @@
+main.catalog {
+	--left: 0px;
+	--right: 0px;
+	--accent: #f3cf8c;
+	--ink: #fcf4e6;
+	--muted: #bdc8c8;
+	--line: #e9c27c47;
+	--dock: clamp(266px, 22vw, 322px);
+	color: var(--ink);
+	display: block;
+	position: relative;
+	height: 100dvh;
+	overflow: hidden;
+	isolation: isolate;
+	font:
+		600 13px "Segoe UI",
+		sans-serif;
+}
+.catalog article,
+.catalog .viewport {
+	position: absolute;
+	inset: 0;
+	height: 100%;
+	min-height: 0;
+	display: block;
+}
+@media (min-width: 801px) {
+	.catalog.browsing:not(.focus) {
+		--right: calc(var(--dock) + 14px);
+	}
+	.catalog.tuning:not(.focus) {
+		--left: calc(var(--dock) + 14px);
+	}
+	.catalog .viewport canvas {
+		left: var(--left);
+		width: calc(100% - var(--right) - var(--left));
+		height: calc(100% - 132px);
+		top: 60px;
+	}
+}
+.catalog.focus .viewport canvas {
+	height: 100%;
+	top: 0;
+}
+.catalog .viewport {
+	background:
+		radial-gradient(ellipse at 50% 23%, #203545 0%, transparent 56%),
+		linear-gradient(#0a141f, #14262e 53%, #0a151e);
+}
+.catalog.with-grid .viewport:before {
+	content: "";
+	position: absolute;
+	inset: 34% -70% -120%;
+	transform: perspective(410px) rotateX(62deg);
+	transform-origin: 50% 0;
+	background-image:
+		linear-gradient(#93ccdc26 1px, transparent 1px),
+		linear-gradient(90deg, #93ccdc26 1px, transparent 1px);
+	background-size: 32px 32px;
+	mask-image: linear-gradient(transparent, #000 24%, #000 75%, transparent);
+	pointer-events: none;
+}
+.catalog .catalog-live select {
+	min-width: 74px;
+}
+.catalog header {
+	display: contents;
+}
+.catalog
+	:where(
+		.catalog-title,
+		.catalog-tools,
+		.catalog-actions,
+		aside,
+		footer,
+		.viewport nav,
+		.catalog-live,
+		.catalog-seed
+	) {
+	position: absolute;
+	z-index: 2;
+	padding: 4px;
+	display: flex;
+	gap: 3px;
+	align-items: center;
+	background: linear-gradient(135deg, #222c32f5, #10191ff7);
+	border: 1px solid var(--line);
+	border-radius: 9px;
+	box-shadow: 0 5px 16px #0003;
+}
+.catalog .catalog-title {
+	top: 12px;
+	left: 12px;
+	padding: 0;
+	flex-direction: column;
+	align-items: stretch;
+	min-width: var(--dock);
+}
+.catalog .catalog-info {
+	display: flex;
+	gap: 12px;
+	padding: 4px 7px;
+	align-items: center;
+	border-top: 1px solid var(--line);
+}
+.catalog-info div {
+	border-left: 1px solid var(--line);
+	padding-left: 14px;
+	max-width: 165px;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+.catalog small {
+	display: block;
+	color: var(--muted);
+	font:
+		600 11px "Segoe UI",
+		sans-serif;
+	text-transform: capitalize;
+}
+.catalog .catalog-tools {
+	top: 12px;
+	left: 50%;
+	transform: translateX(-50%);
+}
+.catalog .catalog-actions {
+	top: 12px;
+	right: 12px;
+}
+.catalog .saved {
+	margin: 0 6px;
+	padding-inline: 7px;
+	border-inline: 1px solid var(--line);
+}
+.catalog :is(button, select) {
+	color: var(--ink);
+	font-size: 13px;
+	height: 30px;
+	gap: 6px;
+	font-weight: 650;
+	transition: background 0.15s;
+}
+.catalog :is(button, select):enabled:hover {
+	background: #42413b;
+}
+.catalog-live svg {
+	margin-left: auto;
+	color: #69d9b1;
+}
+.catalog :is(button, select) svg,
+.catalog :is(h2, h3) svg,
+.catalog .viewport svg {
+	color: var(--accent);
+	width: 16px;
+	height: 16px;
+}
+.catalog :is(select, input[type="number"], .search, .swatch, .secondary) {
+	border: 1px solid var(--line);
+	background: #121c22;
+	color: var(--ink);
+}
+.catalog
+	:is(
+		.play,
+		.primary,
+		button[aria-pressed="true"],
+		button[title="Randomize seed"]
+	) {
+	color: #201a12;
+	background: linear-gradient(#ffe4ad, #dbac62);
+	border-color: #ffd894;
+}
+.catalog
+	:is(
+		.play,
+		.primary,
+		button[aria-pressed="true"],
+		button[title="Randomize seed"]
+	):hover {
+	background: #ffe2a3;
+}
+.catalog
+	:is(
+		.play,
+		.primary,
+		button[aria-pressed="true"],
+		button[title="Randomize seed"]
+	)
+	svg {
+	color: inherit;
+}
+.catalog aside {
+	top: 65px;
+	right: 12px;
+	width: var(--dock);
+	bottom: 110px;
+	max-height: 650px;
+	align-items: stretch;
+	padding: 8px;
+	gap: 8px;
+	scrollbar-color: #8a785a transparent;
+}
+.catalog .inspector {
+	right: auto;
+	left: 12px;
+	top: 102px;
+	max-height: none;
+}
+.catalog:not(.tuning) .inspector,
+.catalog:not(.browsing) .catalog-library,
+.catalog.focus :is(aside, header, .catalog-live, .catalog-seed, footer) {
+	display: none;
+}
+.catalog h2 {
+	padding: 3px 5px;
+}
+.catalog .search {
+	margin: 0;
+	border-color: #957c52;
+}
+.catalog .catalog-library select {
+	text-transform: capitalize;
+}
+.catalog .catalog-library select,
+.catalog .search {
+	flex-shrink: 0;
+}
+.catalog .library {
+	display: flex;
+	flex-direction: column;
+	overflow: auto;
+	gap: 1px;
+	padding: 1px 4px 2px 1px;
+	scrollbar-color: #786844 transparent;
+}
+.catalog .viewport button {
+	border-color: transparent;
+	background: none;
+}
+.catalog .library button {
+	display: flex;
+	flex: none;
+	gap: 10px;
+	height: 52px;
+	background: transparent;
+	border: 1px solid transparent;
+	border-bottom-color: #ffffff14;
+	box-shadow: none;
+	text-align: left;
+	padding: 4px 9px 4px 4px;
+	color: var(--ink);
+}
+.catalog .library button:hover {
+	background: #ffffff0d;
+}
+.catalog .library button[aria-pressed="true"] {
+	background: #f3cf8c15;
+	color: var(--accent);
+	border: 1px solid var(--line);
+	box-shadow: inset 3px 0 var(--accent);
+}
+.catalog-live span {
+	color: var(--ink);
+}
+.catalog .library button span {
+	flex: 1;
+}
+.catalog .library img {
+	margin: 0;
+	width: 60px;
+	height: 38px;
+	border-radius: 4px;
+	background: #09131c;
+}
+.catalog .library button svg {
+	width: 13px;
+	color: var(--accent);
+}
+.catalog section {
+	padding: 10px;
+	gap: 10px;
+}
+.catalog h1 {
+	font-size: 17px;
+}
+.catalog .inspector :is(h2, section, .row, label, span) {
+	color: var(--ink);
+}
+.catalog .readings {
+	background: #10181d;
+}
+.catalog .stats #fps,
+.catalog .stats #quality {
+	color: var(--accent);
+}
+.catalog .viewport nav {
+	position: absolute;
+	bottom: 12px;
+	left: 12px;
+	width: 245px;
+	justify-content: space-evenly;
+}
+
+.catalog .catalog-seed {
+	left: 12px;
+	bottom: 58px;
+	width: 245px;
+}
+.catalog-seed .row {
+	padding-left: 7px;
+	color: var(--ink);
+	width: 100%;
+}
+.catalog-seed input[aria-label="Seed"] {
+	width: 106px;
+	height: 27px;
+}
+.catalog .catalog-live {
+	right: 12px;
+	bottom: 12px;
+	gap: 8px;
+	padding-inline: 9px;
+	color: var(--muted);
+	width: 205px;
+}
+
+.catalog footer {
+	bottom: 12px;
+	left: 50%;
+	transform: translateX(-50%);
+	width: min(760px, 100vw - 548px);
+	flex-direction: column;
+	align-items: stretch;
+	padding: 5px 12px 11px;
+}
+.catalog article footer > nav:first-child {
+	padding: 0;
+	gap: 3px;
+}
+.catalog footer nav b {
+	font-size: 12px;
+	color: var(--muted);
+}
+.catalog .track {
+	margin: 4px 4px 0;
+}
+.catalog .ruler {
+	display: none;
+}
+.catalog .clip {
+	height: 7px;
+	line-height: 0;
+	color: transparent;
+	background: #39464f;
+	border: none;
+}
+.catalog #cursor {
+	background: var(--accent);
+	border-radius: 50%;
+	box-shadow: 0 1px 5px #0008;
+	top: -3px;
+	bottom: auto;
+	width: 13px;
+	height: 13px;
+	transform: translateX(-50%);
+}
+.catalog #cursor:before {
+	display: none;
+}
+.catalog #track {
+	height: 20px;
+	top: -6px;
+}
+.catalog [role="alert"] {
+	z-index: 6;
+}
+@media (max-width: 1120px) {
+	.catalog .saved,
+	.catalog header button span,
+	.catalog footer b {
+		display: none;
+	}
+	.catalog footer {
+		width: auto;
+		left: 272px;
+		right: 230px;
+		transform: none;
+	}
+	.catalog .catalog-tools {
+		left: 52%;
+	}
+}
+@media (max-width: 960px) {
+	.catalog .catalog-live {
+		bottom: 83px;
+		width: 182px;
+	}
+	.catalog .catalog-seed {
+		bottom: 83px;
+	}
+	.catalog .viewport nav {
+		bottom: 83px;
+		left: 50%;
+		transform: translateX(-50%);
+		width: 205px;
+	}
+	.catalog footer {
+		left: 12px;
+		right: 12px;
+	}
+	.catalog aside {
+		bottom: 134px;
+	}
+	.catalog .inspector h2 {
+		display: flex;
+	}
+	.catalog .inspector section {
+		display: grid;
+	}
+	.catalog .catalog-tools {
+		left: 53%;
+	}
+	.catalog :is(header, .catalog-actions, .catalog-tools) button {
+		padding-inline: 6px;
+		margin: 0;
+	}
+}
+@media (max-width: 800px) {
+	.catalog .catalog-title {
+		top: 6px;
+		left: 6px;
+		min-width: 0;
+	}
+	.catalog .catalog-tools {
+		left: 6px;
+		top: 96px;
+		transform: none;
+	}
+	.catalog .catalog-actions {
+		right: 6px;
+		top: 6px;
+	}
+	.catalog .viewport nav {
+		right: 6px;
+		top: 55px;
+		left: auto;
+		bottom: auto;
+		transform: none;
+		width: auto;
+	}
+	.catalog aside {
+		top: 105px;
+		bottom: 136px;
+		right: 6px;
+	}
+	.catalog .inspector {
+		top: 145px;
+	}
+	.catalog :is(button, select) {
+		height: 34px;
+	}
+	.catalog .catalog-seed,
+	.catalog .catalog-live {
+		bottom: 88px;
+	}
+	.catalog footer {
+		padding: 6px 8px 11px;
+	}
+	.catalog input {
+		font-size: 16px;
+	}
+}
+@media (max-width: 550px) {
+	.catalog button,
+	.catalog select {
+		height: 38px;
+	}
+	.catalog .catalog-title {
+		right: 6px;
+	}
+	.catalog .workspace-nav {
+		justify-content: space-between;
+	}
+	.catalog .catalog-info {
+		display: none;
+	}
+	.catalog .catalog-tools {
+		top: 64px;
+	}
+	.catalog .catalog-actions {
+		top: 64px;
+	}
+	.catalog .catalog-actions button span,
+	.catalog button[title="Grid"] svg,
+	.catalog button[title="Tune"] svg,
+	.catalog button[title="Effects"] svg {
+		display: none;
+	}
+	.catalog .viewport nav {
+		top: 114px;
+	}
+	.catalog aside,
+	.catalog .inspector {
+		top: 163px;
+		bottom: 87px;
+		left: 6px;
+		right: 6px;
+		width: auto;
+	}
+	.catalog .catalog-live {
+		top: 114px;
+		bottom: auto;
+		right: auto;
+		left: 6px;
+		width: auto;
+		padding: 4px;
+	}
+	.catalog .catalog-live :is(span, svg) {
+		display: none;
+	}
+	.catalog .catalog-live {
+		font-size: 0;
+		gap: 0;
+	}
+	.catalog .catalog-seed {
+		display: none;
+	}
+	.catalog.tuning .catalog-seed {
+		display: flex;
+		top: 163px;
+		height: 48px;
+		bottom: auto;
+		left: 6px;
+		right: 6px;
+		width: auto;
+	}
+	.catalog .inspector {
+		top: 214px;
+	}
+	.catalog :is(header button[title="Undo"], header button[title="Redo"]) {
+		display: flex;
+	}
+	.catalog .viewport button {
+		padding-inline: 5px;
+	}
+	.catalog :is(.library button, select, input[type="search"]) {
+		font-size: 16px;
+	}
+	.catalog .library button {
+		height: 59px;
+	}
+	.catalog footer {
+		left: 6px;
+		right: 6px;
+	}
+	.catalog article footer > nav:first-child {
+		justify-content: space-between;
+		gap: 0;
+	}
+	.catalog footer nav .grow,
+	.catalog footer nav code {
+		display: none;
+	}
+	.catalog.focus .viewport nav {
+		top: 6px;
+	}
+}

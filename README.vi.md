@@ -9,3 +9,5 @@ Xem [hướng dẫn kết xuất đa nền tảng](docs/guides/cross-engine.md) 
 Mở `examples/three-combat/dist/GenaVFX-Combat.html` để thử sáu đòn đánh với hình nhân tập luyện. Bật khiên để thử chặn đòn hoặc chọn Solar Furnace và ba mục tiêu để xem sát thương diện rộng. Xem [hướng dẫn](docs/guides/combat.md).
 
 Mở `apps/studio/dist/GenaVFX-Lab.html` hoặc truy cập [/lab](http://localhost:4285/lab) khi chạy Studio. [Phòng thử nghiệm](docs/guides/laboratory.md) có 20 thành phần và 5 hiệu ứng nhiều lớp. Dùng Save và Load để lưu và mở lại tệp JSON.
+
+Nhấn logo GenaVFX trong VFX hoặc Lab để mở bảng chọn ba chế độ. Dùng Effects để lọc hiệu ứng, Tune để chỉnh thông số và Grid để bật hoặc tắt lưới. Lưu bản phối trong Lab trước khi chuyển chế độ. Giữ nguyên cấu trúc thư mục khi dùng các liên kết giữa ba tệp HTML ngoại tuyến.

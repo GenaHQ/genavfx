@@ -80,6 +80,7 @@ function memory(bytes: number) {
 // Only playback samples enter the rolling window. Pausing keeps the last
 // timings available for inspection while edits still refresh resource counts.
 export function dashboardSampler(runtime: Runtime, preview: Preview) {
+	const liveFps = document.getElementById("live-fps");
 	const outputs = document.querySelectorAll<HTMLElement>(".stats span[id]");
 	const frames = new Float64Array(120);
 	const costs = new Float64Array(frames.length);
@@ -120,6 +121,7 @@ export function dashboardSampler(runtime: Runtime, preview: Preview) {
 			gpuBytes: memory(gpu.gpuBytes),
 			heapBytes: heap ? memory(heap.usedJSHeapSize) : "Unavailable",
 		};
+		if (liveFps) liveFps.textContent = String(values.fps);
 		for (const output of outputs) {
 			const value = String(values[output.id]);
 			if (output.textContent !== value) output.textContent = value;

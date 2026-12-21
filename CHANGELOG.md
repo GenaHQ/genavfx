@@ -9,3 +9,5 @@ Added pooled playback, adaptive quality, visibility and priority budgets, native
 Expanded the catalog to 30 original compositions with metadata, tag search and authored preview times. Added the standalone combat scene, training dummies, equipment attachments, trails, projectile paths, shields and impact events.
 
 Added a standalone VFX laboratory and /lab route with 20 composable primitives, five animated showcases, instanced rendering, shader diagnostics and local JSON round trips.
+
+Updated the five Lab compositions with timed lighting, material detail and secondary motion. Added a workspace chooser, floating preview controls, catalog filters and a layer timeline.

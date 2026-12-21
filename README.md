@@ -6,11 +6,15 @@ A local procedural VFX runtime and Studio. Studio uses Three.js WebGL2. The work
 
 ## Try it
 
-After building, open `apps/studio/dist/GenaVFX.html` directly in Chrome. It contains the scripts, shaders, presets and Wasm. Select Ember Arc, Frost Needle or Golden Ascension. Drag the preview to orbit 360°, right-drag to pan and scroll to zoom. Pause and scrub, change color, intensity, emission and seed, or add a second instance. Select Auto to adapt quality to frame time. Scroll the inspector to Performance for live frame percentiles, simulation and rendering costs, instance counts and memory. Export JSON before switching machines or clearing browser storage. Autosave is a single browser-local draft and file URL storage varies by browser.
+After building, open `apps/studio/dist/GenaVFX.html` directly in Chrome. It contains the scripts, shaders, presets and Wasm. Use **Effects** to browse the catalog by name, tag or category. Select Ember Arc, Frost Needle or Golden Ascension. Open **Tune** for color, intensity and performance controls. Drag the preview to orbit 360°, right-drag to pan and scroll to zoom. Pause and scrub, change color, intensity, emission and seed, or add a second instance. Select Auto to adapt quality to frame time. Scroll the Tune panel to Performance for live frame percentiles, simulation and rendering costs, instance counts and memory. Export JSON before switching machines or clearing browser storage. Autosave is a single browser-local draft and file URL storage varies by browser.
 
 Open `examples/three-combat/dist/GenaVFX-Combat.html` for the [combat showcase and attachment API](docs/guides/combat.md). Try Frost Needle with Shield enabled, then Solar Furnace against three unshielded targets.
 
 Open `apps/studio/dist/GenaVFX-Lab.html` or visit [the development lab](http://localhost:4285/lab) while Studio is running. The [laboratory guide](docs/guides/laboratory.md) covers 20 primitives, five multi-layer showcases, JSON editing and performance checks.
+
+Select the GenaVFX logo in VFX or Lab for the workspace chooser. The top tabs link Lab, VFX and Combat. Save your Lab composition before leaving. Each offline HTML file runs independently. Keep the repository directory structure for links between files. For linked development sessions run `bun run dev` and `bun run combat` in separate terminals.
+
+The Lab grid is a camera-aware ground guide. The VFX grid is a viewport backdrop and is omitted from transparent PNG captures. See the [showcase comparisons and timings](docs/performance/visual-quality.md).
 
 ## Build from source
 
@@ -38,6 +42,7 @@ bun run build
 bun run smoke
 bun run test-combat
 bun run test-lab
+bun run test-workspaces
 bun run benchmark-lab
 bun tools/benchmark/runtime.ts
 bun run benchmark

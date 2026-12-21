@@ -22,6 +22,18 @@ import "./combat.css";
 function el<T extends HTMLElement = HTMLInputElement>(id: string) {
 	return document.getElementById(id) as T;
 }
+if (location.protocol !== "file:" && !location.pathname.endsWith(".html")) {
+	for (const a of document.querySelectorAll<HTMLAnchorElement>(
+		"a[data-workspace]",
+	)) {
+		a.href =
+			location.protocol +
+			"//" +
+			location.hostname +
+			":4285/" +
+			(a.dataset.workspace === "Lab" ? "lab" : "");
+	}
+}
 const canvas = document.querySelector("canvas") as HTMLCanvasElement;
 const play = el<HTMLButtonElement>("play");
 const slider = el("time");
@@ -178,9 +190,13 @@ async function start() {
 		if (!w || !h) return;
 		renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 		renderer.setSize(w, h, false);
+		camera.clearViewOffset();
 		camera.aspect = w / h;
+		const overlay = window.innerWidth > 860 && window.innerHeight > 360;
+		if (overlay) camera.setViewOffset(w, h, 158, 46, w, h);
+		const available = (overlay ? w - 332 : w) / h;
 		camera.fov =
-			(2 * Math.atan(Math.max(0.255, 0.415 / camera.aspect)) * 180) / Math.PI;
+			(2 * Math.atan(Math.max(0.255, 0.415 / available)) * 180) / Math.PI;
 		camera.updateProjectionMatrix();
 		draw();
 	});

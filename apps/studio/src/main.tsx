@@ -6,18 +6,25 @@ import {
 } from "@genavfx/core";
 import { Preview } from "@genavfx/three";
 import {
-	Box,
+	Activity,
 	Camera,
 	Check,
+	Crosshair,
+	Dices,
 	Download,
 	Film,
+	Grid3X3,
+	Library,
 	Maximize,
 	Minimize,
+	Minus,
 	Pause,
 	Play,
+	Plus,
 	Redo2,
 	Repeat2,
 	RotateCcw,
+	SlidersHorizontal,
 	Square,
 	StepBack,
 	StepForward,
@@ -27,10 +34,12 @@ import {
 } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
-import { Inspector, LibraryPanel } from "./panels";
+import { Inspector, LibraryPanel, SeedControl } from "./panels";
 import { dashboardSampler } from "./performance-dashboard";
 import { Player, type Profile, quality, thumbnails } from "./player";
+import { WorkspaceNav } from "./workspace-nav";
 import "./studio.css";
+import "./catalog.css";
 import { Lab } from "./lab";
 
 const storage = "genavfx.studio.v1";
@@ -68,6 +77,9 @@ function Studio({
 	const effect = list[index];
 	const [profile, setProfile] = useState<Profile>("Ultra");
 	const [double, setDouble] = useState(false);
+	const [tune, setTune] = useState(false);
+	const [library, setLibrary] = useState(() => innerWidth > 800);
+	const [grid, setGrid] = useState(true);
 	const [focus, setFocus] = useState(false);
 	const [saved, setSaved] = useState(false);
 	const [error, setError] = useState("");
@@ -136,7 +148,16 @@ function Studio({
 				e.target instanceof HTMLSelectElement
 			)
 				return;
-			if (e.key === "Escape") setFocus(false);
+			if (document.querySelector("dialog[open]")) return;
+			if (e.key === "Escape") {
+				if (document.querySelector(".catalog.focus")) {
+					setFocus(false);
+					return;
+				}
+
+				setTune(false);
+				setLibrary(false);
+			}
 			if (e.code === "Space" && !(e.target instanceof HTMLButtonElement)) {
 				e.preventDefault();
 				p.toggle();
@@ -173,78 +194,142 @@ function Studio({
 		}
 	}
 	function select(next: Effect) {
+		if (innerWidth <= 800) setLibrary(false);
 		edit(next);
 		player.current?.restart();
 	}
 	return (
-		<main className={focus ? "focus" : ""}>
+		<main
+			className={[
+				"catalog",
+				focus ? "focus" : "",
+				tune ? "tuning" : "",
+				library ? "browsing" : "",
+				grid ? "with-grid" : "",
+			].join(" ")}
+		>
 			<header>
-				<strong>
-					<svg viewBox="0 0 32 32" aria-hidden="true">
-						<path fill="#2dd6ff" d="M0 4h8l8 15L24 4h8L16 32Z" />
-						<path fill="#427cff" d="M11 1h11l-6 11z" />
-					</svg>
-					GenaVFX
-				</strong>
-				<b>Studio</b>
-				{saved && (
-					<span className="saved">
-						<Check />
-						Autosaved
-					</span>
-				)}
-				<div className="grow" />
-				<button
-					type="button"
-					title="Undo"
-					disabled={!index}
-					onClick={() => move(-1)}
-				>
-					<Undo2 />
-				</button>
-				<button
-					type="button"
-					title="Redo"
-					disabled={index === list.length - 1}
-					onClick={() => move(1)}
-				>
-					<Redo2 />
-				</button>
-				<input
-					type="file"
-					accept=".json"
-					ref={file}
-					hidden
-					onChange={(e) => {
-						const f = e.target.files?.[0];
-						if (f) void load(f);
-						e.target.value = "";
-					}}
-				/>
-				<button
-					type="button"
-					title="Import JSON"
-					className="secondary"
-					onClick={() => file.current?.click()}
-				>
-					<Upload />
-					<span>Import</span>
-				</button>
-				<button
-					type="button"
-					title="Export JSON"
-					className="primary"
-					onClick={() =>
-						download(
-							`${effect.id}.genavfx.json`,
-							"data:application/json;charset=utf-8," +
-								encodeURIComponent(JSON.stringify(effect, null, 2)),
-						)
-					}
-				>
-					<Download />
-					<span>Export JSON</span>
-				</button>
+				<div className="catalog-title">
+					<WorkspaceNav current="VFX" />
+					<div className="catalog-info">
+						<button
+							type="button"
+							onClick={() =>
+								select(
+									presets[
+										(presets.findIndex((p) => p.id === effect.id) +
+											1 +
+											Math.floor(Math.random() * (presets.length - 1))) %
+											presets.length
+									],
+								)
+							}
+						>
+							<Dices />
+							Random
+						</button>
+						<div>
+							{effect.name}
+							<small>
+								{effect.category} · {effect.loop ? "Loop" : "One-shot"}
+							</small>
+						</div>
+					</div>
+				</div>
+				<div className="catalog-tools">
+					<button
+						type="button"
+						title="Tune"
+						aria-pressed={tune}
+						onClick={() => {
+							setTune(!tune);
+							if (!tune && innerWidth < 800) setLibrary(false);
+						}}
+					>
+						<SlidersHorizontal />
+						Tune
+					</button>
+					<button
+						type="button"
+						aria-pressed={grid}
+						title="Grid"
+						onClick={() => setGrid(!grid)}
+					>
+						<Grid3X3 />
+						Grid
+					</button>
+					{saved && (
+						<span className="saved">
+							<Check />
+							Autosaved
+						</span>
+					)}
+					<button
+						type="button"
+						title="Undo"
+						disabled={!index}
+						onClick={() => move(-1)}
+					>
+						<Undo2 />
+					</button>
+					<button
+						type="button"
+						title="Redo"
+						disabled={index === list.length - 1}
+						onClick={() => move(1)}
+					>
+						<Redo2 />
+					</button>
+				</div>
+				<div className="catalog-actions">
+					<button
+						type="button"
+						aria-pressed={library}
+						title="Effects"
+						onClick={() => {
+							setLibrary(!library);
+							if (!library && innerWidth < 800) setTune(false);
+						}}
+					>
+						<Library />
+						Effects
+					</button>
+					<input
+						type="file"
+						accept=".json"
+						ref={file}
+						hidden
+						onChange={(e) => {
+							const f = e.target.files?.[0];
+							if (f) void load(f);
+							e.target.value = "";
+						}}
+					/>
+					<button
+						type="button"
+						title="Import JSON"
+						className="secondary"
+						onClick={() => file.current?.click()}
+					>
+						<Upload />
+						<span>Import</span>
+					</button>
+					<button
+						type="button"
+						title="Export JSON"
+						className="primary"
+						onClick={() =>
+							download(
+								`${effect.id}.genavfx.json`,
+								"data:application/json;charset=utf-8," +
+									encodeURIComponent(JSON.stringify(effect, null, 2)),
+							)
+						}
+					>
+						<Download />
+						<span>Export JSON</span>
+					</button>
+				</div>
 			</header>
 			<LibraryPanel current={effect} images={images} select={select} />
 			<article>
@@ -261,19 +346,27 @@ function Studio({
 				>
 					<canvas ref={canvas} aria-label={effect.name} />
 					<nav>
-						<Box />
-						<b>{effect.name}</b>
-						<div className="grow" />
-						<select
-							aria-label="Quality"
-							title="Quality"
-							value={profile}
-							onChange={(e) => setProfile(e.target.value as Profile)}
+						<button
+							type="button"
+							title="Zoom out"
+							onClick={() => player.current?.preview.zoomBy(1 / 1.2)}
 						>
-							{quality.map((q) => (
-								<option key={q}>{q}</option>
-							))}
-						</select>
+							<Minus />
+						</button>
+						<button
+							type="button"
+							title="Reset camera"
+							onClick={() => player.current?.preview.resetView()}
+						>
+							<Crosshair />
+						</button>
+						<button
+							type="button"
+							title="Zoom in"
+							onClick={() => player.current?.preview.zoomBy(1.2)}
+						>
+							<Plus />
+						</button>
 						<button
 							type="button"
 							title="Screenshot"
@@ -293,6 +386,23 @@ function Studio({
 							{focus ? <Minimize /> : <Maximize />}
 						</button>
 					</nav>
+				</div>
+				<div className="catalog-seed">
+					<SeedControl effect={effect} edit={edit} />
+				</div>
+				<div className="catalog-live">
+					<select
+						aria-label="Quality"
+						title="Quality"
+						value={profile}
+						onChange={(e) => setProfile(e.target.value as Profile)}
+					>
+						{quality.map((q) => (
+							<option key={q}>{q}</option>
+						))}
+					</select>
+					<Activity />
+					<span id="live-fps" /> FPS
 				</div>
 				<footer>
 					<nav>
@@ -365,6 +475,7 @@ function Studio({
 						</select>
 						<div className="grow" />
 						<code id="time" />
+						<code>/ {effect.duration.toFixed(2)} s</code>
 					</nav>
 					<div className="track">
 						<div className="ruler">

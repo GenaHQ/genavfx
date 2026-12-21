@@ -28,7 +28,7 @@ try {
 	await page.goto("http://127.0.0.1:4286");
 	const click = (title) => page.locator(`button[title="${title}"]`).click();
 	await page.locator(".library button").first().waitFor();
-	await page.locator("#fps:not(:empty)").waitFor();
+	await page.locator("#live-fps:not(:empty)").waitFor();
 	await page.screenshot({ path: "test-results/studio.png" });
 	const catalog = await page
 		.locator(".library button img")
@@ -88,19 +88,25 @@ try {
 			.first()
 			.click();
 		await page.waitForTimeout(350);
-		const { data, width } = PNG.sync.read(
-			await canvas.screenshot({
-				path: `test-results/${name.replace(" ", "-")}.png`,
-			}),
+		const png = Buffer.from(
+			await canvas.evaluate((c) => c.toDataURL().split(",")[1]),
+			"base64",
 		);
+		await writeFile(`test-results/${name.replace(" ", "-")}.png`, png);
+		const { data, width } = PNG.sync.read(png);
 		let lit = 0;
 		for (let i = 70 * width * 4; i < data.length; i += 4)
-			if (Math.max(data[i], data[i + 1], data[i + 2]) > 130) lit++;
+			if (
+				(Math.max(data[i], data[i + 1], data[i + 2]) * data[i + 3]) / 255 >
+				130
+			)
+				lit++;
 		console.log(name, lit);
 		assert(lit > 3000, name);
 	}
 	await click("Pause");
 	await verifyOrbit(page, "browser");
+	await click("Tune");
 	await page.getByText("Add instance", { exact: false }).first().click();
 	await page.waitForTimeout(450);
 	console.log(await page.locator(".stats").allTextContents());
@@ -146,6 +152,7 @@ try {
 	await page
 		.locator("input[type=file]")
 		.setInputFiles("presets/ice/frost-needle.genavfx.json");
+	await click("Tune");
 	await page.locator(".inspector").getByText("Frost Needle").waitFor();
 	await page.locator("input[type=file]").setInputFiles({
 		name: "bad.json",
@@ -156,7 +163,7 @@ try {
 	await page.goto(
 		new URL("../apps/studio/dist/GenaVFX.html", import.meta.url).href,
 	);
-	await page.locator("#fps:not(:empty)").waitFor();
+	await page.locator("#live-fps:not(:empty)").waitFor();
 	assert.deepEqual(errors, []);
 } finally {
 	await browser?.close();

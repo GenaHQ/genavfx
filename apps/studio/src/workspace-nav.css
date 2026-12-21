@@ -1,0 +1,134 @@
+.workspace-nav {
+	display: flex;
+	align-items: center;
+	padding: 3px;
+	gap: 2px;
+	font:
+		650 13px "Segoe UI",
+		sans-serif;
+}
+.workspace-nav a,
+.workspace-dialog a {
+	color: #f3efe3;
+	text-decoration: none;
+	border-radius: 5px;
+	transition: background 0.15s;
+}
+.workspace-nav a {
+	padding: 6px 10px;
+}
+.workspace-dialog > div a {
+	border: 1px solid #625541;
+	background: #302f29;
+	overflow: hidden;
+}
+.workspace-nav a:hover {
+	background: #ffffff14;
+}
+.workspace-nav a[aria-current] {
+	background: #f3cf8c;
+	color: #251e16;
+}
+.workspace-nav button[title="GenaVFX"],
+.workspace-dialog h2 {
+	font:
+		bold italic 17px "Segoe UI",
+		sans-serif;
+	letter-spacing: -0.65px;
+	gap: 5px;
+	color: #fff5e4;
+	height: 30px;
+	padding: 0 7px;
+	margin: 0;
+}
+.workspace-nav svg,
+.workspace-dialog h2 svg {
+	color: #f3cf8c;
+	width: 19px;
+	height: 19px;
+}
+.workspace-dialog {
+	position: fixed;
+	inset: 0;
+	margin: auto;
+	width: min(92vw, 1020px);
+	background: linear-gradient(145deg, #293136, #121b22);
+	border: 1px solid #947b51;
+	border-radius: 12px;
+	padding: 20px;
+	color: #fff7e5;
+	pointer-events: auto;
+}
+.workspace-dialog::backdrop {
+	background: #07101be0;
+	backdrop-filter: blur(12px);
+}
+.workspace-dialog button[title="Close"] {
+	position: absolute;
+	top: 10px;
+	right: 10px;
+}
+.workspace-dialog h2 {
+	justify-content: center;
+	font-size: clamp(28px, 4vw, 54px);
+	height: auto;
+	margin: 12px auto 28px;
+	letter-spacing: -1.5px;
+}
+.workspace-dialog h2 svg {
+	width: 1.1em;
+	height: 1.1em;
+}
+.workspace-dialog > div {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 15px;
+}
+
+.workspace-dialog a:hover {
+	background: #ffffff14;
+}
+.workspace-dialog a:is(:hover, [aria-current]) {
+	outline: 2px solid #f3cf8c;
+	outline-offset: 3px;
+}
+.workspace-dialog img {
+	width: 100%;
+	aspect-ratio: 1.52;
+	object-fit: cover;
+	display: block;
+}
+.workspace-dialog a span {
+	font:
+		bold 26px Georgia,
+		serif;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 17px;
+}
+.workspace-dialog a svg {
+	color: #f3cf8c;
+}
+@media (max-width: 680px) {
+	.workspace-dialog > div {
+		grid-template-columns: 1fr;
+	}
+	.workspace-dialog a {
+		display: flex;
+		align-items: center;
+	}
+	.workspace-dialog img {
+		width: 42%;
+	}
+	.workspace-dialog a span {
+		flex: 1;
+		font-size: 19px;
+	}
+	.workspace-nav a {
+		padding: 12px 9px;
+	}
+	.workspace-nav button[title="GenaVFX"] {
+		height: 42px;
+	}
+}

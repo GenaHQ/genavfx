@@ -1,6 +1,7 @@
 import {
 	Color,
 	DepthTexture,
+	GridHelper,
 	OrthographicCamera,
 	Scene,
 	WebGLRenderer,
@@ -12,6 +13,7 @@ import { LabBatch, stride, strongestFlash } from "./lab-batch";
 import { LabMaterials } from "./lab-material";
 
 interface LabOptions {
+	grid?: boolean;
 	wireframe: boolean;
 	bounds: boolean;
 	background: string;
@@ -21,6 +23,7 @@ interface LabOptions {
 const particleKinds = new Set([0, 1, 7, 11, 12, 13, 18, 19]);
 
 export class LabRenderer {
+	private grid?: GridHelper;
 	private readonly renderer: WebGLRenderer;
 	private readonly camera = new OrthographicCamera(-3, 3, 3, -3, 0.1, 100);
 	private readonly controls: OrbitControls;
@@ -142,6 +145,17 @@ export class LabRenderer {
 				if (particleKinds.has(kind)) particles++;
 			}
 		const { cols, rows } = this.resize(copies);
+		if (options.grid && !this.grid) {
+			const grid = new GridHelper(24, 48, 0x52747b, 0x375360);
+			grid.position.y = -0.015;
+			grid.material.transparent = true;
+			grid.material.opacity = 0.38;
+			grid.material.depthWrite = false;
+			grid.renderOrder = -1;
+			this.surfaces.add(grid);
+			this.grid = grid;
+		}
+		if (this.grid) this.grid.visible = !!options.grid;
 		this.backdrop.set(background);
 		this.materials.uniforms.time.value = time;
 		let bytes = this.target.width * this.target.height * 8;
@@ -207,6 +221,7 @@ export class LabRenderer {
 	dispose() {
 		if (this.disposed) return;
 		this.disposed = true;
+		this.grid?.dispose();
 		this.controls.dispose();
 		for (const batch of this.batches.values()) batch.dispose();
 		this.batches.clear();
