@@ -9,5 +9,31 @@
   "color": "#57caff",
   "intensity": 1,
   "emission": 600,
-  "shape": "needle"
+  "shape": "needle",
+  "metadata": {
+    "kind": "original",
+    "tags": [
+      "projectile",
+      "spear"
+    ],
+    "author": "GenaVFX contributors",
+    "license": "CC-BY-4.0",
+    "qualityProfiles": [
+      "Low",
+      "Medium",
+      "High",
+      "Ultra"
+    ],
+    "performance": {
+      "maxDrawCalls": 2
+    },
+    "preview": {
+      "phase": 0.41
+    },
+    "compatibility": [
+      "Three.js",
+      "PixiJS",
+      "wgpu"
+    ]
+  }
 }

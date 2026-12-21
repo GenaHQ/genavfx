@@ -1,0 +1,165 @@
+import assert from "node:assert/strict";
+import { mkdir } from "node:fs/promises";
+import { chromium } from "playwright";
+import { PNG } from "pngjs";
+import { verifyOrbit } from "./orbit.mjs";
+
+const browser = await chromium.launch({
+	channel: process.env.CI ? undefined : "chrome",
+	args: ["--enable-unsafe-swiftshader"],
+});
+try {
+	const page = await browser.newPage({
+		viewport: { width: 1440, height: 900 },
+	});
+	page.setDefaultTimeout(12000);
+	const errors = [];
+	page.on("console", (m) => {
+		if (m.type() === "error") {
+			console.error(m.text());
+			errors.push(m.text());
+		}
+	});
+	page.on("pageerror", (e) => {
+		console.error(e);
+		errors.push(String(e));
+	});
+	await mkdir("test-results/combat", { recursive: true });
+	await page.goto(
+		new URL(
+			"../examples/three-combat/dist/GenaVFX-Combat.html",
+			import.meta.url,
+		).href,
+	);
+	await page.waitForFunction(
+		() =>
+			document.querySelector("#phase").textContent ||
+			!document.querySelector("#notice").hidden,
+	);
+	const noError = async () =>
+		assert.equal(
+			await page.locator("#notice").isVisible(),
+			false,
+			await page.locator("#notice").innerText(),
+		);
+	await noError();
+	const seek = async (t) =>
+		page.locator("#time").evaluate((el, t) => {
+			el.value = t;
+			el.dispatchEvent(new Event("input"));
+		}, t);
+	const buttons = page.locator("#attacks button");
+	assert.equal(await buttons.count(), 6);
+	for (let i = 0; i < 6; i++) {
+		await buttons.nth(i).click();
+		await seek(1.25);
+		const frame = async () =>
+			PNG.sync.read(await page.locator("canvas").screenshot()).data;
+		const charging = await frame();
+		await seek(1.84);
+		const travel = await frame();
+		let changed = 0;
+		for (let j = 0; j < travel.length; j += 4)
+			if (Math.abs(travel[j] - charging[j]) > 40) changed++;
+		assert(changed > 1000);
+		const name = await buttons.nth(i).innerText();
+		await page.screenshot({ path: `test-results/combat/${name}.png` });
+		await seek(2.09);
+		assert.equal(
+			await page.locator("#markers span:visible").first().innerText(),
+			"✕ HIT",
+		);
+		await page.locator("#shield").check();
+		await seek(i < 3 ? 2.06 : 1.96);
+		assert.equal(
+			await page.locator("#markers span:visible").first().innerText(),
+			"◇ BLOCK",
+		);
+		if (i === 3)
+			await page.screenshot({ path: "test-results/combat/shield.png" });
+		await page.locator("#shield").uncheck();
+		console.log(name, "hit and block");
+	}
+	await page.locator("#count").selectOption("3");
+	await seek(2.15);
+	await verifyOrbit(page, "combat");
+	assert.equal(await page.locator("#markers span:visible").count(), 3);
+	await page.screenshot({ path: "test-results/combat/area.png" });
+	await seek(1.7);
+	await page.evaluate(() => {
+		window.hits = [];
+		document.addEventListener("impact", (e) => window.hits.push(e.detail));
+	});
+	await page.locator("#speed").selectOption("2");
+	await page.locator("#play").click();
+	await page.waitForFunction(() => window.hits.length >= 3);
+	await page.locator("#play").click();
+	assert.deepEqual(
+		await page.evaluate(() => window.hits.map((h) => h.target)),
+		[0, 1, 2],
+	);
+	await page.locator("#origin").selectOption("hand");
+	await page.locator("#offsets input").first().fill("0.2");
+	await page.keyboard.press("Tab");
+	for (const option of await page.locator("#weapon option").allTextContents())
+		await page.locator("#weapon").selectOption(option);
+	const positions = Buffer.from(
+		new Float32Array([0, 0, 0, 1, 0, 0, 0, 1, 0]).buffer,
+	);
+	const model = JSON.stringify({
+		asset: { version: "2.0" },
+		scene: 0,
+		scenes: [{ nodes: [0] }],
+		nodes: [{ mesh: 0 }],
+		meshes: [{ primitives: [{ attributes: { POSITION: 0 } }] }],
+		buffers: [
+			{
+				uri:
+					"data:application/octet-stream;base64," +
+					positions.toString("base64"),
+				byteLength: 36,
+			},
+		],
+		bufferViews: [{ buffer: 0, byteLength: 36 }],
+		accessors: [
+			{
+				bufferView: 0,
+				componentType: 5126,
+				count: 3,
+				type: "VEC3",
+				min: [0, 0, 0],
+				max: [1, 1, 0],
+			},
+		],
+	});
+	const json = Buffer.from(model.padEnd(Math.ceil(model.length / 4) * 4));
+	const header = Buffer.from(
+		new Uint32Array([0x46546c67, 2, json.length + 20, json.length, 0x4e4f534a])
+			.buffer,
+	);
+	for (const [name, buffer] of [
+		["target.gltf", json],
+		["target.glb", Buffer.concat([header, json])],
+	]) {
+		await page
+			.locator("#model")
+			.setInputFiles({ name, buffer, mimeType: "application/octet-stream" });
+		await page.locator("#reset").waitFor();
+		if (name === "target.gltf") {
+			const external = JSON.parse(model);
+			external.buffers[0].uri = "external.bin";
+			await page.locator("#model").setInputFiles({
+				name,
+				buffer: Buffer.from(JSON.stringify(external)),
+				mimeType: "application/octet-stream",
+			});
+			await page.locator("#notice").waitFor();
+			assert.match(await page.locator("#notice").innerText(), /self-contained/);
+		}
+		await page.locator("#reset").click();
+	}
+	await noError();
+	assert.deepEqual(errors, []);
+} finally {
+	await browser.close();
+}

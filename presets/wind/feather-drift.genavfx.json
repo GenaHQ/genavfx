@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "1.0",
+  "id": "feather-drift",
+  "name": "Feather Drift",
+  "category": "wind",
+  "duration": 5,
+  "loop": true,
+  "seed": 2044,
+  "color": "#b4ffcc",
+  "intensity": 1,
+  "emission": 320,
+  "shape": "feather",
+  "metadata": {
+    "kind": "original",
+    "tags": [
+      "plume",
+      "falling"
+    ],
+    "author": "GenaVFX contributors",
+    "license": "CC-BY-4.0",
+    "qualityProfiles": [
+      "Low",
+      "Medium",
+      "High",
+      "Ultra"
+    ],
+    "performance": {
+      "maxDrawCalls": 2
+    },
+    "preview": {
+      "phase": 0.38
+    },
+    "compatibility": [
+      "Three.js",
+      "PixiJS",
+      "wgpu"
+    ]
+  }
+}

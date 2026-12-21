@@ -7,19 +7,22 @@
   "dependencies": {},
   "workspaces": [
     "packages/*",
-    "apps/*"
+    "apps/*",
+    "examples/three-combat"
   ],
   "scripts": {
     "wasm": "cargo build --release --target wasm32-unknown-unknown -p genavfx-wasm && wasm-bindgen --target web --out-dir packages/core/src/generated target/wasm32-unknown-unknown/release/genavfx_wasm.wasm",
     "dev": "vite apps/studio --port 4285 --strictPort",
-    "build": "tsc && vite build apps/studio && node tools/offline.mjs",
+    "build": "tsc && vite build apps/studio && node tools/offline.mjs && vite build examples/three-combat && node tools/offline.mjs combat",
+    "combat": "vite examples/three-combat --port 4287 --strictPort",
+    "test-combat": "node tests/combat.mjs",
     "test": "bun test tests/integration",
     "benchmark": "node tools/benchmark/report.mjs",
     "compare": "node tests/visual/compare.mjs",
     "test-sheets": "node tests/visual/atlas.mjs",
     "export-sheet": "node tools/capture/export.mjs",
     "smoke": "node tests/browser.mjs",
-    "lint": "biome lint apps/studio/src packages/*/src/*.ts"
+    "lint": "biome lint apps/studio/src examples/three-combat/src packages/*/src/*.ts"
   },
   "devDependencies": {
     "typescript": "latest",

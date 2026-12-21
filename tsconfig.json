@@ -18,6 +18,7 @@
   "include": [
     "packages/*/src",
     "apps/studio/src",
+    "examples/three-combat/src",
     "tests/visual/render.ts",
     "tools/benchmark/browser.ts",
     "packages/three/test"

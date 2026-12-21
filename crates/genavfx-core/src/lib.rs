@@ -1,4 +1,6 @@
 //! Versioned authoring boundary and engine-neutral simulation.
+mod metadata;
+pub use metadata::*;
 mod simulation;
 use serde::{Deserialize, Serialize};
 pub use simulation::{render, render_detail};
@@ -16,6 +18,26 @@ pub enum Shape {
     Fountain,
     Cyclone,
     Seal,
+    Furnace,
+    Crown,
+    Shatter,
+    Fang,
+    Conductor,
+    Collapse,
+    Tide,
+    Current,
+    Feather,
+    Gate,
+    Pulse,
+    Shadow,
+    Cleave,
+    Thrust,
+    Hammer,
+    Prism,
+    Dome,
+    Ward,
+    Bloom,
+    Reveal,
 }
 
 #[derive(Debug, PartialEq, Clone, Serialize, Deserialize)]
@@ -33,6 +55,12 @@ pub struct Effect {
     pub intensity: f32,
     pub emission: u32,
     pub shape: Shape,
+    #[serde(
+        default,
+        skip_serializing_if = "Option::is_none",
+        deserialize_with = "metadata::optional"
+    )]
+    pub metadata: Option<PresetMetadata>,
 }
 
 pub fn valid_color(value: &str) -> bool {
@@ -79,6 +107,9 @@ impl Effect {
         if !valid_color(&e.color) {
             return Err("color must be #RRGGBB".into());
         }
+        if let Some(m) = &e.metadata {
+            m.validate()?;
+        }
         Ok(e)
     }
     pub fn json(&self) -> Result<String, String> {
@@ -97,6 +128,48 @@ impl Effect {
 mod tests {
     use super::*;
     const SAMPLE: &str = include_str!("../../../presets/fire/ember-arc.genavfx.json");
+    #[test]
+    fn authored_effects_replay_and_fit_culling_sphere() {
+        let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../presets");
+        let mut shapes = Vec::new();
+        for category in std::fs::read_dir(root).unwrap() {
+            let directory = category.unwrap().path();
+            if !directory.is_dir() {
+                continue;
+            }
+            for entry in std::fs::read_dir(directory).unwrap() {
+                let path = entry.unwrap().path();
+                if !path.to_string_lossy().ends_with(".genavfx.json") {
+                    continue;
+                }
+                let e = Effect::parse(&std::fs::read_to_string(path).unwrap()).unwrap();
+                assert_eq!(Effect::parse(&e.json().unwrap()).unwrap(), e);
+                assert_eq!(e.metadata.as_ref().unwrap().kind, CompositionKind::Original);
+                assert!(!shapes.contains(&e.shape));
+                shapes.push(e.shape);
+                for tier in 0..4 {
+                    for step in 0..12 {
+                        let time = step as f32 * e.duration / 12.0;
+                        let sample = |count| {
+                            let mut data = Vec::new();
+                            render_detail(&e, [0.0; 3], e.seed, time, count, tier, &mut data)
+                                .unwrap();
+                            data
+                        };
+                        let data = sample(e.emission);
+                        assert!(data.starts_with(&sample(32)));
+                        assert!(data.len() > 10 * e.emission as usize);
+                        for vertex in data.as_chunks::<10>().0 {
+                            assert!(vertex.iter().all(|v| v.is_finite()));
+                            let distance = vertex[..3].iter().map(|v| v * v).sum::<f32>().sqrt();
+                            assert!(distance + vertex[3] < 7.0, "{}", e.id);
+                        }
+                    }
+                }
+            }
+        }
+        assert_eq!(shapes.len(), 30);
+    }
     #[test]
     fn roundtrip() {
         let e = Effect::parse(SAMPLE).unwrap();

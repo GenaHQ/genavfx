@@ -2,11 +2,13 @@
 
 **Create Once. Render Anywhere.** · 0.1.0-alpha.1 · [Tiếng Việt](README.vi.md)
 
-A local procedural VFX runtime and Studio. Studio uses Three.js WebGL2. The workspace also includes a live PixiJS adapter, an offscreen native wgpu prototype and a transparent sprite sheet exporter. Ten original presets run through a shared Rust simulation compiled to WebAssembly. No service, account or telemetry is required.
+A local procedural VFX runtime and Studio. Studio uses Three.js WebGL2. The workspace also includes a live PixiJS adapter, an offscreen native wgpu prototype and a transparent sprite sheet exporter. Thirty original presets run through a shared Rust simulation compiled to WebAssembly. No service, account or telemetry is required.
 
 ## Try it
 
-After building, open `apps/studio/dist/GenaVFX.html` directly in Chrome. It contains the scripts, shaders, presets and Wasm. Select Ember Arc, Frost Needle or Golden Ascension. Pause and scrub, change color, intensity, emission and seed, or add a second instance. Select Auto to adapt quality to frame time. Scroll the inspector to Performance for live frame percentiles, simulation and rendering costs, instance counts and memory. Export JSON before switching machines or clearing browser storage. Autosave is a single browser-local draft and file URL storage varies by browser.
+After building, open `apps/studio/dist/GenaVFX.html` directly in Chrome. It contains the scripts, shaders, presets and Wasm. Select Ember Arc, Frost Needle or Golden Ascension. Drag the preview to orbit 360°, right-drag to pan and scroll to zoom. Pause and scrub, change color, intensity, emission and seed, or add a second instance. Select Auto to adapt quality to frame time. Scroll the inspector to Performance for live frame percentiles, simulation and rendering costs, instance counts and memory. Export JSON before switching machines or clearing browser storage. Autosave is a single browser-local draft and file URL storage varies by browser.
+
+Open `examples/three-combat/dist/GenaVFX-Combat.html` for the [combat showcase and attachment API](docs/guides/combat.md). Try Frost Needle with Shield enabled, then Solar Furnace against three unshielded targets.
 
 ## Build from source
 
@@ -32,6 +34,7 @@ bun run lint
 bun run test
 bun run build
 bun run smoke
+bun run test-combat
 bun tools/benchmark/runtime.ts
 bun run benchmark
 ```

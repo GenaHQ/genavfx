@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "1.0",
+  "id": "storm-conductor",
+  "name": "Storm Conductor",
+  "category": "lightning",
+  "duration": 2,
+  "loop": true,
+  "seed": 2040,
+  "color": "#568aff",
+  "intensity": 1,
+  "emission": 440,
+  "shape": "conductor",
+  "metadata": {
+    "kind": "original",
+    "tags": [
+      "coil",
+      "charge"
+    ],
+    "author": "GenaVFX contributors",
+    "license": "CC-BY-4.0",
+    "qualityProfiles": [
+      "Low",
+      "Medium",
+      "High",
+      "Ultra"
+    ],
+    "performance": {
+      "maxDrawCalls": 2
+    },
+    "preview": {
+      "phase": 0.45
+    },
+    "compatibility": [
+      "Three.js",
+      "PixiJS",
+      "wgpu"
+    ]
+  }
+}

@@ -22,7 +22,9 @@ export function LibraryPanel({
 }) {
 	const [filter, setFilter] = useState("");
 	const matches = presets.filter((e) =>
-		`${e.name} ${e.category}`.toLowerCase().includes(filter.toLowerCase()),
+		`${e.name} ${e.category} ${e.metadata?.tags.join(" ") ?? ""}`
+			.toLowerCase()
+			.includes(filter.toLowerCase()),
 	);
 	return (
 		<aside>

@@ -9,5 +9,31 @@
   "color": "#ff3820",
   "intensity": 1,
   "emission": 600,
-  "shape": "burst"
+  "shape": "burst",
+  "metadata": {
+    "kind": "original",
+    "tags": [
+      "explosion",
+      "shockwave"
+    ],
+    "author": "GenaVFX contributors",
+    "license": "CC-BY-4.0",
+    "qualityProfiles": [
+      "Low",
+      "Medium",
+      "High",
+      "Ultra"
+    ],
+    "performance": {
+      "maxDrawCalls": 2
+    },
+    "preview": {
+      "phase": 0.38
+    },
+    "compatibility": [
+      "Three.js",
+      "PixiJS",
+      "wgpu"
+    ]
+  }
 }

@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "1.0",
+  "id": "legendary-reveal",
+  "name": "Legendary Reveal",
+  "category": "rewards",
+  "duration": 4,
+  "loop": true,
+  "seed": 2055,
+  "color": "#ffea83",
+  "intensity": 1,
+  "emission": 780,
+  "shape": "reveal",
+  "metadata": {
+    "kind": "original",
+    "tags": [
+      "star",
+      "rays"
+    ],
+    "author": "GenaVFX contributors",
+    "license": "CC-BY-4.0",
+    "qualityProfiles": [
+      "Low",
+      "Medium",
+      "High",
+      "Ultra"
+    ],
+    "performance": {
+      "maxDrawCalls": 2
+    },
+    "preview": {
+      "phase": 0.45
+    },
+    "compatibility": [
+      "Three.js",
+      "PixiJS",
+      "wgpu"
+    ]
+  }
+}

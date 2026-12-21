@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GenaVFX · Combat showcase</title><link rel="icon" href="data:,">
+</head><body>
+<header><strong><svg viewBox="0 0 28 24" width="30" aria-hidden="true"><path fill="#35d4ff" d="M0 2h7l7 13 7-13h7L14 24z"/><path fill="#598aff" d="M9 0h10l-5 10z"/></svg>GenaVFX</strong><h1>Combat showcase</h1>
+<label class="file">Import GLB / glTF<input id="model" type="file" accept=".glb,.gltf"></label>
+<button id="reset" hidden>Training dummy</button>
+</header>
+<main>
+<section><div id="stage">
+<canvas aria-label="Combat arena"></canvas>
+<div class="label"><b id="name"></b><span id="phase"></span></div>
+<div id="markers"></div>
+<output id="notice" role="alert" hidden></output>
+</div>
+<footer>
+<nav><button id="restart">↺ Replay</button><button id="play">Pause</button>
+<select aria-label="Playback speed" id="speed"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
+<output id="clock"></output></nav>
+<div id="phases"></div><input type="range" min="0" max="4" step=".001" value="0" id="time" aria-label="Timeline">
+</footer>
+</section>
+<aside>
+<h2>Attacks</h2><div id="attacks"></div>
+<h2>Training dummy</h2>
+<label>Targets<select id="count"><option>1</option><option>2</option><option>3</option></select></label>
+<label>Shield<input type="checkbox" id="shield"></label>
+<h2>Attachments</h2>
+<label>Weapon<select id="weapon"></select></label>
+<label>Origin<select id="origin"><option value="tip">Weapon tip</option><option value="hand">Hand</option></select></label>
+<div class="offsets" id="offsets"></div>
+<h2>Playback</h2>
+<label>Camera shake<input type="checkbox" id="shake" checked></label>
+<label>Hit stop<input type="checkbox" id="stop" checked></label>
+</aside>
+</main>
+<script type="module" src="/src/main.ts"></script>
+</body></html>

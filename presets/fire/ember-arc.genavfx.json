@@ -9,5 +9,31 @@
   "color": "#ff6118",
   "intensity": 1,
   "emission": 600,
-  "shape": "arc"
+  "shape": "arc",
+  "metadata": {
+    "kind": "original",
+    "tags": [
+      "slash",
+      "sparks"
+    ],
+    "author": "GenaVFX contributors",
+    "license": "CC-BY-4.0",
+    "qualityProfiles": [
+      "Low",
+      "Medium",
+      "High",
+      "Ultra"
+    ],
+    "performance": {
+      "maxDrawCalls": 2
+    },
+    "preview": {
+      "phase": 0.32
+    },
+    "compatibility": [
+      "Three.js",
+      "PixiJS",
+      "wgpu"
+    ]
+  }
 }

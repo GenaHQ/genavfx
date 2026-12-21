@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "1.0",
+  "id": "thunder-collapse",
+  "name": "Thunder Collapse",
+  "category": "lightning",
+  "duration": 1.6,
+  "loop": true,
+  "seed": 2041,
+  "color": "#e2c5ff",
+  "intensity": 1,
+  "emission": 520,
+  "shape": "collapse",
+  "metadata": {
+    "kind": "original",
+    "tags": [
+      "implosion",
+      "bolts"
+    ],
+    "author": "GenaVFX contributors",
+    "license": "CC-BY-4.0",
+    "qualityProfiles": [
+      "Low",
+      "Medium",
+      "High",
+      "Ultra"
+    ],
+    "performance": {
+      "maxDrawCalls": 2
+    },
+    "preview": {
+      "phase": 0.32
+    },
+    "compatibility": [
+      "Three.js",
+      "PixiJS",
+      "wgpu"
+    ]
+  }
+}

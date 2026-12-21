@@ -1,6 +1,9 @@
 use super::{Effect, Shape};
 use std::f32::consts::{PI, TAU};
 
+mod details;
+mod library;
+
 type Point = [f32; 3];
 
 fn linear(hex: &str) -> Point {
@@ -173,6 +176,7 @@ fn path(shape: Shape, t: f32, u: f32, lane: f32) -> Point {
             let angle = TAU * u + phase;
             [r * angle.cos(), r * angle.sin(), 0.17 * ripple]
         }
+        _ => library::curve(shape, t, u, lane),
     }
 }
 
@@ -184,7 +188,8 @@ fn geometry(frame: &mut Frame, shape: Shape, t: f32) {
         Shape::Vortex | Shape::Cyclone => (3, 96),
         Shape::Halo => (3, 96),
         Shape::Seal => (1, 144),
-        _ => (5, 84),
+        Shape::Arc | Shape::Needle | Shape::Ascension | Shape::Rift => (5, 84),
+        _ => return details::geometry(frame, shape, t),
     };
     for i in 0..lanes {
         let lane = i as f32 / lanes as f32;
@@ -246,15 +251,52 @@ fn particles(frame: &mut Frame, shape: Shape, t: f32, seed: u32, count: u32) {
     for i in 0..count {
         let key = seed.wrapping_add(i.wrapping_mul(0x9e3779b9));
         let rand = |k| noise(key ^ k);
-        let age = (t * 2.0 + rand(1)).fract();
-        let lane = rand(2);
+
+        use Shape::*;
+        let speed = match shape {
+            Feather | Shadow | Tide | Current | Bloom => 1.0,
+            Fang | Collapse | Thrust | Hammer => 4.0,
+            _ => 2.0,
+        };
+        let age = (t * speed + rand(1)).fract();
+        let lanes = details::lanes(shape) as f32;
+        let lane = match shape {
+            Shatter | Conductor | Fang | Collapse | Crown | Prism | Bloom | Reveal | Furnace => {
+                (rand(2) * lanes).floor() / lanes
+            }
+            _ => rand(2),
+        };
         let u = match shape {
-            Shape::Vortex => 1.0 - age,
+            Vortex | Collapse | Hammer | Feather => 1.0 - age,
+            Furnace | Cleave | Pulse | Dome | Ward | Gate => rand(3),
+            Shatter | Thrust | Reveal => age * age,
             Shape::Arc | Shape::Rift | Shape::Seal => rand(3),
             _ => age,
         };
         let mut p = path(shape, t, u, lane);
-        let spread = 0.035 + age * age * (0.36 + rand(4));
+
+        let dispersion = match shape {
+            Furnace | Crown | Bloom | Ward => {
+                p[1] += age * age * 0.91;
+                0.56
+            }
+            Shatter | Feather => {
+                p[1] -= age * age * 0.65;
+                0.68
+            }
+            Current | Tide => {
+                p[1] += age * age * 0.63;
+                0.53
+            }
+            Hammer => {
+                p[0] += age * age * rand(10);
+                0.61
+            }
+            Fang | Conductor | Collapse | Thrust | Gate | Prism => 0.41,
+            Shadow => 1.24,
+            _ => 1.0,
+        };
+        let spread = 0.035 + dispersion * age * age * (0.36 + rand(4));
         for (j, v) in p.iter_mut().enumerate() {
             *v += spread * (2.0 * rand(5 + j as u32) - 1.0);
         }

@@ -27,6 +27,20 @@
         "react-dom": "^19",
       },
     },
+    "examples/three-combat": {
+      "name": "@genavfx/three-combat",
+      "version": "0.1.0-alpha.1",
+      "dependencies": {
+        "@genavfx/combat": "workspace:*",
+        "@genavfx/core": "workspace:*",
+        "@genavfx/three": "workspace:*",
+        "three": "0.187.0",
+      },
+    },
+    "packages/combat": {
+      "name": "@genavfx/combat",
+      "version": "0.1.0-alpha.1",
+    },
     "packages/core": {
       "name": "@genavfx/core",
       "version": "0.1.0-alpha.1",
@@ -83,6 +97,8 @@
 
     "@dimforge/rapier3d-compat": ["@dimforge/rapier3d-compat@0.12.0", "", {}, "sha512-uekIGetywIgopfD97oDL5PfeezkFpNhwlzlaEYNOA0N6ghdsOvh/HYjSMek5Q2O1PYvRSDFcqFVJl4r4ZBwOow=="],
 
+    "@genavfx/combat": ["@genavfx/combat@workspace:packages/combat"],
+
     "@genavfx/core": ["@genavfx/core@workspace:packages/core"],
 
     "@genavfx/pixi": ["@genavfx/pixi@workspace:packages/pixi"],
@@ -92,6 +108,8 @@
     "@genavfx/studio": ["@genavfx/studio@workspace:apps/studio"],
 
     "@genavfx/three": ["@genavfx/three@workspace:packages/three"],
+
+    "@genavfx/three-combat": ["@genavfx/three-combat@workspace:examples/three-combat"],
 
     "@oxc-project/types": ["@oxc-project/types@0.163.0", "", {}, "sha512-qhrnX/CaAe5hmDfzReWpZifJ7hJ7hfR4ChsDF355GjyoQAJjB2wXy5aFvJqpNCu1sEevUO45REl7JgtF1X+y8w=="],
 

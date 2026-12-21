@@ -5,3 +5,5 @@ Initial Rust/Wasm simulation, TypeScript workspace SDK, Three.js adapter, ten pr
 Added PixiJS WebGL, native wgpu frame capture, directional PNG sheets with JSON metadata, and cross-renderer comparison tests.
 
 Added pooled playback, adaptive quality, visibility and priority budgets, native GPU instancing, shader warm-up, atlas caching, Studio performance metrics and repeatable browser stress tests.
+
+Expanded the catalog to 30 original compositions with metadata, tag search and authored preview times. Added the standalone combat scene, training dummies, equipment attachments, trails, projectile paths, shields and impact events.

@@ -7,16 +7,10 @@ import {
 
 export type { Quality, QualityPolicy, View } from "./quality";
 
-import seal from "../../../presets/arcane/mana-convergence.genavfx.json";
-import burst from "../../../presets/fire/cinder-burst.genavfx.json";
-import arc from "../../../presets/fire/ember-arc.genavfx.json";
-import needle from "../../../presets/ice/frost-needle.genavfx.json";
-import halo from "../../../presets/light/astral-seal.genavfx.json";
-import ascension from "../../../presets/rewards/golden-ascension.genavfx.json";
-import rift from "../../../presets/shadow/void-rift.genavfx.json";
-import fountain from "../../../presets/water/mist-fountain.genavfx.json";
-import cyclone from "../../../presets/wind/cyclone-lift.genavfx.json";
-import vortex from "../../../presets/wind/gale-cutter.genavfx.json";
+import type { PresetMetadata, Shape } from "./catalog";
+
+export { type PresetMetadata, presets, type Shape } from "./catalog";
+
 import init, { World } from "./generated/genavfx_wasm.js";
 export interface Effect {
 	schemaVersion: "1.0";
@@ -29,30 +23,9 @@ export interface Effect {
 	color: string;
 	intensity: number;
 	emission: number;
-	shape:
-		| "arc"
-		| "needle"
-		| "ascension"
-		| "burst"
-		| "vortex"
-		| "halo"
-		| "rift"
-		| "fountain"
-		| "cyclone"
-		| "seal";
+	shape: Shape;
+	metadata?: PresetMetadata;
 }
-export const presets: Effect[] = [
-	arc,
-	needle,
-	ascension,
-	burst,
-	vortex,
-	halo,
-	rift,
-	fountain,
-	cyclone,
-	seal,
-] as Effect[];
 
 export async function createRuntime(bytes?: BufferSource): Promise<Runtime> {
 	if (typeof WebAssembly === "undefined")

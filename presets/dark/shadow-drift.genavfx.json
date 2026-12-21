@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "1.0",
+  "id": "shadow-drift",
+  "name": "Shadow Drift",
+  "category": "dark",
+  "duration": 4.2,
+  "loop": true,
+  "seed": 2047,
+  "color": "#a557fb",
+  "intensity": 1,
+  "emission": 510,
+  "shape": "shadow",
+  "metadata": {
+    "kind": "original",
+    "tags": [
+      "smoke",
+      "wisps"
+    ],
+    "author": "GenaVFX contributors",
+    "license": "CC-BY-4.0",
+    "qualityProfiles": [
+      "Low",
+      "Medium",
+      "High",
+      "Ultra"
+    ],
+    "performance": {
+      "maxDrawCalls": 2
+    },
+    "preview": {
+      "phase": 0.41
+    },
+    "compatibility": [
+      "Three.js",
+      "PixiJS",
+      "wgpu"
+    ]
+  }
+}

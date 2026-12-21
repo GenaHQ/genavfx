@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "1.0",
+  "id": "piercing-thrust",
+  "name": "Piercing Thrust",
+  "category": "combat",
+  "duration": 0.9,
+  "loop": true,
+  "seed": 2049,
+  "color": "#6ffaff",
+  "intensity": 1,
+  "emission": 350,
+  "shape": "thrust",
+  "metadata": {
+    "kind": "original",
+    "tags": [
+      "spear",
+      "dash"
+    ],
+    "author": "GenaVFX contributors",
+    "license": "CC-BY-4.0",
+    "qualityProfiles": [
+      "Low",
+      "Medium",
+      "High",
+      "Ultra"
+    ],
+    "performance": {
+      "maxDrawCalls": 2
+    },
+    "preview": {
+      "phase": 0.38
+    },
+    "compatibility": [
+      "Three.js",
+      "PixiJS",
+      "wgpu"
+    ]
+  }
+}

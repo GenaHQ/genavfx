@@ -9,5 +9,31 @@
   "color": "#ff57ac",
   "intensity": 1,
   "emission": 600,
-  "shape": "seal"
+  "shape": "seal",
+  "metadata": {
+    "kind": "original",
+    "tags": [
+      "sigil",
+      "runes"
+    ],
+    "author": "GenaVFX contributors",
+    "license": "CC-BY-4.0",
+    "qualityProfiles": [
+      "Low",
+      "Medium",
+      "High",
+      "Ultra"
+    ],
+    "performance": {
+      "maxDrawCalls": 2
+    },
+    "preview": {
+      "phase": 0.45
+    },
+    "compatibility": [
+      "Three.js",
+      "PixiJS",
+      "wgpu"
+    ]
+  }
 }

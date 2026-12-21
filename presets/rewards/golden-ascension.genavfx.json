@@ -9,5 +9,31 @@
   "color": "#ffb526",
   "intensity": 1,
   "emission": 600,
-  "shape": "ascension"
+  "shape": "ascension",
+  "metadata": {
+    "kind": "original",
+    "tags": [
+      "helix",
+      "rising"
+    ],
+    "author": "GenaVFX contributors",
+    "license": "CC-BY-4.0",
+    "qualityProfiles": [
+      "Low",
+      "Medium",
+      "High",
+      "Ultra"
+    ],
+    "performance": {
+      "maxDrawCalls": 2
+    },
+    "preview": {
+      "phase": 0.28
+    },
+    "compatibility": [
+      "Three.js",
+      "PixiJS",
+      "wgpu"
+    ]
+  }
 }

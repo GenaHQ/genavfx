@@ -73,8 +73,129 @@
         "rift",
         "fountain",
         "cyclone",
-        "seal"
+        "seal",
+        "furnace",
+        "crown",
+        "shatter",
+        "fang",
+        "conductor",
+        "collapse",
+        "tide",
+        "current",
+        "feather",
+        "gate",
+        "pulse",
+        "shadow",
+        "cleave",
+        "thrust",
+        "hammer",
+        "prism",
+        "dome",
+        "ward",
+        "bloom",
+        "reveal"
       ]
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "tags",
+        "author",
+        "license",
+        "qualityProfiles",
+        "performance",
+        "preview",
+        "compatibility"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "original",
+            "variation",
+            "user"
+          ]
+        },
+        "tags": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 16,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "pattern": "\\S"
+          }
+        },
+        "author": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "\\S"
+        },
+        "license": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "\\S"
+        },
+        "qualityProfiles": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "Low",
+              "Medium",
+              "High",
+              "Ultra"
+            ]
+          }
+        },
+        "performance": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "maxDrawCalls"
+          ],
+          "properties": {
+            "maxDrawCalls": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2
+            }
+          }
+        },
+        "preview": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "phase"
+          ],
+          "properties": {
+            "phase": {
+              "type": "number",
+              "minimum": 0,
+              "exclusiveMaximum": 1
+            }
+          }
+        },
+        "compatibility": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 16,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "pattern": "\\S"
+          }
+        }
+      }
     }
   }
 }

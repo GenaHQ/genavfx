@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "1.0",
+  "id": "guardian-dome",
+  "name": "Guardian Dome",
+  "category": "defense",
+  "duration": 3.8,
+  "loop": true,
+  "seed": 2052,
+  "color": "#54ffba",
+  "intensity": 1,
+  "emission": 470,
+  "shape": "dome",
+  "metadata": {
+    "kind": "original",
+    "tags": [
+      "field",
+      "canopy"
+    ],
+    "author": "GenaVFX contributors",
+    "license": "CC-BY-4.0",
+    "qualityProfiles": [
+      "Low",
+      "Medium",
+      "High",
+      "Ultra"
+    ],
+    "performance": {
+      "maxDrawCalls": 2
+    },
+    "preview": {
+      "phase": 0.41
+    },
+    "compatibility": [
+      "Three.js",
+      "PixiJS",
+      "wgpu"
+    ]
+  }
+}

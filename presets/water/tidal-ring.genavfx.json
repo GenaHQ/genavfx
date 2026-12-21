@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "1.0",
+  "id": "tidal-ring",
+  "name": "Tidal Ring",
+  "category": "water",
+  "duration": 3.6,
+  "loop": true,
+  "seed": 2042,
+  "color": "#25e4ed",
+  "intensity": 1,
+  "emission": 660,
+  "shape": "tide",
+  "metadata": {
+    "kind": "original",
+    "tags": [
+      "waves",
+      "ripple"
+    ],
+    "author": "GenaVFX contributors",
+    "license": "CC-BY-4.0",
+    "qualityProfiles": [
+      "Low",
+      "Medium",
+      "High",
+      "Ultra"
+    ],
+    "performance": {
+      "maxDrawCalls": 2
+    },
+    "preview": {
+      "phase": 0.41
+    },
+    "compatibility": [
+      "Three.js",
+      "PixiJS",
+      "wgpu"
+    ]
+  }
+}

@@ -17,7 +17,9 @@ export function thumbnails(runtime: Runtime) {
 			presets.map((effect) => {
 				const def = runtime.compileEffect(effect);
 				const instance = runtime.spawnEffect(def);
-				runtime.seek(effect.duration * 0.42);
+				runtime.seek(
+					effect.duration * (effect.metadata?.preview.phase ?? 0.42),
+				);
 				runtime.updateRuntime(0);
 				preview.render(runtime.getRenderPackets());
 				const url = canvas.toDataURL();

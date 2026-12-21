@@ -9,5 +9,31 @@
   "color": "#79ffbe",
   "intensity": 1,
   "emission": 600,
-  "shape": "cyclone"
+  "shape": "cyclone",
+  "metadata": {
+    "kind": "original",
+    "tags": [
+      "tornado",
+      "spiral"
+    ],
+    "author": "GenaVFX contributors",
+    "license": "CC-BY-4.0",
+    "qualityProfiles": [
+      "Low",
+      "Medium",
+      "High",
+      "Ultra"
+    ],
+    "performance": {
+      "maxDrawCalls": 2
+    },
+    "preview": {
+      "phase": 0.38
+    },
+    "compatibility": [
+      "Three.js",
+      "PixiJS",
+      "wgpu"
+    ]
+  }
 }

@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "1.0",
+  "id": "winter-shatter",
+  "name": "Winter Shatter",
+  "category": "ice",
+  "duration": 2.2,
+  "loop": true,
+  "seed": 2038,
+  "color": "#609fff",
+  "intensity": 1,
+  "emission": 620,
+  "shape": "shatter",
+  "metadata": {
+    "kind": "original",
+    "tags": [
+      "shards",
+      "explosion"
+    ],
+    "author": "GenaVFX contributors",
+    "license": "CC-BY-4.0",
+    "qualityProfiles": [
+      "Low",
+      "Medium",
+      "High",
+      "Ultra"
+    ],
+    "performance": {
+      "maxDrawCalls": 2
+    },
+    "preview": {
+      "phase": 0.28
+    },
+    "compatibility": [
+      "Three.js",
+      "PixiJS",
+      "wgpu"
+    ]
+  }
+}

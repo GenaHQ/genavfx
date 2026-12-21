@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "1.0",
+  "id": "solar-furnace",
+  "name": "Solar Furnace",
+  "category": "fire",
+  "duration": 3.6,
+  "loop": true,
+  "seed": 2036,
+  "color": "#ff8215",
+  "intensity": 1,
+  "emission": 720,
+  "shape": "furnace",
+  "metadata": {
+    "kind": "original",
+    "tags": [
+      "corona",
+      "plasma"
+    ],
+    "author": "GenaVFX contributors",
+    "license": "CC-BY-4.0",
+    "qualityProfiles": [
+      "Low",
+      "Medium",
+      "High",
+      "Ultra"
+    ],
+    "performance": {
+      "maxDrawCalls": 2
+    },
+    "preview": {
+      "phase": 0.32
+    },
+    "compatibility": [
+      "Three.js",
+      "PixiJS",
+      "wgpu"
+    ]
+  }
+}

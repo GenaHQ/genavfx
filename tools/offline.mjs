@@ -1,6 +1,7 @@
 import { readdir, readFile, writeFile } from "node:fs/promises";
 
-const dir = "apps/studio/dist";
+const combat = process.argv[2] === "combat";
+const dir = combat ? "examples/three-combat/dist" : "apps/studio/dist";
 const assets = await readdir(`${dir}/assets`);
 const asset = (ext) => {
 	const files = assets.filter((file) => file.endsWith(ext));
@@ -19,4 +20,7 @@ const html = (await readFile(`${dir}/index.html`, "utf8"))
 			`<script type="module">${js.replace(/<\/script/gi, "<\\/script")}</script>`,
 	)
 	.replace(/<link rel="stylesheet"[^>]*>/, () => `<style>${css}</style>`);
-await writeFile(`${dir}/GenaVFX.html`, html);
+await writeFile(
+	dir + (combat ? "/GenaVFX-Combat.html" : "/GenaVFX.html"),
+	html,
+);

@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "1.0",
+  "id": "celestial-gate",
+  "name": "Celestial Gate",
+  "category": "arcane",
+  "duration": 4.8,
+  "loop": true,
+  "seed": 2045,
+  "color": "#847eff",
+  "intensity": 1,
+  "emission": 490,
+  "shape": "gate",
+  "metadata": {
+    "kind": "original",
+    "tags": [
+      "portal",
+      "arch"
+    ],
+    "author": "GenaVFX contributors",
+    "license": "CC-BY-4.0",
+    "qualityProfiles": [
+      "Low",
+      "Medium",
+      "High",
+      "Ultra"
+    ],
+    "performance": {
+      "maxDrawCalls": 2
+    },
+    "preview": {
+      "phase": 0.45
+    },
+    "compatibility": [
+      "Three.js",
+      "PixiJS",
+      "wgpu"
+    ]
+  }
+}

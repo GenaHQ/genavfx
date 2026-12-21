@@ -9,5 +9,31 @@
   "color": "#23aeff",
   "intensity": 1,
   "emission": 600,
-  "shape": "fountain"
+  "shape": "fountain",
+  "metadata": {
+    "kind": "original",
+    "tags": [
+      "spray",
+      "droplets"
+    ],
+    "author": "GenaVFX contributors",
+    "license": "CC-BY-4.0",
+    "qualityProfiles": [
+      "Low",
+      "Medium",
+      "High",
+      "Ultra"
+    ],
+    "performance": {
+      "maxDrawCalls": 2
+    },
+    "preview": {
+      "phase": 0.28
+    },
+    "compatibility": [
+      "Three.js",
+      "PixiJS",
+      "wgpu"
+    ]
+  }
 }

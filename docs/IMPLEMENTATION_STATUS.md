@@ -7,7 +7,8 @@
 | P2 Studio | Implemented | Shared playground and editor in apps/studio. One procedural track, thumbnail search, inspector, seed, quality, two instances, scrub, history, local draft, PNG and JSON |
 | P3 cross-engine proof | Verified | [PixiJS WebGL, native wgpu, sprite sheets and directional exports](guides/cross-engine.md) |
 | P4 performance | Verified | [Quality policies and measurements](performance/quality.md) |
-| P5 onward | Planned | [Roadmap](../ROADMAP.md) |
+| P5 library and combat | Verified locally | [Catalog, choreography and attachment API](guides/combat.md) |
+| P6 onward | Planned | [Roadmap](../ROADMAP.md) |
 
 Initial P0–P2 Windows verification passed Rust formatting, Clippy with warnings denied, four native tests, release Wasm, frozen Bun install, strict TypeScript declarations, Biome lint, four integration tests (195 assertions), Vite production and standalone builds. Tested both Vite development and production playback. Fixed a negative initial browser timestep and invalid numeric handle coercion.
 
@@ -32,4 +33,8 @@ The Wasm runtime now pools instance slots, bounds work by priority and applies v
 - The first run in Chrome on an RTX 2060 at 640 × 360 with 100 overlapping effects measured 47.9 FPS on Ultra and 57.1 FPS on Auto. Auto used High for the 120 measured frames. Both used two draw calls. A repeat measured 56.7 FPS on Ultra and 60.0 FPS on Auto, which stayed on Ultra. Culling 90 offscreen effects measured 60.0 FPS in both runs.
 - After preallocation, 100,000 spawns and destroys left Wasm and estimated geometry capacity unchanged. Retained JS heap rose 119,092 and 117,396 bytes after forced collection in the two runs. Geometry estimates fell to zero after trimming idle batches.
 - Ten Rust tests, eight Bun tests, formatting, strict Clippy, lint, typechecking, build, Studio smoke, 36 cross-engine captures, export checks and GPU atlas eviction checks passed locally. Atlas decode plus upload took 40.7 ms in one software-rendered Chrome sample. Vite still warns about bundle size and Lucide directives.
-- Dashboard capture is test-results/dashboard.png. Next milestone is P5 effects and combat. No mobile measurements or multi-hour soak yet.
+- Dashboard capture is test-results/dashboard.png. No mobile measurements or multi-hour soak yet.
+
+## Library and combat
+
+Rust playback checks cover all 30 authored documents. Studio smoke compares the pixels of 30 decoded thumbnails and saves test-results/catalog.png. Chrome exercises six attacks in the standalone build, compares charge and travel frames, checks hit and block markers, verifies a three-target event sequence and loads embedded glTF and GLB. Captures are in test-results/combat. Cross-engine comparisons still cover the original three proof effects.

@@ -1,8 +1,9 @@
 import assert from "node:assert/strict";
-import { mkdir } from "node:fs/promises";
+import { mkdir, writeFile } from "node:fs/promises";
 import { chromium } from "playwright";
 import { PNG } from "pngjs";
 import { preview } from "vite";
+import { verifyOrbit } from "./orbit.mjs";
 
 const server = await preview({
 	root: "apps/studio",
@@ -29,6 +30,45 @@ try {
 	await page.locator(".library button").first().waitFor();
 	await page.locator("#fps:not(:empty)").waitFor();
 	await page.screenshot({ path: "test-results/studio.png" });
+	const catalog = await page
+		.locator(".library button img")
+		.evaluateAll(async (images) => {
+			const sheet = document.createElement("canvas");
+			sheet.width = 1100;
+			sheet.height = 972;
+			const ctx = sheet.getContext("2d", { willReadFrequently: true });
+			ctx.fillStyle = "#090c12";
+			ctx.fillRect(0, 0, sheet.width, sheet.height);
+			ctx.fillStyle = "white";
+			ctx.font = "14px sans-serif";
+			ctx.textAlign = "center";
+			await Promise.all(images.map((im) => im.decode()));
+			const pixels = new Set();
+			for (const [i, im] of images.entries()) {
+				const x = (i % 5) * 220,
+					y = Math.floor(i / 5) * 162;
+				ctx.drawImage(im, x, y, 220, 138);
+				const rgb = ctx.getImageData(x, y, 220, 138).data;
+				let lit = 0;
+				for (let j = 0; j < rgb.length; j += 4)
+					if (Math.max(rgb[j], rgb[j + 1], rgb[j + 2]) > 100) lit++;
+				if (lit < 20)
+					throw Error(`${im.parentElement.textContent} preview too dark`);
+				pixels.add(rgb.join(","));
+				ctx.fillText(im.parentElement.textContent, x + 110, y + 154);
+			}
+			return {
+				count: images.length,
+				distinct: pixels.size,
+				png: sheet.toDataURL().split(",")[1],
+			};
+		});
+	await writeFile(
+		"test-results/catalog.png",
+		Buffer.from(catalog.png, "base64"),
+	);
+	assert.equal(catalog.count, 30);
+	assert.equal(catalog.distinct, 30);
 	const canvas = page.locator("canvas").first();
 	for (const name of [
 		"Ember Arc",
@@ -60,6 +100,7 @@ try {
 		assert(lit > 3000, name);
 	}
 	await click("Pause");
+	await verifyOrbit(page, "browser");
 	await page.getByText("Add instance", { exact: false }).first().click();
 	await page.waitForTimeout(450);
 	console.log(await page.locator(".stats").allTextContents());

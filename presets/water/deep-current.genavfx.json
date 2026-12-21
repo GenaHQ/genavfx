@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "1.0",
+  "id": "deep-current",
+  "name": "Deep Current",
+  "category": "water",
+  "duration": 4.5,
+  "loop": true,
+  "seed": 2043,
+  "color": "#329bff",
+  "intensity": 1,
+  "emission": 560,
+  "shape": "current",
+  "metadata": {
+    "kind": "original",
+    "tags": [
+      "stream",
+      "bubbles"
+    ],
+    "author": "GenaVFX contributors",
+    "license": "CC-BY-4.0",
+    "qualityProfiles": [
+      "Low",
+      "Medium",
+      "High",
+      "Ultra"
+    ],
+    "performance": {
+      "maxDrawCalls": 2
+    },
+    "preview": {
+      "phase": 0.28
+    },
+    "compatibility": [
+      "Three.js",
+      "PixiJS",
+      "wgpu"
+    ]
+  }
+}

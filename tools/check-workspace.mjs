@@ -18,7 +18,7 @@ for (const file of [
 		await access(resolve(dirname(file), path));
 	}
 }
-for (const name of ["three", "core", "pixi", "recorder"]) {
+for (const name of ["three", "core", "pixi", "recorder", "combat"]) {
 	const dir = `packages/${name}`;
 	const pkg = await json(`${dir}/package.json`);
 	assert.equal(pkg.name, `@genavfx/${name}`);

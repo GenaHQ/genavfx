@@ -9,5 +9,31 @@
   "color": "#45ffd4",
   "intensity": 1,
   "emission": 600,
-  "shape": "vortex"
+  "shape": "vortex",
+  "metadata": {
+    "kind": "original",
+    "tags": [
+      "spiral",
+      "blades"
+    ],
+    "author": "GenaVFX contributors",
+    "license": "CC-BY-4.0",
+    "qualityProfiles": [
+      "Low",
+      "Medium",
+      "High",
+      "Ultra"
+    ],
+    "performance": {
+      "maxDrawCalls": 2
+    },
+    "preview": {
+      "phase": 0.45
+    },
+    "compatibility": [
+      "Three.js",
+      "PixiJS",
+      "wgpu"
+    ]
+  }
 }

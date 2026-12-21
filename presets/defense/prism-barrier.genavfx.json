@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "1.0",
+  "id": "prism-barrier",
+  "name": "Prism Barrier",
+  "category": "defense",
+  "duration": 4,
+  "loop": true,
+  "seed": 2051,
+  "color": "#63dfff",
+  "intensity": 1,
+  "emission": 380,
+  "shape": "prism",
+  "metadata": {
+    "kind": "original",
+    "tags": [
+      "shield",
+      "facets"
+    ],
+    "author": "GenaVFX contributors",
+    "license": "CC-BY-4.0",
+    "qualityProfiles": [
+      "Low",
+      "Medium",
+      "High",
+      "Ultra"
+    ],
+    "performance": {
+      "maxDrawCalls": 2
+    },
+    "preview": {
+      "phase": 0.32
+    },
+    "compatibility": [
+      "Three.js",
+      "PixiJS",
+      "wgpu"
+    ]
+  }
+}

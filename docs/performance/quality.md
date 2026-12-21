@@ -33,7 +33,7 @@ Refresh the view after resizing or moving the camera. For external engines pass 
 
 ## Tuning
 
-The shared conservative 7 m bounding sphere covers the current ten shapes. Review it when extending procedural paths or scattering. A 5 m motif estimates the projected diameter. The most restrictive tier wins.
+The shared conservative 7 m bounding sphere covers the current thirty shapes. Review it when extending procedural paths or scattering. A 5 m motif estimates the projected diameter. The most restrictive tier wins.
 
 | Tier | Distance | Projected diameter | Particle fraction | Trail subdivisions |
 |---|---|---|---|---|

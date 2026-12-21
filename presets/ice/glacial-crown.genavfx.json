@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "1.0",
+  "id": "glacial-crown",
+  "name": "Glacial Crown",
+  "category": "ice",
+  "duration": 4,
+  "loop": true,
+  "seed": 2037,
+  "color": "#87efff",
+  "intensity": 1,
+  "emission": 410,
+  "shape": "crown",
+  "metadata": {
+    "kind": "original",
+    "tags": [
+      "crystal",
+      "spikes"
+    ],
+    "author": "GenaVFX contributors",
+    "license": "CC-BY-4.0",
+    "qualityProfiles": [
+      "Low",
+      "Medium",
+      "High",
+      "Ultra"
+    ],
+    "performance": {
+      "maxDrawCalls": 2
+    },
+    "preview": {
+      "phase": 0.41
+    },
+    "compatibility": [
+      "Three.js",
+      "PixiJS",
+      "wgpu"
+    ]
+  }
+}

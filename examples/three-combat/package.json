@@ -1,0 +1,13 @@
+{
+  "name": "@genavfx/three-combat",
+  "version": "0.1.0-alpha.1",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "dependencies": {
+    "@genavfx/core": "workspace:*",
+    "@genavfx/three": "workspace:*",
+    "@genavfx/combat": "workspace:*",
+    "three": "0.187.0"
+  }
+}

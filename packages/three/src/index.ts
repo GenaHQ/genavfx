@@ -1,4 +1,5 @@
 import { Matrix4, OrthographicCamera, Scene, WebGLRenderer } from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { ThreeAdapter } from "./adapter";
 import { GpuTimer } from "./gpu-timer";
 
@@ -32,6 +33,15 @@ export class Preview {
 			this.renderer.getContext() as WebGL2RenderingContext,
 		);
 		canvas.addEventListener("webglcontextrestored", this.resetTimer);
+	}
+
+	private controls?: OrbitControls;
+
+	/** Opt in only for interactive canvases. Capture and thumbnail cameras stay fixed. */
+	enableOrbit(redraw: () => void) {
+		this.controls?.dispose();
+		this.controls = new OrbitControls(this.camera, this.renderer.domElement);
+		this.controls.addEventListener("change", redraw);
 	}
 
 	private resize() {
@@ -118,6 +128,7 @@ export class Preview {
 			"webglcontextrestored",
 			this.resetTimer,
 		);
+		this.controls?.dispose();
 		this.timer.dispose();
 		this.adapter.dispose();
 		this.renderer.dispose();

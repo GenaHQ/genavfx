@@ -109,10 +109,12 @@ function Studio({
 		let raf = 0,
 			last = performance.now(),
 			active = false;
-		const resize = new ResizeObserver(() => {
+		const redrawView = () => {
 			runtime.setView(preview.getView());
 			p.draw(0);
-		});
+		};
+		preview.enableOrbit(redrawView);
+		const resize = new ResizeObserver(redrawView);
 		resize.observe(canvas.current);
 		function frame(now: number) {
 			p.frame((now - last) / 1000);

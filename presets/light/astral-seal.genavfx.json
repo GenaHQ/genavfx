@@ -2,12 +2,38 @@
   "schemaVersion": "1.0",
   "id": "astral-seal",
   "name": "Astral Seal",
-  "category": "light",
+  "category": "arcane",
   "duration": 3,
   "loop": true,
   "seed": 2031,
   "color": "#a681ff",
   "intensity": 1,
   "emission": 600,
-  "shape": "halo"
+  "shape": "halo",
+  "metadata": {
+    "kind": "original",
+    "tags": [
+      "orbit",
+      "constellation"
+    ],
+    "author": "GenaVFX contributors",
+    "license": "CC-BY-4.0",
+    "qualityProfiles": [
+      "Low",
+      "Medium",
+      "High",
+      "Ultra"
+    ],
+    "performance": {
+      "maxDrawCalls": 2
+    },
+    "preview": {
+      "phase": 0.32
+    },
+    "compatibility": [
+      "Three.js",
+      "PixiJS",
+      "wgpu"
+    ]
+  }
 }

@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "1.0",
+  "id": "arcane-ward",
+  "name": "Arcane Ward",
+  "category": "defense",
+  "duration": 3.6,
+  "loop": true,
+  "seed": 2053,
+  "color": "#ff94eb",
+  "intensity": 1,
+  "emission": 370,
+  "shape": "ward",
+  "metadata": {
+    "kind": "original",
+    "tags": [
+      "shield",
+      "rune"
+    ],
+    "author": "GenaVFX contributors",
+    "license": "CC-BY-4.0",
+    "qualityProfiles": [
+      "Low",
+      "Medium",
+      "High",
+      "Ultra"
+    ],
+    "performance": {
+      "maxDrawCalls": 2
+    },
+    "preview": {
+      "phase": 0.28
+    },
+    "compatibility": [
+      "Three.js",
+      "PixiJS",
+      "wgpu"
+    ]
+  }
+}

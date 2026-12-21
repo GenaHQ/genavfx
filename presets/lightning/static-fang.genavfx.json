@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "1.0",
+  "id": "static-fang",
+  "name": "Static Fang",
+  "category": "lightning",
+  "duration": 1.2,
+  "loop": true,
+  "seed": 2039,
+  "color": "#c6a5ff",
+  "intensity": 1,
+  "emission": 300,
+  "shape": "fang",
+  "metadata": {
+    "kind": "original",
+    "tags": [
+      "bolt",
+      "fork"
+    ],
+    "author": "GenaVFX contributors",
+    "license": "CC-BY-4.0",
+    "qualityProfiles": [
+      "Low",
+      "Medium",
+      "High",
+      "Ultra"
+    ],
+    "performance": {
+      "maxDrawCalls": 2
+    },
+    "preview": {
+      "phase": 0.38
+    },
+    "compatibility": [
+      "Three.js",
+      "PixiJS",
+      "wgpu"
+    ]
+  }
+}
