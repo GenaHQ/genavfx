@@ -4,12 +4,17 @@ export class GpuTimer {
 	private query: WebGLQuery | null = null;
 	private active = false;
 	ms: number | null = null;
+	private frame = 0;
+	private issued = 0;
+	// A result may arrive several frames later. Consumers can reject warm-up queries.
+	completedFrame = 0;
 
 	constructor(private gl: WebGL2RenderingContext) {
 		this.ext = gl.getExtension("EXT_disjoint_timer_query_webgl2");
 	}
 
 	begin() {
+		this.frame++;
 		const { gl, ext } = this;
 		if (!ext) return;
 		if (gl.isContextLost()) {
@@ -23,6 +28,7 @@ export class GpuTimer {
 			if (!disjoint) {
 				if (!gl.getQueryParameter(this.query, gl.QUERY_RESULT_AVAILABLE))
 					return;
+				this.completedFrame = this.issued;
 				this.ms = gl.getQueryParameter(this.query, gl.QUERY_RESULT) / 1e6;
 			}
 			gl.deleteQuery(this.query);
@@ -30,6 +36,7 @@ export class GpuTimer {
 		this.query = gl.createQuery();
 		if (!this.query) return;
 		gl.beginQuery(ext.TIME_ELAPSED_EXT, this.query);
+		this.issued = this.frame;
 		this.active = true;
 	}
 

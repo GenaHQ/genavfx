@@ -26,7 +26,11 @@ pub(super) fn sample(f: &mut Frame, kind: Kind, seed: u32, t: f32, n: u32) {
             0.8,
         ),
         MagicCircle => f.emit(5, [0., 0.03, 0.], floor, [4. * pulse; 3], 1.),
-        EnergySphere => f.emit(2, ZERO, [0., spin, 0.], [pulse * (0.25 + t); 3], 1.),
+        EnergySphere => {
+            let size = pulse * (0.25 + t);
+            f.emit(2, ZERO, [0., spin, 0.], [size; 3], 1.);
+            f.emit(0, ZERO, ZERO, [size * 4.4; 3], 0.75);
+        }
         DistortionField => f.emit(2, ZERO, [spin, 0., 0.], [radius * pulse; 3], 0.8),
         AuraField => f.emit(
             2,
@@ -44,22 +48,14 @@ pub(super) fn sample(f: &mut Frame, kind: Kind, seed: u32, t: f32, n: u32) {
             let w = (0.06 + 0.15 * (t * std::f32::consts::PI).sin()) * pulse;
             f.emit(4, ZERO, [0., 0., -FRAC_PI_2], [w, 4., w], 1.);
         }
-        LightningBolt | RibbonTrail | WeaponTrail => {
+        LightningBolt => bolt(f, seed, t, n.clamp(8, 128)),
+        RibbonTrail | WeaponTrail => {
             let steps = n.clamp(8, 128);
             let mut prev = ZERO;
             for i in 0..=steps {
                 let u = i as f32 / steps as f32;
                 let a = spin + u * 4.8;
                 let p = match kind {
-                    LightningBolt => {
-                        let h = seed.wrapping_add(i * 31).wrapping_add((t * 24.) as u32);
-                        let amp = 0.55 * (std::f32::consts::PI * u).sin();
-                        [
-                            4. * u - 2.,
-                            amp * (noise(h) - 0.5),
-                            amp * (noise(h ^ 91) - 0.5),
-                        ]
-                    }
                     RibbonTrail => [1.35 * a.cos(), 1.6 * u - 0.8, 1.35 * a.sin()],
                     _ => {
                         let angle = u * 2.7 + 3. * t - 2.8;
@@ -67,15 +63,10 @@ pub(super) fn sample(f: &mut Frame, kind: Kind, seed: u32, t: f32, n: u32) {
                     }
                 };
                 if i > 0 {
+                    if i % 2 == 0 {
+                        f.emit(0, p, ZERO, [0.61; 3], 0.17 * u);
+                    }
                     match kind {
-                        LightningBolt => {
-                            f.segment(4, prev, p, 0.026, 0.026, 1.);
-                            if i % 5 == 2 {
-                                let tip =
-                                    [p[0] + 0.38, p[1] + 0.55 * a.cos(), p[2] + 0.5 * a.sin()];
-                                f.segment(4, p, tip, 0.012, 0.012, 0.7);
-                            }
-                        }
                         RibbonTrail => f.segment(1, prev, p, 0.06, 0.22 * u, 0.95 * u),
                         _ => f.segment(1, prev, p, 0.26 * u, 0.065, u),
                     }
@@ -95,24 +86,33 @@ pub(super) fn sample(f: &mut Frame, kind: Kind, seed: u32, t: f32, n: u32) {
                 let fade = (age * std::f32::consts::PI).sin();
                 match kind {
                     ParticleEmitter => {
-                        let theta = angle + 3. * t;
+                        let theta = angle + t * (1.8 + 3. * d);
+                        let spread = r * t * (1. + 0.14 * (theta * 3.).sin());
                         f.emit(
                             0,
-                            [r * theta.cos(), age * 3. - 1., r * theta.sin()],
+                            [
+                                spread * theta.cos(),
+                                t * (3. * c - 0.65),
+                                spread * theta.sin(),
+                            ],
                             ZERO,
-                            [size; 3],
-                            fade,
+                            [size * (0.65 + 0.5 * b); 3],
+                            0.48 + 0.52 * fade,
                         );
                     }
                     MeshEmitter => {
                         let flutter = (angle + t * (7. + d * 6.)).sin();
-                        let drift = t * (0.45 + c) + 0.2 * flutter;
-                        let lift = t * ((4. + c * 3.) * (1. - t) + b);
-                        let spread = r * (0.3 + 0.7 * t);
+                        let drift = t * (0.15 + c * 0.55) + 0.23 * flutter;
+                        let lift = t * ((4. + c * 4.) * (1. - t) + b + 0.18 * flutter);
+                        let spread = r * (0.12 + 1.1 * t * (2. - t));
                         f.emit(
                             3,
                             [x * spread + drift, lift, z * spread],
-                            [0.7 * flutter, angle + t * 3., -0.6 + flutter],
+                            [
+                                0.7 * flutter,
+                                angle + t * (2. + c * 6.),
+                                -0.6 + flutter * (0.55 + b),
+                            ],
                             [size * 0.42, size * 1.65, size * 0.14],
                             1.,
                         );
@@ -125,12 +125,19 @@ pub(super) fn sample(f: &mut Frame, kind: Kind, seed: u32, t: f32, n: u32) {
                         1. - 0.8 * t,
                     ),
                     CrystalShard => {
-                        let height = (0.3 + 1.15 * c) * (0.04 + t);
+                        // A central spear leads the staggered ring of smaller spires.
+                        let reach = if i == 0 { 0.12 } else { r * 0.72 };
+                        let delay = reach * 0.14 + d * 0.07;
+                        let growth = ((t - delay) * 2.4).clamp(0., 1.);
+                        let height = if i == 0 { 1.62 } else { 0.44 + 0.94 * c };
+                        let length = height * (0.01 + growth * (2. - growth));
+                        let lean = 0.1 + reach * (0.19 + a * 0.33);
+                        let width = (size + 0.14) * length.sqrt();
                         f.emit(
                             3,
-                            [x * r * 0.7, height * 0.82, z * r * 0.7],
-                            [z * 0.5, angle, -x * 0.5],
-                            [size * 1.6, height, size],
+                            [x * reach, length * lean.cos() * 0.84, z * reach],
+                            [z * lean, 0., -x * lean],
+                            [width, length, width * (0.55 + d * 0.35)],
                             1.,
                         );
                     }
@@ -146,13 +153,21 @@ pub(super) fn sample(f: &mut Frame, kind: Kind, seed: u32, t: f32, n: u32) {
                         0.24 * (1. - t),
                     ),
                     FlameVolume => {
-                        let w = r * 0.42 * (1. - age);
+                        let expansion = t * (2. - t);
+                        let swirl = angle + age * 1.6;
+                        let w = r * (0.1 + 0.56 * expansion) * (1. - age * 0.66);
+                        let rise = age * (1.45 + d) * (0.24 + expansion);
+                        let width = (0.38 + c * 0.44) * (1. - age * 0.44);
                         f.emit(
                             0,
-                            [x * w + 0.15 * (a + age * 8.).sin(), age * (1. + b), z * w],
+                            [
+                                swirl.cos() * w + 0.18 * (angle + age * 8.).sin(),
+                                rise,
+                                swirl.sin() * w,
+                            ],
                             ZERO,
-                            [0.45, 0.9, 0.45],
-                            fade * 0.55,
+                            [width, width * (1.6 + b), width],
+                            fade * (0.64 - 0.26 * t),
                         );
                     }
                     ProjectileTrail => {
@@ -166,12 +181,63 @@ pub(super) fn sample(f: &mut Frame, kind: Kind, seed: u32, t: f32, n: u32) {
                         );
                     }
                     SparkEmitter => {
-                        let p = [t * (1. + b * 1.4), x * t - t * t * 0.6, z * t];
-                        f.emit(7, p, [angle, 0., -1.1], [0.018, size * 1.6, 0.018], 1. - t);
+                        // Local +X is the launch axis. Trail follows the ballistic arc.
+                        let speed = 2.6 + b * 3.;
+                        let lateral = 0.45 + 2.3 * c;
+                        let point =
+                            |u: f32| [u * (speed - 3.7 * u), x * lateral * u, z * lateral * u];
+                        let width = 0.009 + 0.013 * d;
+                        f.segment(
+                            7,
+                            point(t),
+                            point(t - (0.018 + size * 0.24).min(t + 0.001)),
+                            width,
+                            width,
+                            1. - t * 0.8,
+                        );
                     }
                     _ => unreachable!(),
                 }
             }
         }
+    }
+}
+
+fn bolt(f: &mut Frame, seed: u32, t: f32, steps: u32) {
+    let strike = seed.wrapping_add((t * 18.) as u32);
+    let mut prev = [-2., 0., 0.];
+    for i in 1..=steps {
+        let u = i as f32 / steps as f32;
+        let h = strike.wrapping_add(i * 31);
+        // Broad bends survive changes in resolution. Fine noise breaks up each bend.
+        let bend = |salt: u32| {
+            let k = u * 7.;
+            let key = (strike ^ salt).wrapping_add(k as u32);
+            let a = noise(key);
+            let b = noise(key.wrapping_add(1));
+            let rough = noise(h ^ salt) - 0.5;
+            (a + (b - a) * k.fract() - 0.5 + 0.32 * rough) * (4. * u * (1. - u))
+        };
+        let p = [4. * u - 2., bend(71), bend(312)];
+        let width = 0.019 + 0.013 * noise(h);
+        f.segment(4, prev, p, width, width, 1.);
+        f.emit(0, p, ZERO, [0.43; 3], 0.18);
+        if i < steps && i % 7 == 3 {
+            let angle = TAU * noise(h ^ 55);
+            let mut root = p;
+            for j in 0..4 {
+                let key = h.wrapping_add(j);
+                let a = angle + (noise(key ^ 88) - 0.5) * 1.65;
+                let tip = [
+                    root[0] + 0.22 * noise(key),
+                    root[1] + 0.17 * a.cos(),
+                    root[2] + 0.17 * a.sin(),
+                ];
+                let w = 0.014 - j as f32 * 0.003;
+                f.segment(4, root, tip, w, w, 0.85 - 0.13 * j as f32);
+                root = tip;
+            }
+        }
+        prev = p;
     }
 }

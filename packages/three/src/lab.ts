@@ -8,7 +8,7 @@ import {
 } from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { GpuTimer } from "./gpu-timer";
-import { LabBatch, stride } from "./lab-batch";
+import { LabBatch, stride, strongestFlash } from "./lab-batch";
 import { LabMaterials } from "./lab-material";
 
 interface LabOptions {
@@ -66,6 +66,19 @@ export class LabRenderer {
 		this.controls.update();
 		this.surfaces.background = this.backdrop;
 		this.overlay.background = this.target.texture;
+	}
+
+	/** Reproduce an orbit view in radians around the current focus. */
+	setView(azimuth: number, elevation: number) {
+		const { camera, controls } = this;
+		camera.position
+			.setFromSphericalCoords(
+				camera.position.distanceTo(controls.target),
+				Math.PI / 2 - elevation,
+				azimuth,
+			)
+			.add(controls.target);
+		controls.update();
 	}
 
 	private resize(copies: number) {
@@ -153,7 +166,8 @@ export class LabRenderer {
 			batch?.reset(count, bounds, wireframe);
 			bytes += batch?.bytes ?? 0;
 		}
-		for (const [j, packets] of frames.entries())
+		for (const [j, packets] of frames.entries()) {
+			const flash = strongestFlash(packets);
 			for (let i = 0; i < packets.length; i += stride) {
 				const batch = this.batches.get(packets[i + 1] * 8 + packets[i]);
 				if (!batch) throw Error("Lab instance capacity exceeded");
@@ -163,8 +177,10 @@ export class LabRenderer {
 					i,
 					5.8 * ((j % cols) - (cols - 1) / 2),
 					6.2 * ((rows - 1) / 2 - Math.floor(j / cols)),
+					flash,
 				);
 			}
+		}
 		const { renderer, camera, timer } = this;
 		renderer.info.reset();
 		timer.begin();
@@ -178,7 +194,14 @@ export class LabRenderer {
 			timer.end();
 		}
 		const { calls, triangles } = renderer.info.render;
-		return { particles, calls, triangles, gpuMs: timer.ms, bytes };
+		return {
+			particles,
+			calls,
+			triangles,
+			gpuMs: timer.ms,
+			gpuFrame: timer.completedFrame,
+			bytes,
+		};
 	}
 
 	dispose() {

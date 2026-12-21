@@ -29,6 +29,19 @@ const shapes = [
 	() => new ConeGeometry(1, 1, 6),
 ];
 export const stride = 17;
+// Retain the shared simulation ABI. Only the GPU stream carries per-instance light data.
+const gpuStride = stride + 7;
+export function strongestFlash(frame: Float32Array) {
+	let flash = -1;
+	for (let i = 0; i < frame.length; i += stride) {
+		if (
+			frame[i + 1] === 15 &&
+			frame[i + 15] > (flash < 0 ? 0 : frame[flash + 15])
+		)
+			flash = i;
+	}
+	return flash;
+}
 
 export class LabBatch {
 	private readonly mesh: Mesh<InstancedBufferGeometry, ShaderMaterial>;
@@ -50,8 +63,8 @@ export class LabBatch {
 		geometry.index = template.index;
 		geometry.attributes = template.attributes;
 		this.buffer = new InstancedInterleavedBuffer(
-			new Float32Array(capacity * stride),
-			stride,
+			new Float32Array(capacity * gpuStride),
+			gpuStride,
 		).setUsage(DynamicDrawUsage);
 		this.bytes =
 			this.buffer.array.byteLength + (geometry.index?.array.byteLength ?? 0);
@@ -64,6 +77,8 @@ export class LabBatch {
 			["sizeXYZ", 3, 9],
 			["tint", 4, 12],
 			["qualityTier", 1, 16],
+			["burst", 4, 17],
+			["burstColor", 3, 21],
 		] as const)
 			geometry.setAttribute(
 				name,
@@ -92,14 +107,22 @@ export class LabBatch {
 		this.mesh.material.wireframe = wireframe;
 		if (count) {
 			this.buffer.clearUpdateRanges();
-			this.buffer.addUpdateRange(0, count * stride);
+			this.buffer.addUpdateRange(0, count * gpuStride);
 			this.buffer.needsUpdate = true;
 		}
 	}
-	append(data: Float32Array, i: number, x: number, y: number) {
+	append(data: Float32Array, i: number, x: number, y: number, flash: number) {
 		const array = this.buffer.array;
-		const j = this.mesh.geometry.instanceCount++ * stride;
+		const j = this.mesh.geometry.instanceCount++ * gpuStride;
 		for (let k = 0; k < stride; k++) array[j + k] = data[i + k];
+		if (flash < 0) array.fill(0, j + 17, j + 24);
+		else {
+			for (let axis = 0; axis < 3; axis++) {
+				array[j + 17 + axis] = data[flash + 2 + axis] - data[i + 2 + axis];
+				array[j + 21 + axis] = data[flash + 12 + axis];
+			}
+			array[j + 20] = data[flash + 15];
+		}
 		array[j + 2] += x;
 		array[j + 3] += y;
 		if (!this.helper.visible) return;

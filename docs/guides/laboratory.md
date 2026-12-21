@@ -48,3 +48,5 @@ The renderer groups instances, grows buffers by powers of two and caches materia
 Run `bun run test-lab` after the build. The browser test edits, saves and reloads layers, checks the offline page and captures rotated views. The visual harness produces test-results/lab/primitives.png and showcases.png. Rows are Solar Rupture, Glacial Judgment, Tempest Fang, Astral Singularity and Celestial Rebirth. Columns show 10%, 30%, 50%, 70% and 90%. Inspect them alongside the [authored layers](../../apps/studio/src/showcases.ts).
 
 Use `bun run benchmark-lab` for the [measurements](../performance/laboratory.md). See the [audit](../audits/phase-02-audit.md) for the initial findings.
+
+See the [showcase comparison](../performance/visual-quality.md) for paired camera views and the rendering cost of the revised effects.

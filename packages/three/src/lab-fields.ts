@@ -46,7 +46,31 @@ float depthFade(float sceneZ,float fragZ,float width){return smoothstep(0.,width
 float softParticle(vec2 screen,float width){return depthFade(texture2D(depthMap,screen).x,gl_FragCoord.z,width);}
 float energyFlow(vec2 p){return .5+.5*sin(p.y*20.-time*8.+fbm(p*4.)*7.);}
 float flameTurbulence(vec2 p){
-  return fbm(scrollUV(distortUV(p*vec2(3.,1.7),.23),vec2(.14,-2.3)));
+  vec2 q=scrollUV(p*vec2(2.6,1.6),vec2(.14,-2.3));
+  q.x+=.45*sin(q.y*1.7+time)+.24*curlNoise(q*.55).x;
+  return fbm(q);
+}
+// Dark tints retain a dense core. Brighter surfaces expose moving plasma filaments.
+vec3 plasma(vec3 base,vec2 q,float n,float rim){
+  float energy=smoothstep(.12,.65,max(base.r,max(base.g,base.b)));
+  float fissure=glow(n+.12*gradientNoise(q*17.)-.08,760.);
+  float limb=glow(rim-.48,55.);
+  vec3 body=base*(.15+energy*(.66+1.12*n))*max(.05,.53+n*1.4);
+  vec3 corona=sqrt(base)*(rim*2.4+limb*.85+energy*fissure*.76);
+  return max(body,vec3(0.))+corona+base*glow(n+.06,27.)*.3*energy;
+}
+vec4 crystal(vec3 base,vec3 point,vec3 normalView,float rim){
+  vec3 face=abs(point);
+  float edge=min(face.x,min(face.y,face.z));
+  float bevel=1.-smoothstep(.006,.019+fwidth(edge),edge);
+  vec2 q=point.xy+vec2(.35,-.43)*point.z;
+  float veins=glow(voronoi(q*vec2(3.,5.)),780.);
+  float cut=fract(q.y*2.6+q.x*.8);
+  float facet=dot(normalView,normalize(vec3(-.55,.72,.4)));
+  float glint=pow(max(0.,facet),12.);
+  float reflectance=.28+.48*rim+.35*facet+.25*cut;
+  vec3 col=base*max(.08,reflectance)+sqrt(base)*(.26*veins+.65*bevel+.56*rim);
+  return vec4(col+glint*.72+.13*bevel,.66+.32*bevel+.25*rim+.12*cut);
 }
 vec3 emissiveGradient(vec3 tint,float height){
   float pulse=.5+.5*cos(4.*height-time*3.);
@@ -64,7 +88,14 @@ float seal(vec2 p,float r,bool magic){
   vec2 q=r*vec2(cos(b),sin(b));
   float star=stroke(abs(q.y)+abs(q.x-.39)*.48-.15,.005);
   float petal=stroke(length(q-vec2(.34,0.))-.33,.004);
+  vec2 jewel=q-vec2(.82,0.);
+  float compass=stroke(abs(jewel.x)+abs(jewel.y)*1.6-.081,.007);
+  float runes=stroke(abs(fract(a*9.549297)-.5)*.051+abs(r-.91)-.018,.003);
+  float tracer=glow(sin(3.*a-time*1.8),33.)*glow(r-.88,380.);
+  rim+=compass+.72*tracer;
+  if(detail>0.)rim+=.64*runes;
   float ice=stroke(q.y,.008)+stroke(abs(q.y)-abs(q.x-.42),.006)*step(.42,q.x);
+  ice+=stroke(abs(q.y)-abs(q.x-.54),.005)*step(.54,q.x);
   float inset=magic ? petal+star+stroke(r-.18,.009) : ice+stroke(q.x-.35,.005);
   return (.17*glow(r-.8,44.)+.9*rim+inset*step(r,.74))*radialMask(r,.96);
 }

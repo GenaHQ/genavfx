@@ -13,7 +13,11 @@ const options = {
 	background: "#080b16",
 	copies: 1,
 };
-export async function capture(primitives: boolean) {
+export async function capture(
+	primitives: boolean,
+	angle = 0,
+	elevation = Math.atan(0.42),
+) {
 	const runtime = await createRuntime();
 	const canvas = document.createElement("canvas");
 	const w = primitives ? 240 : 360,
@@ -22,6 +26,7 @@ export async function capture(primitives: boolean) {
 	canvas.height = h;
 	document.body.append(canvas);
 	const view = new LabRenderer(canvas);
+	view.setView(angle, elevation);
 	const sheet = document.createElement("canvas");
 	sheet.width = w * 5;
 	sheet.height = (h + 30) * (primitives ? 4 : 5);
@@ -82,7 +87,7 @@ export async function capture(primitives: boolean) {
 	}
 }
 
-export async function benchmark(n: number) {
+export async function benchmark(n: number, index = 0, fullClip = false) {
 	const runtime = await createRuntime();
 	const canvas = document.createElement("canvas");
 	canvas.width = 800;
@@ -100,8 +105,10 @@ export async function benchmark(n: number) {
 		(_, j) =>
 			new Composition(
 				JSON.stringify({
-					...showcases[0],
-					layers: showcases[0].layers.map((l) => ({ ...l, seed: l.seed + j })),
+					...showcases[index < 0 ? j % showcases.length : index],
+					layers: showcases[
+						index < 0 ? j % showcases.length : index
+					].layers.map((l) => ({ ...l, seed: l.seed + j })),
 				}),
 			),
 	);
@@ -110,8 +117,9 @@ export async function benchmark(n: number) {
 	const memory = () =>
 		(performance as Performance & { memory?: { usedJSHeapSize: number } })
 			.memory?.usedJSHeapSize;
+	let lastQuery = 32;
 	const sample = (i: number) => {
-		const t = 1.95 + (i % 32) * 0.021;
+		const t = !fullClip ? 1.95 + (i % 32) * 0.021 : (((i % 32) + 0.5) * 5) / 32;
 		const start = performance.now();
 		const stats = view.render(
 			clips.map((clip) => clip.seek(t)),
@@ -121,7 +129,10 @@ export async function benchmark(n: number) {
 		const elapsed = performance.now() - start;
 		if (i >= 32) {
 			cpu.push(elapsed);
-			if (stats.gpuMs != null) gpu.push(stats.gpuMs);
+			if (stats.gpuMs != null && stats.gpuFrame > lastQuery) {
+				gpu.push(stats.gpuMs);
+				lastQuery = stats.gpuFrame;
+			}
 		}
 		return stats;
 	};
@@ -156,6 +167,7 @@ export async function benchmark(n: number) {
 			n,
 			cpu: mean(cpu),
 			gpu: mean(gpu),
+			gpuSamples: gpu.length,
 			particles: particles / 96,
 			calls: calls / 96,
 			triangles: triangles / 96,

@@ -8,6 +8,7 @@ import {
 	makeLayer,
 } from "../../packages/core/src";
 import schema from "../../packages/schema/composition.schema.json";
+import { strongestFlash } from "../../packages/three/src/lab-batch";
 
 const runtime = await createRuntime(
 	await Bun.file(
@@ -59,5 +60,25 @@ test("invalid or executable properties are rejected", () => {
 		};
 		expect(validate(doc)).toBe(false);
 		expect(() => new Composition(JSON.stringify(doc))).toThrow();
+	}
+});
+
+test("each showcase lights its own impact and releases it when seeking backwards", () => {
+	for (const doc of showcases) {
+		const flash = doc.layers.find((l) => l.kind === "ImpactFlash");
+		if (!flash) throw Error(doc.name);
+		const clip = new Composition(JSON.stringify(doc));
+		try {
+			const t = flash.delay + 0.02;
+			const frame = clip.seek(t);
+			const index = strongestFlash(frame);
+			expect(index).toBeGreaterThanOrEqual(0);
+			expect(frame[index + 1]).toBe(kinds.indexOf("ImpactFlash"));
+			expect(frame[index + 15]).toBeGreaterThan(0);
+			expect(strongestFlash(clip.seek(0))).toBe(-1);
+			expect(clip.seek(t)).toEqual(frame);
+		} finally {
+			clip.free();
+		}
 	}
 });

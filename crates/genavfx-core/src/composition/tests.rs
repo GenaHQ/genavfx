@@ -113,3 +113,59 @@ fn fade_respects_delay_and_flash() {
     assert_eq!(alpha("EnergySphere", 1.04), 0.4);
     assert_eq!(alpha("EnergySphere", 1.08), 0.8);
 }
+
+#[test]
+fn inward_motion_retraces_geometry_without_reversing_color() {
+    for kind in [
+        "ParticleEmitter",
+        "SparkEmitter",
+        "MeshEmitter",
+        "CrystalShard",
+        "FlameVolume",
+        "LightningBolt",
+    ] {
+        let mut data = fixture(kind);
+        let sample = |data: &serde_json::Value, time| {
+            Document::parse(&data.to_string())
+                .unwrap()
+                .seek(time)
+                .unwrap()
+        };
+        let outward = sample(&data, 1.5);
+        data["layers"][0]["motion"] = json!("in");
+        let inward = sample(&data, 2.5);
+        assert_eq!(outward.len(), inward.len());
+        for (a, b) in outward
+            .as_chunks::<17>()
+            .0
+            .iter()
+            .zip(inward.as_chunks::<17>().0.iter())
+        {
+            assert_eq!(a[..12], b[..12], "{kind}");
+            assert!(a[12] > b[12] && a[14] < b[14]);
+        }
+    }
+}
+
+#[test]
+fn sparks_arc_back_along_the_launch_axis() {
+    let mut data = fixture("SparkEmitter");
+    data["layers"][0]["rotation"] = json!([0, 0, 0]);
+    let doc = Document::parse(&data.to_string()).unwrap();
+    let positions = |time| {
+        doc.seek(time)
+            .unwrap()
+            .as_chunks::<17>()
+            .0
+            .iter()
+            .map(|p| p[2])
+            .collect::<Vec<_>>()
+    };
+    let start = positions(1.25);
+    let mid = positions(2.);
+    let end = positions(2.75);
+    assert_eq!(mid.len(), 32);
+    for i in 0..mid.len() {
+        assert!(mid[i] - start[i] > end[i] - mid[i]);
+    }
+}
