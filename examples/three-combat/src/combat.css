@@ -338,3 +338,16 @@ footer nav {
 		padding-inline: 5px;
 	}
 }
+
+#cinema {
+	min-width: 78px;
+}
+#cinema[aria-pressed="true"] {
+	background: var(--accent);
+	color: #211b11;
+}
+@media (max-width: 860px) {
+	.models {
+		flex-wrap: wrap;
+	}
+}

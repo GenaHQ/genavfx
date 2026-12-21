@@ -2,6 +2,7 @@ import { type Attack, type Combat, type Point, trail } from "@genavfx/combat";
 import { presets, type Runtime } from "@genavfx/core";
 import { ThreeAdapter } from "@genavfx/three";
 import { Color, PointLight, type Scene } from "three";
+import { combatDetails } from "./combat-details";
 
 export function preset(name: string) {
 	const result = presets.find((p) => p.name === name);
@@ -73,12 +74,14 @@ const strikes: Record<Attack, string> = {
 export type Sample = { base: Point; tip: Point };
 
 export class Effects {
+	private details: ReturnType<typeof combatDetails>;
 	private energy: Layer;
 	private barrier: Layer;
 	private impact: Layer;
 	private ribbon = new ThreeAdapter();
 	private light = new PointLight(0xffffff, 0, 4);
 	constructor(scene: Scene, runtimes: Runtime[]) {
+		this.details = combatDetails(scene);
 		this.energy = new Layer(runtimes[0], scene);
 		this.barrier = new Layer(runtimes[1], scene);
 		this.impact = new Layer(runtimes[2], scene, 3);
@@ -88,6 +91,7 @@ export class Effects {
 		const hit = clip.impacts[0],
 			age = t - hit.time;
 		const tint = new Color(preset(attack).color);
+		this.details.draw(attack, clip, t, tip, tint);
 		const projectile = clip.projectile(t);
 		const melee = poses.length > 0;
 		this.energy.hide();
@@ -154,7 +158,8 @@ export class Effects {
 					}),
 				);
 				const packets = new Float32Array(samples.length * 40);
-				packets.set(trail(samples, color, opacity));
+				this.details.path(samples, opacity * 0.86);
+				packets.set(trail(samples, color, opacity * 0.62));
 				packets.set(trail(edge, [1, 0.91, 0.72], opacity), samples.length * 20);
 				this.ribbon.update(packets);
 				this.ribbon.object.visible = true;
@@ -177,10 +182,11 @@ export class Effects {
 			this.light.position.set(...hit.point);
 			this.light.position.z += 0.38;
 			if (hit.blocked) this.light.color.set("#4adbff");
-			this.light.intensity = 12 * fade;
+			this.light.intensity = 7 * fade;
 		}
 	}
 	dispose() {
+		this.details.dispose();
 		this.energy.dispose();
 		this.barrier.dispose();
 		this.impact.dispose();

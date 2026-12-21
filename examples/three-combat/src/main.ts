@@ -16,6 +16,7 @@ import {
 } from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { Arena, weapons } from "./arena";
+import { attackCamera } from "./attack-camera";
 import { Effects, preset, type Sample } from "./effects";
 import "./combat.css";
 
@@ -48,6 +49,14 @@ async function start() {
 	controls.target.set(0, 1.12, 0);
 	controls.maxPolarAngle = Math.PI / 2;
 	controls.update();
+	const shot = attackCamera(camera, controls.target);
+	const mode = el<HTMLButtonElement>("cinema");
+	mode.onclick = () => {
+		const cinema = mode.getAttribute("aria-pressed") !== "true";
+		mode.setAttribute("aria-pressed", String(cinema));
+		mode.textContent = cinema ? "Cinema" : "Side";
+		draw();
+	};
 	const renderer = new WebGLRenderer({ canvas, antialias: true });
 	renderer.shadowMap.enabled = true;
 	renderer.shadowMap.type = PCFShadowMap;
@@ -155,21 +164,21 @@ async function start() {
 			age = t - hit.time;
 		arena.update(t, attack, count, hit.blocked);
 		effects.draw(attack, clip, t, anchors.resolve("origin"), poses);
-		const kick =
-			el("shake").checked && age >= 0 ? 0.104 * Math.exp(-age * 11) : 0;
-		// Apply shake in camera space so orbit and pan survive every frame.
-		camera.lookAt(controls.target);
-		camera.rotateY((-kick * Math.cos(age * 109)) / 10);
-		camera.rotateX((kick * Math.sin(age * 96)) / 10);
-		renderer.render(scene, camera);
-		camera.lookAt(controls.target);
+		const view = shot(
+			attack,
+			clip,
+			t,
+			mode.getAttribute("aria-pressed") === "true",
+			el("shake").checked,
+		);
+		renderer.render(scene, view);
 		markers.forEach((mark, i) => {
 			const contact = clip.impacts[i];
 			mark.hidden = !contact || age < 0 || age > 0.84;
 			if (mark.hidden) return;
 			const v = new Vector3(...contact.point);
 			v.y = Math.max(v.y, 1.3) + 0.9 + 0.7 * age;
-			v.project(camera);
+			v.project(view);
 			mark.textContent = contact.blocked ? "◇ BLOCK" : "✕ HIT";
 			mark.style.color = contact.blocked ? "#75eeff" : "#ffbc77";
 			mark.style.left = `${50 + 50 * v.x}%`;

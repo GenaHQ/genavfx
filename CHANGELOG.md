@@ -15,3 +15,5 @@ Updated the five Lab compositions with timed lighting, material detail and secon
 Added Scenes with two original 3D duels, act and shot navigation, cinematic and orbit cameras, local favorites and PNG capture.
 
 Reworked the two duels with articulated casting, aerial footwork, layered magic and shot-specific camera paths. Removed the outer pillars and high wall from the Combat arena for clear orbit views.
+
+Updated all six Combat attacks with articulated motion, weapon-specific trails, hit and shield responses, and a Side/Cinema camera toggle.

@@ -1,4 +1,5 @@
 import * as T from "three";
+import type { Motion } from "./knight-motion";
 import { box, group, lit, mesh, ring, solid, tube } from "./stage";
 
 const up = new T.Vector3(0, 1, 0);
@@ -35,8 +36,9 @@ export function knight(parent: T.Group) {
 	tube(spine, blue, 0.204, 0.249, 0.16, 0.675);
 	const scarf = group(spine, -0.19, 0.69);
 	box(scarf, blue, 0.55, 0.136, 0.049, -0.245).rotation.z = 0.21;
-	box(scarf, blue, 0.47, 0.113, 0.043, -0.716, -0.034).rotation.z = -0.27;
-	box(scarf, gold, 0.044, 0.115, 0.047, -0.864, 0.005).rotation.z = -0.27;
+	const tail = group(scarf, -0.49, -0.053);
+	box(tail, blue, 0.47, 0.113, 0.043, -0.235);
+	box(tail, gold, 0.044, 0.115, 0.047, -0.39);
 	const helmet = group(spine, 0, 0.92);
 	mesh(helmet, new T.IcosahedronGeometry(0.233, 1), ivory).scale.set(
 		1,
@@ -62,52 +64,66 @@ export function knight(parent: T.Group) {
 			knee = hip.clone(),
 			ankle = hip.clone(),
 			elbow = hip.clone();
-		return (height: number, power: number, wind: number, wrist: T.Vector3) => {
-			const front = side === 1;
-			foot.position.x = side * (0.35 + 0.23 * power) - 0.12;
-			ankle.copy(foot.position).y = 0.116;
-			hip.set(0, height, side * 0.127);
-			knee
-				.lerpVectors(hip, ankle, 0.5)
-				.addScaledVector(new T.Vector3(1, 0, 0), 0.19 + 0.088 * wind);
+
+		const axis = hip.clone(),
+			bend = hip.clone();
+		function joint(a: T.Vector3, b: T.Vector3, mid: T.Vector3, length: number) {
+			axis.subVectors(b, a);
+			const flex = Math.sqrt(
+				Math.max(0.002, length * length - axis.lengthSq() * 0.25),
+			);
+			axis.normalize();
+			bend.addScaledVector(axis, -bend.dot(axis)).normalize();
+			mid.lerpVectors(a, b, 0.5).addScaledVector(bend, flex);
+		}
+		return (m: Motion) => {
+			const lead = side === 1;
+			const step = lead ? m.front : m.back;
+			const lift = Math.sin(step * Math.PI);
+			foot.position.x =
+				T.MathUtils.lerp(m.start, m.goal, step) -
+				m.x +
+				side * (0.32 + 0.22 * step) -
+				0.08 * step;
+			foot.position.y = 0.21 * lift;
+			foot.rotation.set(0, lead ? 0.07 : 0.55, -0.24 * lift);
+			ankle.copy(foot.position).y += 0.116;
+			hip.set(0, m.height, side * 0.127);
+			bend.set(1, 0, side * 0.37);
+			joint(hip, ankle, knee, 0.49);
 			thigh(hip, knee);
 			shin(ankle, knee);
-			shoulder.position.set(
-				0.096 + 0.17 * power - 0.11 * wind,
-				height + 0.536,
-				side * 0.31,
-			);
-			if (front) glove.position.copy(wrist);
-			else
-				glove.position.set(
-					0.59 - 0.93 * power,
-					height + 0.39 + 0.21 * wind,
-					-0.22,
-				);
-			elbow.lerpVectors(shoulder.position, glove.position, 0.5);
-			elbow.y -= 0.24 - 0.145 * power;
-			elbow.x -= 0.117 * (1 - power);
-			elbow.z += side * 0.068;
+			shoulder.position
+				.set(0, 0.535, side * 0.31)
+				.applyQuaternion(spine.quaternion)
+				.add(spine.position);
+			shoulder.quaternion.copy(spine.quaternion);
+			glove.position.copy(lead ? m.wrist : m.support);
+			bend.set(-0.53, -1, side * (0.46 + m.wind * 0.52));
+			joint(shoulder.position, glove.position, elbow, 0.38);
 			arm(shoulder.position, elbow);
 			brace(elbow, glove.position);
 		};
 	});
-	return (
-		x: number,
-		power: number,
-		wind: number,
-		time: number,
-		wrist: T.Vector3,
-	) => {
-		root.position.x = x;
-		const height =
-			1 - 0.12 * wind - 0.13 * power + 0.018 * Math.sin(time * Math.PI * 2);
-		spine.position.y = height;
-		spine.rotation.z = -0.145 - 0.24 * power + 0.27 * wind;
-		helmet.rotation.z = -spine.rotation.z;
-		scarf.rotation.z =
-			0.35 - 0.46 * power + 0.089 * Math.sin(time * Math.PI * 4);
-		for (const pose of limbs) pose(height, power, wind, wrist);
+	return (m: Motion, time: number) => {
+		root.position.x = m.x;
+		spine.position.y = m.height;
+		spine.rotation.set(0, m.twist, -m.lean, "ZYX");
+		helmet.quaternion.copy(spine.quaternion).invert();
+		helmet.rotateY(0.24 * m.twist);
+		helmet.rotateZ(-0.15 * m.lean);
+		const phase = time * Math.PI * 4;
+		scarf.rotation.set(
+			0,
+			-m.twist * 0.8,
+			m.lean + 0.31 - 0.6 * m.rush + 0.09 * Math.sin(phase),
+		);
+		tail.rotation.set(
+			0,
+			0.28 * Math.sin(phase - 1.1),
+			-0.27 + 0.27 * Math.sin(phase - 0.95) - 0.31 * m.rush,
+		);
+		for (const pose of limbs) pose(m);
 	};
 }
 

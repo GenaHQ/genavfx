@@ -2,6 +2,7 @@ import type { Attack } from "@genavfx/combat";
 import * as T from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { equip, type Weapon } from "./armory";
+import { motion } from "./knight-motion";
 import { dummy, knight } from "./mannequins";
 import { group, stage } from "./stage";
 
@@ -42,7 +43,6 @@ function release(root: T.Object3D) {
 	root.removeFromParent();
 }
 const smooth = T.MathUtils.smoothstep;
-const blend = T.MathUtils.lerp;
 
 export class Arena {
 	private root = new T.Group();
@@ -58,7 +58,7 @@ export class Arena {
 	weapon: Weapon = "Auto";
 	private equipped: Weapon = "Auto";
 	private prop = group(this.hand);
-	private wrist = new T.Vector3();
+	private strings: T.Object3D[] = [];
 	private imported?: T.Group;
 	private revision = 0;
 	private background: T.Scene["background"];
@@ -78,49 +78,51 @@ export class Arena {
 			release(this.prop);
 			this.prop = group(this.hand);
 			this.tip.position.x = equip(this.prop, choice);
+
+			this.strings = [];
+			if (choice === "Bow") {
+				// Split the straight string into two lengths meeting the drawing glove.
+				const string = this.prop.children.at(-1);
+				if (string) {
+					this.strings = [string, string.clone()];
+					this.prop.add(this.strings[1]);
+				}
+			}
 			this.equipped = choice;
 		}
-		const reach = this.tip.position.x;
-		const ranged =
-			attack === "Frost Needle" ||
-			attack === "Static Fang" ||
-			attack === "Solar Furnace";
-		const end = ranged ? 1.25 : 2;
-		const recovery = smooth(time, end + 0.19, ranged ? 2.4 : 3.55);
-		const power = smooth(time, 1.05, end) * (1 - recovery);
-		const swing =
-			smooth(time, end - (ranged ? 0.21 : 0.41), end) * (1 - recovery);
-		const wind = smooth(time, 0, 0.89) * (1 - swing) * (1 - recovery);
-		const thrust = attack === "Piercing Thrust";
-		const hammer = attack === "Meteor Hammer";
-		const yaw = attack === "Crescent Cleave" ? 0.92 : 0;
-		const raise = hammer ? 2.37 : thrust ? -0.08 : 1.35;
-		this.hand.rotation.set(
-			0,
-			wind * yaw,
-			(0.45 + wind * (raise - 0.45)) * (1 - swing),
-		);
-		// Place the grip from the authored contact, including alternate weapon lengths.
-		const goal = ranged ? -1.1 : blocked ? 1.32 : 1.9;
-		const extension = ranged ? 0.84 : 0.91;
-		const x = blend(-2.2, goal - reach - extension, power);
-		this.wrist.set(
-			blend(0.56 - 0.57 * wind, extension, swing),
-			blend(1.25 + (thrust ? -0.14 : 0.46) * wind, ranged ? 1.45 : 1.2, swing),
-			0.36 * (1 - swing),
-		);
-		this.pose(x, power, wind, time, this.wrist);
-		this.hand.position.copy(this.wrist);
-		this.hand.position.x += x;
+		const m = motion(time, attack, choice, blocked, this.tip, this.hand);
+		this.pose(m, time);
+		this.strings.forEach((part, i) => {
+			const side = i === 0 ? 1 : -1;
+			const pull = m.draw * 0.41;
+			part.position.set(-0.286 - pull / 2, side * 0.3725, 0);
+			part.rotation.z = -side * Math.atan2(pull, 0.745);
+			part.scale.y = Math.hypot(pull, 0.745) / 1.49;
+		});
 		const age = time - 2;
+
+		const force =
+			attack === "Meteor Hammer"
+				? 0.49
+				: attack === "Solar Furnace"
+					? 0.43
+					: attack === "Frost Needle"
+						? 0.19
+						: 0.32;
 		const recoil = blocked
 			? 0
-			: smooth(age, 0, 0.09) * (1 - smooth(age, 0.09, 0.55)) -
-				0.2 * smooth(age, 0.38, 0.57) * (1 - smooth(age, 0.57, 0.84));
+			: smooth(age, 0, 0.075) *
+				Math.exp(-Math.max(0, age - 0.075) * 4.1) *
+				Math.cos((age - 0.075) * 12) *
+				(1 - smooth(age, 0.75, 1.15));
 		this.targets.forEach(({ base, pivot }, i) => {
 			base.visible = i < count;
-			pivot.rotation.z =
-				i === 0 || attack === "Solar Furnace" ? -0.28 * recoil : 0;
+			const hit = i === 0 || attack === "Solar Furnace" ? recoil : 0;
+			pivot.rotation.set(
+				(i === 1 ? 0.31 : i === 2 ? -0.31 : 0) * hit,
+				attack === "Crescent Cleave" ? 0.46 * hit : 0,
+				-force * hit,
+			);
 		});
 	}
 

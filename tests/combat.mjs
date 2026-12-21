@@ -48,6 +48,8 @@ try {
 			el.value = t;
 			el.dispatchEvent(new Event("input"));
 		}, t);
+	const mode = page.locator("#cinema");
+	assert.equal(await mode.innerText(), "Side");
 	const buttons = page.locator("#attacks button");
 	assert.equal(await buttons.count(), 6);
 	for (let i = 0; i < 6; i++) {
@@ -64,6 +66,34 @@ try {
 		assert(changed > 1000);
 		const name = await buttons.nth(i).innerText();
 		await page.screenshot({ path: `test-results/combat/${name}.png` });
+		await mode.click();
+		assert.equal(await mode.innerText(), "Cinema");
+		const cinema = await frame();
+		assert(!travel.equals(cinema));
+		await seek(0.94);
+		const windup = await frame();
+		assert(!cinema.equals(windup));
+		if (i === 2) {
+			await seek(1.083);
+			const low = await frame();
+			let highlights = 0;
+			// Restrict to the arena, excluding the overlaid inspector and playback controls.
+			for (let y = 110; y < 750; y++)
+				for (let x = 20; x < 1100; x++) {
+					const k = (y * 1440 + x) * 4;
+					if (low[k] > 120 && low[k + 1] > 80) highlights++;
+				}
+			assert(highlights > 1500, "Hammer must clear the rail");
+		}
+		await seek(1.84);
+		// Compare rendered frames using the same RGB budget as the 360° orbit check.
+		const replay = await frame();
+		let error = 0;
+		for (let j = 0; j < replay.length; j++)
+			error += Math.abs(replay[j] - cinema[j]);
+		console.log(name, "seek RGB delta", error);
+		assert(error < 50000, name + " must reproduce the shot on seek");
+		await page.screenshot({ path: `test-results/combat/cinema-${name}.png` });
 		await seek(2.09);
 		assert.equal(
 			await page.locator("#markers span:visible").first().innerText(),
@@ -77,12 +107,17 @@ try {
 		);
 		if (i === 3)
 			await page.screenshot({ path: "test-results/combat/shield.png" });
+		await mode.click();
 		await page.locator("#shield").uncheck();
 		console.log(name, "hit and block");
 	}
 	await page.locator("#count").selectOption("3");
 	await seek(2.15);
 	await verifyOrbit(page, "combat");
+	await mode.click();
+	await page.screenshot({ path: "test-results/combat/cinema-area.png" });
+	await verifyOrbit(page, "combat-cinema");
+	await mode.click();
 	assert.equal(await page.locator("#markers span:visible").count(), 3);
 	await page.screenshot({ path: "test-results/combat/area.png" });
 	await seek(1.7);

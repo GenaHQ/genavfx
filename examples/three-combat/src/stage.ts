@@ -121,6 +121,7 @@ export function stage(root: T.Group) {
 	const deck = solid(0x172434),
 		dark = solid(0x0c1320),
 		edge = solid(0x303f55);
+	deck.roughness = 0.77;
 	const cyan = lit(0x4dabc6),
 		slate = lit(0x38526c);
 	tube(root, dark, 24, 24, 0.1, -0.28, 96);
