@@ -48,7 +48,8 @@ function strips(count: number) {
 	geometry.setAttribute("edge", new InterleavedBufferAttribute(buffer, 1, 3));
 	geometry.setAttribute("tint", new InterleavedBufferAttribute(buffer, 4, 4));
 	geometry.setAttribute("kindU", new InterleavedBufferAttribute(buffer, 2, 8));
-	const index = new BufferAttribute(new Uint32Array(count * 3), 1).setUsage(
+	const Index = count < 65536 ? Uint16Array : Uint32Array;
+	const index = new BufferAttribute(new Index(count * 3), 1).setUsage(
 		DynamicDrawUsage,
 	);
 	geometry.setIndex(index);
@@ -82,8 +83,61 @@ export class ThreeAdapter {
 	);
 
 	constructor() {
+		this.billboards.visible = this.surfaces.visible = false;
 		this.billboards.frustumCulled = this.surfaces.frustumCulled = false;
 		this.object.add(this.billboards, this.surfaces);
+	}
+
+	/** Include the quad's positions and indices, counting interleaved buffers once. */
+	get bufferBytes() {
+		const { geometry, buffer } = this.dots;
+		const particlesBytes = buffer.count
+			? buffer.array.byteLength +
+				geometry.attributes.position.array.byteLength +
+				(geometry.index?.array.byteLength ?? 0)
+			: 0;
+		return (
+			particlesBytes +
+			this.bands.buffer.array.byteLength +
+			this.bands.index.array.byteLength
+		);
+	}
+
+	private resizeDots(capacity: number) {
+		this.dots.geometry.dispose();
+		this.dots = particles(capacity);
+		this.billboards.geometry = this.dots.geometry;
+	}
+
+	private resizeBands(capacity: number) {
+		this.bands.geometry.dispose();
+		this.bands = strips(capacity);
+		this.surfaces.geometry = this.bands.geometry;
+	}
+
+	/** Evict idle batches. Retain live geometry for host scenes that render again. */
+	trim() {
+		if (!this.billboards.visible && this.dots.buffer.count) this.resizeDots(0);
+		if (!this.surfaces.visible && this.bands.buffer.count) this.resizeBands(0);
+	}
+
+	/** Submit both vertex layouts without writing any pixels or losing the current frame. */
+	warmUp(draw: () => void) {
+		if (!this.dots.buffer.count) this.resizeDots(1);
+		if (!this.bands.buffer.count) this.resizeBands(4);
+		const instances = this.dots.geometry.instanceCount;
+		const indices = this.bands.geometry.drawRange.count;
+		this.dots.geometry.instanceCount = 0;
+		this.bands.geometry.setDrawRange(0, 0);
+		this.billboards.visible = this.surfaces.visible = true;
+		try {
+			draw();
+		} finally {
+			this.dots.geometry.instanceCount = instances;
+			this.bands.geometry.setDrawRange(0, indices);
+			this.billboards.visible = instances > 0;
+			this.surfaces.visible = indices > 0;
+		}
 	}
 
 	update(data: Float32Array) {
@@ -98,19 +152,16 @@ export class ThreeAdapter {
 		const vertices = data.length / stride - count;
 		if (vertices % 2) throw new Error("Unpaired strip vertex");
 		if (count > this.dots.buffer.count) {
-			this.dots.geometry.dispose();
-			this.dots = particles(2 ** Math.ceil(Math.log2(count)));
-			this.billboards.geometry = this.dots.geometry;
+			this.resizeDots(2 ** Math.ceil(Math.log2(count)));
 		}
 		if (vertices > this.bands.buffer.count) {
-			this.bands.geometry.dispose();
-			this.bands = strips(2 ** Math.ceil(Math.log2(vertices)));
-			this.surfaces.geometry = this.bands.geometry;
+			this.resizeBands(2 ** Math.ceil(Math.log2(vertices)));
 		}
 
 		const dots = this.dots.buffer.array;
 		const bands = this.bands.buffer.array;
 		const indices = this.bands.index.array;
+		let topologyChanged = false;
 		let p = 0,
 			v = 0,
 			k = 0;
@@ -125,12 +176,18 @@ export class ThreeAdapter {
 			bands[offset + 3] = v % 2 ? 1 : -1;
 			if (v % 2 === 0 && data[i + 9] !== 0) {
 				if (v < 2) throw new Error("Missing strip origin");
-				indices[k++] = v - 2;
-				indices[k++] = v - 1;
-				indices[k++] = v;
-				indices[k++] = v;
-				indices[k++] = v - 1;
-				indices[k++] = v + 1;
+				// Each quad is determined by its final pair. Reuse unchanged indices.
+				if (indices[k + 5] === v + 1) {
+					k += 6;
+				} else {
+					topologyChanged = true;
+					indices[k++] = v - 2;
+					indices[k++] = v - 1;
+					indices[k++] = v;
+					indices[k++] = v;
+					indices[k++] = v - 1;
+					indices[k++] = v + 1;
+				}
 			}
 			v++;
 		}
@@ -140,7 +197,7 @@ export class ThreeAdapter {
 		this.bands.geometry.setDrawRange(0, k);
 		upload(this.dots.buffer, p);
 		upload(this.bands.buffer, v * stride);
-		upload(this.bands.index, k);
+		if (topologyChanged) upload(this.bands.index, indices.length);
 	}
 
 	dispose() {

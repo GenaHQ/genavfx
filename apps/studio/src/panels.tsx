@@ -1,6 +1,5 @@
 import { type Effect, presets } from "@genavfx/core";
 import {
-	Activity,
 	Dices,
 	Library,
 	Minus,
@@ -10,6 +9,7 @@ import {
 	SlidersHorizontal,
 } from "lucide-react";
 import { useState } from "react";
+import { PerformanceDashboard } from "./performance-dashboard";
 
 export function LibraryPanel({
 	current,
@@ -186,28 +186,12 @@ export function Inspector({ effect, edit, double, toggle }: Props) {
 					</button>
 				</div>
 			</section>
-			<section className="stats">
-				<h3>
-					<Activity />
-					Runtime
-				</h3>
-				<div className="row">
-					FPS
-					<span id="fps" />
-				</div>
-				<div className="row">
-					Particles
-					<span id="particles" />
-				</div>
-				<div className="row">
-					Instances
-					<span id="instances" />
-				</div>
+			<PerformanceDashboard>
 				<button type="button" className="secondary" onClick={toggle}>
 					{double ? <Minus /> : <Plus />}
 					{double ? "Remove" : "Add"} instance
 				</button>
-			</section>
+			</PerformanceDashboard>
 		</aside>
 	);
 }

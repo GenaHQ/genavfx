@@ -27,6 +27,7 @@ struct Frame<'a> {
     origin: Point,
     rgb: Point,
     peak: f32,
+    subdivision_divisor: usize,
 }
 
 impl Frame<'_> {
@@ -55,6 +56,7 @@ impl Frame<'_> {
         closed: bool,
         path: impl Fn(f32) -> Point,
     ) {
+        let segments = (segments / self.subdivision_divisor).max(4);
         let mut prev = path(-1.0 / segments as f32);
         let mut p = path(0.0);
         for i in 0..=segments {
@@ -284,7 +286,22 @@ pub fn render(
     time: f32,
     out: &mut Vec<f32>,
 ) -> Result<(), String> {
-    if !super::valid_color(&e.color)
+    render_detail(e, position, seed, time, e.emission, 3, out)
+}
+
+/// Particle budgets may reach zero without removing the effect's identifying geometry.
+pub fn render_detail(
+    e: &Effect,
+    position: Point,
+    seed: u32,
+    time: f32,
+    count: u32,
+    tier: u32,
+    out: &mut Vec<f32>,
+) -> Result<(), String> {
+    if tier > 3
+        || count > e.emission
+        || !super::valid_color(&e.color)
         || !(1..=2000).contains(&e.emission)
         || !(0.1..=60.).contains(&e.duration)
         || !(0.0..=3.).contains(&e.intensity)
@@ -297,13 +314,14 @@ pub fn render(
     let mut frame = Frame {
         out,
         origin: position,
+        subdivision_divisor: [4, 2, 1, 1][tier as usize],
         rgb,
         peak: rgb[0].max(rgb[1]).max(rgb[2]),
     };
     let t = time / e.duration;
     geometry(&mut frame, e.shape, t);
-    frame.out.reserve(e.emission as usize * 10);
-    particles(&mut frame, e.shape, t, seed, e.emission);
+    frame.out.reserve(count as usize * 10);
+    particles(&mut frame, e.shape, t, seed, count);
     Ok(())
 }
 
@@ -317,6 +335,7 @@ mod tests {
             origin: [0.0; 3],
             rgb: linear("#ff6000"),
             peak: 1.0,
+            subdivision_divisor: 1,
         };
         geometry(&mut frame, shape, 0.42);
         particles(&mut frame, shape, 0.42, seed, count);

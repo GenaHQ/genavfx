@@ -10,6 +10,7 @@ for (const file of [
 	"ROADMAP.md",
 	"docs/IMPLEMENTATION_STATUS.md",
 	"docs/guides/cross-engine.md",
+	"docs/performance/quality.md",
 	"docs/architecture/overview.md",
 ]) {
 	const body = await readFile(file, "utf8");

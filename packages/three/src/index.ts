@@ -1,5 +1,6 @@
-import { OrthographicCamera, Scene, WebGLRenderer } from "three";
+import { Matrix4, OrthographicCamera, Scene, WebGLRenderer } from "three";
 import { ThreeAdapter } from "./adapter";
+import { GpuTimer } from "./gpu-timer";
 
 export { ThreeAdapter };
 
@@ -9,6 +10,14 @@ export class Preview {
 	private readonly scene = new Scene();
 	private readonly camera = new OrthographicCamera(-3, 3, 2.5, -2.5, 0.1, 100);
 	private readonly adapter = new ThreeAdapter();
+	private timer: GpuTimer;
+	private readonly projectionView = new Matrix4();
+	private readonly matrix = new Float32Array(16);
+	private readonly resetTimer = () => {
+		this.timer = new GpuTimer(
+			this.renderer.getContext() as WebGL2RenderingContext,
+		);
+	};
 
 	constructor(canvas: HTMLCanvasElement) {
 		this.renderer = new WebGLRenderer({
@@ -19,9 +28,13 @@ export class Preview {
 		});
 		this.scene.add(this.adapter.object);
 		this.camera.position.z = 10;
+		this.timer = new GpuTimer(
+			this.renderer.getContext() as WebGL2RenderingContext,
+		);
+		canvas.addEventListener("webglcontextrestored", this.resetTimer);
 	}
 
-	render(data: Float32Array): void {
+	private resize() {
 		const canvas = this.renderer.domElement;
 		const scale =
 			canvas.clientWidth && canvas.clientHeight ? window.devicePixelRatio : 1;
@@ -42,12 +55,72 @@ export class Preview {
 		this.camera.top = (height * units) / 2;
 		this.camera.bottom = -this.camera.top;
 		this.camera.updateProjectionMatrix();
+	}
+
+	/** The column-major matrix is borrowed until the next getView call. */
+	getView() {
+		this.resize();
+		const camera = this.camera;
+		camera.updateMatrixWorld();
+		this.projectionView
+			.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse)
+			.toArray(this.matrix);
+		const { x, y, z } = camera.position;
+		return {
+			matrix: this.matrix,
+			x,
+			y,
+			z,
+			height: this.renderer.domElement.height,
+		};
+	}
+
+	warmUp(): void {
+		const clear = this.renderer.autoClear;
+		this.renderer.autoClear = false;
+		try {
+			this.adapter.warmUp(() => this.renderer.render(this.scene, this.camera));
+		} finally {
+			this.renderer.autoClear = clear;
+		}
+	}
+
+	trim(): void {
+		this.adapter.trim();
+	}
+
+	getPerformance() {
+		const { render, programs, memory } = this.renderer.info;
+		return {
+			drawCalls: render.calls,
+			triangles: render.triangles,
+			programs: programs?.length ?? 0,
+			geometries: memory.geometries,
+			gpuBytes: this.adapter.bufferBytes,
+			textures: memory.textures,
+			gpuMs: this.timer.ms,
+		};
+	}
+
+	render(data: Float32Array): void {
+		this.resize();
 		this.adapter.update(data);
-		this.renderer.render(this.scene, this.camera);
+		this.timer.begin();
+		try {
+			this.renderer.render(this.scene, this.camera);
+		} finally {
+			this.timer.end();
+		}
 	}
 
 	dispose(): void {
+		this.renderer.domElement.removeEventListener(
+			"webglcontextrestored",
+			this.resetTimer,
+		);
+		this.timer.dispose();
 		this.adapter.dispose();
 		this.renderer.dispose();
 	}
 }
+export { AtlasCache } from "./atlas-cache";

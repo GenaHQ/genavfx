@@ -72,6 +72,20 @@ try {
 	await page
 		.getByLabel("Quality", { exact: true })
 		.selectOption({ label: "Low" });
+	await page.waitForFunction(
+		() => document.querySelector("#particles").textContent === "240",
+	);
+	assert.equal(await page.locator("#drawCalls").innerText(), "2");
+	assert.equal(await page.locator("#programs").innerText(), "2");
+	await page
+		.getByLabel("Quality", { exact: true })
+		.selectOption({ label: "Auto" });
+	await page.waitForFunction(
+		() => document.querySelector("#quality").textContent === "Ultra",
+	);
+	await page.locator("#gpuBytes").scrollIntoViewIfNeeded();
+	await page.waitForTimeout(350);
+	await page.screenshot({ path: "test-results/dashboard.png" });
 	await page.getByLabel("Seed", { exact: true }).fill("42");
 	await page.keyboard.press("Tab");
 	await click("Undo");
@@ -92,13 +106,11 @@ try {
 		.locator("input[type=file]")
 		.setInputFiles("presets/ice/frost-needle.genavfx.json");
 	await page.locator(".inspector").getByText("Frost Needle").waitFor();
-	await page
-		.locator("input[type=file]")
-		.setInputFiles({
-			name: "bad.json",
-			mimeType: "application/json",
-			buffer: Buffer.from("{}"),
-		});
+	await page.locator("input[type=file]").setInputFiles({
+		name: "bad.json",
+		mimeType: "application/json",
+		buffer: Buffer.from("{}"),
+	});
 	await page.getByRole("alert").waitFor();
 	await page.goto(
 		new URL("../apps/studio/dist/GenaVFX.html", import.meta.url).href,

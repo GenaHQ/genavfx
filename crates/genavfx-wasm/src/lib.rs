@@ -1,9 +1,15 @@
-use genavfx_core::{Effect, render, valid_color};
+use genavfx_core::{Effect, render_detail, valid_color};
 use std::collections::BTreeMap;
+use std::rc::Rc;
+mod quality;
+use quality::{Policy, View};
+#[cfg(test)]
+mod tests;
 use wasm_bindgen::prelude::*;
 
 struct Instance {
-    effect: Effect,
+    effect: Rc<Effect>,
+    seed: u32,
     position: [f32; 3],
     time: f32,
     stopped: bool,
@@ -11,8 +17,18 @@ struct Instance {
 #[wasm_bindgen]
 #[derive(Default)]
 pub struct World {
-    definitions: BTreeMap<u32, Effect>,
-    live: BTreeMap<u32, Instance>,
+    definitions: BTreeMap<u32, Rc<Effect>>,
+    // Ordered by priority then monotonic handle. Slot indices never escape the world.
+    live: Vec<(u32, u32, usize)>,
+    slots: Vec<Option<Instance>>,
+    free: Vec<usize>,
+    reused: usize,
+    view: Option<View>,
+    policy: Policy,
+    active: usize,
+    reduced: usize,
+    skipped: usize,
+    culled: usize,
     serial: u32,
     buffer: Vec<f32>,
     particles: usize,
@@ -23,9 +39,13 @@ impl World {
         Ok(self.serial)
     }
     fn instance(&mut self, id: u32) -> Result<&mut Instance, String> {
-        self.live
-            .get_mut(&id)
-            .ok_or_else(|| "Unknown instance".into())
+        let slot = self
+            .live
+            .iter()
+            .find(|entry| entry.1 == id)
+            .ok_or("Unknown instance")?
+            .2;
+        Ok(self.slots[slot].as_mut().unwrap())
     }
 }
 
@@ -44,7 +64,7 @@ impl World {
         }
         let e = Effect::parse(json)?;
         let id = self.handle()?;
-        self.definitions.insert(id, e);
+        self.definitions.insert(id, Rc::new(e));
         Ok(id)
     }
     pub fn release(&mut self, id: u32) {
@@ -58,35 +78,39 @@ impl World {
         z: f32,
         seed: Option<u32>,
     ) -> Result<u32, String> {
-        if self.live.len() >= 64 {
-            return Err("Instance limit 64".into());
+        if self.live.len() >= 256 {
+            return Err("Instance limit 256".into());
         }
         let position = [x, y, z];
         if !position.iter().all(|v| v.is_finite()) {
             return Err("Invalid position".into());
         }
-        let mut effect = self
+        let effect = self
             .definitions
             .get(&def)
             .ok_or("Unknown definition")?
             .clone();
-        if let Some(seed) = seed {
-            effect.seed = seed;
-        }
         let id = self.handle()?;
-        self.live.insert(
-            id,
-            Instance {
-                effect,
-                position,
-                time: 0.,
-                stopped: false,
-            },
-        );
+        let slot = if let Some(index) = self.free.pop() {
+            self.reused += 1;
+            index
+        } else {
+            self.slots.push(None);
+            self.slots.len() - 1
+        };
+        self.slots[slot] = Some(Instance {
+            seed: seed.unwrap_or(effect.seed),
+            effect,
+            position,
+            time: 0.,
+            stopped: false,
+        });
+        self.live.push((4, id, slot));
+        self.live.sort_unstable();
         Ok(id)
     }
     pub fn set(&mut self, id: u32, key: &str, value: &str) -> Result<(), String> {
-        let e = &mut self.instance(id)?.effect;
+        let e = Rc::make_mut(&mut self.instance(id)?.effect);
         match key {
             "color" if valid_color(value) => e.color = value.into(),
             "intensity" => {
@@ -118,33 +142,67 @@ impl World {
         Ok(())
     }
     pub fn destroy(&mut self, id: u32) {
-        self.live.remove(&id);
+        if let Some(index) = self.live.iter().position(|entry| entry.1 == id) {
+            let slot = self.live.remove(index).2;
+            self.slots[slot] = None;
+            self.free.push(slot);
+        }
     }
     pub fn update(&mut self, seconds: f32, absolute: bool) -> Result<(), String> {
         if !(0.0..=86400.).contains(&seconds) {
             return Err("Expected seconds in 0..86400".into());
         }
         self.buffer.clear();
-        for i in self.live.values_mut().filter(|i| !i.stopped) {
+        self.active = 0;
+        self.particles = 0;
+        self.reduced = 0;
+        self.culled = 0;
+        self.skipped = 0;
+        for &(priority, _, slot) in &self.live {
+            let i = self.slots[slot].as_mut().unwrap();
+            if i.stopped {
+                continue;
+            }
             let t = if absolute { seconds } else { i.time + seconds };
             i.time = i.effect.sample_time(t).unwrap_or(i.effect.duration);
-            if i.time < i.effect.duration {
-                render(
-                    &i.effect,
-                    i.position,
-                    i.effect.seed,
-                    i.time,
-                    &mut self.buffer,
-                )?
+            if i.time >= i.effect.duration {
+                continue;
+            }
+            let lod = match &self.view {
+                Some(view) => match view.tier(i.position) {
+                    None => {
+                        self.culled += 1;
+                        continue;
+                    }
+                    Some(level) if priority > 3 => level,
+                    _ => 3,
+                },
+                None => 3,
+            };
+            if self.active >= self.policy.instances {
+                self.skipped += 1;
+                continue;
+            }
+            let tier = lod.min(self.policy.tier);
+            let requested = (i.effect.emission * [20, 45, 75, 100][tier as usize] + 50) / 100;
+            let count = requested
+                .max(1)
+                .min(self.policy.particles - self.particles as u32);
+            render_detail(
+                &i.effect,
+                i.position,
+                i.seed,
+                i.time,
+                count,
+                tier,
+                &mut self.buffer,
+            )?;
+            self.active += 1;
+            self.particles += count as usize;
+            if tier < 3 || count < i.effect.emission {
+                self.reduced += 1;
             }
         }
-        self.particles = self
-            .buffer
-            .as_chunks::<10>()
-            .0
-            .iter()
-            .filter(|v| v[8] == 0.)
-            .count();
         Ok(())
     }
     pub fn count(&self) -> usize {

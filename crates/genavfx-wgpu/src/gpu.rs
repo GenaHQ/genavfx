@@ -1,5 +1,5 @@
 use super::{HEIGHT, Result, Vertex, WIDTH};
-use wgpu::{util::DeviceExt, *};
+use wgpu::*;
 
 const FORMAT: TextureFormat = TextureFormat::Rgba8Unorm;
 const SIZE: Extent3d = Extent3d {
@@ -14,6 +14,8 @@ pub struct Renderer {
     device: Device,
     queue: Queue,
     pipeline: RenderPipeline,
+    billboards: RenderPipeline,
+    stream: Option<Buffer>,
     samples: TextureView,
     image: Texture,
     readback: Buffer,
@@ -35,18 +37,19 @@ impl Renderer {
             dst_factor: BlendFactor::One,
             operation: BlendOperation::Add,
         };
-        let pipeline = device.create_render_pipeline(&RenderPipelineDescriptor {
+        let create = |mode, entry| {
+            device.create_render_pipeline(&RenderPipelineDescriptor {
             label: None,
             layout: None,
             cache: None,
             multiview: None,
             vertex: VertexState {
                 module: &shader,
-                entry_point: Some("project"),
+                entry_point: Some(entry),
                 compilation_options: Default::default(),
                 buffers: &[VertexBufferLayout {
                     array_stride: size_of::<Vertex>() as u64,
-                    step_mode: VertexStepMode::Vertex,
+                    step_mode: mode,
                     attributes: &vertex_attr_array![0 => Float32x4, 1 => Float32x4, 2 => Float32x2],
                 }],
             },
@@ -72,7 +75,10 @@ impl Renderer {
                     write_mask: ColorWrites::ALL,
                 })],
             }),
-        });
+        })
+        };
+        let pipeline = create(VertexStepMode::Vertex, "project");
+        let billboards = create(VertexStepMode::Instance, "billboard");
         let descriptor = TextureDescriptor {
             label: None,
             size: SIZE,
@@ -101,13 +107,30 @@ impl Renderer {
             device,
             queue,
             pipeline,
+            billboards,
+            stream: None,
             samples,
             image,
             readback,
         })
     }
 
-    pub fn draw(&self, vertices: &[Vertex]) -> Result<Vec<u8>> {
+    pub fn draw(&mut self, vertices: &[Vertex], dots: usize) -> Result<Vec<u8>> {
+        let bytes = bytemuck::cast_slice::<Vertex, u8>(vertices);
+        let size = bytes.len() as u64;
+        if size > self.stream.as_ref().map_or(0, Buffer::size) {
+            self.stream = Some(self.device.create_buffer(&BufferDescriptor {
+                label: Some("GenaVFX batch"),
+                size: size.next_power_of_two(),
+                usage: BufferUsages::VERTEX | BufferUsages::COPY_DST,
+                mapped_at_creation: false,
+            }));
+        }
+        if let Some(buffer) = &self.stream
+            && size > 0
+        {
+            self.queue.write_buffer(buffer, 0, bytes);
+        }
         let mut encoder = self.device.create_command_encoder(&Default::default());
         let view = self.image.create_view(&Default::default());
         {
@@ -122,15 +145,16 @@ impl Renderer {
                 })],
                 ..Default::default()
             });
-            if !vertices.is_empty() {
-                let buffer = self.device.create_buffer_init(&util::BufferInitDescriptor {
-                    label: None,
-                    contents: bytemuck::cast_slice(vertices),
-                    usage: BufferUsages::VERTEX,
-                });
-                pass.set_pipeline(&self.pipeline);
+            if let Some(buffer) = &self.stream {
                 pass.set_vertex_buffer(0, buffer.slice(..));
-                pass.draw(0..vertices.len() as u32, 0..1);
+                if dots > 0 {
+                    pass.set_pipeline(&self.billboards);
+                    pass.draw(0..6, 0..dots as u32);
+                }
+                if dots < vertices.len() {
+                    pass.set_pipeline(&self.pipeline);
+                    pass.draw(dots as u32..vertices.len() as u32, 0..1);
+                }
             }
         }
         encoder.copy_texture_to_buffer(

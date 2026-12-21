@@ -6,7 +6,7 @@ A local procedural VFX runtime and Studio. Studio uses Three.js WebGL2. The work
 
 ## Try it
 
-After building, open `apps/studio/dist/GenaVFX.html` directly in Chrome. It contains the scripts, shaders, presets and Wasm. Select Ember Arc, Frost Needle or Golden Ascension. Pause and scrub, change color, intensity, emission and seed, or add a second instance. The quality selector scales the particle budget. Export JSON before switching machines or clearing browser storage. Autosave is a single browser-local draft and file URL storage varies by browser.
+After building, open `apps/studio/dist/GenaVFX.html` directly in Chrome. It contains the scripts, shaders, presets and Wasm. Select Ember Arc, Frost Needle or Golden Ascension. Pause and scrub, change color, intensity, emission and seed, or add a second instance. Select Auto to adapt quality to frame time. Scroll the inspector to Performance for live frame percentiles, simulation and rendering costs, instance counts and memory. Export JSON before switching machines or clearing browser storage. Autosave is a single browser-local draft and file URL storage varies by browser.
 
 ## Build from source
 
@@ -33,9 +33,10 @@ bun run test
 bun run build
 bun run smoke
 bun tools/benchmark/runtime.ts
+bun run benchmark
 ```
 
-Smoke tests start and close a preview server on 127.0.0.1 port 4286. Captures go to test-results. Local smoke uses Chrome and CI uses Playwright Chromium. No hardware GPU benchmark is implied.
+Smoke tests start and close a preview server on 127.0.0.1 port 4286. Captures go to test-results. Local smoke uses Chrome and CI uses Playwright Chromium. The separate benchmark records the actual GPU and writes JSON and Markdown under test-results/performance. See [quality policies and memory checks](docs/performance/quality.md) and [measured results](docs/performance/browser-report.md).
 
 ## Cross-engine rendering
 

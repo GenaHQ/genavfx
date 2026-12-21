@@ -1,8 +1,8 @@
 import { type Effect, presets, type Runtime } from "@genavfx/core";
 import { Preview } from "@genavfx/three";
 
-export const quality = { Low: 0.2, Medium: 0.45, High: 0.75, Ultra: 1 };
-export type Profile = keyof typeof quality;
+export const quality = ["Low", "Medium", "High", "Ultra", "Auto"] as const;
+export type Profile = (typeof quality)[number];
 
 // One reusable drawing buffer for all thumbnails. Capture before browser compositing.
 export function thumbnails(runtime: Runtime) {
@@ -38,13 +38,18 @@ export class Player {
 	private effect?: Effect;
 	private double = false;
 	private stopped = false;
+	private profile?: Profile;
 	time = 0;
 	playing = !matchMedia("(prefers-reduced-motion: reduce)").matches;
 	speed = 1;
 	constructor(
 		readonly runtime: Runtime,
 		readonly preview: Preview,
-	) {}
+		readonly sample: (frameMs: number, cpuMs: number) => void,
+	) {
+		preview.warmUp();
+		runtime.setView(preview.getView());
+	}
 	clear() {
 		for (const id of this.instances) this.runtime.destroyEffect(id);
 		this.instances = [];
@@ -52,11 +57,11 @@ export class Player {
 			this.runtime.releaseEffect(this.definition);
 		this.definition = undefined;
 	}
-	sync(document: Effect, profile: Profile, double: boolean) {
-		const effect = {
-			...document,
-			emission: Math.max(1, Math.round(document.emission * quality[profile])),
-		};
+	sync(effect: Effect, profile: Profile, double: boolean) {
+		if (this.profile !== profile) {
+			this.runtime.configure({ quality: profile });
+			this.profile = profile;
+		}
 		const old = this.effect;
 		this.effect = effect;
 		if (
@@ -104,9 +109,12 @@ export class Player {
 			this.draw(0);
 		}
 	}
-	draw(dt: number) {
+	draw(dt: number, frameMs = 0) {
+		const start = performance.now();
 		this.runtime.updateRuntime(dt);
+		const cpuMs = performance.now() - start;
 		this.preview.render(this.runtime.getRenderPackets());
+		this.sample(frameMs, cpuMs);
 	}
 	restart() {
 		for (const id of this.instances) this.runtime.restartEffect(id);
@@ -134,6 +142,8 @@ export class Player {
 	}
 	frame(dt: number) {
 		if (!this.playing || !this.effect) return;
+		const frameMs = dt * 1000;
+		if (frameMs > 0) this.runtime.recordFrame(frameMs);
 		const { duration, loop } = this.effect;
 		const step = Math.max(0, Math.min(dt, 0.1)) * this.speed;
 		if (!loop && this.time + step >= duration) {
@@ -142,6 +152,6 @@ export class Player {
 			return;
 		}
 		this.time = (this.time + step) % duration;
-		this.draw(step);
+		this.draw(step, frameMs);
 	}
 }

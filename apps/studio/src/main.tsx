@@ -28,6 +28,7 @@ import {
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { Inspector, LibraryPanel } from "./panels";
+import { dashboardSampler } from "./performance-dashboard";
 import { Player, type Profile, quality, thumbnails } from "./player";
 import "./studio.css";
 
@@ -101,16 +102,17 @@ function Studio({
 			setError(String(e));
 			return;
 		}
-		const p = new Player(runtime, preview);
+		const p = new Player(runtime, preview, dashboardSampler(runtime, preview));
 		player.current = p;
 		const get = (id: string) => document.getElementById(id) as HTMLElement;
 		const track = get("track") as HTMLInputElement;
 		let raf = 0,
 			last = performance.now(),
-			start = last,
-			frames = 0,
 			active = false;
-		const resize = new ResizeObserver(() => p.draw(0));
+		const resize = new ResizeObserver(() => {
+			runtime.setView(preview.getView());
+			p.draw(0);
+		});
 		resize.observe(canvas.current);
 		function frame(now: number) {
 			p.frame((now - last) / 1000);
@@ -122,17 +124,6 @@ function Studio({
 			track.value = String(p.time);
 			get("cursor").style.left = `${(100 * p.time) / Number(track.max)}%`;
 			get("time").textContent = `${p.time.toFixed(2)} s`;
-			if (active) frames++;
-			if (now - start >= 500) {
-				get("fps").textContent = String(
-					Math.round((frames * 1000) / (now - start)),
-				);
-				start = now;
-				frames = 0;
-			}
-			const stats = runtime.getStatistics();
-			get("instances").textContent = String(stats.instances);
-			get("particles").textContent = String(stats.particles);
 			raf = requestAnimationFrame(frame);
 		}
 		raf = requestAnimationFrame(frame);
@@ -276,7 +267,7 @@ function Studio({
 							value={profile}
 							onChange={(e) => setProfile(e.target.value as Profile)}
 						>
-							{Object.keys(quality).map((q) => (
+							{quality.map((q) => (
 								<option key={q}>{q}</option>
 							))}
 						</select>

@@ -1,7 +1,7 @@
 //! Versioned authoring boundary and engine-neutral simulation.
 mod simulation;
 use serde::{Deserialize, Serialize};
-pub use simulation::render;
+pub use simulation::{render, render_detail};
 
 #[derive(Debug, PartialEq, Clone, Copy, Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]

@@ -8,28 +8,13 @@ type Vertex = [f32; 10];
 const WIDTH: u32 = 384;
 const HEIGHT: u32 = 320;
 
-// Reuse each packet's size and u slots for the two local coordinates.
-fn triangles(packets: &[f32]) -> Vec<Vertex> {
-    let mut vertices = Vec::new();
+// A contiguous instance prefix followed by the strip triangle list.
+fn batch(packets: &[f32], vertices: &mut Vec<Vertex>) -> usize {
+    vertices.clear();
     let (rows, tail) = packets.as_chunks::<10>();
-    assert!(tail.is_empty());
-    for row in rows.iter().filter(|r| r[8] == 0.) {
-        for [x, y] in [
-            [-1., -1.],
-            [1., -1.],
-            [1., 1.],
-            [-1., -1.],
-            [1., 1.],
-            [-1., 1.],
-        ] {
-            let mut v = *row;
-            v[0] += x * row[3];
-            v[1] += y * row[3];
-            v[3] = y;
-            v[9] = x;
-            vertices.push(v);
-        }
-    }
+    debug_assert!(tail.is_empty());
+    vertices.extend(rows.iter().filter(|r| r[8] == 0.).copied());
+    let dots = vertices.len();
     let mut previous = [[0.; 10]; 2];
     let mut strips = rows.iter().filter(|r| r[8] != 0.);
     while let Some(left) = strips.next() {
@@ -43,7 +28,7 @@ fn triangles(packets: &[f32]) -> Vec<Vertex> {
         }
         previous = [a, b];
     }
-    vertices
+    dots
 }
 
 fn save(path: &str, mut rgba: Vec<u8>) -> Result<()> {
@@ -74,18 +59,21 @@ fn main() -> Result<()> {
             "Usage: genavfx-wgpu <effect.genavfx.json> <output.png> <timeSeconds> [...]".into(),
         );
     }
-    let renderer = pollster::block_on(gpu::Renderer::new())?;
+    let mut packets = Vec::new();
+    let mut vertices = Vec::new();
+    let mut renderer = pollster::block_on(gpu::Renderer::new())?;
     for [input, output, time] in frames {
         let effect = Effect::parse(&fs::read_to_string(input)?)?;
         let seconds: f32 = time.parse()?;
         if !seconds.is_finite() || seconds < 0. {
             return Err("Time must be finite and nonnegative".into());
         }
-        let mut packets = Vec::new();
+        packets.clear();
         if let Some(sample) = effect.sample_time(seconds) {
             render(&effect, [0.; 3], effect.seed, sample, &mut packets)?;
         }
-        save(output, renderer.draw(&triangles(&packets))?)?;
+        let dots = batch(&packets, &mut vertices);
+        save(output, renderer.draw(&vertices, dots)?)?;
     }
     Ok(())
 }
@@ -105,12 +93,12 @@ mod tests {
             }
         }
         packets.extend([1., 2., 0., 0.25, 1., 1., 1., 1., 0., 0.]);
-        let vertices = triangles(&packets);
-        assert_eq!(vertices.len(), 18);
-        assert_eq!(vertices[0][..2], [0.75, 1.75]);
-        assert_eq!(vertices[2][..2], [1.25, 2.25]);
-        for (i, quad) in vertices.as_chunks::<6>().0.iter().enumerate() {
-            assert!(quad.iter().all(|v| v[8] == i as f32));
+        let mut vertices = Vec::new();
+        assert_eq!(batch(&packets, &mut vertices), 1);
+        assert_eq!(vertices.len(), 13);
+        assert_eq!(vertices[0][..4], [1., 2., 0., 0.25]);
+        for (i, quad) in vertices[1..].as_chunks::<6>().0.iter().enumerate() {
+            assert!(quad.iter().all(|v| v[8] == (i + 1) as f32));
         }
     }
 }

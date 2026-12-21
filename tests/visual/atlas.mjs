@@ -79,3 +79,11 @@ await withExporter(async (page) => {
 			assert(Math.max(data[i], data[i + 1], data[i + 2]) <= data[i + 3]);
 	}
 });
+
+import { inBrowser } from "../../tools/capture/browser.mjs";
+
+const sheet = await readFile("test-results/sheets/ember-arc-1.png", "base64");
+const upload = await inBrowser("packages/three/test/atlas.ts", (page) =>
+	page.evaluate((data) => window.capture.check(data), sheet),
+);
+console.log("Atlas decode and upload (ms)", upload);

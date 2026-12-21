@@ -329,8 +329,38 @@ input[type="range"] {
 .stats {
 	gap: 13px;
 }
-.stats button {
-	margin-top: 6px;
+.stats #quality,
+.stats #fps {
+	color: var(--accent);
+}
+.readings {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	text-align: center;
+	color: var(--muted);
+	font-size: 12px;
+	background: #101318;
+	padding: 9px 0;
+	border-radius: 6px;
+}
+.readings div + div {
+	border-left: 1px solid var(--line);
+}
+.readings span {
+	display: block;
+	font-size: 16px;
+	margin-top: 4px;
+}
+.metrics {
+	display: grid;
+	gap: 6px;
+	border-top: 1px solid var(--line);
+	padding-top: 12px;
+}
+.metrics h4 {
+	font-size: 13px;
+	font-weight: 600;
+	margin: 0 0 3px;
 }
 footer {
 	border-top: 1px solid var(--line);
@@ -459,7 +489,7 @@ main.focus {
 	aside {
 		order: 2;
 	}
-	.inspector,
+	.inspector > :not(.stats),
 	.saved,
 	header button span {
 		display: none;

@@ -13,6 +13,17 @@ fn project(@location(0) point: vec4f, @location(1) tint: vec4f,
     return Light(clip, tint, vec2f(kind_u.y, point.w), kind_u.x);
 }
 
+@vertex
+fn billboard(@location(0) point: vec4f, @location(1) tint: vec4f,
+             @builtin(vertex_index) index: u32) -> Light {
+    let corners = array<vec2f,6>(vec2f(-1,-1), vec2f(1,-1), vec2f(1,1),
+                                 vec2f(-1,-1), vec2f(1,1), vec2f(-1,1));
+    let uv = corners[index];
+    let pos = point.xy + uv * point.w;
+    let clip = vec4f(pos / vec2f(3.75, 3.125), (9.9 - point.z) / 99.9, 1);
+    return Light(clip, tint, uv, 0.0);
+}
+
 @fragment
 fn luminous(v: Light) -> @location(0) vec4f {
     var weight: f32;

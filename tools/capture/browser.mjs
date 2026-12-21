@@ -2,7 +2,7 @@ import { chromium } from "playwright";
 import { build } from "vite";
 
 // Serve the bundled module entirely in memory. No dev server or external requests.
-export async function inBrowser(entry, run) {
+export async function inBrowser(entry, run, { software = true } = {}) {
 	const result = await build({
 		configFile: false,
 		logLevel: "error",
@@ -19,7 +19,9 @@ export async function inBrowser(entry, run) {
 	if (chunks.length !== 1) throw Error("Expected one browser entry");
 	const browser = await chromium.launch({
 		channel: process.env.CI ? undefined : "chrome",
-		args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"],
+		args: software
+			? ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"]
+			: ["--enable-precise-memory-info", "--enable-gpu"],
 	});
 	try {
 		const page = await browser.newPage();

@@ -14,6 +14,7 @@
     "dev": "vite apps/studio --port 4285 --strictPort",
     "build": "tsc && vite build apps/studio && node tools/offline.mjs",
     "test": "bun test tests/integration",
+    "benchmark": "node tools/benchmark/report.mjs",
     "compare": "node tests/visual/compare.mjs",
     "test-sheets": "node tests/visual/atlas.mjs",
     "export-sheet": "node tools/capture/export.mjs",
