@@ -146,5 +146,7 @@ export class Preview {
 	}
 }
 export { AtlasCache } from "./atlas-cache";
+export { cue, duels } from "./duel-script";
 
+export { createDuelStage } from "./duel-stage";
 export { LabRenderer } from "./lab";

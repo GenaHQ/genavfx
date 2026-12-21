@@ -26,3 +26,4 @@ await writeFile(
 );
 
 if (!combat) await writeFile(`${dir}/GenaVFX-Lab.html`, html);
+if (!combat) await writeFile(`${dir}/GenaVFX-Scenes.html`, html);

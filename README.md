@@ -12,7 +12,9 @@ Open `examples/three-combat/dist/GenaVFX-Combat.html` for the [combat showcase a
 
 Open `apps/studio/dist/GenaVFX-Lab.html` or visit [the development lab](http://localhost:4285/lab) while Studio is running. The [laboratory guide](docs/guides/laboratory.md) covers 20 primitives, five multi-layer showcases, JSON editing and performance checks.
 
-Select the GenaVFX logo in VFX or Lab for the workspace chooser. The top tabs link Lab, VFX and Combat. Save your Lab composition before leaving. Each offline HTML file runs independently. Keep the repository directory structure for links between files. For linked development sessions run `bun run dev` and `bun run combat` in separate terminals.
+Open `apps/studio/dist/GenaVFX-Scenes.html` or [/scenes](http://localhost:4285/scenes) to browse two original mage duels. Choose Play or start at an act. Switch from Cinematic to Side view to orbit freely. The arrows step through shots. Export saves the current frame as a PNG. Stars are stored locally when browser storage is available.
+
+Select the GenaVFX logo in VFX, Scenes or Lab for the workspace chooser. The top tabs link Lab, VFX, Combat and Scenes. Save your Lab composition before leaving. Each offline HTML file runs independently. Keep the repository directory structure for links between files. For linked development sessions run `bun run dev` and `bun run combat` in separate terminals.
 
 The Lab grid is a camera-aware ground guide. The VFX grid is a viewport backdrop and is omitted from transparent PNG captures. See the [showcase comparisons and timings](docs/performance/visual-quality.md).
 

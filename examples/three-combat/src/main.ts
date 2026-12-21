@@ -31,7 +31,7 @@ if (location.protocol !== "file:" && !location.pathname.endsWith(".html")) {
 			"//" +
 			location.hostname +
 			":4285/" +
-			(a.dataset.workspace === "Lab" ? "lab" : "");
+			(a.dataset.workspace === "VFX" ? "" : a.dataset.workspace?.toLowerCase());
 	}
 }
 const canvas = document.querySelector("canvas") as HTMLCanvasElement;

@@ -10,4 +10,6 @@ Mở `examples/three-combat/dist/GenaVFX-Combat.html` để thử sáu đòn đ�
 
 Mở `apps/studio/dist/GenaVFX-Lab.html` hoặc truy cập [/lab](http://localhost:4285/lab) khi chạy Studio. [Phòng thử nghiệm](docs/guides/laboratory.md) có 20 thành phần và 5 hiệu ứng nhiều lớp. Dùng Save và Load để lưu và mở lại tệp JSON.
 
-Nhấn logo GenaVFX trong VFX hoặc Lab để mở bảng chọn ba chế độ. Dùng Effects để lọc hiệu ứng, Tune để chỉnh thông số và Grid để bật hoặc tắt lưới. Lưu bản phối trong Lab trước khi chuyển chế độ. Giữ nguyên cấu trúc thư mục khi dùng các liên kết giữa ba tệp HTML ngoại tuyến.
+Mở `apps/studio/dist/GenaVFX-Scenes.html` hoặc [/scenes](http://localhost:4285/scenes) để xem hai trận đấu phép thuật. Chọn Play hoặc bắt đầu từ một hồi. Chọn Side view để xoay camera tự do, Cinematic để xem theo góc máy dựng sẵn. Export lưu khung hình hiện tại dưới dạng PNG.
+
+Nhấn logo GenaVFX trong VFX, Scenes hoặc Lab để mở bảng chọn bốn chế độ. Dùng Effects để lọc hiệu ứng, Tune để chỉnh thông số và Grid để bật hoặc tắt lưới. Lưu bản phối trong Lab trước khi chuyển chế độ. Giữ nguyên cấu trúc thư mục khi dùng các liên kết giữa bốn tệp HTML ngoại tuyến.

@@ -62,7 +62,7 @@ try {
 	await photo("VFX");
 	await page.getByTitle("GenaVFX", { exact: true }).click();
 	await photo("Workspaces");
-	assert.equal(await page.locator("dialog[open] img").count(), 3);
+	assert.equal(await page.locator("dialog[open] img").count(), 4);
 	await page.keyboard.press("Escape");
 	await page.getByTitle("Tune", { exact: true }).click();
 	await photo("Tune");
@@ -87,6 +87,8 @@ try {
 	await page.locator("#attacks button").first().waitFor();
 	await photo("Combat");
 	await mobile("Combat");
+	await link("Scenes").click();
+	await page.getByLabel("Close scene library").click();
 	await link("VFX").click();
 	await page.locator("#track").waitFor({ state: "attached" });
 	assert.deepEqual(errors, []);

@@ -1,6 +1,7 @@
 import { ChevronRight, X } from "lucide-react";
 import { useEffect, useRef } from "react";
 import combat from "./previews/Combat.jpg?inline";
+import scenes from "./previews/Hall.jpg?inline";
 import lab from "./previews/Lab.jpg?inline";
 import vfx from "./previews/VFX.jpg?inline";
 import "./workspace-nav.css";
@@ -17,6 +18,11 @@ const destinations = [
 			: `${location.protocol}//${location.hostname}:4287/`,
 		preview: combat,
 	},
+	{
+		name: "Scenes",
+		href: local ? "./GenaVFX-Scenes.html" : "/scenes",
+		preview: scenes,
+	},
 ];
 function Brand() {
 	return (
@@ -29,7 +35,11 @@ function Brand() {
 		</>
 	);
 }
-export function WorkspaceNav({ current }: { current: "Lab" | "VFX" }) {
+export function WorkspaceNav({
+	current,
+}: {
+	current: "Lab" | "VFX" | "Scenes";
+}) {
 	const modal = useRef<HTMLDialogElement>(null);
 	useEffect(() => {
 		if (location.hash === "#workspaces") modal.current?.showModal();

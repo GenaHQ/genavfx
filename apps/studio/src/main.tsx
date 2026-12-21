@@ -37,6 +37,7 @@ import { createRoot } from "react-dom/client";
 import { Inspector, LibraryPanel, SeedControl } from "./panels";
 import { dashboardSampler } from "./performance-dashboard";
 import { Player, type Profile, quality, thumbnails } from "./player";
+import { Scenes } from "./scenes";
 import { WorkspaceNav } from "./workspace-nav";
 import "./studio.css";
 import "./catalog.css";
@@ -517,7 +518,11 @@ const root = createRoot(document.getElementById("root") as HTMLElement);
 root.render("Loading GenaVFX…");
 createRuntime()
 	.then((runtime) => {
-		if (/\/lab\/?$|\/GenaVFX-Lab\.html$/i.test(location.pathname)) {
+		if (/\/scenes\/?$|\/GenaVFX-Scenes\.html$/i.test(location.pathname)) {
+			runtime.disposeRuntime();
+			document.title = "GenaVFX · Scenes";
+			root.render(<Scenes />);
+		} else if (/\/lab\/?$|\/GenaVFX-Lab\.html$/i.test(location.pathname)) {
 			runtime.disposeRuntime();
 			document.title = "GenaVFX · VFX Laboratory";
 			root.render(<Lab />);

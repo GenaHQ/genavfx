@@ -1,0 +1,80 @@
+import assert from "node:assert/strict";
+import { mkdir } from "node:fs/promises";
+import { chromium } from "playwright";
+const browser = await chromium.launch({
+	channel: process.env.CI ? undefined : "chrome",
+	args: ["--enable-unsafe-swiftshader"],
+});
+try {
+	const page = await browser.newPage({
+		viewport: { width: 1440, height: 900 },
+	});
+	page.setDefaultTimeout(12000);
+	const errors = [];
+	page.on("pageerror", (e) => errors.push(String(e)));
+	page.on("console", (m) => {
+		if (m.type() === "error") errors.push(m.text());
+	});
+	const button = (name) => page.getByRole("button", { name, exact: true });
+	const photo = async (name) => {
+		await page.waitForTimeout(260);
+		await page.screenshot({ path: "test-results/ui/" + name + ".png" });
+	};
+	await mkdir("test-results/ui", { recursive: true });
+	await page.goto(
+		new URL("../apps/studio/dist/GenaVFX-Scenes.html", import.meta.url).href,
+	);
+	await button("Saved").waitFor();
+	await photo("SceneLibrary");
+	await button("Save Afterglow").click();
+	await button("Saved").click();
+	assert.equal(await page.locator(".scene-card").count(), 1);
+	await page.getByLabel("Find a scene").fill("vault");
+	assert.equal(await page.locator(".scene-card").count(), 0);
+	await page.getByLabel("Find a scene").fill("");
+	await button("Saved").click();
+	await page.getByLabel("Vault of Embers acts").selectOption("11");
+	await button("Pause").click();
+	const range = page.getByLabel("Scene time");
+	assert.ok(Number(await range.inputValue()) > 37);
+	await range.fill("39.4");
+	await photo("Vault");
+	await button("Previous shot").click();
+	assert.ok(Number(await range.inputValue()) < 39.4);
+	await button("Next shot").click();
+	await button("Side view").click();
+	const frame = () =>
+		page.locator("canvas").evaluate((c) => c.toDataURL().length);
+	await page.waitForTimeout(180);
+	const start = await frame();
+	await page.mouse.move(500, 340);
+	await page.mouse.down();
+	await page.mouse.move(730, 350, { steps: 5 });
+	await page.mouse.up();
+	await page.waitForTimeout(180);
+	assert.notEqual(await frame(), start);
+	await button("Library").click();
+	await button("Saved").click();
+	await page.locator(".scene-card").getByText("Play").click();
+	await button("Pause").click();
+	await range.fill("54.4");
+	await photo("Afterglow");
+	await page.getByLabel("Style").selectOption("Ink");
+	await button("Mist").click();
+	const download = page.waitForEvent("download");
+	await page.getByTitle("Export PNG").click();
+	assert.match((await download).suggestedFilename(), /^Afterglow.*png$/);
+	await page.getByLabel("Style").selectOption("Cinema");
+	for (const width of [820, 390, 320]) {
+		await page.setViewportSize({ width, height: 760 });
+		await photo("Scenes" + width);
+		await button("Library").click();
+		await photo("SceneLibrary" + width);
+		await page.locator(".scene-start button").first().click({ trial: true });
+		await button("Close scene library").click();
+	}
+	assert.deepEqual(errors, []);
+	console.log("Scene playback, library, orbit and export passed");
+} finally {
+	await browser.close();
+}

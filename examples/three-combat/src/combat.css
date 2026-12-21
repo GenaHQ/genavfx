@@ -327,3 +327,14 @@ footer nav {
 		height: 28px;
 	}
 }
+
+@media (max-width: 400px) {
+	header nav strong {
+		font-size: 0;
+		gap: 0;
+	}
+	header a,
+	h1 {
+		padding-inline: 5px;
+	}
+}

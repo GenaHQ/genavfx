@@ -11,3 +11,5 @@ Expanded the catalog to 30 original compositions with metadata, tag search and a
 Added a standalone VFX laboratory and /lab route with 20 composable primitives, five animated showcases, instanced rendering, shader diagnostics and local JSON round trips.
 
 Updated the five Lab compositions with timed lighting, material detail and secondary motion. Added a workspace chooser, floating preview controls, catalog filters and a layer timeline.
+
+Added Scenes with two original 3D duels, act and shot navigation, cinematic and orbit cameras, local favorites and PNG capture.

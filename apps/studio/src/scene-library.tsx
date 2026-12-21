@@ -1,0 +1,184 @@
+import { duels } from "@genavfx/three";
+import { Dice5, Layers, Play, Search, Star, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import hall from "./previews/Hall.jpg?inline";
+import meadow from "./previews/Meadow.jpg?inline";
+import "./scene-library.css";
+
+const previews = [hall, meadow];
+const category = "Anime Duels";
+const themes = [...new Set(duels.flatMap((scene) => scene.themes))];
+const storageKey = "genavfx.scene-favorites";
+
+function readFavorites(): string[] {
+	try {
+		const data = JSON.parse(localStorage.getItem(storageKey) ?? "[]");
+		return Array.isArray(data)
+			? data.filter((name) => typeof name === "string")
+			: [];
+	} catch {
+		return [];
+	}
+}
+
+export function SceneLibrary({
+	play,
+	close,
+}: {
+	play: (index: number, act: number) => void;
+	close: () => void;
+}) {
+	const dialog = useRef<HTMLDialogElement>(null);
+	const [favorites, setFavorites] = useState(readFavorites);
+	const [saved, setSaved] = useState(false);
+	const [filter, setFilter] = useState("All scenes");
+	const [search, setSearch] = useState("");
+	useEffect(() => {
+		const node = dialog.current;
+		node?.showModal();
+		return () => node?.close();
+	}, []);
+
+	function toggle(name: string) {
+		const next = favorites.includes(name)
+			? favorites.filter((item) => item !== name)
+			: [...favorites, name];
+		setFavorites(next);
+		try {
+			localStorage.setItem(storageKey, JSON.stringify(next));
+		} catch {
+			// File URL storage may be disabled.
+		}
+	}
+	const results = duels
+		.map((scene, index) => ({ scene, index }))
+		.filter(
+			({ scene }) =>
+				(!saved || favorites.includes(scene.name)) &&
+				(filter === "All scenes" ||
+					filter === category ||
+					scene.themes.includes(filter)) &&
+				[category, scene.name, scene.setting, ...scene.themes, ...scene.acts]
+					.join(" ")
+					.toLowerCase()
+					.includes(search.trim().toLowerCase()),
+		);
+	function choice(name: string, count = duels.length) {
+		return (
+			<button
+				type="button"
+				key={name}
+				aria-pressed={filter === name}
+				onClick={() => setFilter(name)}
+			>
+				{name}
+				<small>{count}</small>
+			</button>
+		);
+	}
+	function random() {
+		const pick = results[Math.floor(Math.random() * results.length)];
+		if (pick) play(pick.index, 0);
+	}
+
+	return (
+		<dialog
+			ref={dialog}
+			className="scene-library"
+			aria-labelledby="scene-library-title"
+			onCancel={close}
+		>
+			<h2 id="scene-library-title">
+				<Layers />
+				Scene library
+				<button type="button" aria-label="Close scene library" onClick={close}>
+					<X />
+				</button>
+			</h2>
+			<div className="scene-query">
+				<label>
+					<Search />
+					<input
+						type="search"
+						aria-label="Find a scene"
+						placeholder="Find a scene"
+						value={search}
+						onChange={(event) => setSearch(event.target.value)}
+					/>
+				</label>
+				<button
+					type="button"
+					aria-pressed={saved}
+					onClick={() => setSaved(!saved)}
+				>
+					<Star />
+					Saved
+				</button>
+				<button type="button" disabled={!results.length} onClick={random}>
+					<Dice5 />
+					Random
+				</button>
+			</div>
+			<div className="scene-filters">
+				{choice("All scenes")}
+				<b>Category</b>
+				{choice(category)}
+				<b>Theme</b>
+				{themes.map((theme) =>
+					choice(
+						theme,
+						duels.filter((scene) => scene.themes.includes(theme)).length,
+					),
+				)}
+			</div>
+			<div className="scene-results">
+				<b aria-live="polite">
+					{results.length} / {duels.length} scenes
+				</b>
+				{results.map(({ scene, index }) => (
+					<div className="scene-card" key={scene.name}>
+						<div className="scene-cover">
+							<img src={previews[index]} alt="" />
+							<button
+								type="button"
+								aria-label={`Save ${scene.name}`}
+								aria-pressed={favorites.includes(scene.name)}
+								onClick={() => toggle(scene.name)}
+							>
+								<Star />
+							</button>
+							<b>
+								{category} · {scene.duration.toFixed(1)}s
+							</b>
+						</div>
+						<h3>{scene.name}</h3>
+						<div>
+							{scene.setting} · {scene.shots} shots
+						</div>
+						<p>{scene.themes.join(" · ")}</p>
+						<div className="scene-start">
+							<button type="button" onClick={() => play(index, 0)}>
+								<Play fill="currentColor" />
+								Play
+							</button>
+							<select
+								aria-label={`${scene.name} acts`}
+								value=""
+								onChange={(event) => play(index, Number(event.target.value))}
+							>
+								<option value="" disabled>
+									{scene.acts.length} acts
+								</option>
+								{scene.acts.map((act, i) => (
+									<option key={act} value={i}>
+										{i + 1}. {act}
+									</option>
+								))}
+							</select>
+						</div>
+					</div>
+				))}
+			</div>
+		</dialog>
+	);
+}
