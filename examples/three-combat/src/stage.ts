@@ -140,11 +140,6 @@ export function stage(root: T.Group) {
 	repeat(root, dark, 48, 8.3, 0.33, 1.08, 1.18, 0.85);
 	repeat(root, edge, 48, 8.3, 0.95, 1.06, 0.08, 0.87);
 	repeat(root, slate, 48, 7.86, 0.75, 0.97, 0.035, 0.02);
-	repeat(root, dark, 20, 9.2, 2.35, 1.38, 5.2, 1.5, Math.PI / 20);
-	repeat(root, deck, 20, 8.41, 2.55, 0.83, 4.5, 0.13, Math.PI / 20);
-	repeat(root, cyan, 20, 8.33, 1.83, 0.042, 1.46, 0.02, Math.PI / 20);
-	repeat(root, slate, 20, 8.33, 3.13, 0.042, 0.97, 0.02, Math.PI / 20);
-	repeat(root, dark, 40, 13.7, 4, 2.15, 10, 0.8);
 	for (const side of [-1, 1]) {
 		const light = new T.PointLight(side < 0 ? 0x14bcff : 0xff6022, 5, 4);
 		light.position.set(side * 2.2, 1, -1.3);
