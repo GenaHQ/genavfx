@@ -170,3 +170,11 @@ export class Runtime {
 		}
 	}
 }
+
+export {
+	Composition,
+	type DocumentVFX,
+	kinds,
+	type Layer,
+	makeLayer,
+} from "./composition";

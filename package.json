@@ -15,6 +15,8 @@
     "dev": "vite apps/studio --port 4285 --strictPort",
     "build": "tsc && vite build apps/studio && node tools/offline.mjs && vite build examples/three-combat && node tools/offline.mjs combat",
     "combat": "vite examples/three-combat --port 4287 --strictPort",
+    "test-lab": "node tests/lab-ui.mjs && node tests/laboratory.mjs",
+    "benchmark-lab": "node tests/laboratory.mjs --benchmark",
     "test-combat": "node tests/combat.mjs",
     "test": "bun test tests/integration",
     "benchmark": "node tools/benchmark/report.mjs",

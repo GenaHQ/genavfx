@@ -1,4 +1,5 @@
 //! Versioned authoring boundary and engine-neutral simulation.
+pub mod composition;
 mod metadata;
 pub use metadata::*;
 mod simulation;

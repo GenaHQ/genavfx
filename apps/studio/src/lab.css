@@ -1,0 +1,251 @@
+main.lab {
+	grid-template-columns: clamp(260px, 21vw, 330px) minmax(0, 1fr) clamp(
+			275px,
+			21vw,
+			330px
+		);
+}
+.lab h1 {
+	border-left: 1px solid var(--line);
+	margin-left: 8px;
+	padding-left: 14px;
+	font-size: 17px;
+}
+.lab strong svg,
+.lab-time {
+	color: var(--accent);
+}
+.lab aside,
+.lab-center,
+.lab-stage,
+.lab-frame,
+.lab label,
+.lab select,
+.lab input {
+	min-width: 0;
+}
+.lab-center,
+.lab-stage {
+	display: grid;
+	grid-template-rows: auto minmax(0, 1fr) auto;
+}
+.lab-stage {
+	grid-template-rows: minmax(0, 1fr) auto;
+}
+.lab-row {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+}
+.lab-toolbar,
+.lab-transport {
+	padding: 10px 14px;
+	flex-wrap: wrap;
+}
+.lab-toolbar h2 {
+	padding: 0;
+	flex: 1 1 125px;
+	display: block;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.lab-toolbar label {
+	background: #242831;
+	border: 1px solid #373c46;
+	padding: 5px 8px;
+	border-radius: 6px;
+}
+.lab-frame {
+	position: relative;
+	background: #090b10;
+	overflow: hidden;
+}
+.lab-frame canvas {
+	touch-action: none;
+	cursor: grab;
+}
+.lab-frame canvas:active {
+	cursor: grabbing;
+}
+.lab-metrics {
+	position: absolute;
+	bottom: 8px;
+	left: 8px;
+	right: 8px;
+	margin: auto;
+	width: fit-content;
+	max-width: 95%;
+	background: #101318d9;
+	border-radius: 4px;
+	white-space: pre-wrap;
+	font:
+		12px / 1.5 Consolas,
+		monospace;
+	color: #d6deed;
+	pointer-events: none;
+	padding: 4px 8px;
+	text-align: center;
+}
+.lab-metrics:empty {
+	display: none;
+}
+.lab-transport input[type="range"] {
+	margin: 0;
+	flex: 1;
+	height: 24px;
+}
+.lab-transport code {
+	white-space: nowrap;
+	font-size: 13px;
+}
+.lab-help {
+	font-size: 12px;
+	text-align: center;
+	color: var(--muted);
+	padding: 0 8px 10px;
+}
+.lab-inspector {
+	border-left: 1px solid var(--line);
+}
+.lab-fields {
+	padding: 15px;
+	display: grid;
+	gap: 10px;
+	border-block-start: 1px solid var(--line);
+	font-size: 13px;
+	color: #c1c9d7;
+	text-transform: capitalize;
+}
+.lab-fields label {
+	justify-content: space-between;
+	text-transform: none;
+}
+.lab-fields select {
+	flex: 1;
+	max-width: 100%;
+	text-transform: none;
+}
+.lab-properties select,
+.lab-properties input[type="number"] {
+	flex: none;
+	width: 122px;
+}
+.lab-properties select {
+	text-transform: capitalize;
+}
+.lab-properties label:first-letter {
+	text-transform: uppercase;
+}
+.lab-gradient {
+	height: 6px;
+	border-radius: 3px;
+}
+.lab-properties .lab-row {
+	margin-top: 6px;
+}
+.lab-properties .lab-row label {
+	gap: 4px;
+	color: var(--muted);
+	flex: 1;
+}
+.lab-properties .lab-row input[type="number"] {
+	width: 0;
+	flex: 1;
+	padding-inline: 3px;
+}
+.lab-list {
+	padding: 0 12px 14px;
+	display: grid;
+	gap: 4px;
+	min-height: 108px;
+	overflow: auto;
+	flex: 0 1 auto;
+}
+.lab-list button {
+	height: 38px;
+	justify-content: start;
+	font-size: 13px;
+}
+.lab-list span {
+	flex: 1;
+	background: #101318;
+	height: 7px;
+	border-radius: 3px;
+	overflow: hidden;
+	min-width: 28px;
+}
+.lab-list i {
+	display: block;
+	height: 100%;
+	min-width: 1px;
+}
+.lab-fields button {
+	flex: 1;
+}
+.lab [role="alert"] {
+	z-index: 1;
+}
+@media (max-width: 925px) {
+	main.lab {
+		display: flex;
+		height: auto;
+	}
+	.lab-center {
+		order: 1;
+		height: 68dvh;
+		min-height: 420px;
+	}
+	.lab aside {
+		order: 2;
+		border-top: 1px solid var(--line);
+	}
+	.lab-list {
+		max-height: 265px;
+	}
+	.lab input,
+	.lab select,
+	.lab input[type="number"] {
+		font-size: 16px;
+	}
+	.lab button,
+	.lab select,
+	.lab input[type="number"] {
+		min-height: 44px;
+	}
+	.lab-properties select,
+	.lab-properties input[type="number"] {
+		width: 144px;
+	}
+	.lab-toolbar h2 {
+		flex-basis: 100%;
+	}
+	.lab-toolbar,
+	.lab-transport {
+		gap: 4px;
+		padding: 8px;
+	}
+	.lab-toolbar label {
+		padding: 9px 5px;
+	}
+	.lab-toolbar button {
+		font-size: 13px;
+		padding-inline: 4px;
+	}
+	.lab header button {
+		margin: 0;
+	}
+}
+@media (max-width: 360px) {
+	.lab header {
+		flex-wrap: wrap;
+		padding-block: 6px;
+	}
+	.lab header strong svg {
+		display: none;
+	}
+	.lab header h1 {
+		margin-left: 0;
+		padding-left: 6px;
+	}
+}

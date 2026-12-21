@@ -10,6 +10,8 @@ After building, open `apps/studio/dist/GenaVFX.html` directly in Chrome. It cont
 
 Open `examples/three-combat/dist/GenaVFX-Combat.html` for the [combat showcase and attachment API](docs/guides/combat.md). Try Frost Needle with Shield enabled, then Solar Furnace against three unshielded targets.
 
+Open `apps/studio/dist/GenaVFX-Lab.html` or visit [the development lab](http://localhost:4285/lab) while Studio is running. The [laboratory guide](docs/guides/laboratory.md) covers 20 primitives, five multi-layer showcases, JSON editing and performance checks.
+
 ## Build from source
 
 Use stable Rust via rustup with a native linker, Bun 1.4.4, Node 24 and Chrome. The toolchain file requests the Wasm target. Install matching wasm-bindgen CLI once, or use its official 0.2.130 binary.
@@ -35,6 +37,8 @@ bun run test
 bun run build
 bun run smoke
 bun run test-combat
+bun run test-lab
+bun run benchmark-lab
 bun tools/benchmark/runtime.ts
 bun run benchmark
 ```

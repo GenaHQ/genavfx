@@ -31,6 +31,7 @@ import { Inspector, LibraryPanel } from "./panels";
 import { dashboardSampler } from "./performance-dashboard";
 import { Player, type Profile, quality, thumbnails } from "./player";
 import "./studio.css";
+import { Lab } from "./lab";
 
 const storage = "genavfx.studio.v1";
 function download(name: string, url: string) {
@@ -404,7 +405,12 @@ function Studio({
 const root = createRoot(document.getElementById("root") as HTMLElement);
 root.render("Loading GenaVFX…");
 createRuntime()
-	.then((runtime) =>
-		root.render(<Studio runtime={runtime} images={thumbnails(runtime)} />),
-	)
+	.then((runtime) => {
+		if (/\/lab\/?$|\/GenaVFX-Lab\.html$/i.test(location.pathname)) {
+			runtime.disposeRuntime();
+			document.title = "GenaVFX · VFX Laboratory";
+			root.render(<Lab />);
+		} else
+			root.render(<Studio runtime={runtime} images={thumbnails(runtime)} />);
+	})
 	.catch((error) => root.render(<div role="alert">{String(error)}</div>));

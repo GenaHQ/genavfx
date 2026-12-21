@@ -1,6 +1,7 @@
 use genavfx_core::{Effect, render_detail, valid_color};
 use std::collections::BTreeMap;
 use std::rc::Rc;
+mod composition;
 mod quality;
 use quality::{Policy, View};
 #[cfg(test)]

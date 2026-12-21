@@ -24,3 +24,5 @@ await writeFile(
 	dir + (combat ? "/GenaVFX-Combat.html" : "/GenaVFX.html"),
 	html,
 );
+
+if (!combat) await writeFile(`${dir}/GenaVFX-Lab.html`, html);

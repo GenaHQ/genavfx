@@ -7,3 +7,5 @@ Added PixiJS WebGL, native wgpu frame capture, directional PNG sheets with JSON 
 Added pooled playback, adaptive quality, visibility and priority budgets, native GPU instancing, shader warm-up, atlas caching, Studio performance metrics and repeatable browser stress tests.
 
 Expanded the catalog to 30 original compositions with metadata, tag search and authored preview times. Added the standalone combat scene, training dummies, equipment attachments, trails, projectile paths, shields and impact events.
+
+Added a standalone VFX laboratory and /lab route with 20 composable primitives, five animated showcases, instanced rendering, shader diagnostics and local JSON round trips.

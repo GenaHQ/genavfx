@@ -20,6 +20,7 @@
     "apps/studio/src",
     "examples/three-combat/src",
     "tests/visual/render.ts",
+    "tests/visual/laboratory.ts",
     "tools/benchmark/browser.ts",
     "packages/three/test"
   ]

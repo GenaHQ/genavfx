@@ -8,6 +8,7 @@
 | P3 cross-engine proof | Verified | [PixiJS WebGL, native wgpu, sprite sheets and directional exports](guides/cross-engine.md) |
 | P4 performance | Verified | [Quality policies and measurements](performance/quality.md) |
 | P5 library and combat | Verified locally | [Catalog, choreography and attachment API](guides/combat.md) |
+| Rendering laboratory | Verified locally | [Audit](audits/phase-02-audit.md), [20 primitives and five showcases](guides/laboratory.md), [browser measurements](performance/laboratory.md) |
 | P6 onward | Planned | [Roadmap](../ROADMAP.md) |
 
 Initial P0–P2 Windows verification passed Rust formatting, Clippy with warnings denied, four native tests, release Wasm, frozen Bun install, strict TypeScript declarations, Biome lint, four integration tests (195 assertions), Vite production and standalone builds. Tested both Vite development and production playback. Fixed a negative initial browser timestep and invalid numeric handle coercion.

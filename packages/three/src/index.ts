@@ -135,3 +135,5 @@ export class Preview {
 	}
 }
 export { AtlasCache } from "./atlas-cache";
+
+export { LabRenderer } from "./lab";
