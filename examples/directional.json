@@ -1,0 +1,11 @@
+{
+  "frameCount": 12,
+  "fps": 4,
+  "frameWidth": 192,
+  "frameHeight": 192,
+  "columns": 12,
+  "directions": 8,
+  "padding": 2,
+  "extrusion": 1,
+  "trim": true
+}

@@ -1,0 +1,14 @@
+{
+  "name": "@genavfx/recorder",
+  "version": "0.1.0-alpha.1",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "dependencies": {
+    "fflate": "0.8.4",
+    "@genavfx/core": "workspace:*",
+    "@genavfx/three": "workspace:*"
+  },
+  "exports": "./src/index.ts",
+  "sideEffects": false
+}

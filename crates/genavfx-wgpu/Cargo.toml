@@ -1,0 +1,12 @@
+[package]
+name = "genavfx-wgpu"
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+
+[dependencies]
+genavfx-core = { path = "../genavfx-core" }
+wgpu = "24"
+bytemuck = "1"
+pollster = "0.4"
+png = "0.17"

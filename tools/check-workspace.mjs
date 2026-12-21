@@ -9,13 +9,15 @@ for (const file of [
 	"README.vi.md",
 	"ROADMAP.md",
 	"docs/IMPLEMENTATION_STATUS.md",
+	"docs/guides/cross-engine.md",
+	"docs/architecture/overview.md",
 ]) {
 	const body = await readFile(file, "utf8");
 	for (const [, path] of body.matchAll(/\]\((?!https?:)([^)]+)\)/g)) {
 		await access(resolve(dirname(file), path));
 	}
 }
-for (const name of ["three", "core"]) {
+for (const name of ["three", "core", "pixi", "recorder"]) {
 	const dir = `packages/${name}`;
 	const pkg = await json(`${dir}/package.json`);
 	assert.equal(pkg.name, `@genavfx/${name}`);
@@ -25,6 +27,8 @@ for (const name of ["three", "core"]) {
 for (const [path, modules] of [
 	["apps/studio", ["react", "react-dom", "lucide-react"]],
 	["packages/three", ["three"]],
+	["packages/pixi", ["pixi.js"]],
+	["packages/recorder", ["fflate"]],
 ]) {
 	for (const name of modules) {
 		const pkg = await json(`${path}/node_modules/${name}/package.json`);
@@ -37,6 +41,7 @@ for (const [path, modules] of [
 const metadata = JSON.parse(
 	execFileSync("cargo", ["metadata", "--format-version", "1", "--locked"], {
 		encoding: "utf8",
+		maxBuffer: 16 * 1024 * 1024,
 	}),
 );
 for (const pkg of metadata.packages) {

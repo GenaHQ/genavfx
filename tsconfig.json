@@ -17,6 +17,7 @@
   },
   "include": [
     "packages/*/src",
-    "apps/studio/src"
+    "apps/studio/src",
+    "tests/visual/render.ts"
   ]
 }

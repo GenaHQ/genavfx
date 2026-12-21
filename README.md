@@ -2,7 +2,7 @@
 
 **Create Once. Render Anywhere.** · 0.1.0-alpha.1 · [Tiếng Việt](README.vi.md)
 
-A local procedural VFX runtime and Studio. The current rendering path is Three.js WebGL2. Ten original presets run through a shared Rust simulation compiled to WebAssembly. No service, account or telemetry is required.
+A local procedural VFX runtime and Studio. Studio uses Three.js WebGL2. The workspace also includes a live PixiJS adapter, an offscreen native wgpu prototype and a transparent sprite sheet exporter. Ten original presets run through a shared Rust simulation compiled to WebAssembly. No service, account or telemetry is required.
 
 ## Try it
 
@@ -36,6 +36,17 @@ bun tools/benchmark/runtime.ts
 ```
 
 Smoke tests start and close a preview server on 127.0.0.1 port 4286. Captures go to test-results. Local smoke uses Chrome and CI uses Playwright Chromium. No hardware GPU benchmark is implied.
+
+## Cross-engine rendering
+
+See the [capability matrix and usage guide](docs/guides/cross-engine.md) for PixiJS integration, native rendering and export options. Use the setup above before running these commands. The full comparison needs a wgpu adapter. The browser-only command is available without one.
+
+```sh
+bun run compare
+bun run compare --web-only
+bun run test-sheets
+bun run export-sheet presets/fire/ember-arc.genavfx.json examples/directional.json output/ember
+```
 
 ## Workspace SDK
 

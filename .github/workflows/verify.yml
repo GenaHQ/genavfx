@@ -38,3 +38,5 @@ jobs:
       - run: node tools/check-workspace.mjs
       - run: bun x playwright install --with-deps chromium
       - run: bun run smoke
+      - run: bun run compare --web-only
+      - run: bun run test-sheets

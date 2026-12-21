@@ -1,0 +1,10 @@
+{
+  "frameCount": 36,
+  "fps": 12,
+  "frameWidth": 256,
+  "frameHeight": 256,
+  "columns": 6,
+  "directions": 1,
+  "padding": 2,
+  "extrusion": 1
+}
