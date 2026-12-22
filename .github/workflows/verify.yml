@@ -1,5 +1,11 @@
 name: Verify
-on: [push, pull_request, workflow_dispatch]
+on:
+  # A branch is checked through its pull request, so that one change does not
+  # start the same run twice.
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
 concurrency:
