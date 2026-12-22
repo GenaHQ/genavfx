@@ -73,7 +73,11 @@ try {
 	});
 	await page.locator("#speed").selectOption("2");
 	await page.locator("#play").click();
-	await page.waitForFunction(() => window.contacts.length >= 4);
+	// A frame advances playback by at most 0.1 s, so this takes dozens of frames.
+	// Runners without a GPU can need more than a second for each.
+	await page.waitForFunction(() => window.contacts.length >= 4, undefined, {
+		timeout: 180000,
+	});
 	await page.locator("#play").click();
 	assert.deepEqual(
 		await page.evaluate(() =>
