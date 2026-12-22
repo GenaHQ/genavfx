@@ -8,6 +8,7 @@ const json = async (path) => JSON.parse(await readFile(path, "utf8"));
 for (const file of [
 	"README.md",
 	"README.vi.md",
+	"README.zh.md",
 	"ROADMAP.md",
 	"docs/IMPLEMENTATION_STATUS.md",
 	"docs/guides/cross-engine.md",

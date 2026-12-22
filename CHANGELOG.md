@@ -45,6 +45,7 @@ This file follows the structure of [Keep a Changelog](https://keepachangelog.com
 - API documentation for all public Rust items and for the exported symbols of the core, three, pixi and recorder packages.
 - `bun run format` check, Biome, EditorConfig and Git attributes configuration with LF line endings.
 - Contributing guide, Code of Conduct, security policy with private vulnerability reporting, issue and pull request templates, and Dependabot configuration.
+- Simplified Chinese version of the README in `README.zh.md`.
 
 ### Changed
 

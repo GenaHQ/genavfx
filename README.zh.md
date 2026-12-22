@@ -1,0 +1,231 @@
+# GenaVFX
+
+**Create Once. Render Anywhere.** · 0.1.0-alpha.1 · [English](README.md) · [Tiếng Việt](README.vi.md)
+
+GenaVFX 是一个在本地运行的程序化特效（VFX）运行时，附带用于浏览和调节特效的 Studio。三十个原创预设都通过同一套编译为 WebAssembly 的 Rust 模拟运行。模拟只输出纯数值数据包，因此同一个特效既可以在 Three.js、PixiJS 和离屏的原生 wgpu 原型中播放，也可以导出为透明背景的精灵图（sprite sheet）。一切都在你自己的机器上运行，不需要任何服务或账号，也不收集遥测数据。这是预发布软件，尚未向任何软件包仓库发布任何内容。
+
+![GenaVFX Studio：视口中是 Ember Arc 火焰特效，右侧是特效目录，下方是时间轴](docs/media/studio.jpg)
+
+| Lab 编辑器 | Character 示例 |
+|---|---|
+| ![Lab 正在编辑 Celestial Rebirth 展示作品：左侧是图层列表，中央是多层魔法阵和发光穹顶，右侧是图层属性](docs/media/lab-editor.jpg) | ![Character 示例：一个简单的方块人形抬起右臂，Ember Arc 特效跟随手部移动](docs/media/character.jpg) |
+
+![五个 Lab 展示作品的缩略图总览，每行一个，分别在时间轴的 10%、30%、50%、70% 和 90% 处采样：Solar Rupture、Glacial Judgment、Tempest Fang、Astral Singularity 和 Celestial Rebirth](docs/media/lab-showcases.jpg)
+
+## 快速体验
+
+你需要 [Bun](https://bun.sh) 1.5.0、Node 24 和 Chrome。不需要安装 Rust，因为生成好的 WebAssembly 文件已包含在仓库中。
+
+```sh
+bun install --frozen-lockfile
+bun run dev
+```
+
+访问 http://localhost:4285，按 Ctrl+C 停止。
+
+要获得独立的 HTML 文件，请运行 `bun run build`。每个文件都包含自身所需的脚本、着色器、预设和 Wasm，无需服务器即可直接在 Chrome 中打开。第三方声明嵌入在每个文件中，同时也会写入其旁边的文本文件。如果构建时未安装 Cargo，这些声明会被标记为不完整，相应文件不得再分发。参见[第三方声明](THIRD_PARTY.md)。
+
+### 应用与示例
+
+| 名称 | 展示内容 | 开发命令 | `bun run build` 后的独立文件 |
+|---|---|---|---|
+| Studio | 浏览、调节和导出 30 个预设 | `bun run dev`，然后打开 [/](http://localhost:4285) | `apps/studio/dist/GenaVFX.html` |
+| [Lab](docs/guides/laboratory.md) | 用 20 种基础图元组合图层，附五个展示作品 | `bun run dev`，然后打开 [/lab](http://localhost:4285/lab) | `apps/studio/dist/GenaVFX-Lab.html` |
+| Scenes | 八个带预设镜头的原创动画场景 | `bun run dev`，然后打开 [/scenes](http://localhost:4285/scenes) | `apps/studio/dist/GenaVFX-Scenes.html` |
+| Survival | 撑过六波敌人 | `bun run dev`，然后打开 [/survival](http://localhost:4285/survival) | `apps/studio/dist/GenaVFX-Survival.html` |
+| [Combat](docs/guides/combat.md) | 攻击、连招和可编辑的 Fight Plans | `bun run combat`（端口 4287） | `examples/three-combat/dist/GenaVFX-Combat.html` |
+| [Character](docs/guides/character.md) | 将特效绑定到你自己的带骨骼绑定的 GLB 或 glTF 模型的某根骨骼上，或绑定到其手中的武器上 | `bun run character`（端口 4288） | `examples/three-character/dist/GenaVFX-Character.html` |
+| [three-minimal](examples/three-minimal/src/main.ts) | 最精简的 Three.js 集成 | `bun x vite examples/three-minimal` | 无。`bun run build-examples` 生成常规的 Web 构建 |
+| [pixi-minimal](examples/pixi-minimal/src/main.ts) | 最精简的 PixiJS 集成 | `bun x vite examples/pixi-minimal` | 无。`bun run build-examples` 生成常规的 Web 构建 |
+
+在 VFX（即 Studio）、Scenes、Survival 或 Lab 中点击 GenaVFX 徽标即可打开工作区选择器。顶部标签页链接到 Lab、VFX、Combat、Scenes 和 Survival。要在开发时使用相互链接的会话，请在两个终端中分别运行 `bun run dev` 和 `bun run combat`。离线使用时，每个 HTML 文件都可独立运行，但要让文件之间的链接生效，请保留仓库的目录结构。
+
+### Studio
+
+- 使用 **Effects** 按名称、标签或类别浏览特效目录。可以试试 Ember Arc、Frost Needle 或 Golden Ascension。
+- 打开 **Tune** 可修改颜色、强度、发射量和随机种子，或添加第二个实例。将该面板滚动到 Performance，可实时查看帧时间百分位数、模拟与渲染开销、实例数量和内存。
+- 拖动预览画面可 360° 环绕观察，右键拖动平移，滚动缩放。暂停后拖动时间轴可检查单帧。
+- 选择 Auto 可根据帧时间自动调整画质。
+- 在更换机器或清除浏览器存储之前，请导出 JSON。自动保存只是浏览器本地的单份草稿，而对于直接从磁盘打开的文件，存储方式因浏览器而异。
+- **Grid** 用于开关视口背景网格。透明 PNG 截图中不包含该网格。
+
+### Lab
+
+选择一个展示作品，或单独测试一种基础图元，然后编辑其图层。使用 Save 和 Load 以 JSON 格式保存组合。离开前请先保存，因为 Lab 没有自动保存。其网格是随相机变化的地面参考线。参见[展示作品对比与耗时数据](docs/performance/visual-quality.md)。
+
+### Survival
+
+从六位英雄、12 种自动攻击和 14 种终极技能中各选一个。点击 **Begin run**。用 **WASD** 移动，**Space** 闪避，**Q** 施放技能，**Esc** 暂停。升级时按 **1–3** 或点选三个强化项之一。技能在等级 III 时进化。清完第六波即获胜。
+
+离线构建版本内嵌了 `apps/studio/src/astral-guard.glb` 中原创的关节式盔甲模型库。修改模型源码后，请先在仓库根目录运行 `node apps/studio/tools/survival-models/bake.mjs`，再重新构建。
+
+### Scenes
+
+场景库包含法师对决 Vault of Embers 和 Afterglow，以及 Samurai Duel、Dragon Boss、Floating Islands、Cyber Arena、Frozen Lake 和 Army Battle。选择 Play，或从某一幕开始播放。从 Cinematic 切换到 Side view 即可自由环绕观察。箭头按钮可逐个切换镜头。Export 将当前帧保存为 PNG。当浏览器存储可用时，星标保存在本地。
+
+### Combat
+
+- **训练**：对着假人测试 26 种招式，其中包括十四种 **Ultimate Skills**。先开启 Shield 试试 Frost Needle，再用 Solar Furnace 攻击三个无护盾目标。要观看对决，请打开 Fight Plans，加载 Crimson Moon，然后切换到 Cinema 查看 Time Fracture。双方角色都可以使用全部十四种 Ultimate Skills。点击 **Side** 可切换到 **Cinema**，相机会跟随每次攻击；点击 **Cinema** 返回。
+- **Combo**：选择 2–6 与红色对手交战。蓝色骑士会自动闪避、格挡和反击。选择 1 返回训练模式。
+- **Elements**：选择一对元素。此时两次训练攻击共持续八秒。命中后会留下一个持续 4.5 秒的彩色区域，在该区域内，任意一方的相容攻击命中都会触发元素反应。选择 **None** 恢复原始片段。
+- **Fight Plans**：从 29 个示例中选择一个，然后点击 **Load**。试试 Solar Nova，观看两个同时施放的技能。将对终极技能的应对设为 **Ultimate Clash**，即可指定对方使用的技能。Crimson Moon 展示 Time Fracture 反制，Phoenix Rebirth 展示从施法者身上腾起的凤凰，Chain Lightning 展示劈向另一名骑士留下的水域的闪电，Finisher 则包含对撞、瞬移、破盾和空中连击。
+- **编辑方案**：为每一步设置攻击方、招式、移动方式、元素和应对方式。**Add attack** 添加一步，拖动或使用箭头可调整顺序。紧接在成功闪避或格挡之后的攻击视为反击。Perfect Parry 弹开攻击，Block 使护盾增加裂纹，Shield Break 将护盾击碎。**Cinema Director** 可为每一步设置相机、速度、震动和景深。**Replay** 从头播放。命名存档保留在浏览器中。
+
+其余操作和绑定 API 参见 [Combat 指南](docs/guides/combat.md)。
+
+## 在你的项目中使用
+
+SDK 尚未发布到 npm。目前有两种使用方式，都需要通过能处理 Wasm 资源的打包工具。示例使用 Vite。
+
+- **在本工作区内**，各软件包以 TypeScript 源码形式解析。最快的上手方式是修改 [three-minimal](examples/three-minimal/src/main.ts) 或 [pixi-minimal](examples/pixi-minimal/src/main.ts)。要创建新应用，请在 `apps/` 下新建一个文件夹，在其 `package.json` 中依赖 `"@genavfx/core": "workspace:*"` 和一个适配器，然后运行 `bun install`。
+- **在其他项目中**，请在此仓库运行 `bun run build-packages`。它会为每个软件包在 `dist/npm/<name>` 生成一个可安装的文件夹，其中包含 ES 模块、类型声明，core 包还包含 Wasm 二进制文件。按路径依赖这些文件夹，例如 `"@genavfx/core": "file:../genavfx/dist/npm/core"`，并自行安装适配器的对等依赖（peer dependency）：`three` 加 `@types/three`，或 `pixi.js`。`@genavfx/recorder` 按版本号依赖 core 和 three，因此需要添加一个 `overrides` 条目，将两者都指向它们的文件夹。`bun run test-packages` 用于检查这条路径：它将构建出的文件夹安装到仓库之外的一个项目中，依据随附的类型声明做类型检查，用 Vite 打包，并用 Three.js 和 PixiJS 渲染。recorder、combat、Lab 和 Scenes 的入口点在那里只做类型检查，并未在浏览器中运行。
+
+以下是 three-minimal 的核心代码，假定你已经有了场景、相机和渲染器：
+
+```ts
+import { createRuntime, presets } from "@genavfx/core"
+import { ThreeAdapter } from "@genavfx/three"
+import type { Camera, Scene, WebGLRenderer } from "three"
+
+export async function play(renderer: WebGLRenderer, scene: Scene, camera: Camera) {
+  const runtime = await createRuntime()
+  const adapter = new ThreeAdapter()
+  scene.add(adapter.object)
+
+  const preset = presets.find(({ name }) => name === "Ember Arc")
+  if (!preset) throw Error("Ember Arc preset missing")
+  const definition = runtime.compileEffect(preset)
+  runtime.spawnEffect(definition, [0, 0, 0])
+  runtime.releaseEffect(definition)
+
+  let previous = performance.now()
+  renderer.setAnimationLoop((now) => {
+    const dt = Math.max(0, now - previous) / 1000
+    previous = now
+    runtime.updateRuntime(dt)
+    // A view into Wasm memory. Use it before calling the runtime again.
+    adapter.update(runtime.getRenderPackets())
+    renderer.render(scene, camera)
+  })
+
+  return () => {
+    renderer.setAnimationLoop(null)
+    runtime.disposeRuntime()
+    adapter.dispose()
+  }
+}
+```
+
+如果你没有自己的场景，`@genavfx/three` 中的 `Preview` 可将同样的数据包绘制到一个显式指定尺寸的画布上。需要在精确时间点采样时，请用 `seek` 代替 `updateRuntime`。参见[缓冲区生命周期](docs/architecture/render-packets.md)、[画质策略](docs/performance/quality.md)和 [PixiJS 指南](docs/guides/cross-engine.md)。
+
+### 软件包
+
+| 导入路径 | 提供内容 | 对等依赖 |
+|---|---|---|
+| `@genavfx/core` | `createRuntime`、运行时、预设和 Lab 组合 | 无 |
+| `@genavfx/three` | `ThreeAdapter`、`Preview`、`AtlasCache` | `three` ^0.188.0 |
+| `@genavfx/three/lab` | 用于 Lab 组合的 `LabRenderer` | `three` ^0.188.0 |
+| `@genavfx/three/scenes` | 用于动画场景的 `cue`、`duels` 和 `createDuelStage` | `three` ^0.188.0 |
+| `@genavfx/pixi` | 面向 PixiJS WebGL 的 `PixiAdapter`、`createPreview` | `pixi.js` ^8.24.0 |
+| `@genavfx/recorder` | 用于导出多方向 PNG 序列图的 `exportSpriteSheet` | `three` ^0.188.0 |
+| `@genavfx/combat` | 战斗时序、`Combo`、`Attachments` 和武器拖尾 | 无 |
+
+特效文档遵循[特效 schema](packages/schema/effect.schema.json)。Lab 文档遵循[组合 schema](packages/schema/composition.schema.json)。
+
+## 跨引擎渲染
+
+[能力矩阵与使用指南](docs/guides/cross-engine.md)涵盖 PixiJS 集成、原生渲染和导出选项。精灵图支持 1、4、8 或 16 个方向。
+
+```sh
+bun run compare --web-only
+bun run test-sheets
+bun run export-sheet presets/fire/ember-arc.genavfx.json examples/directional.json output/ember
+```
+
+不带该标志的 `bun run compare` 还会使用原生 wgpu 进行渲染，这需要 Rust 和一个 wgpu 适配器。
+
+## 从源码构建
+
+`bun run build` 使用已提交的 WebAssembly 文件，对工作区做类型检查并构建 Studio、Combat 和 Character。只有以下任务需要 Rust：
+
+- 修改模拟逻辑：`bun run wasm` 以及所有 `cargo` 命令；
+- 运行原生渲染器：`cargo run -p genavfx-wgpu` 和完整的 `bun run compare`；
+- 在 `bun run build` 时生成完整的第三方声明；
+- 运行 `node tools/check-workspace.mjs`。
+
+请通过 rustup 使用 stable 版 Rust，并配备原生链接器。工具链文件会要求安装 Wasm 编译目标。要重新构建 WebAssembly 文件，需先安装一次版本匹配的 wasm-bindgen CLI，或使用其官方的 0.2.130 二进制文件：
+
+```sh
+cargo install wasm-bindgen-cli --version 0.2.130 --locked
+bun run wasm
+bun run build
+```
+
+每次修改 Rust 代码后都要运行 `bun run wasm`。它还会记录 Rust 源码的指纹；当已提交的文件比这些源码旧时，`node tools/wasm-stamp.mjs --check` 会失败。
+
+在最初的 Windows 工作区中，`.local` 下的本地工具链未纳入 Git。在 PowerShell 中运行 `. ./tools/local-rust.ps1`，即可在当前 shell 中使用这些二进制文件，而无需安装 CLI。
+
+## 验证
+
+以下检查不需要浏览器：
+
+```sh
+bun run lint
+bun run format
+bun run test
+node tools/wasm-stamp.mjs --check
+```
+
+`bun run format` 只报告格式问题。浏览器测试使用你本地的 Chrome，CI 则配置为使用 Playwright Chromium。请先构建：
+
+```sh
+bun run build
+bun run smoke
+bun run test-combat
+bun run test-lab
+bun run test-workspaces
+bun run test-character
+bun run build-examples
+bun run test-examples
+bun run build-packages
+bun run test-packages
+```
+
+修改 Rust 代码时：
+
+```sh
+cargo fmt --all --check
+cargo clippy --workspace --all-targets -- -D warnings
+cargo test --workspace
+cargo doc --workspace --no-deps
+```
+
+基准测试：
+
+```sh
+bun tools/benchmark/runtime.ts
+bun run benchmark
+bun run benchmark-lab
+```
+
+冒烟测试会在 127.0.0.1 的 4286 端口启动并关闭一个预览服务器。截图保存到 `test-results`。`bun run benchmark` 记录实际使用的 GPU，并在 `test-results/performance` 下写入 JSON 和 Markdown。参见[画质策略与内存检查](docs/performance/quality.md)和[实测结果](docs/performance/browser-report.md)。[贡献指南](CONTRIBUTING.md)列出了各类改动需要运行哪些检查。
+
+## 状态与限制
+
+- 这是 alpha 版本。本地验证仅在一台 Windows 机器上进行过。Verify 工作流已于 2026-12-22 在 GitHub 托管的 Ubuntu、Windows 和 macOS 运行器上通过。Pages 和 Release 工作流尚未运行过。
+- Studio 需要 WebAssembly 和 WebGL2。没有 JavaScript 模拟回退方案。
+- PixiJS 适配器仅支持 WebGL，绘制 XY 平面的正交视图。原生 wgpu 是一个离屏原型，仅在 Windows 上用 Vulkan 检查过。
+- 移动端 GPU、其他浏览器以及持续数小时的会话尚未经过验证。
+- 软件包名称为拟定名称。是否发布到 npm 或 crates.io 尚未决定。
+
+延伸阅读：[实现状态与证据](docs/IMPLEMENTATION_STATUS.md) · [已知限制](docs/KNOWN_ISSUES.md) · [路线图](ROADMAP.md) · [更新日志](CHANGELOG.md) · [架构](docs/architecture/overview.md)
+
+## 贡献与安全
+
+参见[贡献指南](CONTRIBUTING.md)和[行为准则](CODE_OF_CONDUCT.md)。请按照[安全政策](SECURITY.md)中的说明私下报告漏洞。
+
+## 许可证
+
+- **源代码**（包括着色器）采用 [Apache-2.0](LICENSE) 许可。参见 [NOTICE](NOTICE)。
+- `presets/` 下的**原创预设**采用 CC BY 4.0 许可。署名要求参见[素材条款](ASSETS-LICENSE.md)。使用 Studio 不会改变你所创作特效的所有权。
+- **第三方代码**见[第三方声明](THIRD_PARTY.md)。[名称说明](TRADEMARKS.md)涵盖项目名称和第三方品牌。
