@@ -9,6 +9,8 @@
 | P4 performance | Verified | [Quality policies and measurements](performance/quality.md) |
 | P5 library and combat | Verified locally | [Catalog, choreography and attachment API](guides/combat.md) |
 | Rendering laboratory | Verified locally | [Audit](audits/phase-02-audit.md), [20 primitives and five showcases](guides/laboratory.md), [browser measurements](performance/laboratory.md) |
+| Character example | Verified locally | [Bone attachment guide and limitations](guides/character.md) |
+| Minimal integrations | Verified locally | [Three.js](../examples/three-minimal/src/main.ts) and [PixiJS](../examples/pixi-minimal/src/main.ts) |
 | P6 onward | Planned | [Roadmap](../ROADMAP.md) |
 
 Initial P0–P2 Windows verification passed Rust formatting, Clippy with warnings denied, four native tests, release Wasm, frozen Bun install, strict TypeScript declarations, Biome lint, four integration tests (195 assertions), Vite production and standalone builds. Tested both Vite development and production playback. Fixed a negative initial browser timestep and invalid numeric handle coercion.
@@ -39,3 +41,36 @@ The Wasm runtime now pools instance slots, bounds work by priority and applies v
 ## Library and combat
 
 Rust playback checks cover all 30 authored documents. Studio smoke compares the pixels of 30 decoded thumbnails and saves test-results/catalog.png. Chrome exercises six attacks in the standalone build, compares charge and travel frames, checks hit and block markers, verifies a three-target event sequence and loads embedded glTF and GLB. Captures are in test-results/combat. Cross-engine comparisons still cover the original three proof effects.
+
+## Character and minimal examples
+
+The Character example loads a self-contained rigged GLB or glTF, finds its hand, head, chest, hip and foot bones by name and moves a catalog effect with the chosen bone. A second model can be imported as a weapon into one of its hands, and the effect can follow the end of that weapon. Its sample human is built in code. The minimal examples show one preset in a host Three.js scene and in a PixiJS application. These checks ran on 2026-12-22 on one Windows 11 machine.
+
+- `node tests/character.mjs` passed against the standalone page in Chrome. It covers the sample character, generated glTF and GLB files with Mixamo-style names, and rejection of unrigged and external files. For weapons it covers a generated model in either hand, the size, grip and turn controls, the weapon tip as an attachment point, rejection of external and empty files, and a change of character with and without a hand bone. Captures are in test-results/character.
+- `bun test tests/integration/humanoid-anchors.test.ts` passed 5 tests of the bone naming rules, and `bun test tests/integration/weapon-grip.test.ts` passed 3 tests of the starting grip and the weapon tip.
+- `bun run test-examples` passed with 11,051 lit pixels for Three.js and 19,780 for PixiJS. The threshold is 3,000.
+- One real export was loaded by hand on 2026-12-22: a character from Tripo Studio, retopologized to 25,337 triangles and rigged with its Mixamo skeleton preset (65 joints, four clips, embedded textures, 8.8 MB). The standalone page resolved all seven anchors to `mixamorig` bones, listed the four clips and kept the effect on the hand through `cast_a_spell` and `slash`, without page errors. This is a manual check with captures, not part of the automated test, and the model is not in the repository.
+- The same character held one real weapon by hand on the same day: a fan from Tripo Studio, retopologized to 23,055 triangles, with embedded 2K textures and no skeleton (4.6 MB). With Grip X 0.85, Turn Y 180 and Size 0.7 the pivot stayed in the right hand through `idle`, `slash` and `cast_a_spell`, and the effect at Weapon tip came from the arc of the fan, without page errors. One capture in an earlier run timed out and did not recur in three repeats. The fan is not in the repository either.
+- No model exported from Mixamo itself, VRoid or Unreal has been tested.
+
+## Generated Wasm and native renderer
+
+The generated glue in packages/core/src/generated is meant to be committed, so TypeScript work needs no Rust toolchain. `bun run wasm` rebuilds it and records a fingerprint of the Rust sources. `node tools/wasm-stamp.mjs --check` compares the two. These checks ran on 2026-12-22 on the same machine.
+
+- `cargo test --locked --workspace` passed. `cargo doc` passed with warnings denied.
+- The native renderer moved to wgpu 31.0.1 and png 0.18.1. Twelve proof frames were pixel-identical before and after on Vulkan. Linux and macOS remain untested.
+- The CI workflows have not run on hosted runners.
+
+## Installable SDK packages
+
+`bun run build-packages` writes each of the five SDK packages to dist/npm with ES modules, type declarations and, for core, the Wasm binary. The source manifests stay private and nothing is published.
+
+- `bun run test-packages` passed. It installed the built folders in a project outside the repository, type-checked against the shipped declarations, bundled with Vite and rendered 11,056 lit pixels with Three.js and 19,775 with PixiJS, each after loading the packaged Wasm file.
+- The recorder, combat, Lab and Scenes entry points are type-checked in that project but not run in the browser.
+- The packages have no README of their own. Core's package carries the notices of the Rust crates and the Rust standard library compiled into its Wasm.
+
+## Full local run
+
+On 2026-12-22, on one Windows 11 machine with Chrome, these passed: `cargo fmt --all --check`, `cargo clippy` with warnings denied, `cargo test` (21 tests), `cargo doc` with warnings denied, `bun x tsc`, `bun run lint`, `bun run test` (30 tests), `node tools/wasm-stamp.mjs --check`, `bun run build`, `bun run build-examples`, `bun run build-packages`, `node tools/check-workspace.mjs`, `bun run smoke`, `bun run test-workspaces`, `bun run test-lab`, `bun run test-combat`, `bun run test-character`, `bun run test-examples`, `bun run test-packages`, `bun run compare` including native wgpu, and `bun run test-sheets`.
+
+One check did not pass in that run: `bun run format` reported `examples/three-combat/src/combat.css` and `packages/core/src/index.ts`, which were being edited at the time. `bun run test-workspaces` failed in its Scenes half while those scenes were being changed and passed once they settled.

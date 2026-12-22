@@ -2,91 +2,230 @@
 
 **Create Once. Render Anywhere.** · 0.1.0-alpha.1 · [Tiếng Việt](README.vi.md)
 
-A local procedural VFX runtime and Studio. Studio uses Three.js WebGL2. The workspace also includes a live PixiJS adapter, an offscreen native wgpu prototype and a transparent sprite sheet exporter. Thirty original presets run through a shared Rust simulation compiled to WebAssembly. No service, account or telemetry is required.
+GenaVFX is a local procedural VFX runtime with a Studio for browsing and tuning effects. Thirty original presets run through one Rust simulation compiled to WebAssembly. The simulation outputs plain numeric packets, so the same effect plays in Three.js, in PixiJS and in an offscreen native wgpu prototype, or exports as a transparent sprite sheet. Everything runs on your machine, without a service, an account or telemetry. This is pre-release software and nothing has been published to a package registry.
+
+![GenaVFX Studio with the Ember Arc fire effect in the viewport, the effect catalog on the right and the timeline below](docs/media/studio.jpg)
+
+| Lab editor | Character example |
+|---|---|
+| ![Lab editing the Celestial Rebirth showcase: layer list on the left, layered magic circles and a glowing dome in the center, layer properties on the right](docs/media/lab-editor.jpg) | ![Character example: a simple blocky human raises its right arm while the Ember Arc effect follows the hand](docs/media/character.jpg) |
+
+![Contact sheet of the five Lab showcases, one per row, each sampled at 10, 30, 50, 70 and 90 percent of its timeline: Solar Rupture, Glacial Judgment, Tempest Fang, Astral Singularity and Celestial Rebirth](docs/media/lab-showcases.jpg)
 
 ## Try it
 
-After building, open `apps/studio/dist/GenaVFX.html` directly in Chrome. It contains the scripts, shaders, presets and Wasm. Use **Effects** to browse the catalog by name, tag or category. Select Ember Arc, Frost Needle or Golden Ascension. Open **Tune** for color, intensity and performance controls. Drag the preview to orbit 360°, right-drag to pan and scroll to zoom. Pause and scrub, change color, intensity, emission and seed, or add a second instance. Select Auto to adapt quality to frame time. Scroll the Tune panel to Performance for live frame percentiles, simulation and rendering costs, instance counts and memory. Export JSON before switching machines or clearing browser storage. Autosave is a single browser-local draft and file URL storage varies by browser.
-
-Open `examples/three-combat/dist/GenaVFX-Combat.html` for the [combat showcase and attachment API](docs/guides/combat.md). Try Frost Needle with Shield enabled, then Solar Furnace against three unshielded targets.
-
-Open `apps/studio/dist/GenaVFX-Lab.html` or visit [the development lab](http://localhost:4285/lab) while Studio is running. The [laboratory guide](docs/guides/laboratory.md) covers 20 primitives, five multi-layer showcases, JSON editing and performance checks.
-
-Open `apps/studio/dist/GenaVFX-Scenes.html` or [/scenes](http://localhost:4285/scenes) to browse two original mage duels. Choose Play or start at an act. Switch from Cinematic to Side view to orbit freely. The arrows step through shots. Export saves the current frame as a PNG. Stars are stored locally when browser storage is available.
-
-Select the GenaVFX logo in VFX, Scenes or Lab for the workspace chooser. The top tabs link Lab, VFX, Combat and Scenes. Save your Lab composition before leaving. Each offline HTML file runs independently. Keep the repository directory structure for links between files. For linked development sessions run `bun run dev` and `bun run combat` in separate terminals.
-
-The Lab grid is a camera-aware ground guide. The VFX grid is a viewport backdrop and is omitted from transparent PNG captures. See the [showcase comparisons and timings](docs/performance/visual-quality.md).
-
-## Build from source
-
-Use stable Rust via rustup with a native linker, Bun 1.4.4, Node 24 and Chrome. The toolchain file requests the Wasm target. Install matching wasm-bindgen CLI once, or use its official 0.2.130 binary.
+You need [Bun](https://bun.sh) 1.4.4, Node 24 and Chrome. Rust is not required, because the generated WebAssembly files are part of the repository.
 
 ```sh
-cargo install wasm-bindgen-cli --version 0.2.130 --locked
 bun install --frozen-lockfile
-bun run wasm
-bun run build
 bun run dev
 ```
 
-Visit http://localhost:4285 and stop with Ctrl+C. Rebuild Wasm after Rust changes. In the original Windows workspace, the local toolchain under .local is excluded from Git. Run `. ./tools/local-rust.ps1` in PowerShell to use those binaries in the current shell instead of installing the CLI.
+Visit http://localhost:4285 and stop with Ctrl+C.
 
-## Verify
+To get standalone HTML files, run `bun run build`. Each file contains its scripts, shaders, presets and Wasm, and opens directly in Chrome without a server. Third-party notices are embedded in each file and also written to a text file beside it. If Cargo is not installed during the build, those notices are marked incomplete and the files must not be redistributed. See [third-party notices](THIRD_PARTY.md).
 
-```sh
-cargo fmt --all --check
-cargo clippy --workspace --all-targets -- -D warnings
-cargo test --workspace
-bun run lint
-bun run test
-bun run build
-bun run smoke
-bun run test-combat
-bun run test-lab
-bun run test-workspaces
-bun run benchmark-lab
-bun tools/benchmark/runtime.ts
-bun run benchmark
+### Apps and examples
+
+| Name | What it shows | Development command | Standalone file after `bun run build` |
+|---|---|---|---|
+| Studio | Browse, tune and export the 30 presets | `bun run dev`, then [/](http://localhost:4285) | `apps/studio/dist/GenaVFX.html` |
+| [Lab](docs/guides/laboratory.md) | Compose layers from 20 primitives, with five showcases | `bun run dev`, then [/lab](http://localhost:4285/lab) | `apps/studio/dist/GenaVFX-Lab.html` |
+| Scenes | Eight original animated scenes with authored cameras | `bun run dev`, then [/scenes](http://localhost:4285/scenes) | `apps/studio/dist/GenaVFX-Scenes.html` |
+| Survival | Survive six waves | `bun run dev`, then [/survival](http://localhost:4285/survival) | `apps/studio/dist/GenaVFX-Survival.html` |
+| [Combat](docs/guides/combat.md) | Attacks, combos and editable Fight Plans | `bun run combat` (port 4287) | `examples/three-combat/dist/GenaVFX-Combat.html` |
+| [Character](docs/guides/character.md) | Attach an effect to a bone of your own rigged GLB or glTF, or to a weapon in its hand | `bun run character` (port 4288) | `examples/three-character/dist/GenaVFX-Character.html` |
+| [three-minimal](examples/three-minimal/src/main.ts) | Smallest Three.js integration | `bun x vite examples/three-minimal` | None. `bun run build-examples` makes a regular web build |
+| [pixi-minimal](examples/pixi-minimal/src/main.ts) | Smallest PixiJS integration | `bun x vite examples/pixi-minimal` | None. `bun run build-examples` makes a regular web build |
+
+Select the GenaVFX logo in VFX (the Studio), Scenes, Survival or Lab for the workspace chooser. The top tabs link Lab, VFX, Combat, Scenes and Survival. For linked development sessions run `bun run dev` and `bun run combat` in separate terminals. Offline, each HTML file runs independently, but keep the repository directory structure for links between files.
+
+### Studio
+
+- Use **Effects** to browse the catalog by name, tag or category. Try Ember Arc, Frost Needle or Golden Ascension.
+- Open **Tune** to change color, intensity, emission and seed, or to add a second instance. Scroll the panel to Performance for live frame percentiles, simulation and rendering costs, instance counts and memory.
+- Drag the preview to orbit 360°, right-drag to pan and scroll to zoom. Pause and scrub to inspect single frames.
+- Select Auto to adapt quality to frame time.
+- Export JSON before switching machines or clearing browser storage. Autosave is a single browser-local draft, and storage for files opened from disk varies by browser.
+- **Grid** toggles a viewport backdrop. It is omitted from transparent PNG captures.
+
+### Lab
+
+Choose a showcase or test one primitive alone, then edit its layers. Use Save and Load to keep compositions as JSON. Save before you leave, because Lab has no autosave. Its grid is a camera-aware ground guide. See the [showcase comparisons and timings](docs/performance/visual-quality.md).
+
+### Survival
+
+Pick one of six heroes, one of 12 auto attacks and one of 14 ultimates. Select **Begin run**. Move with **WASD**, dodge with **Space**, cast with **Q** and pause with **Esc**. On level-up, press **1–3** or select one of the three upgrades. Skills evolve at rank III. Clear the sixth wave to win.
+
+The offline build embeds the original articulated armor library in `apps/studio/src/astral-guard.glb`. After editing the model sources, run `node apps/studio/tools/survival-models/bake.mjs` from the repository root before rebuilding.
+
+### Scenes
+
+The library holds the mage duels Vault of Embers and Afterglow, plus Samurai Duel, Dragon Boss, Floating Islands, Cyber Arena, Frozen Lake and Army Battle. Choose Play or start at an act. Switch from Cinematic to Side view to orbit freely. The arrows step through shots. Export saves the current frame as a PNG. Stars are stored locally when browser storage is available.
+
+### Combat
+
+- **Training:** test 26 techniques, including fourteen **Ultimate Skills**, against a dummy. Try Frost Needle with Shield enabled, then Solar Furnace against three unshielded targets. For a duel, open Fight Plans, load Crimson Moon and switch to Cinema to see Time Fracture. Both fighters can use all fourteen Ultimate Skills. Select **Side** to switch to **Cinema**, where the camera follows each attack, and **Cinema** to return.
+- **Combo:** choose 2–6 to fight a red opponent. The blue knight dodges, blocks and counters automatically. Choose 1 to return to training.
+- **Elements:** choose a pair of elements. Two training attacks then span eight seconds. A hit leaves a colored area for 4.5 seconds, and a compatible hit from either side inside it triggers a reaction. Choose **None** for the original clip.
+- **Fight Plans:** choose one of 29 examples and select **Load**. Try Solar Nova for two simultaneous casts. Choose **Ultimate Clash** as the response to an ultimate to set the opposing skill. Crimson Moon shows a Time Fracture counter, Phoenix Rebirth a phoenix that rises from the caster, Chain Lightning a strike into water left by the other knight, and Finisher a clash, teleport, shield break and air combo.
+- **Edit a plan:** set the attacker, technique, movement, element and response of each step. **Add attack** adds a step, and dragging or the arrows change the order. An attack right after a successful dodge or block is a counter. Perfect Parry deflects a strike, Block adds cracks to the shield and Shield Break shatters it. **Cinema Director** sets the camera, speed, shake and depth of field per step. **Replay** plays from the start. Named saves stay in the browser.
+
+See the [Combat guide](docs/guides/combat.md) for the remaining controls and the attachment API.
+
+## Use it in your project
+
+The SDK is not on npm. There are two ways to use it today, both through a bundler that handles Wasm assets. The examples use Vite.
+
+- **Inside this workspace**, packages resolve as TypeScript source. The quickest start is to edit [three-minimal](examples/three-minimal/src/main.ts) or [pixi-minimal](examples/pixi-minimal/src/main.ts). For a new app, add a folder under `apps/` whose `package.json` depends on `"@genavfx/core": "workspace:*"` and an adapter, then run `bun install`.
+- **In another project**, run `bun run build-packages` here. It writes one installable folder per package to `dist/npm/<name>` with ES modules, type declarations and, for core, the Wasm binary. Depend on those folders by path, for example `"@genavfx/core": "file:../genavfx/dist/npm/core"`, and install the adapter's peer dependency yourself (`three` with `@types/three`, or `pixi.js`). `@genavfx/recorder` depends on core and three by version, so add an `overrides` entry that points both at their folders. `bun run test-packages` checks this route: it installs the built folders in a project outside the repository, type-checks against the shipped declarations, bundles with Vite and renders with Three.js and PixiJS. The recorder, combat, Lab and Scenes entry points are type-checked there but not run in the browser.
+
+This is the core of three-minimal, written for a scene, camera and renderer that you already have:
+
+```ts
+import { createRuntime, presets } from "@genavfx/core"
+import { ThreeAdapter } from "@genavfx/three"
+import type { Camera, Scene, WebGLRenderer } from "three"
+
+export async function play(renderer: WebGLRenderer, scene: Scene, camera: Camera) {
+  const runtime = await createRuntime()
+  const adapter = new ThreeAdapter()
+  scene.add(adapter.object)
+
+  const preset = presets.find(({ name }) => name === "Ember Arc")
+  if (!preset) throw Error("Ember Arc preset missing")
+  const definition = runtime.compileEffect(preset)
+  runtime.spawnEffect(definition, [0, 0, 0])
+  runtime.releaseEffect(definition)
+
+  let previous = performance.now()
+  renderer.setAnimationLoop((now) => {
+    const dt = Math.max(0, now - previous) / 1000
+    previous = now
+    runtime.updateRuntime(dt)
+    // A view into Wasm memory. Use it before calling the runtime again.
+    adapter.update(runtime.getRenderPackets())
+    renderer.render(scene, camera)
+  })
+
+  return () => {
+    renderer.setAnimationLoop(null)
+    runtime.disposeRuntime()
+    adapter.dispose()
+  }
+}
 ```
 
-Smoke tests start and close a preview server on 127.0.0.1 port 4286. Captures go to test-results. Local smoke uses Chrome and CI uses Playwright Chromium. The separate benchmark records the actual GPU and writes JSON and Markdown under test-results/performance. See [quality policies and memory checks](docs/performance/quality.md) and [measured results](docs/performance/browser-report.md).
+Without a scene of your own, `Preview` from `@genavfx/three` draws the same packets to an explicitly sized canvas. Use `seek` instead of `updateRuntime` to sample an exact time. See [buffer lifetime](docs/architecture/render-packets.md), [quality policies](docs/performance/quality.md) and the [PixiJS guide](docs/guides/cross-engine.md).
+
+### Packages
+
+| Import | Provides | Peer dependency |
+|---|---|---|
+| `@genavfx/core` | `createRuntime`, the runtime, the presets and Lab compositions | None |
+| `@genavfx/three` | `ThreeAdapter`, `Preview`, `AtlasCache` | `three` ^0.187.0 |
+| `@genavfx/three/lab` | `LabRenderer` for Lab compositions | `three` ^0.187.0 |
+| `@genavfx/three/scenes` | `cue`, `duels` and `createDuelStage` for the animated scenes | `three` ^0.187.0 |
+| `@genavfx/pixi` | `PixiAdapter`, `createPreview` for PixiJS WebGL | `pixi.js` ^8.24.0 |
+| `@genavfx/recorder` | `exportSpriteSheet` for directional PNG sheets | `three` ^0.187.0 |
+| `@genavfx/combat` | Combat timing, `Combo`, `Attachments` and weapon trails | None |
+
+Effect documents follow the [effect schema](packages/schema/effect.schema.json). Lab documents follow the [composition schema](packages/schema/composition.schema.json).
 
 ## Cross-engine rendering
 
-See the [capability matrix and usage guide](docs/guides/cross-engine.md) for PixiJS integration, native rendering and export options. Use the setup above before running these commands. The full comparison needs a wgpu adapter. The browser-only command is available without one.
+The [capability matrix and usage guide](docs/guides/cross-engine.md) covers PixiJS integration, native rendering and export options. Sprite sheets support 1, 4, 8 or 16 directions.
 
 ```sh
-bun run compare
 bun run compare --web-only
 bun run test-sheets
 bun run export-sheet presets/fire/ember-arc.genavfx.json examples/directional.json output/ember
 ```
 
-## Workspace SDK
+`bun run compare` without the flag also renders with native wgpu, which needs Rust and a wgpu adapter.
 
-The packages resolve as TypeScript sources in this workspace. Run from a Vite module in Studio with an explicitly sized canvas.
+## Build from source
 
-```ts
-import { createRuntime, presets } from "@genavfx/core"
-import { Preview } from "@genavfx/three"
+`bun run build` type-checks the workspace and builds Studio, Combat and Character with the committed WebAssembly files. You need Rust only for these tasks:
 
-export async function previewFrame(canvas: HTMLCanvasElement) {
-  const runtime = await createRuntime()
-  const view = new Preview(canvas)
-  const def = runtime.compileEffect(presets[0])
-  const id = runtime.spawnEffect(def, [0, 0, 0], 2026)
-  runtime.releaseEffect(def)
-  runtime.seek(1.2)
-  view.render(runtime.getRenderPackets())
-  return () => {
-    runtime.destroyEffect(id)
-    runtime.disposeRuntime()
-    view.dispose()
-  }
-}
+- changing the simulation: `bun run wasm` and every `cargo` command;
+- running the native renderer: `cargo run -p genavfx-wgpu` and the full `bun run compare`;
+- generating complete third-party notices during `bun run build`;
+- running `node tools/check-workspace.mjs`.
+
+Use stable Rust via rustup with a native linker. The toolchain file requests the Wasm target. To rebuild the WebAssembly files, install the matching wasm-bindgen CLI once, or use its official 0.2.130 binary:
+
+```sh
+cargo install wasm-bindgen-cli --version 0.2.130 --locked
+bun run wasm
+bun run build
 ```
 
-For animation call updateRuntime with elapsed seconds before rendering each frame. For existing Three.js scenes attach ThreeAdapter.object and pass packets to update. [Buffer lifetime](docs/architecture/render-packets.md) · [Schema](packages/schema/effect.schema.json) · [Status](docs/IMPLEMENTATION_STATUS.md) · [Limits](docs/KNOWN_ISSUES.md) · [Roadmap](ROADMAP.md).
+Run `bun run wasm` after every Rust change. It also records a fingerprint of the Rust sources, and `node tools/wasm-stamp.mjs --check` fails when the committed files are older than those sources.
 
-Source under [Apache-2.0](LICENSE). See [asset terms](ASSETS-LICENSE.md) and [third-party notices](THIRD_PARTY.md). Package names are proposed. Nothing has been published.
+In the original Windows workspace, the local toolchain under `.local` is excluded from Git. Run `. ./tools/local-rust.ps1` in PowerShell to use those binaries in the current shell instead of installing the CLI.
+
+## Verify
+
+These checks do not need a browser:
+
+```sh
+bun run lint
+bun run format
+bun run test
+node tools/wasm-stamp.mjs --check
+```
+
+`bun run format` only reports formatting problems. The browser tests use your local Chrome, and CI is configured for Playwright Chromium. Build first:
+
+```sh
+bun run build
+bun run smoke
+bun run test-combat
+bun run test-lab
+bun run test-workspaces
+bun run test-character
+bun run build-examples
+bun run test-examples
+bun run build-packages
+bun run test-packages
+```
+
+For Rust changes:
+
+```sh
+cargo fmt --all --check
+cargo clippy --workspace --all-targets -- -D warnings
+cargo test --workspace
+cargo doc --workspace --no-deps
+```
+
+Benchmarks:
+
+```sh
+bun tools/benchmark/runtime.ts
+bun run benchmark
+bun run benchmark-lab
+```
+
+Smoke tests start and close a preview server on 127.0.0.1 port 4286. Captures go to `test-results`. `bun run benchmark` records the actual GPU and writes JSON and Markdown under `test-results/performance`. See [quality policies and memory checks](docs/performance/quality.md) and [measured results](docs/performance/browser-report.md). [Contributing](CONTRIBUTING.md) lists which checks to run for each kind of change.
+
+## Status and limits
+
+- This is an alpha. Local verification ran on one Windows machine. The CI workflows have not run on hosted runners yet.
+- Studio needs WebAssembly and WebGL2. There is no JavaScript simulation fallback.
+- The PixiJS adapter is WebGL-only and draws an orthographic XY view. Native wgpu is an offscreen prototype, checked only on Windows with Vulkan.
+- Mobile GPUs, other browsers and sessions of several hours have not been verified.
+- Package names are proposed. Publication on npm or crates.io is undecided.
+
+Read more: [implementation status and evidence](docs/IMPLEMENTATION_STATUS.md) · [known limitations](docs/KNOWN_ISSUES.md) · [roadmap](ROADMAP.md) · [changelog](CHANGELOG.md) · [architecture](docs/architecture/overview.md)
+
+## Contributing and security
+
+See [Contributing](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT.md). Report vulnerabilities privately as described in the [security policy](SECURITY.md).
+
+## License
+
+- **Source code**, including shaders, is under [Apache-2.0](LICENSE). See [NOTICE](NOTICE).
+- **Original presets** under `presets/` are under CC BY 4.0. See the [asset terms](ASSETS-LICENSE.md) for attribution. Using Studio does not change ownership of the effects you create.
+- **Third-party code** is covered in the [third-party notices](THIRD_PARTY.md). [Names](TRADEMARKS.md) covers the project name and third-party brands.

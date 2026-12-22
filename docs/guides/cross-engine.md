@@ -5,13 +5,15 @@ Use the [workspace setup](../../README.md). All commands run from the repository
 | Rendering path | Level | Input and capabilities | Limits |
 |---|---|---|---|
 | Three.js WebGL2 | A | Live Rust/Wasm particles, ribbons and rings in a host scene | Front-facing strips |
-| PixiJS 8 WebGL | B | Same live packets, indexed triangles and additive GLSL material | Orthographic XY projection, no depth sorting or WebGPU shader |
+| PixiJS 8 WebGL | B | Same live packets, indexed triangles and additive GLSL material | WebGL only, fixed orthographic XY view, no depth sorting |
 | Native wgpu | A prototype | Rust simulation and WGSL, offscreen RGBA with 4× MSAA and PNG readback | Fixed camera and resolution, no window or interactive player |
 | Sprite sheet | C | Transparent PNG with JSON frame rectangles and pivot offsets | Baked angles and times only |
 
 ## PixiJS
 
-Use a host PixiJS WebGL renderer. Supply logical screen dimensions, excluding the renderer resolution multiplier. The host drives the frame clock and owns its stage. The adapter uses the host context.
+The adapter has a GLSL shader only, so the host must use the PixiJS WebGL renderer. Pass `preference: "webgl"` to `app.init`. The host drives the frame clock and owns its stage. The adapter uses the host context.
+
+There is no camera. `update(packets, width, height)` centers the world origin in the given size and fits a fixed view of 6 × 5 world units into it. World Z is ignored. Width and height are stage pixels, excluding the renderer resolution multiplier. To move or scale the effect, transform `adapter.object` like any other PixiJS object. The [pixi-minimal example](../../examples/pixi-minimal/src/main.ts) shows a complete page.
 
 ```ts
 import { createRuntime, presets } from "@genavfx/core"
@@ -57,7 +59,7 @@ bun run export-sheet presets/ice/frost-needle.genavfx.json examples/directional.
 
 These commands write a PNG and JSON under the specified prefix and refuse existing files. The CLI runs a local Chrome capture in memory with SwiftShader for reproducibility. From browser TypeScript use `await exportSpriteSheet(effect, options)` from @genavfx/recorder to get a PNG Blob and metadata. The Studio screenshot button remains a single-frame tool.
 
-- Set frameCount per direction, fps, frameWidth, frameHeight, columns and directions (1, 4, 8 or 16). Optional rows must accommodate all directions. Sample time is startTime plus index divided by fps, in seconds. Seed defaults to the document seed.
+- Set frameCount per direction, fps, frameWidth, frameHeight, columns and directions (1, 4, 8 or 16). Frame width and height must each be 8–4096 pixels. Optional rows must accommodate all directions. Sample time is startTime plus index divided by fps, in seconds. Seed defaults to the document seed.
 - One direction uses the front view. Multiple directions use a fixed 20° elevation and positive Y rotations starting at zero, with angle in degrees. Each direction contains every time sample. A bounds pass chooses a single scale for the entire sheet, reserving glow margins.
 - Padding leaves a transparent gap beyond extrusion. Each cell adds twice the sum of these two values to each dimension. Packing always starts at the top left. Trim tightens the reported rectangle inside each cell. Extrusion duplicates edge pixels outside that rectangle.
 - Origin is top-left by default or bottom-left. The normalized pivot defaults to the center of the full frame. The per-frame pivot in pixels is relative to the trimmed rectangle. Add offset to recover the full-frame pivot. Both use the selected origin.

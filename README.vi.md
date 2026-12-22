@@ -1,15 +1,231 @@
 # GenaVFX
 
-Bản thử nghiệm 0.1.0-alpha.1 dùng Rust, WebAssembly và Three.js WebGL2. Studio chạy cục bộ với 30 hiệu ứng. Mở `apps/studio/dist/GenaVFX.html` trong Chrome sau khi biên dịch. Chọn hiệu ứng, chỉnh màu, cường độ, số hạt và seed. Kéo để xoay 360°, kéo chuột phải để di chuyển góc nhìn và cuộn để thu phóng. Dùng thanh thời gian để xem từng khung hình. Xuất JSON để giữ bản sao vì trình duyệt chỉ lưu tự động một bản nháp.
+**Create Once. Render Anywhere.** · 0.1.0-alpha.1 · [English](README.md)
 
-Xem [hướng dẫn cài đặt và kiểm thử](README.md) và [giới hạn hiện tại](docs/KNOWN_ISSUES.md).
+GenaVFX là runtime tạo hiệu ứng hình ảnh (VFX) theo thủ tục, chạy cục bộ, kèm Studio để duyệt và tinh chỉnh hiệu ứng. Ba mươi preset gốc cùng chạy qua một phần mô phỏng viết bằng Rust và biên dịch sang WebAssembly. Phần mô phỏng chỉ xuất ra các gói dữ liệu số (packet), nên cùng một hiệu ứng có thể phát trong Three.js, PixiJS và bản thử nghiệm wgpu native kết xuất ngoài màn hình, hoặc xuất thành sprite sheet nền trong suốt. Mọi thứ chạy trên máy của bạn, không cần dịch vụ hay tài khoản và không gửi dữ liệu sử dụng. Đây là phần mềm trước phát hành và chưa có gì được đưa lên kho package.
 
-Xem [hướng dẫn kết xuất đa nền tảng](docs/guides/cross-engine.md) để thử PixiJS, wgpu và xuất ảnh động dạng sprite sheet theo 1, 4, 8 hoặc 16 hướng.
+![GenaVFX Studio với hiệu ứng lửa Ember Arc trong khung xem, danh mục hiệu ứng ở bên phải và timeline ở phía dưới](docs/media/studio.jpg)
 
-Mở `examples/three-combat/dist/GenaVFX-Combat.html` để thử sáu đòn đánh với hình nhân tập luyện. Nhấn Side để chuyển sang Cinema và xem camera bám theo từng đòn. Nhấn Cinema để trở về góc nhìn ban đầu. Trong Combo, chọn 2–6 để đấu với đối thủ đỏ. Nhân vật xanh tự né, đỡ và phản công. Chọn 1 để trở lại chế độ hình nhân. Bật khiên để thử chặn đòn hoặc chọn Solar Furnace và ba mục tiêu để xem sát thương diện rộng. Xem [hướng dẫn](docs/guides/combat.md).
+| Trình chỉnh sửa Lab | Ví dụ Character |
+|---|---|
+| ![Lab đang chỉnh showcase Celestial Rebirth: danh sách layer ở bên trái, các vòng phép nhiều lớp và mái vòm phát sáng ở giữa, thuộc tính của layer ở bên phải](docs/media/lab-editor.jpg) | ![Ví dụ Character: một hình người dạng khối đơn giản giơ tay phải, hiệu ứng Ember Arc đi theo bàn tay](docs/media/character.jpg) |
 
-Mở `apps/studio/dist/GenaVFX-Lab.html` hoặc truy cập [/lab](http://localhost:4285/lab) khi chạy Studio. [Phòng thử nghiệm](docs/guides/laboratory.md) có 20 thành phần và 5 hiệu ứng nhiều lớp. Dùng Save và Load để lưu và mở lại tệp JSON.
+![Bảng ảnh năm showcase của Lab, mỗi hàng một showcase, chụp tại 10, 30, 50, 70 và 90 phần trăm timeline: Solar Rupture, Glacial Judgment, Tempest Fang, Astral Singularity và Celestial Rebirth](docs/media/lab-showcases.jpg)
 
-Mở `apps/studio/dist/GenaVFX-Scenes.html` hoặc [/scenes](http://localhost:4285/scenes) để xem hai trận đấu phép thuật. Chọn Play hoặc bắt đầu từ một hồi. Chọn Side view để xoay camera tự do, Cinematic để xem theo góc máy dựng sẵn. Export lưu khung hình hiện tại dưới dạng PNG.
+## Dùng thử
 
-Nhấn logo GenaVFX trong VFX, Scenes hoặc Lab để mở bảng chọn bốn chế độ. Dùng Effects để lọc hiệu ứng, Tune để chỉnh thông số và Grid để bật hoặc tắt lưới. Lưu bản phối trong Lab trước khi chuyển chế độ. Giữ nguyên cấu trúc thư mục khi dùng các liên kết giữa bốn tệp HTML ngoại tuyến.
+Bạn cần [Bun](https://bun.sh) 1.4.4, Node 24 và Chrome. Không cần Rust, vì các tệp WebAssembly tạo sẵn nằm trong repository.
+
+```sh
+bun install --frozen-lockfile
+bun run dev
+```
+
+Truy cập http://localhost:4285 và nhấn Ctrl+C để dừng.
+
+Để có các tệp HTML độc lập, chạy `bun run build`. Mỗi tệp chứa sẵn script, shader, preset và Wasm, mở trực tiếp trong Chrome mà không cần server. Thông tin giấy phép của bên thứ ba được nhúng trong từng tệp và ghi thêm vào một tệp văn bản bên cạnh. Nếu máy chưa cài Cargo khi build, phần thông tin này được đánh dấu là chưa đầy đủ và không được phân phối lại các tệp đó. Xem [thông tin về bên thứ ba](THIRD_PARTY.md).
+
+### Ứng dụng và ví dụ
+
+| Tên | Nội dung | Lệnh khi phát triển | Tệp độc lập sau `bun run build` |
+|---|---|---|---|
+| Studio | Duyệt, tinh chỉnh và xuất 30 preset | `bun run dev`, rồi mở [/](http://localhost:4285) | `apps/studio/dist/GenaVFX.html` |
+| [Lab](docs/guides/laboratory.md) | Ghép layer từ 20 primitive, có năm showcase | `bun run dev`, rồi mở [/lab](http://localhost:4285/lab) | `apps/studio/dist/GenaVFX-Lab.html` |
+| Scenes | Tám cảnh hoạt hình nguyên bản với góc máy dựng sẵn | `bun run dev`, rồi mở [/scenes](http://localhost:4285/scenes) | `apps/studio/dist/GenaVFX-Scenes.html` |
+| Survival | Sinh tồn qua sáu đợt quái | `bun run dev`, rồi mở [/survival](http://localhost:4285/survival) | `apps/studio/dist/GenaVFX-Survival.html` |
+| [Combat](docs/guides/combat.md) | Đòn đánh, combo và Fight Plans chỉnh sửa được | `bun run combat` (cổng 4287) | `examples/three-combat/dist/GenaVFX-Combat.html` |
+| [Character](docs/guides/character.md) | Gắn hiệu ứng vào xương của mô hình GLB hoặc glTF có rig của bạn, hoặc vào vũ khí trên tay nó | `bun run character` (cổng 4288) | `examples/three-character/dist/GenaVFX-Character.html` |
+| [three-minimal](examples/three-minimal/src/main.ts) | Cách tích hợp Three.js ngắn gọn nhất | `bun x vite examples/three-minimal` | Không có. `bun run build-examples` tạo bản build web thông thường |
+| [pixi-minimal](examples/pixi-minimal/src/main.ts) | Cách tích hợp PixiJS ngắn gọn nhất | `bun x vite examples/pixi-minimal` | Không có. `bun run build-examples` tạo bản build web thông thường |
+
+Nhấn logo GenaVFX trong VFX (tức Studio), Scenes, Survival hoặc Lab để mở bảng chọn chế độ. Các tab phía trên liên kết Lab, VFX, Combat, Scenes và Survival. Để các liên kết hoạt động khi phát triển, chạy `bun run dev` và `bun run combat` trong hai terminal riêng. Khi dùng ngoại tuyến, mỗi tệp HTML chạy độc lập, nhưng hãy giữ nguyên cấu trúc thư mục của repository để dùng được liên kết giữa các tệp.
+
+### Studio
+
+- Dùng **Effects** để tìm hiệu ứng theo tên, tag hoặc danh mục. Hãy thử Ember Arc, Frost Needle hoặc Golden Ascension.
+- Mở **Tune** để chỉnh màu, cường độ, số hạt và seed, hoặc thêm instance thứ hai. Cuộn bảng này xuống Performance để xem trực tiếp phân vị thời gian khung hình, chi phí mô phỏng và kết xuất, số instance và bộ nhớ.
+- Kéo để xoay 360°, kéo chuột phải để di chuyển góc nhìn và cuộn để thu phóng. Tạm dừng rồi kéo timeline để xem từng khung hình.
+- Chọn Auto để chất lượng tự điều chỉnh theo thời gian khung hình.
+- Xuất JSON trước khi đổi máy hoặc xóa dữ liệu trình duyệt. Trình duyệt chỉ tự lưu một bản nháp, và cách lưu trữ với tệp mở trực tiếp từ ổ đĩa khác nhau tùy trình duyệt.
+- **Grid** bật hoặc tắt lưới nền của khung xem. Lưới không xuất hiện trong ảnh PNG nền trong suốt.
+
+### Lab
+
+Chọn một showcase hoặc thử riêng một primitive, rồi chỉnh các layer. Dùng Save và Load để lưu và mở lại bản phối dưới dạng JSON. Hãy lưu trước khi rời đi, vì Lab không tự lưu. Lưới trong Lab là lưới mặt đất, thay đổi theo camera. Xem [so sánh các showcase và số đo thời gian](docs/performance/visual-quality.md).
+
+### Survival
+
+Chọn một trong sáu nhân vật, một trong 12 đòn tự động và một trong 14 tuyệt kỹ. Nhấn **Begin run**. Di chuyển bằng **WASD**, né bằng **Space**, tung tuyệt kỹ bằng **Q**, tạm dừng bằng **Esc**. Khi lên cấp, chọn một trong ba nâng cấp bằng **1–3** hoặc nhấn vào thẻ. Chiêu tiến hóa ở bậc III. Dọn sạch đợt thứ sáu để thắng.
+
+Bản offline nhúng bộ giáp 3D có khớp chuyển động trong `apps/studio/src/astral-guard.glb`. Khi sửa mã tạo model, chạy `node apps/studio/tools/survival-models/bake.mjs` từ thư mục gốc trước khi build lại.
+
+### Scenes
+
+Thư viện có hai trận đấu phép thuật Vault of Embers và Afterglow, cùng Samurai Duel, Dragon Boss, Floating Islands, Cyber Arena, Frozen Lake và Army Battle. Chọn Play hoặc bắt đầu từ một hồi. Chuyển từ Cinematic sang Side view để xoay camera tự do. Dùng các mũi tên để chuyển cảnh quay. Export lưu khung hình hiện tại dưới dạng PNG. Các mục được gắn sao lưu cục bộ khi trình duyệt cho phép lưu trữ.
+
+### Combat
+
+- **Tập luyện:** thử 26 đòn đánh với hình nhân, gồm 14 tuyệt kỹ trong **Ultimate Skills**. Hãy thử Frost Needle khi bật Shield, rồi Solar Furnace với ba mục tiêu không có khiên. Để xem một trận đấu, mở Fight Plans, tải Crimson Moon rồi chuyển sang Cinema để xem Time Fracture. Cả hai đấu sĩ đều dùng được cả 14 tuyệt kỹ. Nhấn **Side** để chuyển sang **Cinema**, camera sẽ bám theo từng đòn. Nhấn **Cinema** để trở về góc nhìn ban đầu.
+- **Combo:** chọn 2–6 để đấu với đối thủ đỏ. Hiệp sĩ xanh tự né, đỡ và phản công. Chọn 1 để trở lại chế độ tập luyện.
+- **Elements:** chọn một cặp nguyên tố. Khi đó hai lượt đánh tập luyện kéo dài tổng cộng 8 giây. Đòn trúng để lại một vùng có màu trong 4,5 giây. Nếu một đòn tương thích của bất kỳ bên nào đánh trúng trong vùng đó, phản ứng sẽ được kích hoạt. Chọn **None** để trở lại lượt đánh ban đầu.
+- **Fight Plans:** chọn một trong 29 mẫu rồi nhấn **Load**. Thử Solar Nova để xem hai tuyệt kỹ đối đầu. Chọn một tuyệt kỹ trong **Attack**, đặt phản ứng thành **Ultimate Clash** rồi chọn tuyệt kỹ của đối thủ. Crimson Moon có màn phản công bằng Time Fracture. Phoenix Rebirth có phượng hoàng xuất hiện từ người thi triển. Chain Lightning đánh sét vào vùng nước do hiệp sĩ kia tạo ra. Finisher có giao kiếm, dịch chuyển, phá khiên và liên hoàn trên không.
+- **Chỉnh sửa kế hoạch:** đặt bên tấn công, đòn đánh, cách di chuyển, nguyên tố và phản ứng của đối thủ cho từng bước. **Add attack** thêm một bước, kéo thả hoặc dùng mũi tên để đổi thứ tự. Đòn đánh ngay sau khi né hoặc đỡ thành công là phản công. Perfect Parry gạt đòn, Block tích thêm vết nứt trên khiên và Shield Break phá khiên. **Cinema Director** chỉnh góc máy, tốc độ, độ rung và độ sâu trường ảnh của từng bước. **Replay** phát lại từ đầu. Các bản lưu có tên nằm trong trình duyệt.
+
+Xem [hướng dẫn Combat](docs/guides/combat.md) để biết các nút điều khiển còn lại và API gắn hiệu ứng.
+
+## Dùng trong dự án của bạn
+
+SDK chưa có trên npm. Hiện có hai cách dùng, cả hai đều qua một bundler xử lý được tệp Wasm. Các ví dụ dùng Vite.
+
+- **Ngay trong workspace này**, các package được resolve dưới dạng mã nguồn TypeScript. Cách bắt đầu nhanh nhất là sửa [three-minimal](examples/three-minimal/src/main.ts) hoặc [pixi-minimal](examples/pixi-minimal/src/main.ts). Để tạo ứng dụng mới, thêm một thư mục trong `apps/` có `package.json` khai báo dependency `"@genavfx/core": "workspace:*"` cùng một adapter, rồi chạy `bun install`.
+- **Trong một dự án khác**, chạy `bun run build-packages` tại đây. Lệnh này ghi mỗi package thành một thư mục cài đặt được ở `dist/npm/<name>`, gồm ES module, khai báo kiểu và, với core, tệp Wasm. Khai báo dependency theo đường dẫn, ví dụ `"@genavfx/core": "file:../genavfx/dist/npm/core"`, và tự cài peer dependency của adapter (`three` kèm `@types/three`, hoặc `pixi.js`). `@genavfx/recorder` phụ thuộc core và three theo số phiên bản, nên cần thêm mục `overrides` trỏ cả hai về thư mục của chúng. `bun run test-packages` kiểm tra đúng cách dùng này: cài các thư mục đã build vào một dự án nằm ngoài repo, kiểm tra kiểu với các khai báo đi kèm, bundle bằng Vite và render bằng Three.js lẫn PixiJS. Các entry point recorder, combat, Lab và Scenes được kiểm tra kiểu ở đó nhưng chưa chạy trong trình duyệt.
+
+Đây là phần cốt lõi của three-minimal, viết cho scene, camera và renderer bạn đã có sẵn:
+
+```ts
+import { createRuntime, presets } from "@genavfx/core"
+import { ThreeAdapter } from "@genavfx/three"
+import type { Camera, Scene, WebGLRenderer } from "three"
+
+export async function play(renderer: WebGLRenderer, scene: Scene, camera: Camera) {
+  const runtime = await createRuntime()
+  const adapter = new ThreeAdapter()
+  scene.add(adapter.object)
+
+  const preset = presets.find(({ name }) => name === "Ember Arc")
+  if (!preset) throw Error("Ember Arc preset missing")
+  const definition = runtime.compileEffect(preset)
+  runtime.spawnEffect(definition, [0, 0, 0])
+  runtime.releaseEffect(definition)
+
+  let previous = performance.now()
+  renderer.setAnimationLoop((now) => {
+    const dt = Math.max(0, now - previous) / 1000
+    previous = now
+    runtime.updateRuntime(dt)
+    // Packet trỏ thẳng vào bộ nhớ Wasm. Dùng xong trước khi gọi lại runtime.
+    adapter.update(runtime.getRenderPackets())
+    renderer.render(scene, camera)
+  })
+
+  return () => {
+    renderer.setAnimationLoop(null)
+    runtime.disposeRuntime()
+    adapter.dispose()
+  }
+}
+```
+
+Nếu chưa có scene riêng, `Preview` từ `@genavfx/three` vẽ cùng các packet đó lên một canvas có kích thước xác định. Dùng `seek` thay cho `updateRuntime` để lấy mẫu tại một thời điểm chính xác. Xem [vòng đời của buffer](docs/architecture/render-packets.md), [chính sách chất lượng](docs/performance/quality.md) và [hướng dẫn PixiJS](docs/guides/cross-engine.md).
+
+### Các package
+
+| Import | Cung cấp | Peer dependency |
+|---|---|---|
+| `@genavfx/core` | `createRuntime`, runtime, các preset và bản phối của Lab | Không có |
+| `@genavfx/three` | `ThreeAdapter`, `Preview`, `AtlasCache` | `three` ^0.187.0 |
+| `@genavfx/three/lab` | `LabRenderer` cho bản phối của Lab | `three` ^0.187.0 |
+| `@genavfx/three/scenes` | `cue`, `duels` và `createDuelStage` cho các cảnh hoạt hình | `three` ^0.187.0 |
+| `@genavfx/pixi` | `PixiAdapter`, `createPreview` cho PixiJS WebGL | `pixi.js` ^8.24.0 |
+| `@genavfx/recorder` | `exportSpriteSheet` để xuất sprite sheet PNG nhiều hướng | `three` ^0.187.0 |
+| `@genavfx/combat` | Thời điểm đòn đánh, `Combo`, `Attachments` và vệt vũ khí | Không có |
+
+Tài liệu hiệu ứng tuân theo [schema hiệu ứng](packages/schema/effect.schema.json). Tài liệu của Lab tuân theo [schema bản phối](packages/schema/composition.schema.json).
+
+## Kết xuất trên nhiều engine
+
+[Bảng khả năng và hướng dẫn sử dụng](docs/guides/cross-engine.md) trình bày cách tích hợp PixiJS, kết xuất native và các tùy chọn xuất. Sprite sheet hỗ trợ 1, 4, 8 hoặc 16 hướng.
+
+```sh
+bun run compare --web-only
+bun run test-sheets
+bun run export-sheet presets/fire/ember-arc.genavfx.json examples/directional.json output/ember
+```
+
+`bun run compare` không kèm cờ sẽ kết xuất thêm bằng wgpu native, cần Rust và một adapter wgpu.
+
+## Build từ mã nguồn
+
+`bun run build` kiểm tra kiểu cho workspace và build Studio, Combat và Character với các tệp WebAssembly đã commit. Bạn chỉ cần Rust cho các việc sau:
+
+- thay đổi phần mô phỏng: `bun run wasm` và mọi lệnh `cargo`;
+- chạy renderer native: `cargo run -p genavfx-wgpu` và lệnh `bun run compare` đầy đủ;
+- tạo đầy đủ thông tin giấy phép của bên thứ ba khi chạy `bun run build`;
+- chạy `node tools/check-workspace.mjs`.
+
+Dùng Rust stable qua rustup cùng một linker native. Tệp toolchain đã khai báo sẵn Wasm target. Để build lại các tệp WebAssembly, cài wasm-bindgen CLI đúng phiên bản một lần, hoặc dùng bản nhị phân 0.2.130 chính thức:
+
+```sh
+cargo install wasm-bindgen-cli --version 0.2.130 --locked
+bun run wasm
+bun run build
+```
+
+Chạy `bun run wasm` sau mỗi thay đổi Rust. Lệnh này cũng ghi lại fingerprint của mã nguồn Rust, và `node tools/wasm-stamp.mjs --check` báo lỗi khi các tệp đã commit cũ hơn mã nguồn đó.
+
+Trong workspace Windows ban đầu, toolchain cục bộ ở `.local` không nằm trong Git. Chạy `. ./tools/local-rust.ps1` trong PowerShell để dùng các công cụ đó cho shell hiện tại thay vì cài CLI.
+
+## Kiểm thử
+
+Các bước kiểm tra sau không cần trình duyệt:
+
+```sh
+bun run lint
+bun run format
+bun run test
+node tools/wasm-stamp.mjs --check
+```
+
+`bun run format` chỉ báo lỗi định dạng, không sửa tệp. Các bài kiểm thử trên trình duyệt dùng Chrome trên máy bạn, còn CI được cấu hình dùng Playwright Chromium. Hãy build trước:
+
+```sh
+bun run build
+bun run smoke
+bun run test-combat
+bun run test-lab
+bun run test-workspaces
+bun run test-character
+bun run build-examples
+bun run test-examples
+bun run build-packages
+bun run test-packages
+```
+
+Khi thay đổi Rust:
+
+```sh
+cargo fmt --all --check
+cargo clippy --workspace --all-targets -- -D warnings
+cargo test --workspace
+cargo doc --workspace --no-deps
+```
+
+Đo hiệu năng:
+
+```sh
+bun tools/benchmark/runtime.ts
+bun run benchmark
+bun run benchmark-lab
+```
+
+Bài smoke test tự mở và đóng một preview server tại 127.0.0.1 cổng 4286. Ảnh chụp được lưu vào `test-results`. `bun run benchmark` ghi lại GPU thực tế và xuất JSON cùng Markdown vào `test-results/performance`. Xem [chính sách chất lượng và kiểm tra bộ nhớ](docs/performance/quality.md) và [kết quả đo](docs/performance/browser-report.md). [Hướng dẫn đóng góp](CONTRIBUTING.md) liệt kê các bước kiểm tra cần chạy cho từng loại thay đổi.
+
+## Trạng thái và giới hạn
+
+- Đây là bản alpha. Việc kiểm thử cục bộ được thực hiện trên một máy Windows. Các workflow CI chưa từng chạy trên hosted runner.
+- Studio cần WebAssembly và WebGL2. Không có phương án mô phỏng dự phòng bằng JavaScript.
+- Adapter PixiJS chỉ hỗ trợ WebGL và vẽ góc nhìn trực giao trên mặt phẳng XY. wgpu native là bản thử nghiệm kết xuất ngoài màn hình, mới được kiểm tra trên Windows với Vulkan.
+- Chưa kiểm chứng trên GPU di động, các trình duyệt khác và phiên chạy dài nhiều giờ.
+- Tên các package mới là đề xuất. Chưa quyết định có phát hành lên npm hoặc crates.io hay không.
+
+Đọc thêm: [trạng thái triển khai và bằng chứng](docs/IMPLEMENTATION_STATUS.md) · [giới hạn hiện tại](docs/KNOWN_ISSUES.md) · [lộ trình](ROADMAP.md) · [nhật ký thay đổi](CHANGELOG.md) · [kiến trúc](docs/architecture/overview.md)
+
+## Đóng góp và bảo mật
+
+Xem [hướng dẫn đóng góp](CONTRIBUTING.md) và [quy tắc ứng xử](CODE_OF_CONDUCT.md). Hãy báo cáo lỗ hổng một cách riêng tư theo [chính sách bảo mật](SECURITY.md).
+
+## Giấy phép
+
+- **Mã nguồn**, bao gồm shader, theo giấy phép [Apache-2.0](LICENSE). Xem [NOTICE](NOTICE).
+- **Các preset gốc** trong `presets/` theo giấy phép CC BY 4.0. Xem [điều khoản về tài nguyên](ASSETS-LICENSE.md) để biết cách ghi công. Việc dùng Studio không làm thay đổi quyền sở hữu đối với hiệu ứng bạn tạo.
+- **Mã của bên thứ ba** được trình bày trong [thông tin về bên thứ ba](THIRD_PARTY.md). [Tên gọi](TRADEMARKS.md) nói về tên dự án và các thương hiệu của bên thứ ba.

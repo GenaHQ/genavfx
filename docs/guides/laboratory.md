@@ -13,7 +13,7 @@ Follow the [build steps](../../README.md). With `bun run dev` running, open [the
 
 ```ts
 import { Composition, createRuntime, makeLayer } from "@genavfx/core"
-import { LabRenderer } from "@genavfx/three"
+import { LabRenderer } from "@genavfx/three/lab"
 
 export async function sample(canvas: HTMLCanvasElement) {
   const runtime = await createRuntime()
