@@ -5,7 +5,7 @@ import {
 	kinds,
 	makeLayer,
 } from "../../packages/core/src";
-import { LabRenderer } from "../../packages/three/src";
+import { LabRenderer } from "../../packages/three/src/lab";
 
 const options = {
 	wireframe: false,

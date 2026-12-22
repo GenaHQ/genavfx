@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { mkdir } from "node:fs/promises";
 import { chromium } from "playwright";
 import { verifyOrbit } from "./orbit.mjs";
+
 const browser = await chromium.launch({
 	channel: process.env.CI ? undefined : "chrome",
 	args: ["--enable-unsafe-swiftshader"],
@@ -25,16 +26,17 @@ try {
 	const combo = (n) => page.locator("#combo button").nth(n - 1);
 	const seek = (t) => page.locator("#time").fill(String(t));
 	const shot = (name) =>
-		page.screenshot({ path: "test-results/combat/combo-" + name + ".png" });
+		page.screenshot({ path: `test-results/combat/combo-${name}.png` });
 	await combo(1).waitFor();
 	await page.locator("#cinema").click();
-	for (let i = 0; i < 6; i++) {
+	assert.equal(await page.locator("#attacks button").count(), 26);
+	for (let i = 0; i < 26; i++) {
 		await page.locator("#attacks button").nth(i).click();
-		const length = i === 0 ? 3 : i + 1;
+		const length = i % 6 === 0 ? 3 : (i % 6) + 1;
 		await combo(length).click();
 		assert.equal(await page.locator("#phases div").count(), length + 2);
 		assert.equal(await page.locator("#training").isVisible(), false);
-		await seek(0.95);
+		await seek(i < 12 ? 0.95 : 1.8);
 		await shot(i + 1);
 		if (!i) {
 			for (const [t, phase, mark] of [
@@ -62,6 +64,7 @@ try {
 			await verifyOrbit(page, "combo");
 		}
 	}
+	await page.locator("#attacks button").first().click();
 	await combo(3).click();
 	await seek(0);
 	await page.evaluate(() => {
@@ -92,7 +95,7 @@ try {
 	assert.equal(await page.locator("#time").getAttribute("max"), "4");
 	assert.deepEqual(errors, []);
 	console.log(
-		"All six attacks, dodge, guard, counter, orbit, playback events and return to training passed",
+		"All 26 attacks, dodge, guard, counter, orbit, playback events and return to training passed",
 	);
 } finally {
 	await browser.close();

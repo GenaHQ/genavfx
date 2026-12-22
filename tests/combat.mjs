@@ -51,8 +51,32 @@ try {
 	const mode = page.locator("#cinema");
 	assert.equal(await mode.innerText(), "Side");
 	const buttons = page.locator("#attacks button");
-	assert.equal(await buttons.count(), 6);
-	for (let i = 0; i < 6; i++) {
+	const ultimates = [
+		"Heaven's Judgment",
+		"Black Hole",
+		"Thunder Dragon",
+		"Time Fracture",
+		"Crimson Moon",
+		"Ice Prison",
+		"Dimensional Rift",
+		"Phoenix Rebirth",
+		"Solar Nova",
+		"Tidal Serpent",
+		"Gravity Lance",
+		"Jade Cyclone",
+		"Starfall",
+		"Aurora Prism",
+	];
+	assert.equal(await buttons.count(), 26);
+	assert.equal(
+		await page.locator("#attacks h2").textContent(),
+		"Ultimate Skills",
+	);
+	assert.deepEqual(
+		await page.locator("#attacks h2 ~ button").allTextContents(),
+		ultimates,
+	);
+	for (let i = 0; i < 26; i++) {
 		await buttons.nth(i).click();
 		await seek(1.25);
 		const frame = async () =>
@@ -92,7 +116,7 @@ try {
 		for (let j = 0; j < replay.length; j++)
 			error += Math.abs(replay[j] - cinema[j]);
 		console.log(name, "seek RGB delta", error);
-		assert(error < 50000, name + " must reproduce the shot on seek");
+		assert(error < 50000, `${name} must reproduce the shot on seek`);
 		await page.screenshot({ path: `test-results/combat/cinema-${name}.png` });
 		await seek(2.09);
 		assert.equal(
@@ -100,7 +124,11 @@ try {
 			"✕ HIT",
 		);
 		await page.locator("#shield").check();
-		await seek(i < 3 ? 2.06 : 1.96);
+		const melee =
+			i < 3 ||
+			(i >= 6 && i < 10) ||
+			["Time Fracture", "Crimson Moon"].includes(name);
+		await seek(melee ? 2.06 : 1.96);
 		assert.equal(
 			await page.locator("#markers span:visible").first().innerText(),
 			"◇ BLOCK",
@@ -111,6 +139,40 @@ try {
 		await page.locator("#shield").uncheck();
 		console.log(name, "hit and block");
 	}
+	await buttons.nth(2).click();
+	const elements = page.locator("#elements");
+	for (const [pair, reaction] of [
+		["Fire + Ice", "Steam"],
+		["Water + Lightning", "Chain Lightning"],
+		["Wind + Fire", "Fire Tornado"],
+		["Ice + Hammer", "Ice Shatter"],
+		["Dark + Light", "Eclipse"],
+		["Earth + Fire", "Magma"],
+	]) {
+		await elements.selectOption(pair);
+		await seek(6.15);
+		assert.equal(
+			await page.locator("#markers span").first().innerText(),
+			reaction,
+		);
+	}
+	await page.locator("#shield").check();
+	await seek(6.1);
+	assert.equal(
+		await page.locator("#markers span").first().innerText(),
+		"◇ BLOCK",
+	);
+	await page.locator("#shield").uncheck();
+	await page.locator("#combo button").nth(1).click();
+	await seek(1.45 + 1.15 + 1.05 + 1.2);
+	assert.equal(
+		await page.locator("#markers span").first().innerText(),
+		"Magma",
+	);
+	await page.locator("#combo button").first().click();
+	await elements.selectOption("");
+	assert.equal(await page.locator("#time").getAttribute("max"), "4");
+	await buttons.nth(5).click();
 	await page.locator("#count").selectOption("3");
 	await seek(2.15);
 	await verifyOrbit(page, "combat");

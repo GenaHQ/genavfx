@@ -138,3 +138,17 @@ test("ribbon packs pairs with matching coordinates and opacity", () => {
 		]);
 	}
 });
+
+test("training variants share their shield and impact times with the visible path", () => {
+	for (const shield of [false, true]) {
+		for (const move of ["Storm Lance", "Ember Volley"] as const) {
+			const clip = new Combat(move, launch, shield, 1);
+			const hit = clip.impacts[0];
+			expect(clip.projectile(hit.time)).toEqual(hit.point);
+			expect(hit.point[0]).toBe(shield ? 1.32 : 1.9);
+			expect(hit.blocked).toBe(shield);
+		}
+		const sweep = new Combat("Low Sweep", launch, shield, 1);
+		expect(sweep.impacts[0].point[1]).toBe(shield ? 1.2 : 0.54);
+	}
+});
