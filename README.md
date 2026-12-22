@@ -212,7 +212,7 @@ Smoke tests start and close a preview server on 127.0.0.1 port 4286. Captures go
 
 ## Status and limits
 
-- This is an alpha. Local verification ran on one Windows machine. The CI workflows have not run on hosted runners yet.
+- This is an alpha. Local verification ran on one Windows machine. The Verify workflow passed on GitHub-hosted Ubuntu, Windows and macOS runners on 2026-12-22. The Pages and Release workflows have not run yet.
 - Studio needs WebAssembly and WebGL2. There is no JavaScript simulation fallback.
 - The PixiJS adapter is WebGL-only and draws an orthographic XY view. Native wgpu is an offscreen prototype, checked only on Windows with Vulkan.
 - Mobile GPUs, other browsers and sessions of several hours have not been verified.

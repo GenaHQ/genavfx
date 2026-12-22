@@ -25,7 +25,7 @@ The live Three.js and PixiJS paths consume one borrowed Wasm stream copied for s
 
 - The three required documents produced 36 PNG frames from four times on three renderers. Compare RGB over black and alpha separately in 4 × 4 pixel blocks, summing absolute differences relative to total reference energy. Reject differences of 5% or more, bounds deltas above 5 pixels, blank frames, edge contact or static output. The test also checks for non-finite browser packets and stale Pixi pixels.
 - Six full example sheets cover 396 cells. Another 40 cells exercise four and sixteen directions, bottom-left coordinates, custom pivots and premultiplied output. Raw RGBA encoding avoids browser canvas rounding. Two independent Ember Arc exports with SwiftShader produced identical PNGs.
-- Six Bun tests passed with 213 assertions. Studio smoke remained green for ten presets. The visual tests run locally and the browser subset is configured for CI. The native path requires a compatible device. Hosted runners remain unverified.
+- Six Bun tests passed with 213 assertions. Studio smoke remained green for ten presets. The visual tests run locally and the browser subset is configured for CI. The native path requires a compatible device. The browser subset passed on a GitHub-hosted runner on 2026-12-22.
 - Captures and metrics regenerate under test-results/cross-engine and test-results/sheets. The comparison uses a fixed 7.5 × 6.25 view after the initial 6 × 5 camera cropped some particles. Atlas framing uses all sampled times and angles.
 - Final local run used Chrome SwiftShader and NVIDIA GeForce RTX 2060 Vulkan (617.42). Peak relative color and alpha error against Three.js were 0.0029% and 0.0024% for PixiJS and 1.136% and 0.999% for wgpu. Bounds differed by at most one pixel. Five native tests, strict Clippy, formatting, Wasm generation, TypeScript, lint, workspace checks and the production build passed. Vite retained its existing size and client-directive warnings.
 
@@ -59,7 +59,7 @@ The generated glue in packages/core/src/generated is meant to be committed, so T
 
 - `cargo test --locked --workspace` passed. `cargo doc` passed with warnings denied.
 - The native renderer moved to wgpu 31.0.1 and png 0.18.1. Twelve proof frames were pixel-identical before and after on Vulkan. Linux and macOS remain untested.
-- The CI workflows have not run on hosted runners.
+- The Verify workflow passed on GitHub-hosted Ubuntu, Windows and macOS runners on 2026-12-22. The Pages and Release workflows have not run.
 
 ## Installable SDK packages
 

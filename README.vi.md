@@ -212,7 +212,7 @@ Bài smoke test tự mở và đóng một preview server tại 127.0.0.1 cổng
 
 ## Trạng thái và giới hạn
 
-- Đây là bản alpha. Việc kiểm thử cục bộ được thực hiện trên một máy Windows. Các workflow CI chưa từng chạy trên hosted runner.
+- Đây là bản alpha. Việc kiểm thử cục bộ được thực hiện trên một máy Windows. Workflow Verify đã chạy đạt trên hosted runner Ubuntu, Windows và macOS của GitHub vào ngày 2026-12-22. Các workflow Pages và Release chưa từng chạy.
 - Studio cần WebAssembly và WebGL2. Không có phương án mô phỏng dự phòng bằng JavaScript.
 - Adapter PixiJS chỉ hỗ trợ WebGL và vẽ góc nhìn trực giao trên mặt phẳng XY. wgpu native là bản thử nghiệm kết xuất ngoài màn hình, mới được kiểm tra trên Windows với Vulkan.
 - Chưa kiểm chứng trên GPU di động, các trình duyệt khác và phiên chạy dài nhiều giờ.
