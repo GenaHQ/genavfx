@@ -72,6 +72,17 @@ aside {
 	display: grid;
 	gap: 8px;
 }
+#swing[hidden] {
+	display: none;
+}
+/* The longest label: keep it on one line and let its slider give way. */
+#swing {
+	white-space: nowrap;
+}
+#swing input {
+	flex: 0 1 150px;
+	min-width: 0;
+}
 h2 {
 	font-size: 11px;
 	letter-spacing: 0.08em;

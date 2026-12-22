@@ -32,7 +32,7 @@ This file follows the structure of [Keep a Changelog](https://keepachangelog.com
 
 **Examples**
 
-- [Character example](docs/guides/character.md) that attaches any catalog effect to a bone of an imported GLB or glTF character and plays the clips in the file. A weapon model can be imported into either hand and fitted with size, grip and turn controls, and the effect can follow the end of the weapon. It starts with a sample human built in code and also builds as a standalone HTML file.
+- [Character example](docs/guides/character.md) that attaches any catalog effect to a bone of an imported GLB or glTF character and plays the clips in the file. A weapon model can be imported into either hand and fitted with size, grip and turn controls, and the effect can follow the end of the weapon. The effect loops all the time or, with the trigger On swing, plays one pass each time the followed point moves faster than a chosen speed. It starts with a sample human built in code and also builds as a standalone HTML file.
 - Minimal Three.js and PixiJS integrations in `examples/three-minimal` and `examples/pixi-minimal`, with a browser test that checks both draw an effect.
 
 **Project**

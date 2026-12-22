@@ -14,6 +14,7 @@ import {
 	type Source,
 } from "./load-character";
 import { sampleHuman } from "./sample-human";
+import { SwingTrigger } from "./swing-trigger";
 import { WeaponPanel } from "./weapon-panel";
 
 const el = <E extends HTMLElement = HTMLInputElement>(id: string) =>
@@ -65,13 +66,25 @@ async function start() {
 	let time = 0,
 		effectTime = 0,
 		length = 1;
+	/** Seconds in one pass of the selected effect. */
+	let pass = 1;
 
+	function pose(seconds: number) {
+		// A looping action wraps at its exact end. Hold the final pose there instead.
+		character?.mixer.setTime(Math.min(seconds, length - 1e-4));
+		weapons.update();
+	}
 	function draw() {
 		if (!character) return;
-		// A looping action wraps at its exact end. Hold the final pose there instead.
-		character.mixer.setTime(Math.min(time, length - 1e-4));
-		weapons.update();
-		effect.draw(effectTime);
+		// Scanning for swings poses the whole clip, so it comes before this frame's pose.
+		const seconds = trigger.active
+			? trigger.phase(time, length, pass, (at) => {
+					pose(at);
+					return effect.point();
+				})
+			: effectTime;
+		pose(time);
+		effect.draw(seconds);
 		renderer.render(scene, camera);
 		slider.value = String(time);
 		el("clock").textContent = `${time.toFixed(2)} / ${length.toFixed(2)} s`;
@@ -94,8 +107,10 @@ async function start() {
 		action = clip && character.mixer.clipAction(clip).play();
 		// Without a clip the timeline covers one pass of the effect.
 		length = clip?.duration || preset.duration;
+		pass = preset.duration;
 		slider.max = String(length);
 		time = effectTime = 0;
+		trigger.reset();
 		draw();
 	}
 
@@ -105,12 +120,16 @@ async function start() {
 		if (weapons.tip) points.push(weaponTip);
 		options(anchorList, points, keep);
 	}
+	const trigger = new SwingTrigger(draw);
 	const weapons = new WeaponPanel(
 		scene,
 		(change) => {
+			// A new grip moves the tip along another path.
+			trigger.reset();
 			if (change === "moved") return draw();
 			el("notice").hidden = true;
 			listAnchors(change === "equipped" ? weaponTip : anchorList.value);
+			if (change === "equipped") trigger.enable();
 			configure();
 		},
 		report,

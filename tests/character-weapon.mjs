@@ -49,6 +49,8 @@ const file = (name, model) => ({
 	buffer: Buffer.from(JSON.stringify(model)),
 	mimeType: "application/octet-stream",
 });
+/** The generated weapon as an upload. */
+export const bladeFile = () => file("blade.gltf", bladeModel());
 const sliders = [
 	"weapon-size",
 	"grip-x",
@@ -79,9 +81,7 @@ export async function verifyWeapon(
 			el.dispatchEvent(new Event("input"));
 		}, value);
 	const equip = async () => {
-		await page
-			.locator("#weapon")
-			.setInputFiles(file("blade.gltf", bladeModel()));
+		await page.locator("#weapon").setInputFiles(bladeFile());
 		await page.locator("#unequip").waitFor();
 		await noError();
 	};
@@ -121,6 +121,9 @@ export async function verifyWeapon(
 		values.push(await page.locator(`#${id}`).inputValue());
 	assert.deepEqual(values, ["0.9", "0", "-0.8", "0", "0", "0", "0"]);
 	assert((await glow()) > 1000, "The weapon is drawn");
+	// A new weapon waits for a swing. The checks below need the effect all the time.
+	assert.equal(await page.locator("#trigger").inputValue(), "On swing");
+	await page.locator("#trigger").selectOption("Always");
 
 	// The tip is the end of the weapon that is farthest from the held point.
 	const rest = await reach("Right hand");

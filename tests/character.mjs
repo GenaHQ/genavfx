@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { mkdir } from "node:fs/promises";
 import { chromium } from "playwright";
 import { PNG } from "pngjs";
+import { verifySwing } from "./character-swing.mjs";
 import { verifyWeapon } from "./character-weapon.mjs";
 import { patient } from "./ci-timeout.mjs";
 import { verifyOrbit } from "./orbit.mjs";
@@ -273,6 +274,7 @@ try {
 		assert.deepEqual(await list("anchor"), sampleAnchors);
 		assert.equal(await page.locator("#reset").isVisible(), false);
 	}
+	await verifySwing(page, { noError });
 	await verifyWeapon(page, {
 		effectAt,
 		list,

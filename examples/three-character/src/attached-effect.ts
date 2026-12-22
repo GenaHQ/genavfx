@@ -35,11 +35,21 @@ export class AttachedEffect {
 		this.runtime.releaseEffect(definition);
 	}
 
-	/** Sample the effect at `seconds` and place it on the followed node. */
-	draw(seconds: number): Point {
+	/** Where the followed node is now, in world space. */
+	point(): Point {
+		return this.points.resolve("anchor");
+	}
+
+	/**
+	 * Sample the effect at `seconds` and place it on the followed node. Leave
+	 * `seconds` out to hide the effect, as between two swings.
+	 */
+	draw(seconds?: number): Point {
+		const point = this.point();
+		this.view.object.visible = seconds !== undefined;
+		if (seconds === undefined) return point;
 		this.runtime.seek(seconds);
 		this.view.update(this.runtime.getRenderPackets());
-		const point = this.points.resolve("anchor");
 		this.view.object.position.set(...point);
 		return point;
 	}

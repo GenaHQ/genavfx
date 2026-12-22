@@ -17,6 +17,7 @@ Open http://localhost:4288. After `bun run build` you can instead open `examples
 3. Optionally choose **Import weapon GLB / glTF**. See [Hold a weapon](#hold-a-weapon).
 4. Choose a body point under **Attach to**. The name of the matching bone appears below it.
 5. Choose an effect. Drag the view to orbit and scroll to zoom.
+6. Optionally choose **On swing** under **Trigger**, so that the effect plays only when the chosen point moves fast. See [Play on a swing](#play-on-a-swing).
 
 A model without clips stays in its original pose, and the timeline covers one pass of the effect.
 
@@ -77,12 +78,33 @@ For example, take a half-open fan that stands 1 unit tall along Y and 0.55 wide 
 
 [held-weapon.ts](../../examples/three-character/src/held-weapon.ts) places the weapon. In each frame it copies the world position and rotation of the hand bone, but not its scale, so the weapon keeps its size on a skeleton that is scaled internally. The rules for the starting grip and the tip are in [weapon-grip.ts](../../examples/three-character/src/weapon-grip.ts), which has no engine imports.
 
+## Play on a swing
+
+**Trigger** decides when the effect is drawn.
+
+| Trigger | What you see |
+|---|---|
+| Always | The effect loops all the time. This is the starting value |
+| On swing | The effect is hidden until the point under **Attach to** moves faster than **Swing speed**. It then plays one pass and is hidden again |
+
+- **Swing speed** appears with **On swing**. It ranges from 0.5 to 8 units per second and starts at 3. The character is 1.8 units tall.
+- A swing starts when the point becomes faster than that speed and ends when it becomes slower than half of it. A point that stays fast in between counts as one swing.
+- Each swing starts the effect from its beginning. A new swing during a pass starts it again.
+- The effect still follows the point while it plays.
+- Importing a weapon switches **Trigger** to **On swing**. Removing the weapon leaves it as it is.
+- A pass that is longer than the rest of the clip continues into the next loop, so the start of a clip can show the end of the pass from its last swing.
+- A model without clips never shows the effect, and neither does a clip in which the point stays slow.
+
+For example, the fan fitted under [Hold a weapon](#hold-a-weapon) moves its tip at up to 0.15 units per second in the `idle` clip of that character, 1.3 in `walk`, 5.2 in `cast_a_spell` and 7.2 in `slash`. At the starting speed of 3, `slash` plays the effect once, from its main cut at 1.97 s, `cast_a_spell` plays it more than once, and `idle` and `walk` never do. The bare hand of the sample human reaches 2.75 units per second in `Cast`, so it needs a speed below that.
+
+[swing-detection.ts](../../examples/three-character/src/swing-detection.ts) finds the swings and has no engine imports. [swing-trigger.ts](../../examples/three-character/src/swing-trigger.ts) connects it to the page. When the clip, the point, the effect, the grip or the speed changes, it poses the clip 60 times per second of clip time, records where the point is, and keeps the times at which swings start. Each frame then asks how long ago the latest swing started. The answer depends only on the clip time, so a paused or dragged timeline shows the same picture as playback.
+
 ## How the effect is attached
 
 [attached-effect.ts](../../examples/three-character/src/attached-effect.ts) is the whole integration. It has three parts:
 
 1. **Follow a bone.** `follow` calls `Attachments.bind` from `@genavfx/combat` with a function that refreshes and returns the bone's world matrix. `resolve` calls that function each time, so it reads the current pose.
-2. **Sample the effect.** `draw` calls `runtime.seek` with an absolute time, then passes `runtime.getRenderPackets()` to `ThreeAdapter.update`. The packets are a view into Wasm memory, so they are used before the next runtime call.
+2. **Sample the effect.** `draw` calls `runtime.seek` with an absolute time, then passes `runtime.getRenderPackets()` to `ThreeAdapter.update`. The packets are a view into Wasm memory, so they are used before the next runtime call. Called without a time, `draw` hides the effect.
 3. **Place it.** The effect is simulated around the origin. `draw` moves `adapter.object`, the Three.js group that holds it, to the resolved bone position.
 
 The order in each frame matters: pose the skeleton, move a held weapon to its hand, draw the effect, then render the scene.
@@ -120,6 +142,8 @@ export async function attach(scene: Scene, mixer: AnimationMixer, bone: Object3D
 
 To hold a weapon as well, copy `held-weapon.ts` and `weapon-grip.ts`. Pass a parsed glTF to `new HeldWeapon(gltf, name)`, add its `root` to the scene, call `hold(handBone)` and `set(grip)`, then call `update()` after the mixer in every frame. Pass `weapon.tip` to `effect.follow` to move the effect to the end of the weapon.
 
+To play the effect on a swing, copy `swing-detection.ts` as well. Record the world position of the followed point at a fixed rate over one loop of the clip and pass the list to `swingStarts(path, rate, speed)`. In each frame, pass `sinceSwing(starts, clipTime, clipLength, preset.duration)` to `effect.draw`. It returns `undefined` when no pass is running, which hides the effect.
+
 ## Verification
 
 Run `bun run test-character` after `bun run build`. [The test](../../tests/character.mjs) opens the standalone page in Chrome and checks that:
@@ -129,10 +153,11 @@ Run `bun run test-character` after `bun run build`. [The test](../../tests/chara
 - a generated character with Mixamo-style names loads as glTF and as GLB, and its own clip moves the effect;
 - a model without a skeleton and a file with an external buffer are rejected, and the current character stays;
 - a generated weapon is drawn in the hand, and **Size**, **Turn**, **Grip** and **Hand** move the effect at **Weapon tip** as described above;
+- with **On swing**, the effect is hidden in a still clip and before a swing, plays and moves with the point after a swing, and is hidden again after its pass; a lower **Swing speed** triggers on a slower movement, and importing a weapon switches **Trigger** to **On swing**;
 - a weapon file with an external buffer and one without geometry are rejected, and the held weapon stays;
 - the weapon moves to the hand of an imported character and is removed with a character that has no hand bone.
 
-`bun test tests/integration/humanoid-anchors.test.ts` checks the naming rules, and `bun test tests/integration/weapon-grip.test.ts` checks the starting grip and the tip. Captures are written to `test-results/character`.
+`bun test tests/integration/humanoid-anchors.test.ts` checks the naming rules, `bun test tests/integration/weapon-grip.test.ts` checks the starting grip and the tip, and `bun test tests/integration/swing-detection.test.ts` checks when a swing starts and how long its pass lasts. Captures are written to `test-results/character`.
 
 ## Limitations
 
@@ -140,6 +165,7 @@ Run `bun run test-character` after `bun run build`. [The test](../../tests/chara
 - Blender Rigify numbering is not handled. In a numbered spine chain that continues into the neck and head, the highest number is offered as the chest.
 - The effect follows the position of the bone, not its rotation.
 - There is no control for the effect size in the page.
+- A swing is any fast movement of the followed point. Its direction and the meaning of the clip are not considered, so a wind-up can trigger the effect as well as a cut. **Swing speed** is not shown as a number and is not saved.
 - A weapon is fitted by hand. The starting grip suits a weapon whose handle is at the low end of its longest side, and no rotation is guessed from the rig. The page neither saves the values nor shows them as numbers.
 - The weapon tip comes from the bounding box, not from the shape of the mesh. Animations and skeletons inside a weapon file are ignored. Only one weapon can be held.
 - One real pair was fitted by hand: the Tripo Studio character above with a Tripo Studio fan of 23,055 triangles. The values are the example under [Hold a weapon](#hold-a-weapon).
