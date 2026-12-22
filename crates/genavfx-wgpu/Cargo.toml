@@ -11,5 +11,5 @@ publish = false
 genavfx-core = { path = "../genavfx-core" }
 wgpu = "31"
 bytemuck = "1"
-pollster = "0.4"
+pollster = "1.0"
 png = "0.18"
