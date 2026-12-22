@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GenaVFX · Character attachments</title><link rel="icon" href="data:,">
+</head><body>
+<header>
+<strong><svg viewBox="0 0 28 24" width="21" aria-hidden="true"><path fill="#f3cf8c" d="M0 2h7l7 13 7-13h7L14 24z"/><path fill="#fff2d9" d="M9 0h10l-5 10z"/></svg>GenaVFX</strong>
+<h1>Character</h1>
+</header>
+<main>
+<div id="stage">
+<canvas aria-label="Character preview"></canvas>
+<output id="notice" role="alert" hidden></output>
+</div>
+<aside>
+<h2>Character</h2>
+<label class="file">Import GLB / glTF<input id="model" type="file" accept=".glb,.gltf"></label>
+<button id="reset" hidden>Sample character</button>
+<label>Animation<select id="clip"></select></label>
+<nav aria-label="Playback"><button id="play">Pause</button><output id="clock"></output></nav>
+<input type="range" min="0" max="1" step=".001" value="0" id="time" aria-label="Timeline">
+<h2>Weapon</h2>
+<label class="file">Import weapon GLB / glTF<input id="weapon" type="file" accept=".glb,.gltf"></label>
+<div id="grip" hidden>
+<button id="unequip">Remove weapon</button>
+<label>Hand<select id="hand"></select></label>
+<label>Size<input type="range" min=".2" max="2.4" step=".01" id="weapon-size"></label>
+<label>Grip X<input type="range" min="-1" max="1" step=".01" id="grip-x"></label>
+<label>Grip Y<input type="range" min="-1" max="1" step=".01" id="grip-y"></label>
+<label>Grip Z<input type="range" min="-1" max="1" step=".01" id="grip-z"></label>
+<label>Turn X<input type="range" min="-180" max="180" step="1" id="turn-x"></label>
+<label>Turn Y<input type="range" min="-180" max="180" step="1" id="turn-y"></label>
+<label>Turn Z<input type="range" min="-180" max="180" step="1" id="turn-z"></label>
+</div>
+<h2>Effect</h2>
+<label>Attach to<select id="anchor"></select></label>
+<output id="bone"></output>
+<label>Effect<select id="effect"></select></label>
+</aside>
+</main>
+<script type="module" src="/src/main.ts"></script>
+</body></html>

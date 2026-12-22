@@ -1,0 +1,12 @@
+{
+  "name": "@genavfx/pixi-minimal",
+  "version": "0.1.0-alpha.1",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "dependencies": {
+    "@genavfx/core": "workspace:*",
+    "@genavfx/pixi": "workspace:*",
+    "pixi.js": "8.24.0"
+  }
+}
