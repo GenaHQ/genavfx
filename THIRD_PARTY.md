@@ -11,6 +11,8 @@ Cargo.lock and bun.lock identify exact dependencies from crates.io and npm. The 
 
 Where a package offers a choice, the notices use MIT. Generation fails when a license is outside the allow-list in the script. `tools/check-workspace.mjs` also fails when a license text is missing. A build without Cargo still works, but its notices are marked incomplete and must not be redistributed.
 
+The [Pages workflow](.github/workflows/pages.yml) publishes each `THIRD-PARTY-NOTICES.txt` beside its pages. At the root of the site it publishes `LICENSE`, `NOTICE`, `ASSETS-LICENSE.md`, this file and `RUST-STANDARD-LIBRARY-COPYRIGHT.html`, the document described in the next section.
+
 ## Notices for the committed Wasm module
 
 The Wasm module in `packages/core/src/generated` is distributed with this repository and with the built core package. Two files beside it carry its notices, and `bun run wasm` rewrites both through `tools/wasm-notices.mjs`:
@@ -20,9 +22,9 @@ The Wasm module in `packages/core/src/generated` is distributed with this reposi
 
 ## Not covered
 
-- In the standalone HTML files: the Rust standard library and the crates built into it, such as dlmalloc, which are compiled into the Wasm module. Their notices exist only beside the committed module.
+- In the standalone HTML files themselves: the Rust standard library and the crates built into it, such as dlmalloc, which are compiled into the Wasm module. Their notices are a separate document beside the committed module. The Pages site carries that document. A standalone file passed on in any other way does not.
 - Small helpers that Vite and Rolldown add to the script.
 - Code embedded in a package whose own license file does not mention it, for example the port of mapbox/earcut in Three.js and the Modernizr excerpt in React DOM.
 - Dependencies outside the standalone files. PixiJS and fflate (MIT) belong to workspace adapters. The native `genavfx-wgpu` renderer and its dependencies are built from source, and its binary is not distributed. `tools/check-workspace.mjs` checks only that these crates declare a license.
 
-The listed notices are generated, not legally reviewed. Resolve the gaps above before publishing standalone HTML files. Local GNU build helpers under .local are excluded from distribution.
+The listed notices are generated, not legally reviewed. On 2026-12-22 the project owner accepted publishing the Pages site with the bundler helpers and the embedded code above still not covered. Resolve the gaps above before distributing standalone HTML files in any other way. Local GNU build helpers under .local are excluded from distribution.

@@ -27,17 +27,19 @@ jobs:
       - run: node tools/wasm-stamp.mjs --check
       - run: bun run build
       # The pages link to each other by their paths in the repository, so the
-      # site keeps that layout and its root only redirects to Studio.
+      # site keeps that layout and its root only redirects to Studio. Each build
+      # keeps its notices beside its pages. The notices of the Rust standard
+      # library inside the Wasm module are one document at the root.
       - name: Collect the standalone pages
         run: |
           studio=apps/studio/dist
           combat=examples/three-combat/dist
           character=examples/three-character/dist
           mkdir -p site/$studio site/$combat site/$character
-          cp $studio/GenaVFX.html $studio/GenaVFX-Lab.html $studio/GenaVFX-Scenes.html $studio/THIRD-PARTY-NOTICES.txt site/$studio/
-          cp $combat/GenaVFX-Combat.html site/$combat/
-          cp $character/GenaVFX-Character.html site/$character/
-          cp LICENSE NOTICE ASSETS-LICENSE.md site/
+          cp $studio/GenaVFX.html $studio/GenaVFX-Lab.html $studio/GenaVFX-Scenes.html $studio/GenaVFX-Survival.html $studio/THIRD-PARTY-NOTICES.txt site/$studio/
+          cp $combat/GenaVFX-Combat.html $combat/THIRD-PARTY-NOTICES.txt site/$combat/
+          cp $character/GenaVFX-Character.html $character/THIRD-PARTY-NOTICES.txt site/$character/
+          cp LICENSE NOTICE ASSETS-LICENSE.md THIRD_PARTY.md packages/core/src/generated/RUST-STANDARD-LIBRARY-COPYRIGHT.html site/
           printf '<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=%s/GenaVFX.html"><title>GenaVFX</title>\n' "$studio" > site/index.html
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
