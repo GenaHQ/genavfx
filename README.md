@@ -14,7 +14,7 @@ GenaVFX is a local procedural VFX runtime with a Studio for browsing and tuning 
 
 ## Try it
 
-You need [Bun](https://bun.sh) 1.4.4, Node 24 and Chrome. Rust is not required, because the generated WebAssembly files are part of the repository.
+You need [Bun](https://bun.sh) 1.5.0, Node 24 and Chrome. Rust is not required, because the generated WebAssembly files are part of the repository.
 
 ```sh
 bun install --frozen-lockfile

@@ -10,7 +10,7 @@ What you need depends on what you touch.
 
 | You change | You need |
 |---|---|
-| TypeScript, documentation | Bun 1.4.4, Node 24, and Chrome for the browser tests. `node tools/check-workspace.mjs` also needs Cargo |
+| TypeScript, documentation | Bun 1.5.0, Node 24, and Chrome for the browser tests. `node tools/check-workspace.mjs` also needs Cargo |
 | Anything under `crates/` | All of the above, stable Rust via rustup with a native linker, and `wasm-bindgen-cli` 0.2.130 |
 
 The generated Wasm glue in `packages/core/src/generated/` is committed, so TypeScript work does not need Rust:

@@ -14,7 +14,7 @@ GenaVFX là runtime tạo hiệu ứng hình ảnh (VFX) theo thủ tục, chạ
 
 ## Dùng thử
 
-Bạn cần [Bun](https://bun.sh) 1.4.4, Node 24 và Chrome. Không cần Rust, vì các tệp WebAssembly tạo sẵn nằm trong repository.
+Bạn cần [Bun](https://bun.sh) 1.5.0, Node 24 và Chrome. Không cần Rust, vì các tệp WebAssembly tạo sẵn nằm trong repository.
 
 ```sh
 bun install --frozen-lockfile
