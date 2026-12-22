@@ -1,0 +1,47 @@
+name: Pages
+# Started by hand only. Publishes the standalone pages built from the chosen ref.
+on: workflow_dispatch
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.4
+      - uses: Swatinem/rust-cache@v2
+      - run: bun install --frozen-lockfile
+      - run: node tools/wasm-stamp.mjs --check
+      - run: bun run build
+      # The pages link to each other by their paths in the repository, so the
+      # site keeps that layout and its root only redirects to Studio.
+      - name: Collect the standalone pages
+        run: |
+          studio=apps/studio/dist
+          combat=examples/three-combat/dist
+          character=examples/three-character/dist
+          mkdir -p site/$studio site/$combat site/$character
+          cp $studio/GenaVFX.html $studio/GenaVFX-Lab.html $studio/GenaVFX-Scenes.html $studio/THIRD-PARTY-NOTICES.txt site/$studio/
+          cp $combat/GenaVFX-Combat.html site/$combat/
+          cp $character/GenaVFX-Character.html site/$character/
+          cp LICENSE NOTICE ASSETS-LICENSE.md site/
+          printf '<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=%s/GenaVFX.html"><title>GenaVFX</title>\n' "$studio" > site/index.html
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v4

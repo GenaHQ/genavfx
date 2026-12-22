@@ -1,0 +1,69 @@
+name: Bug report
+description: Report something that does not work as expected
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not report security problems here. Open the repository's Security tab and choose "Report a vulnerability" instead.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Include the exact error message if there is one.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open ...
+        2. Select ...
+        3. See ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Studio VFX
+        - Lab
+        - Scenes
+        - Combat example
+        - Character example
+        - SDK packages
+        - PixiJS adapter
+        - Native wgpu
+        - Sprite-sheet export
+        - Build / tooling
+        - Docs
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit
+      placeholder: 0.1.0-alpha.1 or a commit hash
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and version
+      description: Leave empty if no browser is involved.
+  - type: input
+    id: gpu-os
+    attributes:
+      label: GPU and operating system
+  - type: textarea
+    id: attachments
+    attributes:
+      label: Effect JSON or screenshot
+      description: Optional. Paste the exported effect JSON or drag in an image. Remove any personal data first.

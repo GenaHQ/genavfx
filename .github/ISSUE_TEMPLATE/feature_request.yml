@@ -1,0 +1,38 @@
+name: Feature request
+description: Suggest an improvement or a new capability
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What are you trying to do, and what gets in the way?
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed solution
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Studio VFX
+        - Lab
+        - Scenes
+        - Combat example
+        - Character example
+        - SDK packages
+        - PixiJS adapter
+        - Native wgpu
+        - Sprite-sheet export
+        - Build / tooling
+        - Docs
+    validations:
+      required: true

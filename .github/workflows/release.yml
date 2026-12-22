@@ -1,0 +1,46 @@
+name: Release draft
+# Started by hand only. Builds the standalone pages from an existing tag and
+# attaches them to a draft release. A maintainer reviews and publishes the draft.
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing tag to draft a release for
+        required: true
+        type: string
+permissions:
+  contents: write
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.4
+      - uses: Swatinem/rust-cache@v2
+      - run: bun install --frozen-lockfile
+      - run: node tools/wasm-stamp.mjs --check
+      - run: bun run build
+      - name: Create the draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+        # The pages link to each other by their paths in the repository, so
+        # the archive keeps that layout.
+        run: |
+          archive="GenaVFX-${TAG//\//-}.zip"
+          zip "$archive" \
+            apps/studio/dist/GenaVFX.html \
+            apps/studio/dist/GenaVFX-Lab.html \
+            apps/studio/dist/GenaVFX-Scenes.html \
+            apps/studio/dist/THIRD-PARTY-NOTICES.txt \
+            examples/three-combat/dist/GenaVFX-Combat.html \
+            examples/three-character/dist/GenaVFX-Character.html \
+            LICENSE NOTICE ASSETS-LICENSE.md
+          gh release create "$TAG" --draft --verify-tag --generate-notes --title "$TAG" "$archive"

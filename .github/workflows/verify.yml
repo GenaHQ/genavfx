@@ -2,9 +2,13 @@ name: Verify
 on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
+concurrency:
+  group: verify-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   native:
     strategy:
+      fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest, macos-latest]
     runs-on: ${{ matrix.os }}
@@ -14,6 +18,10 @@ jobs:
       - run: cargo fmt --all --check
       - run: cargo clippy --locked --workspace --all-targets -- -D warnings
       - run: cargo test --locked --workspace
+      - run: cargo doc --locked --workspace --no-deps
+        env:
+          RUSTDOCFLAGS: -D warnings
+  # Uses the Wasm glue that is checked in, which is what a fresh clone runs.
   web:
     runs-on: ubuntu-latest
     steps:
@@ -29,14 +37,54 @@ jobs:
         with:
           path: ~/.bun/install/cache
           key: bun-${{ hashFiles('bun.lock') }}
-      - run: cargo install wasm-bindgen-cli --version 0.2.130 --locked
       - run: bun install --frozen-lockfile
-      - run: bun run wasm
+      - run: node tools/wasm-stamp.mjs --check
       - run: bun run lint
+      - run: bun run format
       - run: bun run test
       - run: bun run build
+      - run: bun run build-examples
+      - run: bun run build-packages
       - run: node tools/check-workspace.mjs
       - run: bun x playwright install --with-deps chromium
       - run: bun run smoke
+      - run: bun run test-workspaces
+      - run: bun run test-lab
+      - run: bun run test-combat
+      - run: bun run test-character
+      - run: bun run test-examples
+      - run: bun run test-packages
       - run: bun run compare --web-only
       - run: bun run test-sheets
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results
+          path: test-results
+          if-no-files-found: ignore
+  # Proves the glue can still be regenerated from the Rust sources.
+  wasm:
+    runs-on: ubuntu-latest
+    env:
+      WASM_BINDGEN: wasm-bindgen-0.2.130-x86_64-unknown-linux-musl
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.4
+      - uses: Swatinem/rust-cache@v2
+      # Must match the wasm-bindgen version pinned in crates/genavfx-wasm/Cargo.toml.
+      - name: Install the prebuilt wasm-bindgen CLI
+        working-directory: ${{ runner.temp }}
+        run: |
+          base=https://github.com/wasm-bindgen/wasm-bindgen/releases/download/0.2.130
+          curl -sSfLO "$base/$WASM_BINDGEN.tar.gz"
+          curl -sSfL "$base/$WASM_BINDGEN.tar.gz.sha256sum" | sed 's# .*/#  #' | sha256sum --check
+          tar -xzf "$WASM_BINDGEN.tar.gz"
+          echo "$PWD/$WASM_BINDGEN" >> "$GITHUB_PATH"
+      - run: bun install --frozen-lockfile
+      - run: bun run wasm
+      - run: bun run test

@@ -1,0 +1,18 @@
+version: 2
+updates:
+  - package-ecosystem: cargo
+    directory: "/"
+    schedule:
+      interval: weekly
+    # The crate is pinned to the wasm-bindgen CLI version used to generate
+    # packages/core/src/generated, so it is bumped by hand together with the CLI.
+    ignore:
+      - dependency-name: wasm-bindgen
+  - package-ecosystem: bun
+    directory: "/"
+    schedule:
+      interval: weekly
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
