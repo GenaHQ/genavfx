@@ -123,11 +123,11 @@ Without a scene of your own, `Preview` from `@genavfx/three` draws the same pack
 | Import | Provides | Peer dependency |
 |---|---|---|
 | `@genavfx/core` | `createRuntime`, the runtime, the presets and Lab compositions | None |
-| `@genavfx/three` | `ThreeAdapter`, `Preview`, `AtlasCache` | `three` ^0.187.0 |
-| `@genavfx/three/lab` | `LabRenderer` for Lab compositions | `three` ^0.187.0 |
-| `@genavfx/three/scenes` | `cue`, `duels` and `createDuelStage` for the animated scenes | `three` ^0.187.0 |
+| `@genavfx/three` | `ThreeAdapter`, `Preview`, `AtlasCache` | `three` ^0.188.0 |
+| `@genavfx/three/lab` | `LabRenderer` for Lab compositions | `three` ^0.188.0 |
+| `@genavfx/three/scenes` | `cue`, `duels` and `createDuelStage` for the animated scenes | `three` ^0.188.0 |
 | `@genavfx/pixi` | `PixiAdapter`, `createPreview` for PixiJS WebGL | `pixi.js` ^8.24.0 |
-| `@genavfx/recorder` | `exportSpriteSheet` for directional PNG sheets | `three` ^0.187.0 |
+| `@genavfx/recorder` | `exportSpriteSheet` for directional PNG sheets | `three` ^0.188.0 |
 | `@genavfx/combat` | Combat timing, `Combo`, `Attachments` and weapon trails | None |
 
 Effect documents follow the [effect schema](packages/schema/effect.schema.json). Lab documents follow the [composition schema](packages/schema/composition.schema.json).

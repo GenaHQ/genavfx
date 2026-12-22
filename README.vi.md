@@ -123,11 +123,11 @@ Nếu chưa có scene riêng, `Preview` từ `@genavfx/three` vẽ cùng các pa
 | Import | Cung cấp | Peer dependency |
 |---|---|---|
 | `@genavfx/core` | `createRuntime`, runtime, các preset và bản phối của Lab | Không có |
-| `@genavfx/three` | `ThreeAdapter`, `Preview`, `AtlasCache` | `three` ^0.187.0 |
-| `@genavfx/three/lab` | `LabRenderer` cho bản phối của Lab | `three` ^0.187.0 |
-| `@genavfx/three/scenes` | `cue`, `duels` và `createDuelStage` cho các cảnh hoạt hình | `three` ^0.187.0 |
+| `@genavfx/three` | `ThreeAdapter`, `Preview`, `AtlasCache` | `three` ^0.188.0 |
+| `@genavfx/three/lab` | `LabRenderer` cho bản phối của Lab | `three` ^0.188.0 |
+| `@genavfx/three/scenes` | `cue`, `duels` và `createDuelStage` cho các cảnh hoạt hình | `three` ^0.188.0 |
 | `@genavfx/pixi` | `PixiAdapter`, `createPreview` cho PixiJS WebGL | `pixi.js` ^8.24.0 |
-| `@genavfx/recorder` | `exportSpriteSheet` để xuất sprite sheet PNG nhiều hướng | `three` ^0.187.0 |
+| `@genavfx/recorder` | `exportSpriteSheet` để xuất sprite sheet PNG nhiều hướng | `three` ^0.188.0 |
 | `@genavfx/combat` | Thời điểm đòn đánh, `Combo`, `Attachments` và vệt vũ khí | Không có |
 
 Tài liệu hiệu ứng tuân theo [schema hiệu ứng](packages/schema/effect.schema.json). Tài liệu của Lab tuân theo [schema bản phối](packages/schema/composition.schema.json).

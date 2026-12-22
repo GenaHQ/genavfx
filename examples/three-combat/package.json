@@ -8,6 +8,6 @@
     "@genavfx/core": "workspace:*",
     "@genavfx/three": "workspace:*",
     "@genavfx/combat": "workspace:*",
-    "three": "0.187.0"
+    "three": "0.188.0"
   }
 }
