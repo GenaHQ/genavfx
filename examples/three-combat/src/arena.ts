@@ -1,4 +1,4 @@
-import type { Attack } from "@genavfx/combat";
+import { baseAttack, type Technique, ultimateId } from "@genavfx/combat";
 import * as T from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { equip, poseBowString, type Weapon } from "./armory";
@@ -8,14 +8,7 @@ import { group, stage } from "./stage";
 
 export { weapons } from "./armory";
 
-const defaults: Record<Attack, Weapon> = {
-	"Crescent Cleave": "Sword",
-	"Piercing Thrust": "Spear",
-	"Meteor Hammer": "Hammer",
-	"Frost Needle": "Bow",
-	"Static Fang": "Staff",
-	"Solar Furnace": "Orb",
-};
+import { armament, techniqueMotion } from "./technique-motion";
 export function release(root: T.Object3D) {
 	const materials = new Set<T.Material>();
 	const textures = new Set<T.Texture>();
@@ -47,13 +40,16 @@ const smooth = T.MathUtils.smoothstep;
 export class Arena {
 	private root = new T.Group();
 	private key = stage(this.root);
-	private pose = knight(this.root);
+	private actor = group(this.root);
+	private pose = knight(this.actor);
 	private targets = [
 		dummy(this.root, 0),
 		dummy(this.root, 1.6),
 		dummy(this.root, -1.6),
 	];
-	readonly hand = group(this.root);
+	readonly feet = [this.actor.position];
+	readonly targetPositions = this.targets.map((t) => t.base.position);
+	readonly hand = group(this.actor);
 	readonly tip = group(this.hand);
 	weapon: Weapon = "Auto";
 	private equipped: Weapon = "Auto";
@@ -72,8 +68,9 @@ export class Arena {
 		scene.add(this.root);
 	}
 
-	update(time: number, attack: Attack, count: number, blocked: boolean) {
-		const choice = this.weapon === "Auto" ? defaults[attack] : this.weapon;
+	update(time: number, technique: Technique, count: number, blocked: boolean) {
+		const attack = baseAttack(technique);
+		const choice = this.weapon === "Auto" ? armament[attack] : this.weapon;
 		if (this.equipped !== choice) {
 			release(this.prop);
 			this.prop = group(this.hand);
@@ -91,18 +88,55 @@ export class Arena {
 			this.equipped = choice;
 		}
 		const m = motion(time, attack, choice, blocked, this.tip, this.hand);
+		const ranged =
+			attack === "Frost Needle" ||
+			attack === "Static Fang" ||
+			attack === "Solar Furnace";
+		const end = ranged ? 1.25 : 2;
+		const at = ranged ? 0.42 : 0.68;
+		const p =
+			time < end
+				? (at * time) / end
+				: at + ((1 - at) * (time - end)) / (4 - end);
+		const turn =
+			technique === attack
+				? 0
+				: techniqueMotion(
+						technique,
+						choice,
+						m,
+						this.hand,
+						p,
+						blocked,
+						blocked ? 1.2 : 0.54,
+					);
+		const lift =
+			technique === "Vault Breaker"
+				? 0.76 * Math.sin(Math.PI * smooth(p, 0.18, 0.67))
+				: 0;
+		// Turn about the moving pelvis, preserving world-space foot placements.
+		this.actor.position.set(m.x, lift, 0);
+		this.actor.rotation.y = turn;
+		m.start -= m.x;
+		m.goal -= m.x;
+		m.x = 0;
+		this.hand.position.copy(m.wrist);
 		this.pose(m, time);
 		poseBowString(this.strings, m.draw);
 		const age = time - 2;
 
 		const force =
-			attack === "Meteor Hammer"
-				? 0.49
-				: attack === "Solar Furnace"
-					? 0.43
-					: attack === "Frost Needle"
-						? 0.19
-						: 0.32;
+			technique === "Black Hole"
+				? -0.43
+				: ultimateId(technique) >= 0
+					? 0.52
+					: attack === "Meteor Hammer"
+						? 0.49
+						: attack === "Solar Furnace"
+							? 0.43
+							: attack === "Frost Needle"
+								? 0.19
+								: 0.32;
 		const recoil = blocked
 			? 0
 			: smooth(age, 0, 0.075) *

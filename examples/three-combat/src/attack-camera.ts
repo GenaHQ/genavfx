@@ -1,5 +1,12 @@
-import type { Attack, Combat } from "@genavfx/combat";
+import {
+	type Attack,
+	baseAttack,
+	type Combat,
+	type Technique,
+	ultimateId,
+} from "@genavfx/combat";
 import { MathUtils as M, PerspectiveCamera, Spherical, Vector3 } from "three";
+import { ultimateShot } from "../../../packages/three/src/ultimate-camera";
 
 // The player's orbit and pan live on the controls camera. The sampled shot
 // adds a relative move without writing animation back to OrbitControls.
@@ -8,16 +15,33 @@ export function attackCamera(orbit: PerspectiveCamera, center: Vector3) {
 	const { base, aim, initial, compose } = relativeCamera(orbit, center);
 	const contact = new Vector3();
 	return (
-		attack: Attack,
+		technique: Technique,
 		clip: Combat,
 		time: number,
 		cinema: boolean,
 		shake: boolean,
+		actor: Vector3,
+		progress: number,
 	) => {
+		const attack = baseAttack(technique);
 		const impact = clip.impacts[0];
 		const age = time - impact.time;
 		view.copy(orbit, false);
-		if (cinema) {
+		const id = ultimateId(technique);
+		if (cinema && id >= 0) {
+			contact.set(...impact.point);
+			const frame = ultimateShot(aim, id, progress, actor, contact, 1);
+			const mix =
+				M.smoothstep(progress, 0, 0.22) * (1 - M.smoothstep(progress, 0.73, 1));
+			aim.lerp(base, 1 - mix);
+			compose(
+				view,
+				M.lerp(initial.theta, frame.angle, mix),
+				M.lerp(2.33, frame.elevation, mix),
+				M.lerp(initial.radius, frame.halfHeight / 0.255, mix),
+				mix * frame.roll,
+			);
+		} else if (cinema) {
 			const charge = M.smootherstep(time, 0, 1.05);
 			const run = M.smoothstep(time, 1.05, impact.time);
 			const recover = M.smootherstep(age, 0.38, 1.98);
@@ -96,6 +120,14 @@ export function attackCamera(orbit: PerspectiveCamera, center: Vector3) {
 					initial.radius,
 					recover,
 				);
+			}
+			if (technique === "Vault Breaker") {
+				// Keep the raised hammer in frame until the landing.
+				const lift = charge * (1 - M.smoothstep(age, -0.38, 0.15));
+				aim.y += 0.4 * lift;
+				distance += 1.08 * lift;
+			} else if (technique === "Low Sweep") {
+				aim.y -= 0.32 * charge * (1 - recover);
 			}
 			compose(view, arc, height, distance, tilt);
 		}

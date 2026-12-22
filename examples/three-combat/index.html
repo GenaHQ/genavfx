@@ -10,10 +10,12 @@
 <a data-workspace="VFX" href="../../../apps/studio/dist/GenaVFX.html">VFX</a>
 <h1 aria-current="page">Combat</h1>
 <a data-workspace="Scenes" href="../../../apps/studio/dist/GenaVFX-Scenes.html">Scenes</a>
+<a data-workspace="Survival" href="../../../apps/studio/dist/GenaVFX-Survival.html">Survival</a>
 </nav>
 <div class="label"><b id="name"></b><span id="phase"></span></div>
 </header>
 <div class="models">
+<button id="plans" aria-pressed="false" aria-controls="plan-editor">Fight Plans</button>
 <button id="cinema" aria-pressed="false" title="Side / Cinema">Side</button>
 <label class="file">Import GLB / glTF<input id="model" type="file" accept=".glb,.gltf"></label>
 <button id="reset" hidden>Training dummy</button>
@@ -28,12 +30,39 @@
 <nav aria-label="Playback"><button id="restart">↺ Replay</button><button id="play">Pause</button>
 <select aria-label="Playback speed" id="speed"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
 <output id="clock"></output></nav>
-<div id="phases"></div><input type="range" min="0" max="4" step=".001" value="0" id="time" aria-label="Timeline">
+<div id="shots" aria-label="Cinema Director" hidden></div><div id="phases"></div><input type="range" min="0" max="4" step=".001" value="0" id="time" aria-label="Timeline">
 </footer>
 </section>
 <aside>
+<div id="plan-editor" hidden>
+<h2>Fight Plans</h2>
+<div class="plan-row"><select id="plan-library" aria-label="Fight Plans"><option value="">Fight Plans</option></select><button id="load-plan" disabled>Load</button></div>
+<div class="plan-row"><input id="plan-name" aria-label="Plan name" placeholder="Plan name"><button id="save-plan" disabled>Save</button></div>
+<output id="plan-status" role="status"></output>
+<h2 id="step-title"></h2>
+<div id="step-fields">
+<label>Attacker<select id="fighter"><option value="0">Blue</option><option value="1">Red</option></select></label>
+<label>Attack<select id="technique"></select></label>
+<label>Element<select id="element"><option value="">None</option></select></label>
+<label>Approach<select id="approach"><option>Dash</option><option>Step</option></select></label>
+<label>Action<select id="action"><option value="">Attack</option></select></label>
+<label><span id="response-label"></span><select id="response"><option value="hit">Hit</option><option value="dodge">Dodge</option><option value="guard">Block</option><option value="parry">Perfect Parry</option><option value="clash">Weapon Clash</option><option value="ultimate" id="ultimate-response">Ultimate Clash</option><option value="break">Shield Break</option></select></label>
+<label id="opponent-field" hidden><span id="opponent-label"></span><select id="opposing-ultimate"></select></label>
+<label>Afterimage<input type="checkbox" id="afterimage"></label>
+<details id="director"><summary>Cinema Director</summary>
+<label>Camera<select id="shot"></select></label>
+<label>Speed<select id="shot-speed"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1">1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label>
+<label>Shake<input id="shot-shake" type="range" min="0" max="2" step=".1"></label>
+<label>Depth of field<input id="shot-depth" type="range" min="0" max="1" step=".05"></label>
+</details>
+</div>
+<div class="plan-row"><button id="add-step">+ Add attack</button><button id="up-step" aria-label="Move up" title="Move up">↑</button><button id="down-step" aria-label="Move down" title="Move down">↓</button><button id="remove-step" aria-label="Remove attack" title="Remove attack">×</button></div>
+<div id="sequence" aria-label="Attack order"></div>
+</div>
+<div id="quick">
 <h2>Attacks</h2><div id="attacks"></div>
 <h2 id="combo-title">Combo</h2><div id="combo" role="group" aria-labelledby="combo-title"></div>
+<label>Elements<select id="elements"><option value="">None</option></select></label>
 <div id="training"><h2>Training dummy</h2>
 <label>Targets<select id="count"><option>1</option><option>2</option><option>3</option></select></label>
 <label>Shield<input type="checkbox" id="shield"></label>
@@ -41,6 +70,7 @@
 <label>Weapon<select id="weapon"></select></label>
 <label>Origin<select id="origin"><option value="tip">Weapon tip</option><option value="hand">Hand</option></select></label>
 <div class="offsets" id="offsets"></div>
+</div>
 </div>
 <h2>Playback</h2>
 <label>Camera shake<input type="checkbox" id="shake" checked></label>

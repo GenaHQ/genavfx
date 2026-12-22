@@ -1,10 +1,14 @@
 import {
 	Attachments,
-	type Attack,
 	attacks,
+	baseAttack,
 	Combat,
 	type Point,
 	phaseAt,
+	type Technique,
+	techniques,
+	ultimateId,
+	ultimateSkills,
 } from "@genavfx/combat";
 import { createRuntime } from "@genavfx/core";
 import {
@@ -15,10 +19,15 @@ import {
 	WebGLRenderer,
 } from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
-import { Arena, weapons } from "./arena";
+import { ultimateEffects } from "../../../packages/three/src/ultimate-effects";
+import { Arena, release, weapons } from "./arena";
 import { attackCamera } from "./attack-camera";
+import { playbackRate } from "./cinema-director";
 import { comboPlayer } from "./combo-player";
-import { Effects, preset, type Sample } from "./effects";
+import { Effects, type Sample, techniquePreset } from "./effects";
+import { elementPairs, type Pair } from "./element-pairs";
+import { elementPlayback, trainingHits } from "./element-playback";
+import { elementLabel } from "./element-types";
 import "./combat.css";
 
 function el<T extends HTMLElement = HTMLInputElement>(id: string) {
@@ -57,23 +66,48 @@ async function start() {
 	renderer.shadowMap.enabled = true;
 	renderer.shadowMap.type = PCFShadowMap;
 	const arena = new Arena(scene);
+	const layer = new Scene();
+	scene.add(layer);
+	const ultimate = ultimateEffects(layer);
+	const source = new Vector3(),
+		target = new Vector3();
 	const effects = new Effects(scene, [
 		await createRuntime(),
 		await createRuntime(),
 		await createRuntime(),
 	]);
+	const elemental = elementPlayback(scene);
+	const pairControl = el<HTMLSelectElement>("elements");
+	const choosePair = elementPairs(pairControl);
+	let pair: Pair | undefined;
+	let duration = 4;
+	let targets = arena.targetPositions;
+	pairControl.onchange = restart;
 	const anchors = new Attachments();
 	const markers = Array.from({ length: 3 }, () =>
 		el("markers").appendChild(document.createElement("span")),
 	);
-	let attack: Attack = attacks[0],
+	const moves = techniques();
+	let attack: Technique = moves[0],
 		count = 1,
 		clip: Combat,
 		poses: Sample[] = [];
 	let t = reduced ? 1.8 : 0,
 		playing = !reduced,
 		hold = 0;
-	const combo = comboPlayer(camera, controls, renderer, markers, restart);
+	const combo = comboPlayer(
+		camera,
+		controls,
+		renderer,
+		markers,
+		restart,
+		(time) => {
+			t = time;
+			hold = 0;
+			playing = false;
+			draw();
+		},
+	);
 	function restart() {
 		t = hold = 0;
 		playing = true;
@@ -98,10 +132,13 @@ async function start() {
 	});
 	const selector = el<HTMLSelectElement>("weapon");
 	for (const name of weapons) selector.add(new Option(name, name));
-	const buttons = attacks.map((name) => {
+	const buttons = moves.map((name) => {
+		if (name === ultimateSkills[0])
+			el("attacks").appendChild(document.createElement("h2")).textContent =
+				"Ultimate Skills";
 		const b = el("attacks").appendChild(document.createElement("button"));
 		b.textContent = name;
-		b.style.setProperty("--color", preset(name).color);
+		b.style.setProperty("--color", techniquePreset(name).color);
 		b.onclick = () => {
 			attack = name;
 			restart();
@@ -111,14 +148,18 @@ async function start() {
 	function configure() {
 		hold = 0;
 		for (const [i, b] of buttons.entries())
-			b.setAttribute("aria-pressed", String(attacks[i] === attack));
-		combo.prepare(attack);
-		slider.max = String(combo.plan?.duration ?? 4);
+			b.setAttribute("aria-pressed", String(moves[i] === attack));
+		pair = choosePair(attack);
+		combo.prepare(attack, pair);
+
 		if (combo.plan) {
 			draw();
 			return;
 		}
+		duration = pair ? 8 : 4;
+		slider.max = String(duration);
 		count = Number(el("count").value);
+		targets = arena.targetPositions.slice(0, count);
 		arena.weapon = weapons[selector.selectedIndex];
 		const blocked = el("shield").checked;
 		const anchor = el("origin").value === "hand" ? arena.hand : arena.tip;
@@ -140,8 +181,9 @@ async function start() {
 		});
 		arena.update(1.25, attack, count, blocked);
 		clip = new Combat(attack, anchors.resolve("origin"), blocked, count);
+		elemental.prepare(pair ? trainingHits(clip.impacts, pair) : []);
 		poses = [];
-		if (attacks.indexOf(attack) < 3) {
+		if (attacks.indexOf(baseAttack(attack)) < 3) {
 			// Sample the same rig used for display. Scrubbing and playback share a fixed ribbon history.
 			for (let i = 0; i <= 95; i++) {
 				arena.update(1.05 + i / 100, attack, count, blocked);
@@ -154,6 +196,18 @@ async function start() {
 		el("name").textContent = attack;
 
 		const hit = clip.impacts[0].time;
+		if (pair) {
+			el("phases").replaceChildren(
+				...pair.map((element) => {
+					const div = document.createElement("div");
+					div.style.flex = "1";
+					div.textContent = element ? elementLabel(element) : "Hammer";
+					return div;
+				}),
+			);
+			draw();
+			return;
+		}
 		el("phases").replaceChildren(
 			...[0, 0.45, 1.05, 1.25, hit, hit + 0.15, 3].map((a, i, starts) => {
 				const div = document.createElement("div");
@@ -166,17 +220,45 @@ async function start() {
 		draw();
 	}
 
-	function drawSingle() {
+	function drawSingle(time: number) {
+		const round = time >= 4 && pair ? 1 : 0;
+		const t = time - round * 4;
 		const hit = clip.impacts[0],
 			age = t - hit.time;
 		arena.update(t, attack, count, hit.blocked);
-		effects.draw(attack, clip, t, anchors.resolve("origin"), poses);
+		effects.draw(
+			attack,
+			clip,
+			t,
+			anchors.resolve("origin"),
+			poses,
+			pair?.[round],
+		);
+		const progress =
+			t <= 1.25
+				? (0.42 * t) / 1.25
+				: age < 0
+					? 0.42 + (0.26 * (t - 1.25)) / (hit.time - 1.25)
+					: 0.68 + (0.32 * age) / (4 - hit.time);
+		ultimate(
+			ultimateId(attack),
+			progress,
+			source.set(
+				...((t >= 1.25 ? clip.projectile(1.25) : null) ??
+					anchors.resolve("origin")),
+			),
+			target.set(...hit.point),
+			arena.feet[0],
+		);
+		elemental.draw(time, targets, arena.feet);
 		const view = shot(
 			attack,
 			clip,
 			t,
 			mode.getAttribute("aria-pressed") === "true",
 			el("shake").checked,
+			arena.feet[0],
+			progress,
 		);
 		renderer.render(scene, view);
 		markers.forEach((mark, i) => {
@@ -186,7 +268,9 @@ async function start() {
 			const v = new Vector3(...contact.point);
 			v.y = Math.max(v.y, 1.3) + 0.9 + 0.7 * age;
 			v.project(view);
-			mark.textContent = contact.blocked ? "◇ BLOCK" : "✕ HIT";
+			mark.textContent = contact.blocked
+				? "◇ BLOCK"
+				: (elemental.label(contact.time + 4 * round, i) ?? "✕ HIT");
 			mark.style.color = contact.blocked ? "#75eeff" : "#ffbc77";
 			mark.style.left = `${50 + 50 * v.x}%`;
 			mark.style.top = `${50 - 50 * v.y}%`;
@@ -194,8 +278,11 @@ async function start() {
 		});
 		const phase = phaseAt(t, hit.time);
 		el("phase").textContent = phase;
-		for (const node of el("phases").children)
-			node.classList.toggle("active", node.textContent === phase);
+		for (const [i, node] of Array.from(el("phases").children).entries())
+			node.classList.toggle(
+				"active",
+				pair ? i === round : node.textContent === phase,
+			);
 	}
 	function draw() {
 		if (combo.plan)
@@ -204,9 +291,9 @@ async function start() {
 				mode.getAttribute("aria-pressed") === "true",
 				el("shake").checked,
 			);
-		else drawSingle();
+		else drawSingle(t);
 		el("clock").textContent =
-			`${t.toFixed(2)} / ${(combo.plan?.duration ?? 4).toFixed(2)} s`;
+			`${t.toFixed(2)} / ${(combo.plan?.duration ?? duration).toFixed(2)} s`;
 		play.textContent = playing ? "Pause" : "Play";
 		slider.value = String(t);
 	}
@@ -284,12 +371,27 @@ async function start() {
 		if (playing) {
 			if (hold > 0) hold -= dt;
 			else {
-				const next = t + dt * Number(el("speed").value);
+				const current = combo.plan?.at(t);
+				const rate = current
+					? playbackRate(
+							current.beat,
+							current.p,
+							mode.getAttribute("aria-pressed") === "true",
+						)
+					: attack === "Time Fracture" &&
+							t % 4 > 1.12 &&
+							t % 4 < clip.impacts[0].time
+						? 0.48
+						: 1;
+				const next = t + dt * Number(el("speed").value) * rate;
 				const crossed = (combo.plan ?? clip).events(t, next);
+				if (!combo.plan && pair && next >= 4)
+					for (const impact of clip.events(t - 4, next - 4))
+						crossed.push({ ...impact, time: impact.time + 4 });
 				if (crossed.length && el("stop").checked) {
 					t = crossed[0].time;
 					hold = 0.075;
-				} else t = next % (combo.plan?.duration ?? 4);
+				} else t = next % (combo.plan?.duration ?? duration);
 				for (const event of crossed)
 					canvas.dispatchEvent(
 						new CustomEvent("impact", { detail: event, bubbles: true }),
@@ -306,6 +408,8 @@ async function start() {
 		cancelAnimationFrame(raf);
 		resize.disconnect();
 		controls.dispose();
+		elemental.dispose();
+		release(layer);
 		effects.dispose();
 		combo.dispose();
 		arena.dispose();

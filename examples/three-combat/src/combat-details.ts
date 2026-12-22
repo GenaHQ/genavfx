@@ -1,4 +1,10 @@
-import { type Attack, attacks, type Combat, type Point } from "@genavfx/combat";
+import {
+	attacks,
+	baseAttack,
+	type Combat,
+	type Point,
+	type Technique,
+} from "@genavfx/combat";
 import * as T from "three";
 import * as fx from "../../../packages/three/src/duel-spell-shaders";
 import { fireball, pressure, streak, streakVertex } from "./combat-shaders";
@@ -67,6 +73,19 @@ export function combatDetails(scene: T.Scene) {
 	}
 	const flare = layer(fx.flare);
 	const orb = layer(fireball);
+	const wings = [-1, 1].map((side) => {
+		const beam = layer(streak, fx.streamVertex, new T.PlaneGeometry(2, 2, 48));
+		const uniforms = beam.mesh.material.uniforms;
+		Object.assign(uniforms, {
+			source: { value: new T.Vector3() },
+			target: { value: new T.Vector3() },
+			startU: { value: 0 },
+			endU: { value: 0 },
+			bend: { value: 0 },
+			width: { value: 0.135 },
+		});
+		return { beam, side, uniforms, flame: layer(fireball) };
+	});
 	const seal = layer(fx.seal, fx.surface);
 	const shield = layer(
 		fx.shield,
@@ -122,7 +141,7 @@ export function combatDetails(scene: T.Scene) {
 		line.show([0, 0, 0], 1, power);
 	}
 	function draw(
-		attack: Attack,
+		move: Technique,
 		clip: Combat,
 		t: number,
 		origin: Point,
@@ -135,6 +154,7 @@ export function combatDetails(scene: T.Scene) {
 		clockTime.value = t;
 		age.value = u;
 		tint.value.copy(color).convertLinearToSRGB();
+		const attack = baseAttack(move);
 		kind.value = attacks.indexOf(attack);
 		width.value = [0.29, 0.22, 0.39, 0.21, 0.31, 0.29][kind.value];
 		const solar = attack === "Solar Furnace";
@@ -161,7 +181,30 @@ export function combatDetails(scene: T.Scene) {
 					power * (1 - T.MathUtils.smoothstep(t, 1.25, 1.66)) * 0.83,
 				);
 			}
-			if (projectile && attack === "Frost Needle") {
+			if (projectile && (move === "Ember Volley" || move === "Storm Lance")) {
+				const start = clip.projectile(1.25);
+				const v = (t - 1.25) / (hit.time - 1.25);
+				const volley = move === "Ember Volley";
+				if (volley) orb.show(point, 0.24, 1);
+				else width.value = 0.47;
+				if (start)
+					for (const { beam, side, uniforms, flame } of wings) {
+						const bend = side * (volley ? 0.59 : 0.24);
+						uniforms.source.value.set(...start);
+						uniforms.target.value.set(...hit.point);
+						uniforms.bend.value = bend;
+						uniforms.startU.value = Math.max(0, v - (volley ? 0.55 : 1));
+						uniforms.endU.value = v;
+						beam.show(start, 1, T.MathUtils.smoothstep(v, 0, 0.12));
+						if (volley)
+							flame.show(
+								[point[0], point[1] + bend * Math.sin(v * Math.PI), point[2]],
+								0.22,
+								1,
+							);
+					}
+			}
+			if (projectile && move === "Frost Needle") {
 				crystal.visible = true;
 				crystal.position.set(...point);
 				crystal.scale.set(0.33, 0.079, 0.079);

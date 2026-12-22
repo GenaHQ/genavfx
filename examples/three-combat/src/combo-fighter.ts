@@ -1,19 +1,14 @@
-import type { Attack } from "@genavfx/combat";
+import type { Beat } from "@genavfx/combat";
 import * as T from "three";
 import { equip, poseBowString, type Weapon } from "./armory";
+import { duelMotion } from "./duel-motion";
 import { motion } from "./knight-motion";
 import { knight } from "./mannequins";
 import { group } from "./stage";
 
-const armament: Record<Attack, Weapon> = {
-	"Crescent Cleave": "Sword",
-	"Piercing Thrust": "Spear",
-	"Meteor Hammer": "Hammer",
-	"Frost Needle": "Bow",
-	"Static Fang": "Staff",
-	"Solar Furnace": "Orb",
-};
-type Role = "strike" | "dodge" | "guard" | "hit";
+import { armament, techniqueMotion } from "./technique-motion";
+import { clashPose, ultimateDefense } from "./ultimate-motion";
+
 const ease = T.MathUtils.smoothstep;
 
 export function comboFighter(side: 1 | -1) {
@@ -27,14 +22,15 @@ export function comboFighter(side: 1 | -1) {
 	const arsenal = new Map<Weapon, { model: T.Group; reach: number }>();
 	let current: T.Group | undefined;
 	function pose(
-		attack: Attack,
-		time: number,
+		beat: Beat,
 		p: number,
-		role: Role,
-		distance: number,
-		blocked: boolean,
-		variant = 0,
+		strike: boolean,
+		travel: boolean,
+		y: number,
 	) {
+		const attack = strike ? beat.baseAttack : beat.weapons[side === 1 ? 1 : 0];
+		const { outcome: role, reach: distance, dash } = beat;
+		const blocked = role === "guard" || role === "parry" || role === "clash";
 		const weapon = armament[attack];
 		let prop = arsenal.get(weapon);
 		if (!prop) {
@@ -56,63 +52,64 @@ export function comboFighter(side: 1 | -1) {
 		}
 		tip.position.x = prop.reach;
 		const ranged = weapon === "Staff" || weapon === "Orb" || weapon === "Bow";
-		const strike = role === "strike";
+
 		// Retime the original poses around release and contact, leaving root travel to the director.
 		const end = ranged ? 1.25 : 2;
 		const at = ranged ? 0.42 : 0.68;
+		// Ultimate duels release together even when one fighter carries a sword.
+		const casting = beat.opposingUltimate !== undefined;
+		const phase = casting
+			? at * Math.min(1, p / 0.42) + ((1 - at) * Math.max(0, p - 0.68)) / 0.32
+			: p;
 		const sample =
-			p < at ? (end * p) / at : end + ((4 - end) * (p - at)) / (1 - at);
+			phase < at
+				? (end * phase) / at
+				: end + ((4 - end) * (phase - at)) / (1 - at);
 		const m = motion(strike ? sample : 0, attack, weapon, blocked, tip, hand);
 		m.x = m.start = m.goal = 0;
 		const pulse = (from: number, peak: number, hold: number, to: number) =>
 			ease(p, from, peak) * (1 - ease(p, hold, to));
 		const impact = pulse(0.68, 0.745, 0.76, 0.99);
 		const run = pulse(0.06, 0.22, 0.53, 0.82);
-		if (strike && variant !== 0) {
-			const rise = variant === 1;
-			const wind = pulse(0.025, at * 0.5, at * 0.77, at);
-			const finish = blocked ? 0 : pulse(at, at + 0.08, at + 0.115, 1);
-			if (ranged) {
-				const low = rise ? 1 : -1;
-				m.height -= wind * (rise ? 0.24 : 0.08);
-				m.twist += low * (wind * 0.52 - finish * 0.38);
-				m.lean += low * wind * 0.22;
-				m.wrist.y -= low * (wind * 0.28 - finish * 0.21);
-				m.support.y -= low * (wind * 0.28 - finish * 0.21);
-				hand.rotation.x = low * wind * 0.74;
-			} else {
-				const blend = T.MathUtils.lerp;
-				m.height = blend(m.height, rise ? 0.68 : 0.98, wind);
-				m.lean = blend(m.lean, rise ? 0.44 : -0.18, wind);
-				m.twist = blend(m.twist, rise ? -0.78 : 0.18, wind);
-				m.wrist.lerp(
-					new T.Vector3(0.13, rise ? 0.72 : 2.03, rise ? 0.55 : 0.16),
-					wind,
-				);
-				hand.rotation.y = blend(hand.rotation.y, rise ? -1.46 : 0.12, wind);
-				hand.rotation.z = blend(hand.rotation.z, rise ? -0.31 : 1.91, wind);
-				m.wrist.lerp(new T.Vector3(0.58, rise ? 1.84 : 0.82, 0.12), finish);
-				hand.rotation.z = blend(hand.rotation.z, rise ? 1.12 : -0.38, finish);
-				hand.rotation.y = blend(hand.rotation.y, rise ? 0.63 : -0.46, finish);
-				m.lean = blend(m.lean, rise ? 0.06 : 0.63, finish);
-				if (weapon !== "Sword")
-					m.support
-						.set(weapon === "Hammer" ? -0.165 : -0.32, 0, 0)
-						.applyQuaternion(hand.quaternion)
-						.add(m.wrist);
-			}
-		}
-		if (strike && !ranged) {
+		const turn = strike
+			? techniqueMotion(
+					beat.attack,
+					weapon,
+					m,
+					hand,
+					phase,
+					blocked,
+					beat.target[1] - beat.height,
+					(beat.strike + 2) % 3,
+				)
+			: 0;
+		if (strike && !ranged && !casting) {
 			const reach =
 				(distance - prop.reach - 0.91) * pulse(0.52, 0.68, 0.68, 0.81);
 			m.wrist.x += reach;
 			if (weapon === "Spear" || weapon === "Hammer") m.support.x += reach;
+			if (!dash) {
+				m.front = ease(p, 0.48, 0.61) * (1 - ease(p, 0.81, 0.96));
+				m.back = 0;
+			}
+		}
+		if (strike && dash) {
 			m.rush = Math.max(m.rush, run);
+			if (ranged) {
+				m.front = pulse(0.11, 0.23, 0.37, 0.51);
+				m.back = pulse(0.21, 0.34, 0.47, 0.6);
+			}
 		}
 		if (!strike) {
-			const guard = role === "guard" ? pulse(0.22, 0.51, 0.77, 0.98) : 0;
+			const guard =
+				role === "break"
+					? pulse(0.22, 0.51, 0.68, 0.76)
+					: role === "guard"
+						? pulse(0.22, 0.51, 0.77, 0.98)
+						: 0;
 			const dodge = role === "dodge" ? pulse(0.35, 0.6, 0.7, 0.95) : 0;
-			const hit = role === "hit" ? impact : 0;
+			const hit =
+				role === "break" ? 1.22 * impact : role === "hit" ? impact : 0;
 
 			const brace = guard * impact;
 			m.height -= 0.22 * guard + 0.32 * dodge + 0.17 * hit;
@@ -133,6 +130,12 @@ export function comboFighter(side: 1 | -1) {
 				0.45 + 0.38 * guard - 0.68 * dodge + 0.89 * hit,
 				"YXZ",
 			);
+			m.support.set(
+				0.49 - 0.12 * guard - 0.69 * hit,
+				1.35 - 0.18 * guard + 0.31 * dodge - 0.32 * hit,
+				-0.3 - 0.21 * hit,
+			);
+			ultimateDefense(beat, p, m, hand);
 			if (weapon === "Spear" || weapon === "Staff" || weapon === "Hammer") {
 				m.support
 					.set(
@@ -142,17 +145,55 @@ export function comboFighter(side: 1 | -1) {
 					)
 					.applyQuaternion(hand.quaternion)
 					.add(m.wrist);
-			} else {
-				m.support.set(
-					0.49 - 0.12 * guard - 0.69 * hit,
-					1.35 - 0.18 * guard + 0.31 * dodge - 0.32 * hit,
-					-0.3 - 0.21 * hit,
-				);
 			}
 		}
+		// Stagger toe-off and landing for both the advancing and retreating knight.
+		const front = travel ? ease(p, 0.05, 0.27) : 0;
+		const back = travel ? ease(p, 0.23, 0.48) : 0;
+		m.front = T.MathUtils.lerp(m.front, front, 1 - ease(p, 0.44, 0.65));
+		m.back = T.MathUtils.lerp(m.back, back, 1 - ease(p, 0.5, 0.67));
+		if (!strike && role === "dodge") {
+			m.front = pulse(0.29, 0.56, 0.68, 0.9);
+			m.back = pulse(0.46, 0.7, 0.79, 1);
+		}
+		if (beat.last) {
+			m.front *= 1 - ease(p, 0.78, 0.93);
+			m.back = Math.max(m.back, pulse(0.76, 0.83, 0.86, 1));
+		}
+		duelMotion(beat, p, strike, m, hand, prop.reach, y);
+		if (casting) clashPose(m, hand, p, weapon === "Staff");
+		return { m, weapon, rotation: hand.quaternion.clone(), turn };
+	}
+
+	type Pose = ReturnType<typeof pose>;
+	function apply(
+		time: number,
+		pose: Pose & { yaw: number },
+		other: Pose | undefined,
+		weight: number,
+	) {
+		const { m, rotation, turn, weapon } = pose;
+		if (other) {
+			for (const key of [
+				"height",
+				"twist",
+				"lean",
+				"wind",
+				"front",
+				"back",
+				"rush",
+				"draw",
+			] as const)
+				m[key] = T.MathUtils.lerp(m[key], other.m[key], weight);
+			m.wrist.lerp(other.m.wrist, weight);
+			m.support.lerp(other.m.support, weight);
+			rotation.slerp(other.rotation, weight);
+		}
+		facing.rotation.y = pose.yaw + turn;
+		hand.quaternion.copy(rotation);
 		if (weapon === "Bow") poseBowString(bowString, m.draw);
 		hand.position.copy(m.wrist);
 		rig(m, time);
 	}
-	return { root, hand, tip, pose };
+	return { root, hand, tip, pose, apply };
 }

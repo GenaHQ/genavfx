@@ -1,9 +1,44 @@
-import { type Attack, type Combat, type Point, trail } from "@genavfx/combat";
+import type { Element } from "@genavfx/combat";
+import {
+	type Attack,
+	baseAttack,
+	type Combat,
+	type Point,
+	type Technique,
+	trail,
+	ultimateId,
+} from "@genavfx/combat";
 import { presets, type Runtime } from "@genavfx/core";
 import { ThreeAdapter } from "@genavfx/three";
 import { Color, PointLight, type Scene } from "three";
 import { combatDetails } from "./combat-details";
+import { elementColors } from "./element-types";
 
+const techniqueColors: Partial<Record<Technique, string>> = {
+	"Solar Nova": "Cinder Burst",
+	"Tidal Serpent": "Tidal Ring",
+	"Gravity Lance": "Void Rift",
+	"Jade Cyclone": "Cyclone Lift",
+	Starfall: "Obsidian Pulse",
+	"Aurora Prism": "Prism Barrier",
+	"Heaven's Judgment": "Golden Ascension",
+	"Black Hole": "Void Rift",
+	"Thunder Dragon": "Storm Conductor",
+	"Time Fracture": "Prism Barrier",
+	"Crimson Moon": "Cinder Burst",
+	"Ice Prison": "Glacial Crown",
+	"Dimensional Rift": "Obsidian Pulse",
+	"Phoenix Rebirth": "Ember Arc",
+	"Ember Volley": "Ember Arc",
+	"Storm Lance": "Storm Conductor",
+	"Rising Slash": "Golden Ascension",
+	Whirlwind: "Cyclone Lift",
+	"Low Sweep": "Gale Cutter",
+	"Vault Breaker": "Cinder Burst",
+};
+export function techniquePreset(move: Technique) {
+	return preset(techniqueColors[move] ?? move);
+}
 export function preset(name: string) {
 	const result = presets.find((p) => p.name === name);
 	if (!result) throw Error(`Missing effect ${name}`);
@@ -87,11 +122,20 @@ export class Effects {
 		this.impact = new Layer(runtimes[2], scene, 3);
 		scene.add(this.ribbon.object, this.light);
 	}
-	draw(attack: Attack, clip: Combat, t: number, tip: Point, poses: Sample[]) {
+	draw(
+		move: Technique,
+		clip: Combat,
+		t: number,
+		tip: Point,
+		poses: Sample[],
+		element?: Element,
+	) {
 		const hit = clip.impacts[0],
 			age = t - hit.time;
-		const tint = new Color(preset(attack).color);
-		this.details.draw(attack, clip, t, tip, tint);
+		const attack = baseAttack(move);
+		const effect = techniquePreset(move);
+		const tint = new Color(element ? elementColors[element] : effect.color);
+		this.details.draw(move, clip, t, tip, tint);
 		const projectile = clip.projectile(t);
 		const melee = poses.length > 0;
 		this.energy.hide();
@@ -111,7 +155,12 @@ export class Effects {
 				-1.08,
 			);
 		}
-		if (t >= 0.45 && age < 0 && (melee || t < 1.25 || projectile)) {
+		if (
+			(melee || ultimateId(move) < 0) &&
+			t >= 0.45 &&
+			age < 0 &&
+			(melee || t < 1.25 || projectile)
+		) {
 			const p = projectile ?? tip;
 			const power = Math.min(1, (t - 0.45) / 0.75);
 			this.light.position.set(...p);
@@ -122,7 +171,7 @@ export class Effects {
 					: 0.29
 				: 0.06 + 0.1 * power;
 			this.energy.show(
-				attack,
+				effect.name,
 				t,
 				[p],
 				size,
@@ -131,7 +180,7 @@ export class Effects {
 			);
 		}
 
-		if (t > 1.05 && age < 0.36) {
+		if ((melee || ultimateId(move) < 0) && t > 1.05 && age < 0.36) {
 			const samples: Sample[] = [];
 			const end = Math.min(t, hit.time);
 			if (melee) {
@@ -169,7 +218,11 @@ export class Effects {
 		if (age >= 0 && age < 0.92) {
 			const fade = (1 - age / 0.92) ** 2;
 			const points = clip.impacts.map((event) => event.point);
-			const name = hit.blocked ? "Tidal Ring" : strikes[attack];
+			const name = hit.blocked
+				? "Tidal Ring"
+				: move === "Ember Volley"
+					? "Cinder Burst"
+					: (techniqueColors[move] ?? strikes[attack]);
 			this.impact.show(
 				name,
 				0.15 + age * 2,
