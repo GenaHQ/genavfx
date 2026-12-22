@@ -118,7 +118,7 @@ For the area you touched:
 | Sprite-sheet export | `bun run test-sheets` |
 | SDK packages (exports, manifests, public types) | `bun run build-packages`, then `bun run test-packages` |
 
-Captures and measurements are written to `test-results/`. The [CI workflow](.github/workflows/verify.yml) defines what runs on pushes to `main` and on pull requests. It passed on GitHub-hosted runners on 2026-12-22. The other workflows are started by hand only, and nothing is published automatically. If you could not run a relevant check, say so in the pull request.
+Captures and measurements are written to `test-results/`. The [CI workflow](.github/workflows/verify.yml) defines what runs on pushes to `main` and on pull requests. It passed on GitHub-hosted runners on 2026-12-22. `bun run smoke` is the only browser test it runs, so run the others above on your machine. The other workflows are started by hand only, and nothing is published automatically. If you could not run a relevant check, say so in the pull request.
 
 ## Commits and pull requests
 
