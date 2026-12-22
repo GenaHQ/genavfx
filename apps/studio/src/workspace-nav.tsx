@@ -3,6 +3,7 @@ import { useEffect, useRef } from "react";
 import combat from "./previews/Combat.jpg?inline";
 import scenes from "./previews/Hall.jpg?inline";
 import lab from "./previews/Lab.jpg?inline";
+import survival from "./previews/Survival.jpg?inline";
 import vfx from "./previews/VFX.jpg?inline";
 import "./workspace-nav.css";
 
@@ -23,6 +24,11 @@ const destinations = [
 		href: local ? "./GenaVFX-Scenes.html" : "/scenes",
 		preview: scenes,
 	},
+	{
+		name: "Survival",
+		href: local ? "./GenaVFX-Survival.html" : "/survival",
+		preview: survival,
+	},
 ];
 function Brand() {
 	return (
@@ -38,7 +44,7 @@ function Brand() {
 export function WorkspaceNav({
 	current,
 }: {
-	current: "Lab" | "VFX" | "Scenes";
+	current: "Lab" | "VFX" | "Scenes" | "Survival";
 }) {
 	const modal = useRef<HTMLDialogElement>(null);
 	useEffect(() => {

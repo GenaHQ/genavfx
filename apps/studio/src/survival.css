@@ -1,0 +1,411 @@
+.survival {
+	--gold: #ffdc96;
+	--line: 1px solid #b9dce044;
+	display: block;
+	position: relative;
+	isolation: isolate;
+	overflow: hidden;
+	width: 100vw;
+	height: 100dvh;
+	color: #fff7e3;
+	background: #091722;
+	font:
+		500 14px / 1.5 "Segoe UI",
+		sans-serif;
+	padding: 0;
+}
+.survival > canvas {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	touch-action: none;
+}
+.survival section:first-of-type {
+	color: inherit;
+	text-transform: none;
+	gap: 0;
+}
+.survival section:not(.sv-bar) {
+	display: block;
+}
+.survival section h2 {
+	display: block;
+	padding: 0;
+}
+.survival small {
+	margin: 0;
+}
+.sv-hud strong {
+	font-size: inherit;
+	letter-spacing: 0;
+}
+.sv-nav,
+.sv-roster,
+.sv-kit,
+.sv-modal,
+.sv-score,
+.sv-hud,
+.sv-bar {
+	background: linear-gradient(135deg, #142936f7, #08121ff5);
+	border: var(--line);
+	border-radius: 14px;
+	box-shadow: 0 15px 50px #0005;
+}
+.sv-nav {
+	position: absolute;
+	left: 14px;
+	top: 14px;
+	z-index: 3;
+	border-radius: 9px;
+}
+.sv-lobby {
+	position: absolute;
+	inset: 64px 4vw 12px;
+	display: flex;
+	justify-content: space-between;
+	align-items: safe center;
+	overflow: auto;
+}
+.sv-roster,
+.sv-kit,
+.sv-modal {
+	padding: clamp(16px, 2vw, 32px);
+	height: auto;
+	margin-block: auto;
+}
+.sv-roster {
+	width: min(385px, 34vw);
+}
+.sv-kit {
+	width: min(330px, 31vw);
+}
+.sv-kicker {
+	font-size: 11px;
+	text-transform: uppercase;
+	font-weight: 800;
+	letter-spacing: 2px;
+	color: var(--gold);
+}
+.survival h1,
+.survival section h2 {
+	font:
+		normal clamp(44px, 4vw, 72px) / 1.05 Georgia,
+		serif;
+	letter-spacing: -0.035em;
+	margin: 9px 0 0;
+	color: #fff5d9;
+	text-transform: none;
+}
+.survival section h2 {
+	font-size: 32px;
+}
+.survival p {
+	margin: 10px 0 22px;
+	color: #b7cbd9;
+	line-height: 1.65;
+	font-size: 13px;
+}
+.sv-heroes {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 8px;
+}
+.survival :is(section, .sv-score, .sv-pad) button,
+.sv-kit select,
+.sv-bar > span {
+	border: var(--line);
+	border-radius: 8px;
+	background: #213444;
+	color: inherit;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 9px;
+	font:
+		600 14px "Segoe UI",
+		sans-serif;
+	height: auto;
+	padding: 12px;
+	touch-action: none;
+}
+.sv-bar svg,
+.sv-stats svg,
+.survival button svg {
+	width: 19px;
+	height: 19px;
+	color: var(--gold);
+	flex-shrink: 0;
+}
+.survival .sv-stats svg {
+	width: 15px;
+}
+.survival .sv-modal button {
+	width: 100%;
+	margin-top: 10px;
+}
+.survival .sv-modal button:where(:has(span)) {
+	justify-content: flex-start;
+	text-align: left;
+	gap: 20px;
+}
+.survival .sv-heroes button {
+	flex-direction: column;
+	padding: 15px 2px;
+	text-align: center;
+	font-size: 13px;
+}
+.survival .sv-heroes svg {
+	width: 26px;
+	height: 26px;
+	stroke-width: 1.5;
+}
+.survival small {
+	display: block;
+	color: #b3c8d6;
+	font:
+		400 12px / 1.6 "Segoe UI",
+		sans-serif;
+}
+.sv-stats,
+.sv-stats span,
+.sv-score,
+.sv-hud div,
+.sv-bar {
+	display: flex;
+	gap: 6px;
+	align-items: center;
+	justify-content: space-between;
+}
+.sv-stats {
+	padding: 15px 0;
+	border-bottom: var(--line);
+	font-size: 12px;
+}
+.sv-kit label {
+	display: block;
+	margin: 16px 0;
+	font-weight: 600;
+	color: #dcecf0;
+}
+.sv-kit select {
+	width: 100%;
+	margin-top: 6px;
+	padding: 10px;
+}
+.survival section button.sv-primary {
+	background: var(--gold);
+	color: #262016;
+	width: 100%;
+	font-weight: bold;
+}
+.survival .sv-bar button:disabled {
+	opacity: 0.7;
+}
+.survival .sv-pad button:active,
+.survival .sv-heroes button[aria-pressed="true"],
+.survival section button:hover:not(:disabled) {
+	border-color: var(--gold);
+	background: #503e2c;
+}
+.survival section button.sv-primary:hover:not(:disabled) {
+	background: #fff0bf;
+}
+.survival .sv-primary svg {
+	color: inherit;
+}
+.sv-hud,
+.sv-score,
+.sv-bar,
+.sv-pad {
+	position: absolute;
+	font-variant-numeric: tabular-nums;
+}
+.sv-hud {
+	top: 65px;
+	left: 14px;
+	width: 245px;
+	padding: 12px 16px;
+	font-size: 13px;
+}
+.sv-hud progress {
+	display: block;
+	width: 100%;
+	height: 10px;
+	margin-top: 4px;
+	accent-color: #6ee8c3;
+}
+.sv-hud progress:last-child {
+	accent-color: var(--gold);
+}
+.sv-hud div + progress + div {
+	margin-top: 6px;
+}
+.sv-score {
+	right: 14px;
+	top: 14px;
+	padding: 6px 6px 6px 16px;
+	gap: 16px;
+}
+.sv-score b {
+	color: var(--gold);
+}
+.sv-bar {
+	bottom: 16px;
+	left: 50%;
+	transform: translateX(-50%);
+	white-space: nowrap;
+	padding: 7px;
+}
+.sv-bar > span {
+	background: transparent;
+	border-color: transparent;
+}
+.sv-pad {
+	display: none;
+}
+.sv-mask {
+	position: absolute;
+	inset: 0;
+	background: #050b15a6;
+	display: grid;
+	place-items: center;
+	overflow: auto;
+	padding: 62px 12px 12px;
+	z-index: 2;
+}
+.sv-modal {
+	width: min(380px, 100%);
+	text-align: center;
+}
+@media (max-width: 960px) {
+	.sv-lobby {
+		inset-inline: 10px;
+	}
+	.sv-roster,
+	.sv-kit {
+		width: 265px;
+		padding: 14px;
+	}
+	.sv-stats span {
+		gap: 3px;
+	}
+}
+@media (pointer: coarse), (max-width: 760px) {
+	.sv-pad {
+		display: grid;
+		grid-template-columns: repeat(3, 42px);
+		bottom: 12px;
+		left: 8px;
+		gap: 3px;
+	}
+	.sv-pad button:first-child {
+		grid-column: 2;
+	}
+	.sv-pad button:nth-child(2) {
+		grid-column: 1;
+	}
+	.sv-bar {
+		left: auto;
+		right: 8px;
+		bottom: 12px;
+		transform: none;
+		flex-direction: column;
+		width: min(230px, 55vw);
+		white-space: normal;
+	}
+	.survival .sv-bar button,
+	.sv-bar > span {
+		font-size: 12px;
+		width: 100%;
+		padding: 7px;
+	}
+}
+@media (max-width: 760px) {
+	.sv-nav {
+		left: 50%;
+		transform: translateX(-50%);
+		top: 5px;
+		width: max-content;
+		max-width: 100%;
+	}
+	.sv-lobby {
+		display: block;
+		inset: 56px 0 0;
+		padding: 200px 8px 16px;
+	}
+	.survival:has(.sv-lobby) > canvas {
+		top: 39px;
+		height: 260px;
+	}
+	.sv-roster,
+	.sv-kit {
+		width: min(100%, 460px);
+		margin: 0 auto 6px;
+		padding: 10px;
+	}
+	.sv-roster h1,
+	.sv-kit h2 {
+		font-size: 24px;
+		margin: 0;
+	}
+	.sv-roster .sv-kicker,
+	.sv-kit .sv-kicker,
+	.sv-roster p,
+	.sv-stats svg {
+		display: none;
+	}
+	.sv-heroes {
+		grid-template-columns: repeat(3, 1fr);
+		margin-top: 6px;
+		gap: 4px;
+	}
+	.survival .sv-heroes button {
+		font-size: 12px;
+		gap: 3px;
+		padding: 6px 0;
+	}
+	.survival .sv-heroes svg {
+		width: 16px;
+		height: 16px;
+	}
+	.sv-stats {
+		padding: 5px 0;
+	}
+	.sv-kit label {
+		margin: 7px 0;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		font-size: 12px;
+	}
+	.sv-kit select {
+		margin: 0;
+		width: 68%;
+		padding: 7px;
+		font-size: 12px;
+	}
+	.sv-kit p {
+		margin: 6px 0;
+		font-size: 12px;
+	}
+	.sv-hud,
+	.sv-score {
+		top: 58px;
+		width: 48%;
+		padding: 6px;
+		font-size: 11px;
+		line-height: 1.3;
+	}
+	.sv-hud {
+		left: 4px;
+	}
+	.sv-score {
+		right: 4px;
+		gap: 3px;
+		flex-wrap: wrap;
+	}
+	.survival .sv-score button {
+		padding: 5px;
+	}
+}

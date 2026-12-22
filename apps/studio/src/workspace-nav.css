@@ -81,7 +81,7 @@
 }
 .workspace-dialog > div {
 	display: grid;
-	grid-template-columns: repeat(4, 1fr);
+	grid-template-columns: repeat(5, minmax(0, 1fr));
 	gap: 15px;
 }
 
@@ -100,7 +100,7 @@
 }
 .workspace-dialog a span {
 	font:
-		bold 26px Georgia,
+		bold clamp(17px, 2vw, 24px) Georgia,
 		serif;
 	display: flex;
 	align-items: center;
@@ -140,6 +140,22 @@
 		padding: 3px;
 	}
 	.workspace-nav a {
-		padding-inline: 6px;
+		padding-inline: 4px;
+		font-size: 12px;
+	}
+}
+
+.workspace-dialog {
+	max-height: 92dvh;
+	overflow: auto;
+}
+@media (max-width: 500px) {
+	.workspace-nav button[title="GenaVFX"] {
+		font-size: 0;
+		gap: 0;
+		padding: 3px;
+	}
+	.workspace-nav a {
+		padding-inline: 4px;
 	}
 }

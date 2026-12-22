@@ -1,4 +1,4 @@
-import { createDuelStage, cue, duels } from "@genavfx/three";
+import { createDuelStage, cue, duels } from "@genavfx/three/scenes";
 import {
 	Crosshair,
 	Dices,
