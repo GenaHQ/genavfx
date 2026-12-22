@@ -139,6 +139,7 @@ import { exportSpriteSheet } from "@genavfx/recorder";
 import { AtlasCache, Preview, ThreeAdapter } from "@genavfx/three";
 import { LabRenderer } from "@genavfx/three/lab";
 import { createDuelStage, cue } from "@genavfx/three/scenes";
+import { patient } from "./ci-timeout.mjs";
 
 type IsAny<T> = 0 extends 1 & T ? true : false;
 type Typed<T> = IsAny<T> extends true ? never : T;
@@ -284,7 +285,7 @@ function litPixels(png) {
 async function verifyPage(browser, name, wasmPath) {
 	const page = await browser.newPage({ viewport: { width: 960, height: 640 } });
 	try {
-		page.setDefaultTimeout(12000);
+		page.setDefaultTimeout(patient(12000));
 		const errors = [];
 		const wasm = [];
 		page.on("pageerror", (e) => errors.push(String(e)));

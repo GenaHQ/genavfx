@@ -3,6 +3,7 @@ import { mkdir, writeFile } from "node:fs/promises";
 import { chromium } from "playwright";
 import { PNG } from "pngjs";
 import { preview } from "vite";
+import { patient } from "./ci-timeout.mjs";
 
 function litPixels(png) {
 	const { data } = PNG.sync.read(png);
@@ -20,7 +21,7 @@ async function verify(browser, name) {
 	let page;
 	try {
 		page = await browser.newPage({ viewport: { width: 960, height: 640 } });
-		page.setDefaultTimeout(12000);
+		page.setDefaultTimeout(patient(12000));
 		const errors = [];
 		page.on("pageerror", (e) => errors.push(String(e)));
 		page.on("console", (m) => {

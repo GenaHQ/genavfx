@@ -3,6 +3,7 @@ import { mkdir } from "node:fs/promises";
 import { chromium } from "playwright";
 import { PNG } from "pngjs";
 import { verifyWeapon } from "./character-weapon.mjs";
+import { patient } from "./ci-timeout.mjs";
 import { verifyOrbit } from "./orbit.mjs";
 
 // A rigged glTF with Mixamo-style names: one triangle skinned to the hips and a
@@ -118,7 +119,7 @@ try {
 	const page = await browser.newPage({
 		viewport: { width: 1280, height: 800 },
 	});
-	page.setDefaultTimeout(12000);
+	page.setDefaultTimeout(patient(12000));
 	const errors = [];
 	page.on("console", (m) => {
 		if (m.type() === "error") {

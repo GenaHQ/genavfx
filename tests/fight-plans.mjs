@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { mkdir } from "node:fs/promises";
 import { chromium } from "playwright";
+import { patient } from "./ci-timeout.mjs";
 
 const browser = await chromium.launch({
 	channel: process.env.CI ? undefined : "chrome",
@@ -8,7 +9,7 @@ const browser = await chromium.launch({
 });
 try {
 	const p = await browser.newPage({ viewport: { width: 1440, height: 900 } });
-	p.setDefaultTimeout(15000);
+	p.setDefaultTimeout(patient(15000));
 	const errors = [];
 	p.on("pageerror", (e) => errors.push(String(e)));
 	p.on("console", (m) => {

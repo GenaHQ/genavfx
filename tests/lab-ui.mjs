@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { mkdir, readFile } from "node:fs/promises";
 import { chromium } from "playwright";
 import { preview } from "vite";
+import { patient } from "./ci-timeout.mjs";
 
 const server = await preview({
 	root: "apps/studio",
@@ -18,7 +19,7 @@ try {
 		viewport: { width: 1440, height: 900 },
 	});
 	const errors = [];
-	page.setDefaultTimeout(14000);
+	page.setDefaultTimeout(patient(14000));
 	page.on("pageerror", (e) => errors.push(String(e)));
 	page.on("console", (m) => {
 		if (m.type() === "error") errors.push(m.text());

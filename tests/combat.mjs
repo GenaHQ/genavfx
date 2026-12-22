@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { mkdir } from "node:fs/promises";
 import { chromium } from "playwright";
 import { PNG } from "pngjs";
+import { patient } from "./ci-timeout.mjs";
 import { verifyOrbit } from "./orbit.mjs";
 
 const browser = await chromium.launch({
@@ -12,7 +13,7 @@ try {
 	const page = await browser.newPage({
 		viewport: { width: 1440, height: 900 },
 	});
-	page.setDefaultTimeout(12000);
+	page.setDefaultTimeout(patient(12000));
 	const errors = [];
 	page.on("console", (m) => {
 		if (m.type() === "error") {
