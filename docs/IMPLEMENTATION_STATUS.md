@@ -60,7 +60,7 @@ The generated glue in packages/core/src/generated is meant to be committed, so T
 
 - `cargo test --locked --workspace` passed. `cargo doc` passed with warnings denied.
 - The native renderer moved to wgpu 31.0.1 and png 0.18.1. Twelve proof frames were pixel-identical before and after on Vulkan. Linux and macOS remain untested.
-- The Verify workflow passed on GitHub-hosted Ubuntu, Windows and macOS runners on 2026-12-22. The Pages and Release workflows have not run.
+- The Verify workflow passed on GitHub-hosted Ubuntu, Windows and macOS runners on 2026-12-22. The Pages workflow ran on 2026-12-22 and published the standalone pages at https://genahq.github.io/genavfx/. Studio, Lab, Scenes, Survival, Combat and Character were each opened there once, in a Chromium browser on one Windows machine, and drew their scene without console errors. The Release workflow has not run.
 
 ## Installable SDK packages
 

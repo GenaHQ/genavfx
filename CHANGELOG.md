@@ -39,7 +39,7 @@ This file follows the structure of [Keep a Changelog](https://keepachangelog.com
 
 - Fingerprint of the Rust sources behind the generated Wasm glue. `node tools/wasm-stamp.mjs --check` fails when the glue is older than its sources.
 - `bun run build-packages` builds each SDK package into an installable folder under `dist/npm` with ES modules, type declarations and, for core, the Wasm binary. `bun run test-packages` installs them in a project outside the repository, type-checks, bundles with Vite and renders with Three.js and PixiJS. The packages stay private and unpublished.
-- Manually started workflows for a GitHub Pages deployment of the standalone pages and for a draft release archive. Neither has run yet.
+- Manually started workflows for a GitHub Pages deployment of the standalone pages and for a draft release archive. The Pages workflow has run and published the pages at https://genahq.github.io/genavfx/. The release workflow has not run yet.
 - Third-party notices embedded in every standalone HTML file and written beside it as `THIRD-PARTY-NOTICES.txt`.
 - Notices for the Rust crates and the Rust standard library beside the committed Wasm module and in the built core package.
 - API documentation for all public Rust items and for the exported symbols of the core, three, pixi and recorder packages.

@@ -1,6 +1,6 @@
 # GenaVFX
 
-**Create Once. Render Anywhere.** · 0.1.0-alpha.1 · [English](README.md) · [Tiếng Việt](README.vi.md)
+**Create Once. Render Anywhere.** · 0.1.0-alpha.1 · [English](README.md) · [Tiếng Việt](README.vi.md) · [在线演示](https://genahq.github.io/genavfx/)
 
 GenaVFX 是一个在本地运行的程序化特效（VFX）运行时，附带用于浏览和调节特效的 Studio。三十个原创预设都通过同一套编译为 WebAssembly 的 Rust 模拟运行。模拟只输出纯数值数据包，因此同一个特效既可以在 Three.js、PixiJS 和离屏的原生 wgpu 原型中播放，也可以导出为透明背景的精灵图（sprite sheet）。一切都在你自己的机器上运行，不需要任何服务或账号，也不收集遥测数据。这是预发布软件，尚未向任何软件包仓库发布任何内容。
 
@@ -212,7 +212,7 @@ bun run benchmark-lab
 
 ## 状态与限制
 
-- 这是 alpha 版本。本地验证仅在一台 Windows 机器上进行过。Verify 工作流已于 2026-12-22 在 GitHub 托管的 Ubuntu、Windows 和 macOS 运行器上通过。Pages 和 Release 工作流尚未运行过。
+- 这是 alpha 版本。本地验证仅在一台 Windows 机器上进行过。Verify 工作流已于 2026-12-22 在 GitHub 托管的 Ubuntu、Windows 和 macOS 运行器上通过。Pages 工作流已于 2026-12-22 发布演示站点。Release 工作流尚未运行过。
 - Studio 需要 WebAssembly 和 WebGL2。没有 JavaScript 模拟回退方案。
 - PixiJS 适配器仅支持 WebGL，绘制 XY 平面的正交视图。原生 wgpu 是一个离屏原型，仅在 Windows 上用 Vulkan 检查过。
 - 移动端 GPU、其他浏览器以及持续数小时的会话尚未经过验证。

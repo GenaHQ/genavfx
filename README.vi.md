@@ -1,6 +1,6 @@
 # GenaVFX
 
-**Create Once. Render Anywhere.** · 0.1.0-alpha.1 · [English](README.md) · [简体中文](README.zh.md)
+**Create Once. Render Anywhere.** · 0.1.0-alpha.1 · [English](README.md) · [简体中文](README.zh.md) · [Demo trực tuyến](https://genahq.github.io/genavfx/)
 
 GenaVFX là runtime tạo hiệu ứng hình ảnh (VFX) theo thủ tục, chạy cục bộ, kèm Studio để duyệt và tinh chỉnh hiệu ứng. Ba mươi preset gốc cùng chạy qua một phần mô phỏng viết bằng Rust và biên dịch sang WebAssembly. Phần mô phỏng chỉ xuất ra các gói dữ liệu số (packet), nên cùng một hiệu ứng có thể phát trong Three.js, PixiJS và bản thử nghiệm wgpu native kết xuất ngoài màn hình, hoặc xuất thành sprite sheet nền trong suốt. Mọi thứ chạy trên máy của bạn, không cần dịch vụ hay tài khoản và không gửi dữ liệu sử dụng. Đây là phần mềm trước phát hành và chưa có gì được đưa lên kho package.
 
@@ -212,7 +212,7 @@ Bài smoke test tự mở và đóng một preview server tại 127.0.0.1 cổng
 
 ## Trạng thái và giới hạn
 
-- Đây là bản alpha. Việc kiểm thử cục bộ được thực hiện trên một máy Windows. Workflow Verify đã chạy đạt trên hosted runner Ubuntu, Windows và macOS của GitHub vào ngày 2026-12-22. Các workflow Pages và Release chưa từng chạy.
+- Đây là bản alpha. Việc kiểm thử cục bộ được thực hiện trên một máy Windows. Workflow Verify đã chạy đạt trên hosted runner Ubuntu, Windows và macOS của GitHub vào ngày 2026-12-22. Workflow Pages đã phát hành trang demo vào ngày 2026-12-22. Workflow Release chưa từng chạy.
 - Studio cần WebAssembly và WebGL2. Không có phương án mô phỏng dự phòng bằng JavaScript.
 - Adapter PixiJS chỉ hỗ trợ WebGL và vẽ góc nhìn trực giao trên mặt phẳng XY. wgpu native là bản thử nghiệm kết xuất ngoài màn hình, mới được kiểm tra trên Windows với Vulkan.
 - Chưa kiểm chứng trên GPU di động, các trình duyệt khác và phiên chạy dài nhiều giờ.

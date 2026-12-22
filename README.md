@@ -1,6 +1,6 @@
 # GenaVFX
 
-**Create Once. Render Anywhere.** · 0.1.0-alpha.1 · [Tiếng Việt](README.vi.md) · [简体中文](README.zh.md)
+**Create Once. Render Anywhere.** · 0.1.0-alpha.1 · [Tiếng Việt](README.vi.md) · [简体中文](README.zh.md) · [Live demo](https://genahq.github.io/genavfx/)
 
 GenaVFX is a local procedural VFX runtime with a Studio for browsing and tuning effects. Thirty original presets run through one Rust simulation compiled to WebAssembly. The simulation outputs plain numeric packets, so the same effect plays in Three.js, in PixiJS and in an offscreen native wgpu prototype, or exports as a transparent sprite sheet. Everything runs on your machine, without a service, an account or telemetry. This is pre-release software and nothing has been published to a package registry.
 
@@ -212,7 +212,7 @@ Smoke tests start and close a preview server on 127.0.0.1 port 4286. Captures go
 
 ## Status and limits
 
-- This is an alpha. Local verification ran on one Windows machine. The Verify workflow passed on GitHub-hosted Ubuntu, Windows and macOS runners on 2026-12-22. The Pages and Release workflows have not run yet.
+- This is an alpha. Local verification ran on one Windows machine. The Verify workflow passed on GitHub-hosted Ubuntu, Windows and macOS runners on 2026-12-22. The Pages workflow published the demo site on 2026-12-22. The Release workflow has not run yet.
 - Studio needs WebAssembly and WebGL2. There is no JavaScript simulation fallback.
 - The PixiJS adapter is WebGL-only and draws an orthographic XY view. Native wgpu is an offscreen prototype, checked only on Windows with Vulkan.
 - Mobile GPUs, other browsers and sessions of several hours have not been verified.
