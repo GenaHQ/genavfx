@@ -4,11 +4,33 @@
   "private": true,
   "type": "module",
   "license": "Apache-2.0",
+  "description": "Exports GenaVFX effects as transparent PNG sprite sheets with frame metadata, in the browser.",
+  "keywords": [
+    "vfx",
+    "sprite-sheet",
+    "texture-atlas",
+    "png",
+    "export"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/theaustinhoang/genavfx.git",
+    "directory": "packages/recorder"
+  },
   "dependencies": {
     "fflate": "0.8.4",
     "@genavfx/core": "workspace:*",
     "@genavfx/three": "workspace:*"
   },
   "exports": "./src/index.ts",
-  "sideEffects": false
+  "files": [
+    "src"
+  ],
+  "sideEffects": false,
+  "peerDependencies": {
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "three": "0.187.0"
+  }
 }

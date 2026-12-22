@@ -1,16 +1,22 @@
 import * as THREE from "three";
 
 // Bake static set pieces into one indexed mesh per material.
+/** Collects static set pieces and bakes them into one indexed mesh. Colors are hex numbers, dimensions world units. */
 export class Masonry {
 	private positions: number[] = [];
 	private colors: number[] = [];
 	private indices: number[] = [];
 	private seed = 142;
+	/** Next value of a fixed-seed pseudorandom sequence, from 0 up to but excluding 1. */
 	random() {
 		this.seed = (Math.imul(this.seed, 1664525) + 1013904223) >>> 0;
 		return this.seed / 4294967296;
 	}
 
+	/**
+	 * Append a translated copy of a geometry, then dispose the source.
+	 * @param brightness Multiplier on the linear tint.
+	 */
 	add(
 		shape: THREE.BufferGeometry,
 		tint: number,
@@ -32,6 +38,7 @@ export class Masonry {
 		shape.dispose();
 	}
 
+	/** Append a box centered at the position. `angle` rotates it around Z in radians. */
 	box(
 		tint: number,
 		x: number,
@@ -53,6 +60,7 @@ export class Masonry {
 		);
 	}
 
+	/** Append a 12-sided column centered at the position, with base radius `r`, height `h` and top radius `top`. */
 	column(
 		tint: number,
 		x: number,
@@ -65,6 +73,10 @@ export class Masonry {
 		this.add(new THREE.CylinderGeometry(top, r, h, 12), tint, x, y, z);
 	}
 
+	/**
+	 * Build one mesh from everything added so far. The caller disposes its geometry and material.
+	 * @param glow True for an unlit material that ignores fog, false for a lit one.
+	 */
 	mesh(glow: boolean) {
 		const geometry = new THREE.BufferGeometry();
 		geometry.setAttribute(

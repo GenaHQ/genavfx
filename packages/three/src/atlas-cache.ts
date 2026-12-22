@@ -17,6 +17,11 @@ export class AtlasCache {
 	private bytes = 0;
 	private disposed = false;
 	private readonly budget: number;
+	/**
+	 * @param renderer Renderer that uploads and owns the textures.
+	 * @param maxTextureMemoryMB Budget in MiB, estimated as RGBA8 texels without mipmaps.
+	 * @throws RangeError unless the budget is positive and finite.
+	 */
 	constructor(
 		private renderer: WebGLRenderer,
 		maxTextureMemoryMB: number,
@@ -25,9 +30,17 @@ export class AtlasCache {
 			throw RangeError("Invalid texture budget");
 		this.budget = maxTextureMemoryMB * 1048576;
 	}
+	/** Estimated bytes of all cached textures, including idle ones. */
 	get byteLength() {
 		return this.bytes;
 	}
+	/**
+	 * Decode and upload a sheet, or reuse the texture already cached for the same Blob object.
+	 * Idle entries are evicted least recently used first to make room.
+	 * @returns The shared texture and a `release` function to call once when done. Do not dispose the texture directly.
+	 * @throws RangeError if the sheet alone exceeds the budget or the renderer's texture size limit.
+	 * @throws Error if active leases hold the budget or the cache is disposed. Decoding failures also reject.
+	 */
 	async acquire(sheet: Blob) {
 		if (this.disposed) throw Error("Cache disposed");
 		let entry = this.entries.get(sheet);
@@ -93,9 +106,11 @@ export class AtlasCache {
 			entry.texture.image.close();
 		}
 	}
+	/** Evict every idle entry. Leased textures stay. */
 	trim() {
 		this.evict(this.budget);
 	}
+	/** Free every texture, including leased ones, and reject later requests. Release consumers first. */
 	dispose() {
 		this.disposed = true;
 		this.trim();

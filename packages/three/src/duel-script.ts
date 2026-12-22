@@ -28,6 +28,70 @@ const meadow = [
 	"Convergence",
 	"Last light",
 ];
+const skillNames = [
+	"Heaven's Judgment",
+	"Black Hole",
+	"Thunder Dragon",
+	"Time Fracture",
+	"Crimson Moon",
+	"Ice Prison",
+	"Dimensional Rift",
+	"Phoenix Rebirth",
+];
+function scene(
+	name: string,
+	setting: string,
+	themes: string[],
+	skills: number[],
+) {
+	return {
+		name,
+		setting,
+		themes,
+		skills,
+		acts: skills.map((id) => skillNames[id]),
+		duration: skills.length * 6,
+		shots: skills.length * 3,
+	};
+}
+const showcases = [
+	scene(
+		"Samurai Duel",
+		"Cherry orchard",
+		["Sword duels", "Moonlight"],
+		[4, 3, 6, 0],
+	),
+	scene("Dragon Boss", "Volcanic ruins", ["Boss battle", "Fire"], [7, 5, 4, 2]),
+	scene(
+		"Floating Islands",
+		"Sky gardens",
+		["Spell duels", "Aerial"],
+		[2, 1, 6, 7],
+	),
+	scene(
+		"Cyber Arena",
+		"Neon city",
+		["Sword duels", "Time Fracture"],
+		[3, 6, 1, 2],
+	),
+	scene(
+		"Frozen Lake",
+		"Ice fields",
+		["Sword duels", "Ice Prison"],
+		[3, 7, 2, 5],
+	),
+	scene("Army Battle", "Banner field", ["Siege", "Fire"], [0, 4, 1, 7]),
+];
+
+/** Skill ID for an act, or -1 for a classic duel. */
+export function sceneSkill(index: number, act: number): number {
+	return index < 2 ? -1 : showcases[index - 2].skills[act];
+}
+
+/**
+ * Showcase duels exported from `@genavfx/three/scenes`. The array index selects the duel in `cue`
+ * and `createDuelStage`. `duration` is in seconds, `acts` lists act titles and `shots` is the camera shot count.
+ */
 export const duels = [
 	{
 		name: "Vault of Embers",
@@ -45,7 +109,15 @@ export const duels = [
 		duration: 62.4,
 		shots: 34,
 	},
+	...showcases,
 ];
+/**
+ * Locate the act and camera shot at an absolute time. Acts have equal length.
+ * @param index Index into `duels`.
+ * @param time Seconds, clamped to the duel.
+ * @returns Zero-based `act`, `cut` within the act and `shot` within the duel, the `cuts` in this act and progress
+ * from 0 to 1 through the act (`phase`) and shot (`local`).
+ */
 export function cue(index: number, time: number) {
 	const { acts, duration, shots } = duels[index];
 	const progress = Math.max(0, Math.min(1, time / duration)) * acts.length;

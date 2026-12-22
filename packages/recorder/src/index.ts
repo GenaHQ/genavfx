@@ -89,7 +89,14 @@ function capture(runtime: Runtime, sheet: SpriteSheetMetadata) {
 	}
 }
 
-/** Bake direction-major frames, packed left-to-right then top-to-bottom. */
+/**
+ * Bake direction-major frames, packed left-to-right then top-to-bottom.
+ * Requires a browser with WebGL2. Creates and disposes its own runtime and renderer.
+ * @returns The PNG Blob and its metadata.
+ * @throws RangeError for invalid options.
+ * @throws Error if frames are blank, touch a frame edge or cannot be captured.
+ * @throws A string if Rust rejects the effect.
+ */
 export async function exportSpriteSheet(
 	effect: Effect,
 	options: SpriteSheetOptions,

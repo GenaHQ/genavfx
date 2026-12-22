@@ -20,6 +20,10 @@ export class Preview {
 		);
 	};
 
+	/**
+	 * Create a transparent WebGL2 renderer on the canvas with a fixed orthographic camera on +Z.
+	 * The view covers at least 6 × 5 world units around the origin. Call `dispose` when finished.
+	 */
 	constructor(canvas: HTMLCanvasElement) {
 		this.renderer = new WebGLRenderer({
 			canvas,
@@ -44,10 +48,15 @@ export class Preview {
 		this.controls.addEventListener("change", redraw);
 	}
 
+	/** Restore the camera to its state when orbit was enabled. Does nothing without orbit controls. */
 	resetView() {
 		this.controls?.reset();
 		this.controls?.update();
 	}
+	/**
+	 * Multiply the camera zoom, clamped to 0.1–12. Factors above 1 zoom in.
+	 * @throws RangeError unless the factor is positive and finite.
+	 */
 	zoomBy(factor: number) {
 		if (!Number.isFinite(factor) || factor <= 0)
 			throw RangeError("Expected positive zoom");
@@ -96,6 +105,7 @@ export class Preview {
 		};
 	}
 
+	/** Submit both effect materials ahead of the first effect without changing the canvas contents. */
 	warmUp(): void {
 		const clear = this.renderer.autoClear;
 		this.renderer.autoClear = false;
@@ -106,23 +116,37 @@ export class Preview {
 		}
 	}
 
+	/** Release idle geometry buffers. Call it after rendering an empty packet buffer. */
 	trim(): void {
 		this.adapter.trim();
 	}
 
+	/** Read counters for the last render along with current resource counts. */
 	getPerformance() {
 		const { render, programs, memory } = this.renderer.info;
 		return {
+			/** Draw calls in the last render. */
 			drawCalls: render.calls,
+			/** Triangles in the last render. */
 			triangles: render.triangles,
+			/** Shader programs held by the renderer. */
 			programs: programs?.length ?? 0,
+			/** Geometries held by the renderer. */
 			geometries: memory.geometries,
+			/** Estimated bytes in the effect's geometry buffers. Textures and render targets are excluded. */
 			gpuBytes: this.adapter.bufferBytes,
+			/** Textures held by the renderer. */
 			textures: memory.textures,
+			/** Last completed GPU time in milliseconds, or null when timer queries are unavailable. */
 			gpuMs: this.timer.ms,
 		};
 	}
 
+	/**
+	 * Fit the drawing buffer to the canvas and draw one complete packet buffer. An attached canvas uses its CSS size
+	 * times the device pixel ratio. A detached one uses its width and height attributes.
+	 * @throws Error for malformed packets, as in `ThreeAdapter.update`.
+	 */
 	render(data: Float32Array): void {
 		this.resize();
 		this.adapter.update(data);
@@ -134,6 +158,7 @@ export class Preview {
 		}
 	}
 
+	/** Release the controls, GPU resources and renderer. The preview cannot be used afterwards. */
 	dispose(): void {
 		this.renderer.domElement.removeEventListener(
 			"webglcontextrestored",
@@ -146,7 +171,3 @@ export class Preview {
 	}
 }
 export { AtlasCache } from "./atlas-cache";
-export { cue, duels } from "./duel-script";
-
-export { createDuelStage } from "./duel-stage";
-export { LabRenderer } from "./lab";

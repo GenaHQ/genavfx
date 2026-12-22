@@ -1,3 +1,4 @@
+import { baseAttack, type Technique } from "./combo";
 export type Point = [number, number, number];
 
 export const attacks = [
@@ -40,15 +41,23 @@ export class Combat {
 	private readonly ranged: boolean;
 	private readonly ground: boolean;
 
-	constructor(attack: Attack, launch: Point, shield: boolean, count: number) {
+	constructor(
+		technique: Technique,
+		launch: Point,
+		shield: boolean,
+		count: number,
+	) {
 		if (!Number.isInteger(count) || count < 1 || count > 3)
 			throw new RangeError("Expected one to three targets");
 		if (!launch.every(Number.isFinite)) throw new RangeError("Invalid launch");
+		const attack = baseAttack(technique);
 		this.start = [...launch];
 		this.ground = attack === "Solar Furnace";
 		this.ranged =
 			this.ground || attack === "Static Fang" || attack === "Frost Needle";
-		this.end = this.ground ? [2.2, 0, 0] : [1.9, 1.2, 0];
+		this.end = this.ground
+			? [2.2, 0, 0]
+			: [1.9, technique === "Low Sweep" && !shield ? 0.54 : 1.2, 0];
 
 		// X is linear even for the arc. Clip the entire path against the shield
 		// before sampling, so a skipped frame cannot tunnel through it.
@@ -150,4 +159,20 @@ export function trail(
 	return packets;
 }
 
-export { type Beat, Combo, contactPhase, releasePhase } from "./combo";
+export {
+	actions,
+	type Beat,
+	baseAttack,
+	Combo,
+	contactPhase,
+	type Element,
+	elements,
+	type FightStep,
+	isFightStep,
+	releasePhase,
+	shots,
+	type Technique,
+	techniques,
+	ultimateId,
+	ultimateSkills,
+} from "./combo";

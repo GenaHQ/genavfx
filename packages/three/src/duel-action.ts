@@ -1,5 +1,6 @@
 import { MathUtils as M, type Vector3 } from "three";
 import { cue, duels } from "./duel-script";
+import { ultimateAction } from "./ultimate-action";
 
 type Mark = [number, number, number, number, number, number];
 // Both players share the same stage. Each act begins at the previous landing.
@@ -66,8 +67,18 @@ const fieldMoves: Exchange[] = [
 	[2, 1, 0, false],
 ];
 const smooth = M.smoothstep;
+/**
+ * Sample the duel choreography at an absolute time. Depends only on its arguments, so it supports reverse seeks.
+ * @param index Index into `duels`.
+ * @param time Seconds from the start of the duel.
+ * @returns The `cue` fields plus the current exchange. `attacker` is the mage index, or 0 in a `clash` of beams.
+ * `t` is progress through the current volley, `arc` the bolt's height in world units and `guard` the ward strength
+ * from 0 to 1. `block` marks defended exchanges and `finale` the last act. `launch` and `impact` are absolute seconds.
+ * `place(i, p)` writes mage `i`'s position to `p` and returns its pose weights.
+ */
 export function action(index: number, time: number) {
 	const shot = cue(index, time);
+	if (index >= 2) return ultimateAction(index, shot);
 	const { act, phase } = shot;
 	const [source, count, arc, block] = (index ? fieldMoves : hallMoves)[act];
 	const clash = source === 2,
@@ -128,4 +139,5 @@ export function action(index: number, time: number) {
 		impact: time + (0.66 - t) * duration,
 	};
 }
+/** Choreography sample returned by `action`. */
 export type Action = ReturnType<typeof action>;

@@ -1,5 +1,9 @@
 import { AdditiveBlending, DoubleSide, ShaderMaterial } from "three";
 
+/**
+ * Create the additive material used by `ThreeAdapter`. The caller disposes it.
+ * @param billboard True for instanced particles, false for ribbon and ring strips.
+ */
 export function luminousMaterial(billboard: boolean) {
 	const material = new ShaderMaterial({
 		transparent: true,

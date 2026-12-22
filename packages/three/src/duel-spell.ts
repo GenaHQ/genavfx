@@ -1,6 +1,13 @@
 import * as T from "three";
 import * as fx from "./duel-spell-shaders";
 
+/**
+ * Build one mage's reusable spell: bolt, casting seal, ward, impact ring, sparks and light.
+ * @param color Tint as a hex number.
+ * @returns The `root` group, `draw` and `dispose`. Draw takes world-space endpoints, volley progress `t`, arc height in
+ * world units, whether it is a beam, guard strength from 0 to 1, the time in seconds and whether to enlarge it for the finale.
+ * Travel starts at `t` = 0.24 and lands at 0.66. Dispose frees only the spark instances. The caller disposes geometries and materials.
+ */
 export function createSpell(color: number) {
 	const root = new T.Group();
 	const uniforms = {
@@ -137,11 +144,5 @@ export function createSpell(color: number) {
 		);
 		sparks.show(to, 1, age > 0 ? fade : 0);
 	}
-	return {
-		root,
-		draw,
-		dispose: () => {
-			if (sparks.mesh instanceof T.InstancedMesh) sparks.mesh.dispose();
-		},
-	};
+	return { root, draw };
 }

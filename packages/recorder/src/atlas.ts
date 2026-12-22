@@ -1,17 +1,25 @@
 import type { SpriteSheetMetadata } from "./layout";
 import { encodePng } from "./png";
 
+/** Accumulates captured frames into one RGBA8 sheet and records their placement in the metadata. */
 export class Atlas {
 	private readonly scanlines: Uint8Array;
 	private readonly pixels: Uint8Array;
 	private visible = false;
 
+	/** Allocate the sheet's scanlines. `append` adds entries to the `frames` array of the metadata passed here. */
 	constructor(private readonly sheet: SpriteSheetMetadata) {
 		// Each PNG row starts with a zero filter byte.
 		this.scanlines = new Uint8Array((sheet.width * 4 + 1) * sheet.height);
 		this.pixels = new Uint8Array(sheet.frameWidth * sheet.frameHeight * 4);
 	}
 
+	/**
+	 * Read a frame from the current WebGL framebuffer and pack it into the next cell. Call it right after rendering.
+	 * @param direction Zero-based direction index.
+	 * @param index Zero-based sample index within the direction.
+	 * @throws Error if the capture fails or visible pixels touch the frame edge.
+	 */
 	append(gl: WebGL2RenderingContext, direction: number, index: number) {
 		const {
 			frameWidth: w,
@@ -94,6 +102,10 @@ export class Atlas {
 		});
 	}
 
+	/**
+	 * Encode the sheet as a PNG Blob and decode it once to check its dimensions.
+	 * @throws Error if every frame is blank or the decoded size differs.
+	 */
 	async encode() {
 		if (!this.visible) throw Error("No visible pixels in sampled frames");
 		const png = encodePng(this.sheet.width, this.sheet.height, this.scanlines);

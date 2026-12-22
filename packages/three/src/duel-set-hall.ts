@@ -1,6 +1,10 @@
 import * as THREE from "three";
 import type { Masonry } from "./duel-set-geometry";
 
+/**
+ * Add the moonlit hall to the lit and glowing batches and its candle lights to the group.
+ * The caller builds the batch meshes.
+ */
 export function buildHall(group: THREE.Group, stone: Masonry, glow: Masonry) {
 	const brass = 0xc18b52;
 	const slate = 0x404761;

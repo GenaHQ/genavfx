@@ -4,8 +4,24 @@
   "private": true,
   "type": "module",
   "license": "Apache-2.0",
+  "description": "PixiJS WebGL adapter that draws GenaVFX render packets as one additive mesh.",
+  "keywords": [
+    "vfx",
+    "particles",
+    "effects",
+    "pixijs",
+    "webgl"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/theaustinhoang/genavfx.git",
+    "directory": "packages/pixi"
+  },
   "dependencies": {},
   "exports": "./src/index.ts",
+  "files": [
+    "src"
+  ],
   "sideEffects": false,
   "peerDependencies": {
     "pixi.js": "^8.24.0"

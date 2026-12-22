@@ -40,6 +40,7 @@ void main() {
   gl_FragColor = vec4(toSRGB(light.rgb), clamp(light.a * gain, 0., 1.));
 }`;
 
+/** Create the WebGL shader for particle, ribbon and ring vertices from `PixiAdapter`. The caller destroys it. */
 export function luminousShader() {
 	return Shader.from({ gl: { vertex, fragment }, resources: {} });
 }

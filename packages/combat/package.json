@@ -4,6 +4,22 @@
   "private": true,
   "type": "module",
   "license": "Apache-2.0",
+  "description": "Seekable combat clips and combos with impact timing, attachment sampling and weapon trail packets for GenaVFX.",
+  "keywords": [
+    "vfx",
+    "combat",
+    "combo",
+    "animation",
+    "timeline"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/theaustinhoang/genavfx.git",
+    "directory": "packages/combat"
+  },
   "exports": "./src/index.ts",
+  "files": [
+    "src"
+  ],
   "sideEffects": false
 }

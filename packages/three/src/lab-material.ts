@@ -166,9 +166,15 @@ void main(){
 }
 `;
 
+/** Creates and caches the lab shader variants, which share one set of uniforms. */
 export class LabMaterials {
 	private cache = new Map<string, ShaderMaterial>();
+	/** Shared shader uniforms. `LabRenderer` updates the clock in seconds and the viewport size in pixels. */
 	readonly uniforms;
+	/**
+	 * @param target Surface pass whose color and depth textures the overlay samples.
+	 * @param depthRange Camera far minus near distance in world units.
+	 */
 	constructor(target: WebGLRenderTarget, depthRange: number) {
 		this.uniforms = {
 			time: { value: 0 },
@@ -178,6 +184,7 @@ export class LabMaterials {
 			sceneMap: { value: target.texture },
 		};
 	}
+	/** Return the cached material for a geometry ID and primitive ID. Do not dispose it directly. */
 	get(shape: number, kind: number) {
 		const sprite = shape === 0;
 		const refract = kind === 16;
@@ -202,6 +209,7 @@ export class LabMaterials {
 		}
 		return material;
 	}
+	/** Dispose every cached material. */
 	dispose() {
 		for (const material of this.cache.values()) material.dispose();
 		this.cache.clear();

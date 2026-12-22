@@ -1,3 +1,4 @@
+/** Vertex shader for a quad oriented by its mesh transform. */
 export const surface = `
 varying vec2 p;
 void main(){
@@ -5,6 +6,7 @@ void main(){
  gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
 }`;
 
+/** Vertex shader for a camera-facing quad scaled by its mesh transform. */
 export const billboard = `
 varying vec2 p;
 void main(){
@@ -14,6 +16,7 @@ void main(){
  gl_Position=projectionMatrix*v;
 }`;
 
+/** Fragment body for `createSpell`: glow and horizontal streak at the head of the bolt. */
 export const flare = `
  float r=length(p);
  float glow=exp(-r*5.)*(1.-smoothstep(.7,1.,r));
@@ -21,6 +24,7 @@ export const flare = `
  emitLight(glow*1.45+ray*.31,exp(-r*r*240.));
 `;
 
+/** Fragment body for `createSpell`: rotating casting seal. */
 export const seal = `
  float r=length(p);
  float a=atan(p.y,p.x+.00001)+clockTime*.7;
@@ -35,6 +39,7 @@ export const seal = `
  emitLight(rings*.78+exp(-abs(r-.83)*14.)*.23,rings*.21);
 `;
 
+/** Fragment body for `createSpell`: hexagonal ward with a ripple after impact. */
 export const shield = `
  float r=length(p);
  vec2 grid=p*5.;
@@ -50,6 +55,7 @@ export const shield = `
  emitLight((fill+mesh*(.25+wave)+rim*.7)*(1.-smoothstep(.98,1.,r)),rim*.32+wave*.17);
 `;
 
+/** Fragment body for `createSpell`: impact ring. */
 export const shock = `
  float r=length(p);
  float a=atan(p.y,p.x+.00001);
@@ -59,6 +65,7 @@ export const shock = `
 `;
 
 // Extrude a strip perpendicular to its projected tangent, including for orbit views.
+/** Vertex shader for a camera-facing strip along the curved path between the `source` and `target` uniforms. */
 export const streamVertex = `
 uniform vec3 source, target;
 uniform float bend, startU, endU, width;
@@ -78,6 +85,7 @@ void main(){
  gl_Position=projectionMatrix*v;
 }`;
 
+/** Fragment body for `createSpell`: bolt trail or beam. */
 export const stream = `
  float x=p.x;
  float taper=mix(.12+.88*x,.78+.16*sin(x*20.-clockTime*12.),beam);
@@ -96,6 +104,7 @@ export const stream = `
  emitLight(fade*(core+strands*.86+exp(-abs(axis)*4.)*.84),fade*(core*.92+strands*.14));
 `;
 
+/** Vertex shader for instanced impact sparks, spread by instance ID and the `age` uniform. */
 export const sparkVertex = `
 uniform float age, size, beam;
 varying vec2 p;
@@ -115,6 +124,7 @@ void main(){
  gl_Position=projectionMatrix*vec4(v,1.);
 }`;
 
+/** Fragment body for `createSpell`: one spark streak. */
 export const spark = `
  float strength=max(0.,1.-abs(p.y))*(1.-p.x*p.x);
  emitLight(strength*1.6,strength*.72);

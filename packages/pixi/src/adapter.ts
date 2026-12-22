@@ -30,6 +30,7 @@ export class PixiAdapter {
 		indexBuffer: new Uint32Array(0),
 	});
 	private readonly shader = luminousShader();
+	/** Additive mesh to add to the host stage. Hidden until an update contains geometry. */
 	readonly object = new Mesh({
 		geometry: this.geometry,
 		shader: this.shader,
@@ -37,6 +38,14 @@ export class PixiAdapter {
 		visible: false,
 	});
 
+	/**
+	 * Copy a complete packet buffer into the mesh, fitting a centered 6 × 5 world-unit XY view inside the given size.
+	 * World Z is ignored.
+	 * @param data Packets from `Runtime.getRenderPackets`, 10 floats per record. Not retained.
+	 * @param width Stage width, excluding the renderer resolution multiplier.
+	 * @param height Stage height, excluding the renderer resolution multiplier.
+	 * @throws Error for an incomplete record, unknown kind or malformed strip.
+	 */
 	update(data: Float32Array, width: number, height: number) {
 		if (data.length % packet)
 			throw new Error("Incomplete Genavfx render packet");
@@ -107,6 +116,7 @@ export class PixiAdapter {
 		}
 	}
 
+	/** Destroy the mesh, its buffers and shader. The adapter cannot be used afterwards. */
 	dispose() {
 		this.object.destroy();
 		this.geometry.destroy(true);

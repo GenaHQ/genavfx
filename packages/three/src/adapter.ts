@@ -70,6 +70,7 @@ function upload(
 
 /** Attach object to a host scene and upload a complete frame before rendering. */
 export class ThreeAdapter {
+	/** Group to add to the host scene. Its additive meshes write no depth, skip frustum culling and hide when empty. */
 	readonly object = new Group();
 	private dots = particles(0);
 	private bands = strips(0);
@@ -82,6 +83,7 @@ export class ThreeAdapter {
 		luminousMaterial(false),
 	);
 
+	/** Create an empty adapter. Buffers are allocated by the first `update` or `warmUp`. */
 	constructor() {
 		this.billboards.visible = this.surfaces.visible = false;
 		this.billboards.frustumCulled = this.surfaces.frustumCulled = false;
@@ -140,6 +142,11 @@ export class ThreeAdapter {
 		}
 	}
 
+	/**
+	 * Copy a complete packet buffer into the vertex streams, growing them by powers of two.
+	 * @param data Packets from `Runtime.getRenderPackets`, 10 floats per record. Not retained.
+	 * @throws Error for an incomplete record, unknown kind or malformed strip.
+	 */
 	update(data: Float32Array) {
 		if (data.length % stride)
 			throw new Error("Incomplete Genavfx render packet");
@@ -200,6 +207,7 @@ export class ThreeAdapter {
 		if (topologyChanged) upload(this.bands.index, indices.length);
 	}
 
+	/** Detach the group and free its geometries and materials. The adapter cannot be used afterwards. */
 	dispose() {
 		this.object.removeFromParent();
 		this.object.clear();

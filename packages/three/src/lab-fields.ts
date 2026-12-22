@@ -1,4 +1,5 @@
 // Signed gradient noise. Rotation between octaves avoids aligned ridges.
+/** GLSL noise, masking and surface color functions for the lab fragment shader. Expects its uniforms and varyings. */
 export const fields = `
 vec2 hash2(vec2 v) {
   vec3 h=fract(v.xyx*vec3(.1031,.11369,.13787));
@@ -78,6 +79,7 @@ vec3 emissiveGradient(vec3 tint,float height){
 }
 `;
 
+/** GLSL line and seal functions for decals and magic circles. Must follow `fields`. */
 export const circles = `
 float stroke(float d,float w){return 1.-smoothstep(w,w+max(fwidth(d),.001),abs(d));}
 float seal(vec2 p,float r,bool magic){

@@ -1,5 +1,11 @@
 import * as THREE from "three";
 
+/**
+ * Build a mage's hips, legs and coat tails under `stance`.
+ * @param side Side passed to `createDuelMage`. Offsets the gait phase and mirrors the legs.
+ * @returns The `hips` group for attaching the upper body and `move`, which poses the parts from the time in seconds
+ * and the weights used by the mage's `pose`.
+ */
 export function createFootwork(
 	stance: THREE.Group,
 	side: 1 | -1,

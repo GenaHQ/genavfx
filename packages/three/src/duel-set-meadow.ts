@@ -1,6 +1,10 @@
 import * as THREE from "three";
 import type { Masonry } from "./duel-set-geometry";
 
+/**
+ * Add the sunset meadow to the lit and glowing batches and its sky and grass meshes to the group.
+ * The caller builds the batch meshes.
+ */
 export function buildMeadow(group: THREE.Group, stone: Masonry, glow: Masonry) {
 	const sky = new THREE.Mesh(
 		new THREE.SphereGeometry(56, 48, 24),

@@ -1,42 +1,77 @@
+/** Sampling and packing options for `exportSpriteSheet`. */
 export interface SpriteSheetOptions {
+	/** Time samples per direction. At most 4096 frames are allowed across all directions. */
 	frameCount: number;
+	/** Samples per second. Must be positive. */
 	fps: number;
+	/** Untrimmed frame width in pixels, from 8 to 4096. */
 	frameWidth: number;
+	/** Untrimmed frame height in pixels, from 8 to 4096. */
 	frameHeight: number;
+	/** Cells per row. */
 	columns: number;
+	/** View count. One uses the front view. More rotate evenly around Y at a 20° elevation. */
 	directions: 1 | 4 | 8 | 16;
+	/** Rows in the sheet. Defaults to the fewest that fit every frame. */
 	rows?: number;
+	/** Transparent pixels on each side of a cell, outside the extrusion. Defaults to 0. */
 	padding?: number;
+	/** Edge pixels duplicated on each side of a frame. Defaults to 0. */
 	extrusion?: number;
 	/** Normalized registration point measured from origin in the untrimmed frame. */
 	pivot?: [number, number];
+	/** Corner from which positions, offsets and pivots are measured. Defaults to `top-left`. */
 	origin?: "top-left" | "bottom-left";
+	/** Tighten each reported rectangle to its visible pixels. Cell size is unchanged. Defaults to false. */
 	trim?: boolean;
+	/** Color encoding of the PNG pixels. Defaults to `straight`. */
 	alpha?: "straight" | "premultiplied";
+	/** Time of the first sample in seconds. Defaults to 0. The last sample may not exceed 3600. */
 	startTime?: number;
+	/** Unsigned 32-bit seed. Defaults to the document seed. */
 	seed?: number;
 }
 
+/** Placement of one frame in the sheet. Pixel positions use the selected `origin`. */
 export interface SpriteFrame {
+	/** Zero-based direction index. */
 	direction: number;
+	/** View rotation around Y in degrees. */
 	angle: number;
+	/** Zero-based sample index within the direction. */
 	index: number;
+	/** Sampled effect time in seconds. */
 	time: number;
+	/** Horizontal position of the rectangle in the sheet, in pixels. */
 	x: number;
+	/** Vertical position of the rectangle in the sheet, in pixels. */
 	y: number;
+	/** Rectangle width in pixels, excluding extrusion and padding. */
 	width: number;
+	/** Rectangle height in pixels, excluding extrusion and padding. */
 	height: number;
+	/** Pivot in pixels relative to this rectangle. Add `offset` for its position in the untrimmed frame. */
 	pivot: [number, number];
+	/** Position of this rectangle inside the untrimmed frame, in pixels. */
 	offset: [number, number];
 }
 
+/** Resolved options, sheet size and frame placement returned with the PNG. */
 export interface SpriteSheetMetadata extends Required<SpriteSheetOptions> {
+	/** Sheet width in pixels, at most 8192. */
 	width: number;
+	/** Sheet height in pixels, at most 8192. The total area is at most 16,777,216 pixels. */
 	height: number;
+	/** The `id` of the exported effect. */
 	effectId: string;
+	/** Frames ordered by direction, then time. */
 	frames: SpriteFrame[];
 }
 
+/**
+ * Validate options, fill in defaults and compute the sheet size. The returned `frames` array is empty.
+ * @throws RangeError for an invalid option or a grid, sheet size or sample time over the limit.
+ */
 export function layout(
 	effectId: string,
 	defaultSeed: number,

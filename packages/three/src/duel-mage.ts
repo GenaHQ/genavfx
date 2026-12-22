@@ -1,6 +1,13 @@
 import * as THREE from "three";
 import { createFootwork } from "./duel-mage-footwork";
 
+/**
+ * Build an articulated mage from primitive geometry. The caller disposes its geometries and materials.
+ * @param color Accent color as a hex number.
+ * @param side -1 for the mage on negative X, 1 for the one on positive X. Sets facing and the staff hand.
+ * @returns The `root` group, the staff `tip` and `pose`. Pose takes the time in seconds, then cast, hit, guard, windup
+ * and air weights from 0 to 1 and a signed stride from -1 to 1. It leaves the root transform unchanged.
+ */
 export function createDuelMage(color: number, side: 1 | -1) {
 	const root = new THREE.Group();
 	const tint = new THREE.Color(color);

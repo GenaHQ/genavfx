@@ -4,9 +4,32 @@
   "private": true,
   "type": "module",
   "license": "Apache-2.0",
-  "dependencies": {
-    "three": "0.187.0"
+  "description": "Three.js WebGL2 adapter for GenaVFX render packets, with a standalone preview, a composition renderer and a showcase duel stage.",
+  "keywords": [
+    "vfx",
+    "particles",
+    "effects",
+    "threejs",
+    "webgl2"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/theaustinhoang/genavfx.git",
+    "directory": "packages/three"
   },
-  "exports": "./src/index.ts",
-  "sideEffects": false
+  "exports": {
+    ".": "./src/index.ts",
+    "./lab": "./src/lab.ts",
+    "./scenes": "./src/scenes.ts"
+  },
+  "files": [
+    "src"
+  ],
+  "sideEffects": false,
+  "peerDependencies": {
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "three": "0.187.0"
+  }
 }

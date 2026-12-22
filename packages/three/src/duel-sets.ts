@@ -3,6 +3,10 @@ import { Masonry } from "./duel-set-geometry";
 import { buildHall } from "./duel-set-hall";
 import { buildMeadow } from "./duel-set-meadow";
 
+/**
+ * Build the scenery and lights of a duel. The caller disposes the geometries and materials.
+ * @param meadow True for the sunset meadow, false for the moonlit hall.
+ */
 export function createDuelSet(meadow: boolean): THREE.Group {
 	const group = new THREE.Group();
 	const stone = new Masonry();

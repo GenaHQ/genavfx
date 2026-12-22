@@ -12,16 +12,26 @@ import { GpuTimer } from "./gpu-timer";
 import { LabBatch, stride, strongestFlash } from "./lab-batch";
 import { LabMaterials } from "./lab-material";
 
+/** View settings for `LabRenderer.render`. None of them affect the composition document. */
 interface LabOptions {
+	/** Show a 24-unit ground grid. Defaults to false. */
 	grid?: boolean;
+	/** Draw effect geometry as wireframe. */
 	wireframe: boolean;
+	/** Outline a conservative box around each geometry and primitive batch. */
 	bounds: boolean;
+	/** Background as a CSS color string. */
 	background: string;
+	/** Number of frames to draw in a grid. Must equal the number of input frames. */
 	copies: number;
 }
 
 const particleKinds = new Set([0, 1, 7, 11, 12, 13, 18, 19]);
 
+/**
+ * Three.js WebGL2 renderer for `Composition` snapshots, exported from `@genavfx/three/lab`.
+ * Draws surfaces to a color and depth target, then composites sprites and refraction over it.
+ */
 export class LabRenderer {
 	private grid?: GridHelper;
 	private readonly renderer: WebGLRenderer;
@@ -41,8 +51,10 @@ export class LabRenderer {
 	private readonly counts = new Uint32Array(20 * 8);
 	private readonly timer: GpuTimer;
 	private disposed = false;
+	/** Shader compile and link logs, in order of occurrence. Empty when all shaders compiled. */
 	readonly diagnostics: string[] = [];
 
+	/** Create a renderer with orbit controls on the canvas. Call `dispose` when finished. */
 	constructor(canvas: HTMLCanvasElement) {
 		const renderer = new WebGLRenderer({
 			canvas,
@@ -112,6 +124,15 @@ export class LabRenderer {
 		return { cols, rows };
 	}
 
+	/**
+	 * Draw one snapshot, or one per copy, at the canvas size.
+	 * @param input Snapshots from `Composition.seek`, 17 floats per instance. Not retained.
+	 * @param time Shader animation clock in seconds. Pass the time used for `seek`.
+	 * @returns Render counts for both passes. `particles` counts instances of particle kinds, `bytes` estimates render
+	 * target and geometry memory, `gpuMs` is the last completed GPU time or null and `gpuFrame` the render it measured.
+	 * @throws RangeError for a frame count other than `copies`, an incomplete record or an unknown geometry or primitive ID.
+	 * @throws Error after disposal.
+	 */
 	render(
 		input: Float32Array | readonly Float32Array[],
 		time: number,
@@ -218,6 +239,7 @@ export class LabRenderer {
 		};
 	}
 
+	/** Release the controls, GPU resources and renderer. Safe to call more than once. */
 	dispose() {
 		if (this.disposed) return;
 		this.disposed = true;

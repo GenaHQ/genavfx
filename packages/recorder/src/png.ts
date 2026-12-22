@@ -22,6 +22,10 @@ function chunk(type: string, payload: Uint8Array) {
 
 // Canvas 2D rounds low-alpha RGB during premultiplication. Write RGBA8
 // scanlines directly to preserve the selected alpha convention byte for byte.
+/**
+ * Build an 8-bit RGBA PNG Blob.
+ * @param scanlines Rows from top to bottom, each a zero filter byte followed by `width * 4` color bytes.
+ */
 export function encodePng(
 	width: number,
 	height: number,
