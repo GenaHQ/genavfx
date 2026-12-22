@@ -1,5 +1,8 @@
-use super::{PI, Point, Shape, TAU};
-use Shape::*;
+//! Centerline curves for the shapes beyond the ten base ones.
+
+use super::Point;
+use crate::Shape::{self, *};
+use std::f32::consts::{PI, TAU};
 
 pub(super) fn polar(r: f32, angle: f32, z: f32) -> Point {
     let (s, c) = angle.sin_cos();

@@ -1,3 +1,5 @@
+//! Headless wgpu device, additive pipelines and pixel readback.
+
 use super::{HEIGHT, Result, Vertex, WIDTH};
 use wgpu::*;
 
@@ -10,6 +12,9 @@ const SIZE: Extent3d = Extent3d {
 const ROW: u32 = WIDTH * 4;
 const _: () = assert!(ROW.is_multiple_of(COPY_BYTES_PER_ROW_ALIGNMENT));
 
+/// Offscreen renderer with a fixed 384 × 320 target and 4× multisampling.
+///
+/// The pipelines, targets and vertex buffer are kept between frames. The buffer only grows.
 pub struct Renderer {
     device: Device,
     queue: Queue,
@@ -22,15 +27,20 @@ pub struct Renderer {
 }
 
 impl Renderer {
+    /// Requests the default adapter and device and creates the pipelines and targets.
+    ///
+    /// Prints the adapter information to standard error.
+    ///
+    /// # Errors
+    ///
+    /// Fails when no adapter is available or the device request is rejected.
     pub async fn new() -> Result<Self> {
         let adapter = Instance::default()
             .request_adapter(&RequestAdapterOptions::default())
             .await
-            .ok_or("No headless wgpu adapter available")?;
+            .map_err(|error| format!("No headless wgpu adapter available: {error}"))?;
         eprintln!("{:?}", adapter.get_info());
-        let (device, queue) = adapter
-            .request_device(&DeviceDescriptor::default(), None)
-            .await?;
+        let (device, queue) = adapter.request_device(&DeviceDescriptor::default()).await?;
         let shader = device.create_shader_module(include_wgsl!("light.wgsl"));
         let additive = BlendComponent {
             src_factor: BlendFactor::One,
@@ -42,16 +52,16 @@ impl Renderer {
             label: None,
             layout: None,
             cache: None,
-            multiview: None,
+            multiview_mask: None,
             vertex: VertexState {
                 module: &shader,
                 entry_point: Some(entry),
                 compilation_options: Default::default(),
-                buffers: &[VertexBufferLayout {
+                buffers: &[Some(VertexBufferLayout {
                     array_stride: size_of::<Vertex>() as u64,
                     step_mode: mode,
                     attributes: &vertex_attr_array![0 => Float32x4, 1 => Float32x4, 2 => Float32x2],
-                }],
+                })],
             },
             primitive: PrimitiveState::default(),
             depth_stencil: None,
@@ -88,6 +98,7 @@ impl Renderer {
             mip_level_count: 1,
             usage: TextureUsages::RENDER_ATTACHMENT,
             view_formats: &[],
+            texture_binding_view_dimension: None,
         };
         let samples = device
             .create_texture(&descriptor)
@@ -115,6 +126,15 @@ impl Renderer {
         })
     }
 
+    /// Renders one frame and blocks until its pixels are read back.
+    ///
+    /// The first `dots` vertices are billboard instances and must not exceed `vertices.len()`. The rest
+    /// are a triangle list whose value at offset 3 is the strip edge, -1 or 1. Returns tightly packed
+    /// RGBA8 rows from the top, with color accumulated after multiplication by alpha.
+    ///
+    /// # Errors
+    ///
+    /// Fails when waiting for the device or mapping the readback buffer fails.
     pub fn draw(&mut self, vertices: &[Vertex], dots: usize) -> Result<Vec<u8>> {
         let bytes = bytemuck::cast_slice::<Vertex, u8>(vertices);
         let size = bytes.len() as u64;
@@ -137,6 +157,7 @@ impl Renderer {
             let mut pass = encoder.begin_render_pass(&RenderPassDescriptor {
                 color_attachments: &[Some(RenderPassColorAttachment {
                     view: &self.samples,
+                    depth_slice: None,
                     resolve_target: Some(&view),
                     ops: Operations {
                         load: LoadOp::Clear(Color::TRANSPARENT),
@@ -174,9 +195,9 @@ impl Renderer {
         slice.map_async(MapMode::Read, move |result| {
             let _ = tx.send(result);
         });
-        self.device.poll(Maintain::Wait);
+        self.device.poll(PollType::wait_indefinitely())?;
         rx.recv()??;
-        let pixels = slice.get_mapped_range().to_vec();
+        let pixels = slice.get_mapped_range()?.to_vec();
         self.readback.unmap();
         Ok(pixels)
     }

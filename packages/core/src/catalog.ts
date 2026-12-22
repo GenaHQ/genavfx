@@ -29,6 +29,7 @@ import cyclone from "../../../presets/wind/cyclone-lift.genavfx.json";
 import feather from "../../../presets/wind/feather-drift.genavfx.json";
 import vortex from "../../../presets/wind/gale-cutter.genavfx.json";
 import type { Effect } from "./index";
+/** Procedural shape of a Studio effect. Selects the strip geometry and particle paths generated in Rust. */
 export type Shape =
 	| "arc"
 	| "needle"
@@ -60,16 +61,29 @@ export type Shape =
 	| "ward"
 	| "bloom"
 	| "reveal";
+/**
+ * Optional descriptive block of an `Effect`. Rust validates it when present but playback does not read it.
+ * Lists hold 1–16 unique entries and strings 1–80 characters.
+ */
 export interface PresetMetadata {
+	/** Declared origin of the document. All bundled presets are `original`. */
 	kind: "original" | "variation" | "user";
+	/** Search tags. */
 	tags: string[];
+	/** Author credit. */
 	author: string;
+	/** License of the document, such as `CC-BY-4.0`. */
 	license: string;
+	/** Quality tiers declared by the document. The active tier comes from `QualityPolicy` instead. */
 	qualityProfiles: ("Low" | "Medium" | "High" | "Ultra")[];
+	/** Declared draw calls, 1 or 2. Not enforced. `QualityPolicy.maxDrawCalls` sets the runtime budget. */
 	performance: { maxDrawCalls: number };
+	/** Suggested still frame as a fraction of `duration`, from 0 up to but excluding 1. */
 	preview: { phase: number };
+	/** Names of renderers the document declares support for, such as `Three.js`. */
 	compatibility: string[];
 }
+/** The 30 bundled effect documents. The array and its objects are shared by every importer, so copy before editing. */
 export const presets: Effect[] = [
 	arc,
 	needle,

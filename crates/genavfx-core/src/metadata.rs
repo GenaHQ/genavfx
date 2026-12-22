@@ -1,43 +1,72 @@
+//! Optional catalog metadata carried by effect documents.
+//!
+//! These values describe a preset for catalogs and hosts. The simulation does not read them.
+
 use serde::{Deserialize, Deserializer, Serialize};
 
+/// Catalog metadata of an effect document.
+///
+/// Serialized with camelCase keys. Unknown keys are rejected. Lists hold 1–16 unique entries and
+/// strings 1–80 characters, not only whitespace.
 #[derive(Debug, PartialEq, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
 pub struct PresetMetadata {
+    /// Origin of the composition.
     pub kind: CompositionKind,
+    /// Search tags.
     pub tags: Vec<String>,
+    /// Author credit.
     pub author: String,
+    /// License of the preset, such as `CC-BY-4.0`.
     pub license: String,
+    /// Quality profiles listed for the preset.
     pub quality_profiles: Vec<Profile>,
+    /// Declared rendering cost.
     pub performance: Performance,
+    /// Thumbnail settings.
     pub preview: Preview,
+    /// Names of listed renderers, such as `Three.js`. Free text that is not checked against a list.
     pub compatibility: Vec<String>,
 }
 
+/// Origin of a composition. Serialized in lowercase.
 #[derive(Debug, PartialEq, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
 pub enum CompositionKind {
+    /// Authored as a distinct composition.
     Original,
+    /// Variation of another composition.
     Variation,
+    /// Created by a user.
     User,
 }
 
+/// Named quality profile, serialized as written.
 #[derive(Debug, PartialEq, Clone, Serialize, Deserialize)]
 pub enum Profile {
+    /// Lowest detail.
     Low,
+    /// Reduced detail.
     Medium,
+    /// Slightly reduced detail.
     High,
+    /// Full authored detail.
     Ultra,
 }
 
+/// Declared rendering cost of a preset.
 #[derive(Debug, PartialEq, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
 pub struct Performance {
+    /// Declared maximum number of draw calls, 1–2.
     pub max_draw_calls: u8,
 }
 
+/// Thumbnail settings of a preset.
 #[derive(Debug, PartialEq, Clone, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Preview {
+    /// Preview time as a fraction of the duration, from 0 up to but excluding 1.
     pub phase: f64,
 }
 

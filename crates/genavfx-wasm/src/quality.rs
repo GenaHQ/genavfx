@@ -1,8 +1,14 @@
+//! Quality limits, view-based level of detail and instance priorities.
+
 use super::{World, wasm_bindgen};
 
+/// Global limits applied by each update.
 pub(super) struct Policy {
+    /// Highest detail tier, 0 low to 3 ultra.
     pub tier: u32,
+    /// Maximum particles generated per update.
     pub particles: u32,
+    /// Maximum instances rendered per update.
     pub instances: usize,
 }
 
@@ -16,6 +22,7 @@ impl Default for Policy {
     }
 }
 
+/// Culling planes and camera data for distance and screen-size reduction.
 pub(super) struct View {
     planes: [[f32; 4]; 6],
     camera: [f32; 3],
@@ -31,6 +38,7 @@ fn length(v: [f32; 4]) -> f32 {
 }
 
 impl View {
+    /// Detail tier for an instance at `p`, or `None` when it is outside the frustum.
     pub fn tier(&self, p: [f32; 3]) -> Option<u32> {
         if self.planes.iter().any(|&plane| dot(plane, p) < 0.) {
             return None;
@@ -57,6 +65,11 @@ impl View {
 
 #[wasm_bindgen]
 impl World {
+    /// Sets the camera used for culling and detail reduction from the next `update`.
+    ///
+    /// `matrix` is the 16-element column-major WebGL projection times view matrix, `x`, `y`, `z` the camera
+    /// position in meters and `height` the viewport height in physical pixels. An empty matrix removes
+    /// the view. Fails for another matrix length, non-finite values or a height that is not positive.
     pub fn view(
         &mut self,
         matrix: &[f32],
@@ -99,6 +112,11 @@ impl World {
         });
         Ok(())
     }
+    /// Sets the global limits used from the next `update`.
+    ///
+    /// `tier` is the highest detail tier, 0 low to 3 ultra. `max_particles` is 0–512000 and `max_active`,
+    /// the number of instances rendered per update, is 1–256. Fails outside these ranges or when more
+    /// than `max_active` live instances have priority 1–3.
     pub fn policy(&mut self, tier: u32, max_particles: u32, max_active: u32) -> Result<(), String> {
         if tier > 3 || max_particles > 512000 || !(1..=256).contains(&max_active) {
             return Err("Invalid quality policy".into());
@@ -113,6 +131,11 @@ impl World {
         };
         Ok(())
     }
+    /// Sets the priority of an instance, from 1 (most important) to 7.
+    ///
+    /// Lower values are processed first, then older instances. Priorities 1–3 ignore view-based detail
+    /// reduction but not culling. Fails for an unknown instance, a value outside 1–7, or when priorities
+    /// 1–3 would exceed the instance limit.
     pub fn priority(&mut self, id: u32, value: u32) -> Result<(), String> {
         if !(1..=7).contains(&value) {
             return Err("Invalid priority".into());
@@ -134,21 +157,27 @@ impl World {
         self.live.sort_unstable();
         Ok(())
     }
+    /// Number of instances rendered by the last update.
     pub fn active(&self) -> usize {
         self.active
     }
+    /// Number of instances outside the view frustum in the last update.
     pub fn culled(&self) -> usize {
         self.culled
     }
+    /// Number of instances left out of the last update by the instance limit.
     pub fn skipped(&self) -> usize {
         self.skipped
     }
+    /// Number of instances rendered below full detail in the last update.
     pub fn reduced(&self) -> usize {
         self.reduced
     }
+    /// Number of free instance slots kept for reuse.
     pub fn pooled(&self) -> usize {
         self.free.len()
     }
+    /// Number of times a pooled slot has been reused since the world was created.
     pub fn reused(&self) -> usize {
         self.reused
     }

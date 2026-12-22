@@ -4,7 +4,23 @@
   "private": true,
   "type": "module",
   "license": "Apache-2.0",
+  "description": "Runtime API for GenaVFX effects: a Rust simulation compiled to WebAssembly, 30 bundled presets and layered compositions, without a renderer.",
+  "keywords": [
+    "vfx",
+    "particles",
+    "effects",
+    "simulation",
+    "webassembly"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/theaustinhoang/genavfx.git",
+    "directory": "packages/core"
+  },
   "dependencies": {},
   "exports": "./src/index.ts",
+  "files": [
+    "src"
+  ],
   "sideEffects": false
 }

@@ -3,6 +3,9 @@ name="genavfx-core"
 edition.workspace=true
 version.workspace=true
 license.workspace=true
+repository.workspace=true
+description="Versioned effect documents and engine-neutral simulation for GenaVFX."
+publish=false
 
 [dependencies]
 serde={version="1",features=["derive"]}

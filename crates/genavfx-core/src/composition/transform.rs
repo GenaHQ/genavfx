@@ -1,3 +1,5 @@
+//! Layer transforms and encoding of the 17-value instance stream.
+
 use super::Layer;
 type V = [f32; 3];
 type Q = [f32; 4];
@@ -40,6 +42,7 @@ pub(super) struct Frame<'a> {
     out: &'a mut Vec<f32>,
 }
 impl<'a> Frame<'a> {
+    /// Prepares a layer for color progress `u` (0–1) and a fade factor capped at 1.
     pub fn new(l: &'a Layer, u: f32, fade: f32, out: &'a mut Vec<f32>) -> Self {
         let a = linear(&l.color);
         let b = linear(&l.end_color);
@@ -54,6 +57,7 @@ impl<'a> Frame<'a> {
             out,
         }
     }
+    /// Appends one instance given a geometry ID, local position, XYZ Euler rotation and scale.
     pub fn emit(&mut self, id: u8, p: V, r: V, s: V, alpha: f32) {
         let scale = self.scale;
         let [x, y, z, w] = self.rotation;

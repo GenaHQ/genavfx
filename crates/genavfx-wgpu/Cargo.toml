@@ -3,10 +3,13 @@ name = "genavfx-wgpu"
 edition.workspace = true
 license.workspace = true
 version.workspace = true
+repository.workspace = true
+description = "Offscreen native renderer that writes GenaVFX effect frames as PNG files."
+publish = false
 
 [dependencies]
 genavfx-core = { path = "../genavfx-core" }
-wgpu = "24"
+wgpu = "31"
 bytemuck = "1"
 pollster = "0.4"
-png = "0.17"
+png = "0.18"

@@ -1,8 +1,11 @@
+//! Strip geometry and lane counts for the shapes beyond the ten base ones.
+
 use super::{
-    Frame, Shape, TAU,
+    frame::Frame,
     library::{curve, polar},
 };
-use Shape::*;
+use crate::Shape::{self, *};
+use std::f32::consts::TAU;
 
 pub(super) fn lanes(shape: Shape) -> usize {
     match shape {

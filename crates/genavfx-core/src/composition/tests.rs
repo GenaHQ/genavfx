@@ -1,3 +1,5 @@
+//! Tests for composition parsing, limits and sampling.
+
 use super::*;
 use serde_json::json;
 

@@ -1,3 +1,5 @@
+//! Instances emitted by each composition primitive.
+
 use super::{Kind, transform::Frame};
 use std::f32::consts::{FRAC_PI_2, TAU};
 const ZERO: [f32; 3] = [0.; 3];

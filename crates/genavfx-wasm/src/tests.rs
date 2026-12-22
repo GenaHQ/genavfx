@@ -1,3 +1,5 @@
+//! Tests for instance pooling, budgets, culling and detail reduction.
+
 use super::*;
 
 const SAMPLE: &str = include_str!("../../../presets/fire/ember-arc.genavfx.json");

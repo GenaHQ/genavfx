@@ -1,4 +1,19 @@
 //! Stateless timeline. A validated document owns every layer and can be dropped as a unit.
+//!
+//! Compositions use their own version 1 document format and a stream of 17 `f32` values per
+//! instance, unrelated to the 10-value render packets:
+//!
+//! | Offset | Meaning |
+//! |---|---|
+//! | 0 | Geometry ID |
+//! | 1 | Primitive ID, in schema `kind` order from 0 |
+//! | 2–4 | World XYZ |
+//! | 5–8 | Rotation quaternion XYZW |
+//! | 9–11 | Scale XYZ |
+//! | 12–14 | Linear RGB |
+//! | 15 | Opacity |
+//! | 16 | Quality tier, 0 low to 3 ultra |
+
 use serde::{Deserialize, Serialize};
 mod primitives;
 #[cfg(test)]
@@ -82,9 +97,16 @@ struct Data {
     name: String,
     layers: Vec<Layer>,
 }
+/// Validated composition of 1–64 layers.
 pub struct Document(Data);
 
 impl Document {
+    /// Parses and validates a JSON composition.
+    ///
+    /// # Errors
+    ///
+    /// Returns a message when the text exceeds 64 KiB, does not match the document structure, has a
+    /// `version` other than 1, or contains a name, layer count or layer value outside its range.
     pub fn parse(json: &str) -> Result<Self, String> {
         if json.len() > 65536 {
             return Err("Composition exceeds 64 KiB".into());
@@ -130,9 +152,23 @@ impl Document {
         }
         Ok(Self(d))
     }
+    /// Serializes the composition to compact JSON.
+    ///
+    /// # Errors
+    ///
+    /// Returns the serializer's message on failure.
     pub fn json(&self) -> Result<String, String> {
         serde_json::to_string(&self.0).map_err(|e| e.to_string())
     }
+    /// Samples every active layer at `seconds` and returns the instances in layer order.
+    ///
+    /// A layer is active from its delay until its delay plus duration, excluding the end.
+    /// Layers with zero opacity emit nothing. The result depends only on the document and
+    /// `seconds`, and is empty when no layer is active.
+    ///
+    /// # Errors
+    ///
+    /// Returns a message when `seconds` is negative or not finite.
     pub fn seek(&self, seconds: f64) -> Result<Vec<f32>, String> {
         if !seconds.is_finite() || seconds < 0. {
             return Err("Expected nonnegative finite time".into());

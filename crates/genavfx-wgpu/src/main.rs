@@ -1,3 +1,10 @@
+//! Offscreen native renderer that writes effect frames as PNG files.
+//!
+//! Usage: `genavfx-wgpu <effect.genavfx.json> <output.png> <timeSeconds> [...]`, repeating the
+//! three arguments per frame. Each frame is 384 × 320 pixels with straight alpha, rendered at the
+//! origin with the authored seed. Existing output files are not overwritten. Times must be finite and
+//! nonnegative. A non-looping effect past its duration yields a transparent image.
+
 mod gpu;
 
 use genavfx_core::{Effect, render};
