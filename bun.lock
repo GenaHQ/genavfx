@@ -5,14 +5,14 @@
     "": {
       "name": "genavfx",
       "devDependencies": {
-        "@biomejs/biome": "latest",
-        "@types/react": "latest",
-        "@types/react-dom": "latest",
-        "@types/three": "latest",
-        "ajv": "latest",
-        "playwright": "latest",
-        "pngjs": "latest",
-        "typescript": "latest",
+        "@biomejs/biome": "^2.6.11",
+        "@types/react": "^19.3.4",
+        "@types/react-dom": "^19.3.0",
+        "@types/three": "^0.187.0",
+        "ajv": "^8.20.0",
+        "playwright": "^1.66.1",
+        "pngjs": "^7.0.0",
+        "typescript": "^7.1.2",
         "vite": "8.4.4",
       },
     },
@@ -22,9 +22,29 @@
       "dependencies": {
         "@genavfx/core": "workspace:*",
         "@genavfx/three": "workspace:*",
-        "lucide-react": "latest",
+        "lucide-react": "^1.94.0",
         "react": "^19",
         "react-dom": "^19",
+        "three": "0.187.0",
+      },
+    },
+    "examples/pixi-minimal": {
+      "name": "@genavfx/pixi-minimal",
+      "version": "0.1.0-alpha.1",
+      "dependencies": {
+        "@genavfx/core": "workspace:*",
+        "@genavfx/pixi": "workspace:*",
+        "pixi.js": "8.24.0",
+      },
+    },
+    "examples/three-character": {
+      "name": "@genavfx/three-character",
+      "version": "0.1.0-alpha.1",
+      "dependencies": {
+        "@genavfx/combat": "workspace:*",
+        "@genavfx/core": "workspace:*",
+        "@genavfx/three": "workspace:*",
+        "three": "0.187.0",
       },
     },
     "examples/three-combat": {
@@ -32,6 +52,15 @@
       "version": "0.1.0-alpha.1",
       "dependencies": {
         "@genavfx/combat": "workspace:*",
+        "@genavfx/core": "workspace:*",
+        "@genavfx/three": "workspace:*",
+        "three": "0.187.0",
+      },
+    },
+    "examples/three-minimal": {
+      "name": "@genavfx/three-minimal",
+      "version": "0.1.0-alpha.1",
+      "dependencies": {
         "@genavfx/core": "workspace:*",
         "@genavfx/three": "workspace:*",
         "three": "0.187.0",
@@ -63,12 +92,21 @@
         "@genavfx/three": "workspace:*",
         "fflate": "0.8.4",
       },
+      "devDependencies": {
+        "three": "0.187.0",
+      },
+      "peerDependencies": {
+        "three": "^0.187.0",
+      },
     },
     "packages/three": {
       "name": "@genavfx/three",
       "version": "0.1.0-alpha.1",
-      "dependencies": {
+      "devDependencies": {
         "three": "0.187.0",
+      },
+      "peerDependencies": {
+        "three": "^0.187.0",
       },
     },
   },
@@ -103,13 +141,19 @@
 
     "@genavfx/pixi": ["@genavfx/pixi@workspace:packages/pixi"],
 
+    "@genavfx/pixi-minimal": ["@genavfx/pixi-minimal@workspace:examples/pixi-minimal"],
+
     "@genavfx/recorder": ["@genavfx/recorder@workspace:packages/recorder"],
 
     "@genavfx/studio": ["@genavfx/studio@workspace:apps/studio"],
 
     "@genavfx/three": ["@genavfx/three@workspace:packages/three"],
 
+    "@genavfx/three-character": ["@genavfx/three-character@workspace:examples/three-character"],
+
     "@genavfx/three-combat": ["@genavfx/three-combat@workspace:examples/three-combat"],
+
+    "@genavfx/three-minimal": ["@genavfx/three-minimal@workspace:examples/three-minimal"],
 
     "@oxc-project/types": ["@oxc-project/types@0.163.0", "", {}, "sha512-qhrnX/CaAe5hmDfzReWpZifJ7hJ7hfR4ChsDF355GjyoQAJjB2wXy5aFvJqpNCu1sEevUO45REl7JgtF1X+y8w=="],
 

@@ -8,34 +8,44 @@
   "workspaces": [
     "packages/*",
     "apps/*",
-    "examples/three-combat"
+    "examples/three-combat",
+    "examples/three-character",
+    "examples/three-minimal",
+    "examples/pixi-minimal"
   ],
   "scripts": {
-    "wasm": "cargo build --release --target wasm32-unknown-unknown -p genavfx-wasm && wasm-bindgen --target web --out-dir packages/core/src/generated target/wasm32-unknown-unknown/release/genavfx_wasm.wasm",
+    "wasm": "cargo build --release --target wasm32-unknown-unknown -p genavfx-wasm && wasm-bindgen --target web --out-dir packages/core/src/generated target/wasm32-unknown-unknown/release/genavfx_wasm.wasm && node tools/wasm-notices.mjs && node tools/wasm-stamp.mjs",
     "dev": "vite apps/studio --port 4285 --strictPort",
-    "build": "tsc && vite build apps/studio && node tools/offline.mjs && vite build examples/three-combat && node tools/offline.mjs combat",
+    "build": "tsc && vite build apps/studio && node tools/offline.mjs && vite build examples/three-combat && node tools/offline.mjs combat && vite build examples/three-character && node tools/offline.mjs character",
     "combat": "vite examples/three-combat --port 4287 --strictPort",
+    "character": "vite examples/three-character --port 4288 --strictPort",
     "test-workspaces": "node tests/workspaces.mjs && node tests/scenes.mjs",
     "test-lab": "node tests/lab-ui.mjs && node tests/laboratory.mjs",
     "benchmark-lab": "node tests/laboratory.mjs --benchmark",
-    "test-combat": "node tests/combat.mjs && node tests/combo.mjs",
+    "test-combat": "node tests/combat.mjs && node tests/combo.mjs && node tests/fight-plans.mjs",
+    "test-character": "node tests/character.mjs",
+    "build-examples": "vite build examples/three-minimal && vite build examples/pixi-minimal",
+    "test-examples": "node tests/examples.mjs",
+    "build-packages": "tsc && bun tools/build-packages.mjs",
+    "test-packages": "node tests/package-consumer.mjs",
     "test": "bun test tests/integration",
     "benchmark": "node tools/benchmark/report.mjs",
     "compare": "node tests/visual/compare.mjs",
     "test-sheets": "node tests/visual/atlas.mjs",
     "export-sheet": "node tools/capture/export.mjs",
     "smoke": "node tests/browser.mjs",
-    "lint": "biome lint apps/studio/src examples/three-combat/src packages/*/src/*.ts"
+    "lint": "biome lint apps/studio/src examples/three-combat/src examples/three-character/src packages/*/src/*.ts examples/three-minimal/src examples/pixi-minimal/src",
+    "format": "biome format apps/studio/src examples/*/src packages/*/src tests tools"
   },
   "devDependencies": {
-    "typescript": "latest",
+    "typescript": "^7.1.2",
     "vite": "8.4.4",
-    "playwright": "latest",
-    "@biomejs/biome": "latest",
-    "@types/three": "latest",
-    "@types/react": "latest",
-    "@types/react-dom": "latest",
-    "ajv": "latest",
-    "pngjs": "latest"
+    "playwright": "^1.66.1",
+    "@biomejs/biome": "^2.6.11",
+    "@types/three": "^0.187.0",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "ajv": "^8.20.0",
+    "pngjs": "^7.0.0"
   }
 }
