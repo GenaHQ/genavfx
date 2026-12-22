@@ -23,6 +23,7 @@ import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
 import { PNG } from "pngjs";
 import { preview } from "vite";
+import { patient } from "./ci-timeout.mjs";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const built = join(root, "dist/npm");
@@ -139,7 +140,6 @@ import { exportSpriteSheet } from "@genavfx/recorder";
 import { AtlasCache, Preview, ThreeAdapter } from "@genavfx/three";
 import { LabRenderer } from "@genavfx/three/lab";
 import { createDuelStage, cue } from "@genavfx/three/scenes";
-import { patient } from "./ci-timeout.mjs";
 
 type IsAny<T> = 0 extends 1 & T ? true : false;
 type Typed<T> = IsAny<T> extends true ? never : T;
