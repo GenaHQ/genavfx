@@ -186,12 +186,15 @@ try {
 	await seek(1.7);
 	await page.evaluate(() => {
 		window.hits = [];
-		document.addEventListener("impact", (e) => window.hits.push(e.detail));
+		document.addEventListener("impact", (e) => {
+			window.hits.push(e.detail);
+			// Pause here: a slow machine would play on before the test could do it.
+			if (window.hits.length === 3) document.querySelector("#play").click();
+		});
 	});
 	await page.locator("#speed").selectOption("2");
 	await page.locator("#play").click();
 	await page.waitForFunction(() => window.hits.length >= 3);
-	await page.locator("#play").click();
 	assert.deepEqual(
 		await page.evaluate(() => window.hits.map((h) => h.target)),
 		[0, 1, 2],

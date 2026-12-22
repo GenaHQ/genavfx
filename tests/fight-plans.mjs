@@ -76,9 +76,11 @@ try {
 	await p.screenshot({ path: "test-results/combat/fight-plans.png" });
 	await p.evaluate(() => {
 		window.hits = [];
-		document.addEventListener("impact", (e) =>
-			window.hits.push([e.detail.target, e.detail.blocked]),
-		);
+		document.addEventListener("impact", (e) => {
+			window.hits.push([e.detail.target, e.detail.blocked]);
+			// Pause here: a slow machine would play on before the test could do it.
+			if (window.hits.length === 4) document.querySelector("#play").click();
+		});
 	});
 	await p.locator("#speed").selectOption("2");
 	await click("restart");
@@ -87,7 +89,6 @@ try {
 	await p.waitForFunction(() => window.hits.length >= 4, undefined, {
 		timeout: 180000,
 	});
-	await click("play");
 	assert.deepEqual(await p.evaluate(() => window.hits), [
 		[1, true],
 		[1, false],

@@ -71,7 +71,11 @@ try {
 	await seek(0);
 	await page.evaluate(() => {
 		window.contacts = [];
-		document.addEventListener("impact", (e) => window.contacts.push(e.detail));
+		document.addEventListener("impact", (e) => {
+			window.contacts.push(e.detail);
+			// Pause here: a slow machine would play on before the test could do it.
+			if (window.contacts.length === 4) document.querySelector("#play").click();
+		});
 	});
 	await page.locator("#speed").selectOption("2");
 	await page.locator("#play").click();
@@ -80,7 +84,6 @@ try {
 	await page.waitForFunction(() => window.contacts.length >= 4, undefined, {
 		timeout: 180000,
 	});
-	await page.locator("#play").click();
 	assert.deepEqual(
 		await page.evaluate(() =>
 			window.contacts.map((c) => [c.target, c.blocked]),
