@@ -2,7 +2,7 @@
 
 **Create Once. Render Anywhere.** · 0.1.0-alpha.1 · [English](README.md) · [简体中文](README.zh.md) · [Demo trực tuyến](https://genahq.github.io/genavfx/)
 
-GenaVFX là runtime tạo hiệu ứng hình ảnh (VFX) theo thủ tục, chạy cục bộ, kèm Studio để duyệt và tinh chỉnh hiệu ứng. Ba mươi preset gốc cùng chạy qua một phần mô phỏng viết bằng Rust và biên dịch sang WebAssembly. Phần mô phỏng chỉ xuất ra các gói dữ liệu số (packet), nên cùng một hiệu ứng có thể phát trong Three.js, PixiJS và bản thử nghiệm wgpu native kết xuất ngoài màn hình, hoặc xuất thành sprite sheet nền trong suốt. Mọi thứ chạy trên máy của bạn, không cần dịch vụ hay tài khoản và không gửi dữ liệu sử dụng. Đây là phần mềm trước phát hành và chưa có gì được đưa lên kho package.
+GenaVFX là runtime tạo hiệu ứng hình ảnh (VFX) theo thủ tục, chạy cục bộ, kèm Studio để duyệt và tinh chỉnh hiệu ứng. Ba mươi preset gốc cùng chạy qua một phần mô phỏng viết bằng Rust và biên dịch sang WebAssembly. Phần mô phỏng chỉ xuất ra các gói dữ liệu số (packet), nên cùng một hiệu ứng có thể phát trong Three.js, PixiJS và bản thử nghiệm wgpu native kết xuất ngoài màn hình, hoặc xuất thành sprite sheet nền trong suốt. Mọi thứ chạy trên máy của bạn, không cần dịch vụ hay tài khoản và không gửi dữ liệu sử dụng. Đây là phần mềm trước phát hành. Các package SDK đã có [trên npm](https://www.npmjs.com/~genavfx) dưới dạng bản alpha.
 
 ![GenaVFX Studio với hiệu ứng lửa Ember Arc trong khung xem, danh mục hiệu ứng ở bên phải và timeline ở phía dưới](docs/media/studio.jpg)
 
@@ -75,10 +75,17 @@ Xem [hướng dẫn Combat](docs/guides/combat.md) để biết các nút điề
 
 ## Dùng trong dự án của bạn
 
-SDK chưa có trên npm. Hiện có hai cách dùng, cả hai đều qua một bundler xử lý được tệp Wasm. Các ví dụ dùng Vite.
+Các package SDK đã có [trên npm](https://www.npmjs.com/~genavfx) với tag `alpha`. Bạn cần một bundler xử lý được tệp Wasm. Các ví dụ dùng Vite. Với Three.js:
+
+```sh
+npm install @genavfx/core@alpha @genavfx/three@alpha three@^0.188.0
+npm install --save-dev @types/three
+```
+
+Với PixiJS, cài `@genavfx/core@alpha`, `@genavfx/pixi@alpha` và `pixi.js@^8.24.0`. Nếu muốn dùng mã nguồn của repo này thì có hai cách:
 
 - **Ngay trong workspace này**, các package được resolve dưới dạng mã nguồn TypeScript. Cách bắt đầu nhanh nhất là sửa [three-minimal](examples/three-minimal/src/main.ts) hoặc [pixi-minimal](examples/pixi-minimal/src/main.ts). Để tạo ứng dụng mới, thêm một thư mục trong `apps/` có `package.json` khai báo dependency `"@genavfx/core": "workspace:*"` cùng một adapter, rồi chạy `bun install`.
-- **Trong một dự án khác**, chạy `bun run build-packages` tại đây. Lệnh này ghi mỗi package thành một thư mục cài đặt được ở `dist/npm/<name>`, gồm ES module, khai báo kiểu và, với core, tệp Wasm. Khai báo dependency theo đường dẫn, ví dụ `"@genavfx/core": "file:../genavfx/dist/npm/core"`, và tự cài peer dependency của adapter (`three` kèm `@types/three`, hoặc `pixi.js`). `@genavfx/recorder` phụ thuộc core và three theo số phiên bản, nên cần thêm mục `overrides` trỏ cả hai về thư mục của chúng. `bun run test-packages` kiểm tra đúng cách dùng này: cài các thư mục đã build vào một dự án nằm ngoài repo, kiểm tra kiểu với các khai báo đi kèm, bundle bằng Vite và render bằng Three.js lẫn PixiJS. Các entry point recorder, combat, Lab và Scenes được kiểm tra kiểu ở đó nhưng chưa chạy trong trình duyệt.
+- **Trong một dự án khác, từ mã nguồn**, chạy `bun run build-packages` tại đây. Lệnh này ghi mỗi package thành một thư mục cài đặt được ở `dist/npm/<name>`, gồm ES module, khai báo kiểu và, với core, tệp Wasm. Khai báo dependency theo đường dẫn, ví dụ `"@genavfx/core": "file:../genavfx/dist/npm/core"`, và tự cài peer dependency của adapter (`three` kèm `@types/three`, hoặc `pixi.js`). `@genavfx/recorder` phụ thuộc core và three theo số phiên bản, nên cần thêm mục `overrides` trỏ cả hai về thư mục của chúng. `bun run test-packages` kiểm tra đúng cách dùng này: cài các thư mục đã build vào một dự án nằm ngoài repo, kiểm tra kiểu với các khai báo đi kèm, bundle bằng Vite và render bằng Three.js lẫn PixiJS. Các entry point recorder, combat, Lab và Scenes được kiểm tra kiểu ở đó nhưng chưa chạy trong trình duyệt.
 
 Đây là phần cốt lõi của three-minimal, viết cho scene, camera và renderer bạn đã có sẵn:
 
@@ -216,7 +223,7 @@ Bài smoke test tự mở và đóng một preview server tại 127.0.0.1 cổng
 - Studio cần WebAssembly và WebGL2. Không có phương án mô phỏng dự phòng bằng JavaScript.
 - Adapter PixiJS chỉ hỗ trợ WebGL và vẽ góc nhìn trực giao trên mặt phẳng XY. wgpu native là bản thử nghiệm kết xuất ngoài màn hình, mới được kiểm tra trên Windows với Vulkan.
 - Chưa kiểm chứng trên GPU di động, các trình duyệt khác và phiên chạy dài nhiều giờ.
-- Tên các package mới là đề xuất. Chưa quyết định có phát hành lên npm hoặc crates.io hay không.
+- Các package trên npm là bản alpha, được publish thủ công và không có npm provenance. Chưa quyết định có phát hành lên crates.io hay không.
 
 Đọc thêm: [trạng thái triển khai và bằng chứng](docs/IMPLEMENTATION_STATUS.md) · [giới hạn hiện tại](docs/KNOWN_ISSUES.md) · [lộ trình](ROADMAP.md) · [nhật ký thay đổi](CHANGELOG.md) · [kiến trúc](docs/architecture/overview.md)
 

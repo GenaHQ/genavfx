@@ -2,7 +2,7 @@
 
 **Create Once. Render Anywhere.** · 0.1.0-alpha.1 · [Tiếng Việt](README.vi.md) · [简体中文](README.zh.md) · [Live demo](https://genahq.github.io/genavfx/)
 
-GenaVFX is a local procedural VFX runtime with a Studio for browsing and tuning effects. Thirty original presets run through one Rust simulation compiled to WebAssembly. The simulation outputs plain numeric packets, so the same effect plays in Three.js, in PixiJS and in an offscreen native wgpu prototype, or exports as a transparent sprite sheet. Everything runs on your machine, without a service, an account or telemetry. This is pre-release software and nothing has been published to a package registry.
+GenaVFX is a local procedural VFX runtime with a Studio for browsing and tuning effects. Thirty original presets run through one Rust simulation compiled to WebAssembly. The simulation outputs plain numeric packets, so the same effect plays in Three.js, in PixiJS and in an offscreen native wgpu prototype, or exports as a transparent sprite sheet. Everything runs on your machine, without a service, an account or telemetry. This is pre-release software. The SDK packages are [on npm](https://www.npmjs.com/~genavfx) as an alpha.
 
 ![GenaVFX Studio with the Ember Arc fire effect in the viewport, the effect catalog on the right and the timeline below](docs/media/studio.jpg)
 
@@ -75,10 +75,17 @@ See the [Combat guide](docs/guides/combat.md) for the remaining controls and the
 
 ## Use it in your project
 
-The SDK is not on npm. There are two ways to use it today, both through a bundler that handles Wasm assets. The examples use Vite.
+The SDK packages are [on npm](https://www.npmjs.com/~genavfx) under the `alpha` tag. Use them through a bundler that handles Wasm assets. The examples use Vite. For Three.js:
+
+```sh
+npm install @genavfx/core@alpha @genavfx/three@alpha three@^0.188.0
+npm install --save-dev @types/three
+```
+
+For PixiJS, install `@genavfx/core@alpha`, `@genavfx/pixi@alpha` and `pixi.js@^8.24.0`. There are two ways to use the source of this repository instead:
 
 - **Inside this workspace**, packages resolve as TypeScript source. The quickest start is to edit [three-minimal](examples/three-minimal/src/main.ts) or [pixi-minimal](examples/pixi-minimal/src/main.ts). For a new app, add a folder under `apps/` whose `package.json` depends on `"@genavfx/core": "workspace:*"` and an adapter, then run `bun install`.
-- **In another project**, run `bun run build-packages` here. It writes one installable folder per package to `dist/npm/<name>` with ES modules, type declarations and, for core, the Wasm binary. Depend on those folders by path, for example `"@genavfx/core": "file:../genavfx/dist/npm/core"`, and install the adapter's peer dependency yourself (`three` with `@types/three`, or `pixi.js`). `@genavfx/recorder` depends on core and three by version, so add an `overrides` entry that points both at their folders. `bun run test-packages` checks this route: it installs the built folders in a project outside the repository, type-checks against the shipped declarations, bundles with Vite and renders with Three.js and PixiJS. The recorder, combat, Lab and Scenes entry points are type-checked there but not run in the browser.
+- **In another project, from source**, run `bun run build-packages` here. It writes one installable folder per package to `dist/npm/<name>` with ES modules, type declarations and, for core, the Wasm binary. Depend on those folders by path, for example `"@genavfx/core": "file:../genavfx/dist/npm/core"`, and install the adapter's peer dependency yourself (`three` with `@types/three`, or `pixi.js`). `@genavfx/recorder` depends on core and three by version, so add an `overrides` entry that points both at their folders. `bun run test-packages` checks this route: it installs the built folders in a project outside the repository, type-checks against the shipped declarations, bundles with Vite and renders with Three.js and PixiJS. The recorder, combat, Lab and Scenes entry points are type-checked there but not run in the browser.
 
 This is the core of three-minimal, written for a scene, camera and renderer that you already have:
 
@@ -216,7 +223,7 @@ Smoke tests start and close a preview server on 127.0.0.1 port 4286. Captures go
 - Studio needs WebAssembly and WebGL2. There is no JavaScript simulation fallback.
 - The PixiJS adapter is WebGL-only and draws an orthographic XY view. Native wgpu is an offscreen prototype, checked only on Windows with Vulkan.
 - Mobile GPUs, other browsers and sessions of several hours have not been verified.
-- Package names are proposed. Publication on npm or crates.io is undecided.
+- The npm packages are an alpha, published by hand without npm provenance. Publication on crates.io is undecided.
 
 Read more: [implementation status and evidence](docs/IMPLEMENTATION_STATUS.md) · [known limitations](docs/KNOWN_ISSUES.md) · [roadmap](ROADMAP.md) · [changelog](CHANGELOG.md) · [architecture](docs/architecture/overview.md)
 

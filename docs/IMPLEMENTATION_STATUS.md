@@ -64,11 +64,12 @@ The generated glue in packages/core/src/generated is meant to be committed, so T
 
 ## Installable SDK packages
 
-`bun run build-packages` writes each of the five SDK packages to dist/npm with ES modules, type declarations and, for core, the Wasm binary. The source manifests stay private and nothing is published.
+`bun run build-packages` writes each of the five SDK packages to dist/npm with ES modules, type declarations and, for core, the Wasm binary. On 2026-12-23 all five were published on npm as 0.1.0-alpha.1 from commit 8f9a0a0, by hand and without npm provenance.
 
 - `bun run test-packages` passed. It installed the built folders in a project outside the repository, type-checked against the shipped declarations, bundled with Vite and rendered 11,056 lit pixels with Three.js and 19,775 with PixiJS, each after loading the packaged Wasm file.
 - The recorder, combat, Lab and Scenes entry points are type-checked in that project but not run in the browser.
-- The packages have no README of their own. Core's package carries the notices of the Rust crates and the Rust standard library compiled into its Wasm.
+- On 2026-12-23 the published packages were installed from npm with Bun in a new project outside the repository on one Windows machine. Every installed file was identical to the local build. The two minimal examples and the README samples type-checked, and both examples rendered in Chrome: 10,852 lit pixels with Three.js and 19,979 with PixiJS.
+- Each package has its own README. Core's package carries the notices of the Rust crates and the Rust standard library compiled into its Wasm.
 
 ## Full local run
 
