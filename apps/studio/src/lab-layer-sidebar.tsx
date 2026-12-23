@@ -1,6 +1,6 @@
 // Lab sidebar for choosing a showcase or primitive and managing the layer list.
 import { type DocumentVFX, kinds, type Layer, makeLayer } from "@genavfx/core";
-import { Layers, Plus, Trash2 } from "lucide-react";
+import { Plus, Trash2 } from "lucide-react";
 import { useState } from "react";
 import { bandStyle, duration, layerKey } from "./lab-view-helpers";
 import { showcases } from "./showcases";
@@ -24,7 +24,7 @@ export function LayerSidebar({
 	const { layers } = doc;
 	const total = duration(doc);
 	return (
-		<aside>
+		<>
 			<div className="lab-fields">
 				<label>
 					Showcase
@@ -64,10 +64,6 @@ export function LayerSidebar({
 					</select>
 				</label>
 			</div>
-			<h2>
-				<Layers />
-				Layers<small>{layers.length} / 64</small>
-			</h2>
 			<div className="lab-list">
 				{layers.map((l, i) => (
 					<button
@@ -110,6 +106,6 @@ export function LayerSidebar({
 					</button>
 				</div>
 			</div>
-		</aside>
+		</>
 	);
 }
