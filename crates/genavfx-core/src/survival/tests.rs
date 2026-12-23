@@ -13,6 +13,7 @@ fn all_attacks_damage_the_target_on_contact() {
         let mut run = Run::new(0, id, if ultimate { id - 12 } else { 0 });
         place_enemy(&mut run, 2.);
         run.enemies[0].hp = 150;
+        run.timer = 5.;
         run.advance(DT, 0., 0., false, ultimate);
         assert_eq!(run.attack, id as i32);
         for _ in 0..100 {
@@ -25,6 +26,14 @@ fn all_attacks_damage_the_target_on_contact() {
         let damage = if ultimate { 64 } else { 14 };
         assert_eq!(run.enemies[0].hp, 150 - damage, "attack {id}");
         assert!(run.enemies[0].hurt > 0.);
+        let outgoing: Vec<_> = run.hits.iter().filter(|h| h.kind != "received").collect();
+        assert_eq!(outgoing.len(), 1, "attack {id}");
+        assert_eq!(outgoing[0].amount, damage);
+        assert_eq!(
+            outgoing[0].kind,
+            if ultimate { "ultimate" } else { "normal" }
+        );
+        assert_eq!(run.total_damage, damage as u32);
     }
 }
 
@@ -56,6 +65,7 @@ fn dash_blocks_contact_only_during_the_dodge() {
     run.advance(DT, 1., 0., true, false);
     assert!(run.dash > 0.);
     assert_eq!(run.hp, run.max_hp);
+    assert!(run.hits.is_empty());
     for _ in 0..12 {
         run.advance(DT, 0., 0., false, false);
     }
@@ -63,6 +73,9 @@ fn dash_blocks_contact_only_during_the_dodge() {
     run.advance(DT, 1., 0., true, false);
     assert_eq!(run.dash, 0.);
     assert_eq!(run.hp, run.max_hp - 9);
+    assert_eq!(run.hits[0].kind, "received");
+    assert_eq!(run.hits[0].amount, 9);
+    assert_eq!(run.total_damage, 0);
 }
 
 #[test]
@@ -83,6 +96,8 @@ fn radial_attacks_can_clear_all_six_waves() {
     }
     assert_eq!(run.state, "victory");
     assert_eq!(run.wave, 6);
+    // Combined starting HP of the 87 enemies across the six waves.
+    assert_eq!(run.total_damage, 2962);
     assert_eq!(run.kills, 7 + 10 + 13 + 16 + 19 + 22);
     assert!(run.enemies.is_empty());
     assert_eq!(run.remaining, 0);
@@ -99,4 +114,30 @@ fn lethal_contact_ends_the_run() {
     let final_frame = run.frame();
     run.advance(0.25, 1., 0., true, true);
     assert_eq!(run.frame(), final_frame);
+}
+
+#[test]
+fn lethal_area_hits_survive_removal_and_ignore_overkill() {
+    let mut run = Run::new(0, 7, 0);
+    place_enemy(&mut run, 2.);
+    run.spawn();
+    run.enemies[1].x = -2.;
+    run.enemies[1].z = 0.;
+    run.enemies[0].hp = 3;
+    run.enemies[1].hp = 6;
+    run.timer = 5.;
+    for _ in 0..3 {
+        run.advance(0.2, 0., 0., false, false);
+    }
+    assert_eq!(run.kills, 2);
+    assert!(run.enemies.is_empty());
+    assert_eq!(run.total_damage, 9);
+    assert_eq!(run.hits.len(), 2);
+    assert!(run.hits.iter().all(|hit| hit.amount == 14));
+    for _ in 0..5 {
+        run.advance(0.2, 0., 0., false, false);
+    }
+    assert!(run.hits.is_empty());
+    assert_eq!(run.total_damage, 9);
+    assert_eq!(Run::new(0, 7, 0).total_damage, 0);
 }
