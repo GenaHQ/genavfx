@@ -59,6 +59,8 @@ This file follows the structure of [Keep a Changelog](https://keepachangelog.com
 - **Breaking:** `three` is now a peer dependency of `@genavfx/three` and `@genavfx/recorder`.
 - Upgraded the native renderer to wgpu 31.0.1 and png 0.18.1.
 - Split the effect simulation and the Studio and Lab interfaces into smaller modules.
+- Lab, VFX, Combat, Scenes, Survival and Character share one page frame and one color scheme: workspace tabs on the left, a name and tool bar on top, panels docked beside the preview instead of over it, and playback at the bottom. On narrow screens the panels stack under the preview.
+- Character is part of the workspace tabs and the workspace chooser.
 - Replaced `latest` in the root development dependencies with version ranges.
 
 ### Fixed

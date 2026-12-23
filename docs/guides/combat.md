@@ -4,7 +4,7 @@ Build from the [workspace](../../README.md) and open `examples/three-combat/dist
 
 Training, automatic combos and Fight Plans share the same 26 techniques. Choose an attack from the two-column list to test it against a dummy. Low Sweep hits at a height of 0.54 and rises to 1.2 against a shield. Ember Volley converges on the first contact, including a shield interception.
 
-Select **Side** above the attack list to switch to **Cinema**. Each attack has a windup, a moving shot and a contact view that follows shield timing. Select **Cinema** to return to Side. Both views retain manual camera adjustments.
+Select **Side** in the top bar to switch to **Cinema**. Each attack has a windup, a moving shot and a contact view that follows shield timing. Select **Cinema** to return to Side. Both views retain manual camera adjustments.
 
 Drag to orbit the scene through 360°, right-drag to pan and scroll to zoom. On a touch screen, drag with one finger or pinch and pan with two. The camera stays interactive while paused.
 

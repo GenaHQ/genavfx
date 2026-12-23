@@ -6,7 +6,7 @@
 
 GenaVFX is a local procedural VFX runtime with a Studio for browsing and tuning effects. Thirty original presets run through one Rust simulation compiled to WebAssembly. The simulation outputs plain numeric packets, so the same effect plays in Three.js, in PixiJS and in an offscreen native wgpu prototype, or exports as a transparent sprite sheet. Everything runs on your machine, without a service, an account or telemetry. This is pre-release software. The SDK packages are [on npm](https://www.npmjs.com/~genavfx) as an alpha.
 
-![GenaVFX Studio with the Ember Arc fire effect in the viewport, the effect catalog on the right and the timeline below](docs/media/studio.jpg)
+![GenaVFX Studio with the Ember Arc fire effect in the viewport, the timeline below it and the effect catalog along the bottom](docs/media/studio.jpg)
 
 | Lab editor | Character example |
 |---|---|
@@ -40,7 +40,7 @@ To get standalone HTML files, run `bun run build`. Each file contains its script
 | [three-minimal](examples/three-minimal/src/main.ts) | Smallest Three.js integration | `bun x vite examples/three-minimal` | None. `bun run build-examples` makes a regular web build |
 | [pixi-minimal](examples/pixi-minimal/src/main.ts) | Smallest PixiJS integration | `bun x vite examples/pixi-minimal` | None. `bun run build-examples` makes a regular web build |
 
-Select the GenaVFX logo in VFX (the Studio), Scenes, Survival or Lab for the workspace chooser. The workspace tabs link Lab, VFX, Combat, Scenes and Survival. For linked development sessions run `bun run dev` and `bun run combat` in separate terminals. Offline, each HTML file runs independently, but keep the repository directory structure for links between files.
+Select the GenaVFX logo in VFX (the Studio), Scenes, Survival or Lab for the workspace chooser. The workspace tabs link Lab, VFX, Combat, Scenes, Survival and Character. For linked development sessions run `bun run dev`, `bun run combat` and `bun run character` in separate terminals. Offline, each HTML file runs independently, but keep the repository directory structure for links between files.
 
 ### Studio
 
@@ -51,7 +51,7 @@ Select the GenaVFX logo in VFX (the Studio), Scenes, Survival or Lab for the wor
 - Export JSON before switching machines or clearing browser storage. Autosave is a single browser-local draft, and storage for files opened from disk varies by browser.
 - **Grid** toggles a viewport backdrop. It is omitted from transparent PNG captures.
 
-To make room for the preview, collapse **Layers**, **Properties** or the timeline in Lab. In VFX use **Effects** and **Tune**, with **Detailed metrics** inside Tune. **Tools** hides Combat controls, the chevron beside the scene title hides camera controls, and **Loadout** hides Survival setup. Reopening a panel keeps its current selections.
+To make room for the preview, collapse **Layers**, **Properties** or the timeline in Lab. In VFX use **Effects** and **Tune**, with **Detailed metrics** inside Tune. **Tools** hides Combat controls, the camera button above a scene hides its camera controls, and **Loadout** hides Survival setup. Reopening a panel keeps its current selections.
 
 ### Lab
 
