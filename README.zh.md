@@ -2,7 +2,7 @@
 
 **Create Once. Render Anywhere.** · 0.1.0-alpha.1 · [English](README.md) · [Tiếng Việt](README.vi.md) · [在线演示](https://genahq.github.io/genavfx/)
 
-GenaVFX 是一个在本地运行的程序化特效（VFX）运行时，附带用于浏览和调节特效的 Studio。三十个原创预设都通过同一套编译为 WebAssembly 的 Rust 模拟运行。模拟只输出纯数值数据包，因此同一个特效既可以在 Three.js、PixiJS 和离屏的原生 wgpu 原型中播放，也可以导出为透明背景的精灵图（sprite sheet）。一切都在你自己的机器上运行，不需要任何服务或账号，也不收集遥测数据。这是预发布软件，尚未向任何软件包仓库发布任何内容。
+GenaVFX 是一个在本地运行的程序化特效（VFX）运行时，附带用于浏览和调节特效的 Studio。三十个原创预设都通过同一套编译为 WebAssembly 的 Rust 模拟运行。模拟只输出纯数值数据包，因此同一个特效既可以在 Three.js、PixiJS 和离屏的原生 wgpu 原型中播放，也可以导出为透明背景的精灵图（sprite sheet）。一切都在你自己的机器上运行，不需要任何服务或账号，也不收集遥测数据。这是预发布软件。SDK 软件包已作为 alpha 版本[发布到 npm](https://www.npmjs.com/~genavfx)。
 
 ![GenaVFX Studio：视口中是 Ember Arc 火焰特效，右侧是特效目录，下方是时间轴](docs/media/studio.jpg)
 
@@ -75,10 +75,17 @@ bun run dev
 
 ## 在你的项目中使用
 
-SDK 尚未发布到 npm。目前有两种使用方式，都需要通过能处理 Wasm 资源的打包工具。示例使用 Vite。
+SDK 软件包已[发布到 npm](https://www.npmjs.com/~genavfx)，标签为 `alpha`。使用时需要能处理 Wasm 资源的打包工具。示例使用 Vite。对于 Three.js：
+
+```sh
+npm install @genavfx/core@alpha @genavfx/three@alpha three@^0.188.0
+npm install --save-dev @types/three
+```
+
+对于 PixiJS，请安装 `@genavfx/core@alpha`、`@genavfx/pixi@alpha` 和 `pixi.js@^8.24.0`。如果要改用本仓库的源码，有两种方式：
 
 - **在本工作区内**，各软件包以 TypeScript 源码形式解析。最快的上手方式是修改 [three-minimal](examples/three-minimal/src/main.ts) 或 [pixi-minimal](examples/pixi-minimal/src/main.ts)。要创建新应用，请在 `apps/` 下新建一个文件夹，在其 `package.json` 中依赖 `"@genavfx/core": "workspace:*"` 和一个适配器，然后运行 `bun install`。
-- **在其他项目中**，请在此仓库运行 `bun run build-packages`。它会为每个软件包在 `dist/npm/<name>` 生成一个可安装的文件夹，其中包含 ES 模块、类型声明，core 包还包含 Wasm 二进制文件。按路径依赖这些文件夹，例如 `"@genavfx/core": "file:../genavfx/dist/npm/core"`，并自行安装适配器的对等依赖（peer dependency）：`three` 加 `@types/three`，或 `pixi.js`。`@genavfx/recorder` 按版本号依赖 core 和 three，因此需要添加一个 `overrides` 条目，将两者都指向它们的文件夹。`bun run test-packages` 用于检查这条路径：它将构建出的文件夹安装到仓库之外的一个项目中，依据随附的类型声明做类型检查，用 Vite 打包，并用 Three.js 和 PixiJS 渲染。recorder、combat、Lab 和 Scenes 的入口点在那里只做类型检查，并未在浏览器中运行。
+- **在其他项目中从源码使用**，请在此仓库运行 `bun run build-packages`。它会为每个软件包在 `dist/npm/<name>` 生成一个可安装的文件夹，其中包含 ES 模块、类型声明，core 包还包含 Wasm 二进制文件。按路径依赖这些文件夹，例如 `"@genavfx/core": "file:../genavfx/dist/npm/core"`，并自行安装适配器的对等依赖（peer dependency）：`three` 加 `@types/three`，或 `pixi.js`。`@genavfx/recorder` 按版本号依赖 core 和 three，因此需要添加一个 `overrides` 条目，将两者都指向它们的文件夹。`bun run test-packages` 用于检查这条路径：它将构建出的文件夹安装到仓库之外的一个项目中，依据随附的类型声明做类型检查，用 Vite 打包，并用 Three.js 和 PixiJS 渲染。recorder、combat、Lab 和 Scenes 的入口点在那里只做类型检查，并未在浏览器中运行。
 
 以下是 three-minimal 的核心代码，假定你已经有了场景、相机和渲染器：
 
@@ -216,7 +223,7 @@ bun run benchmark-lab
 - Studio 需要 WebAssembly 和 WebGL2。没有 JavaScript 模拟回退方案。
 - PixiJS 适配器仅支持 WebGL，绘制 XY 平面的正交视图。原生 wgpu 是一个离屏原型，仅在 Windows 上用 Vulkan 检查过。
 - 移动端 GPU、其他浏览器以及持续数小时的会话尚未经过验证。
-- 软件包名称为拟定名称。是否发布到 npm 或 crates.io 尚未决定。
+- npm 上的软件包是 alpha 版本，由人工发布，没有 npm provenance。是否发布到 crates.io 尚未决定。
 
 延伸阅读：[实现状态与证据](docs/IMPLEMENTATION_STATUS.md) · [已知限制](docs/KNOWN_ISSUES.md) · [路线图](ROADMAP.md) · [更新日志](CHANGELOG.md) · [架构](docs/architecture/overview.md)
 

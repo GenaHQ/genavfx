@@ -1,7 +1,6 @@
 {
   "name": "@genavfx/recorder",
   "version": "0.1.0-alpha.1",
-  "private": true,
   "type": "module",
   "license": "Apache-2.0",
   "description": "Exports GenaVFX effects as transparent PNG sprite sheets with frame metadata, in the browser.",

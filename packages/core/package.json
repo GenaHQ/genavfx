@@ -1,7 +1,6 @@
 {
   "name": "@genavfx/core",
   "version": "0.1.0-alpha.1",
-  "private": true,
   "type": "module",
   "license": "Apache-2.0",
   "description": "Runtime API for GenaVFX effects: a Rust simulation compiled to WebAssembly, 30 bundled presets and layered compositions, without a renderer.",

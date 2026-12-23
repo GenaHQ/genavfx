@@ -90,7 +90,7 @@ async function createProject(dir) {
 		type: "module",
 		dependencies: { ...local, ...pinned.dependencies },
 		devDependencies: pinned.devDependencies,
-		// The recorder names its siblings by version, and none are in a registry.
+		// The recorder names its siblings by version. Use the build, not the registry.
 		overrides: local,
 	});
 	const compilerOptions = {

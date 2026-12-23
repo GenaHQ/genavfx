@@ -1,7 +1,6 @@
 {
   "name": "@genavfx/pixi",
   "version": "0.1.0-alpha.1",
-  "private": true,
   "type": "module",
   "license": "Apache-2.0",
   "description": "PixiJS WebGL adapter that draws GenaVFX render packets as one additive mesh.",
