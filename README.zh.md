@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/media/logo.webp" alt="GenaVFX" width="220"></p>
+
 # GenaVFX
 
 **Create Once. Render Anywhere.** · 0.1.0-alpha.1 · [English](README.md) · [Tiếng Việt](README.vi.md) · [在线演示](https://genahq.github.io/genavfx/)
@@ -38,7 +40,7 @@ bun run dev
 | [three-minimal](examples/three-minimal/src/main.ts) | 最精简的 Three.js 集成 | `bun x vite examples/three-minimal` | 无。`bun run build-examples` 生成常规的 Web 构建 |
 | [pixi-minimal](examples/pixi-minimal/src/main.ts) | 最精简的 PixiJS 集成 | `bun x vite examples/pixi-minimal` | 无。`bun run build-examples` 生成常规的 Web 构建 |
 
-在 VFX（即 Studio）、Scenes、Survival 或 Lab 中点击 GenaVFX 徽标即可打开工作区选择器。顶部标签页链接到 Lab、VFX、Combat、Scenes 和 Survival。要在开发时使用相互链接的会话，请在两个终端中分别运行 `bun run dev` 和 `bun run combat`。离线使用时，每个 HTML 文件都可独立运行，但要让文件之间的链接生效，请保留仓库的目录结构。
+在 VFX（即 Studio）、Scenes、Survival 或 Lab 中点击 GenaVFX 徽标即可打开工作区选择器。工作区标签页链接到 Lab、VFX、Combat、Scenes 和 Survival。要在开发时使用相互链接的会话，请在两个终端中分别运行 `bun run dev` 和 `bun run combat`。离线使用时，每个 HTML 文件都可独立运行，但要让文件之间的链接生效，请保留仓库的目录结构。
 
 ### Studio
 
@@ -58,6 +60,8 @@ bun run dev
 从六位英雄、12 种自动攻击和 14 种终极技能中各选一个。点击 **Begin run**。用 **WASD** 移动，**Space** 闪避，**Q** 施放技能，**Esc** 暂停。升级时按 **1–3** 或点选三个强化项之一。技能在等级 III 时进化。清完第六波即获胜。
 
 离线构建版本内嵌了 `apps/studio/src/astral-guard.glb` 中原创的关节式盔甲模型库。修改模型源码后，请先在仓库根目录运行 `node apps/studio/tools/survival-models/bake.mjs`，再重新构建。
+
+更换盔甲后，如需更新内嵌的六张肖像，请运行 `node apps/studio/tools/survival-models/capture-portraits.mjs`。
 
 ### Scenes
 

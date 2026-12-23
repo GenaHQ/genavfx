@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/media/logo.webp" alt="GenaVFX" width="220"></p>
+
 # GenaVFX
 
 **Create Once. Render Anywhere.** · 0.1.0-alpha.1 · [English](README.md) · [简体中文](README.zh.md) · [Demo trực tuyến](https://genahq.github.io/genavfx/)
@@ -38,7 +40,7 @@ Truy cập http://localhost:4285 và nhấn Ctrl+C để dừng.
 | [three-minimal](examples/three-minimal/src/main.ts) | Cách tích hợp Three.js ngắn gọn nhất | `bun x vite examples/three-minimal` | Không có. `bun run build-examples` tạo bản build web thông thường |
 | [pixi-minimal](examples/pixi-minimal/src/main.ts) | Cách tích hợp PixiJS ngắn gọn nhất | `bun x vite examples/pixi-minimal` | Không có. `bun run build-examples` tạo bản build web thông thường |
 
-Nhấn logo GenaVFX trong VFX (tức Studio), Scenes, Survival hoặc Lab để mở bảng chọn chế độ. Các tab phía trên liên kết Lab, VFX, Combat, Scenes và Survival. Để các liên kết hoạt động khi phát triển, chạy `bun run dev` và `bun run combat` trong hai terminal riêng. Khi dùng ngoại tuyến, mỗi tệp HTML chạy độc lập, nhưng hãy giữ nguyên cấu trúc thư mục của repository để dùng được liên kết giữa các tệp.
+Nhấn logo GenaVFX trong VFX (tức Studio), Scenes, Survival hoặc Lab để mở bảng chọn chế độ. Các tab chế độ liên kết Lab, VFX, Combat, Scenes và Survival. Để các liên kết hoạt động khi phát triển, chạy `bun run dev` và `bun run combat` trong hai terminal riêng. Khi dùng ngoại tuyến, mỗi tệp HTML chạy độc lập, nhưng hãy giữ nguyên cấu trúc thư mục của repository để dùng được liên kết giữa các tệp.
 
 ### Studio
 
@@ -49,15 +51,19 @@ Nhấn logo GenaVFX trong VFX (tức Studio), Scenes, Survival hoặc Lab để 
 - Xuất JSON trước khi đổi máy hoặc xóa dữ liệu trình duyệt. Trình duyệt chỉ tự lưu một bản nháp, và cách lưu trữ với tệp mở trực tiếp từ ổ đĩa khác nhau tùy trình duyệt.
 - **Grid** bật hoặc tắt lưới nền của khung xem. Lưới không xuất hiện trong ảnh PNG nền trong suốt.
 
+Để mở rộng vùng xem, thu gọn **Layers**, **Properties** hoặc dòng thời gian trong Lab. Ở VFX, dùng **Effects** và **Tune** để đóng mở từng bảng. **Detailed metrics** nằm trong Tune. Nút **Tools** ẩn bảng Combat, mũi tên cạnh tên cảnh ẩn các công cụ camera và **Loadout** thu gọn bảng chọn trong Survival. Mở lại bảng vẫn giữ lựa chọn hiện tại.
+
 ### Lab
 
 Chọn một showcase hoặc thử riêng một primitive, rồi chỉnh các layer. Dùng Save và Load để lưu và mở lại bản phối dưới dạng JSON. Hãy lưu trước khi rời đi, vì Lab không tự lưu. Lưới trong Lab là lưới mặt đất, thay đổi theo camera. Xem [so sánh các showcase và số đo thời gian](docs/performance/visual-quality.md).
 
 ### Survival
 
-Chọn một trong sáu nhân vật, một trong 12 đòn tự động và một trong 14 tuyệt kỹ. Nhấn **Begin run**. Di chuyển bằng **WASD**, né bằng **Space**, tung tuyệt kỹ bằng **Q**, tạm dừng bằng **Esc**. Khi lên cấp, chọn một trong ba nâng cấp bằng **1–3** hoặc nhấn vào thẻ. Chiêu tiến hóa ở bậc III. Dọn sạch đợt thứ sáu để thắng.
+Chọn một trong sáu nhân vật, một trong 12 đòn tự động và một trong 14 tuyệt kỹ. Nhấn **Begin run**. Di chuyển bằng **WASD**, né bằng **Space**, tung tuyệt kỹ bằng **Q**, tạm dừng bằng **Esc**. Khi lên cấp, chọn một trong ba nâng cấp bằng **1–3** hoặc nhấn vào thẻ. Chiêu tiến hóa ở bậc III. Dọn sạch đợt thứ sáu để thắng. Số nổi màu vàng là sát thương đòn thường, tím là tuyệt kỹ và đỏ là sát thương nhận vào. **Damage dealt** trong trận và trên bảng kết quả chỉ cộng lượng HP thực tế quái mất, không tính phần sát thương vượt quá HP còn lại.
 
 Bản offline nhúng bộ giáp 3D có khớp chuyển động trong `apps/studio/src/astral-guard.glb`. Khi sửa mã tạo model, chạy `node apps/studio/tools/survival-models/bake.mjs` từ thư mục gốc trước khi build lại.
+
+Để cập nhật sáu chân dung nhúng sẵn sau khi thay giáp, chạy `node apps/studio/tools/survival-models/capture-portraits.mjs`.
 
 ### Scenes
 

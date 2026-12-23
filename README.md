@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/media/logo.webp" alt="GenaVFX" width="220"></p>
+
 # GenaVFX
 
 **Create Once. Render Anywhere.** · 0.1.0-alpha.1 · [Tiếng Việt](README.vi.md) · [简体中文](README.zh.md) · [Live demo](https://genahq.github.io/genavfx/)
@@ -38,7 +40,7 @@ To get standalone HTML files, run `bun run build`. Each file contains its script
 | [three-minimal](examples/three-minimal/src/main.ts) | Smallest Three.js integration | `bun x vite examples/three-minimal` | None. `bun run build-examples` makes a regular web build |
 | [pixi-minimal](examples/pixi-minimal/src/main.ts) | Smallest PixiJS integration | `bun x vite examples/pixi-minimal` | None. `bun run build-examples` makes a regular web build |
 
-Select the GenaVFX logo in VFX (the Studio), Scenes, Survival or Lab for the workspace chooser. The top tabs link Lab, VFX, Combat, Scenes and Survival. For linked development sessions run `bun run dev` and `bun run combat` in separate terminals. Offline, each HTML file runs independently, but keep the repository directory structure for links between files.
+Select the GenaVFX logo in VFX (the Studio), Scenes, Survival or Lab for the workspace chooser. The workspace tabs link Lab, VFX, Combat, Scenes and Survival. For linked development sessions run `bun run dev` and `bun run combat` in separate terminals. Offline, each HTML file runs independently, but keep the repository directory structure for links between files.
 
 ### Studio
 
@@ -49,19 +51,23 @@ Select the GenaVFX logo in VFX (the Studio), Scenes, Survival or Lab for the wor
 - Export JSON before switching machines or clearing browser storage. Autosave is a single browser-local draft, and storage for files opened from disk varies by browser.
 - **Grid** toggles a viewport backdrop. It is omitted from transparent PNG captures.
 
+To make room for the preview, collapse **Layers**, **Properties** or the timeline in Lab. In VFX use **Effects** and **Tune**, with **Detailed metrics** inside Tune. **Tools** hides Combat controls, the chevron beside the scene title hides camera controls, and **Loadout** hides Survival setup. Reopening a panel keeps its current selections.
+
 ### Lab
 
 Choose a showcase or test one primitive alone, then edit its layers. Use Save and Load to keep compositions as JSON. Save before you leave, because Lab has no autosave. Its grid is a camera-aware ground guide. See the [showcase comparisons and timings](docs/performance/visual-quality.md).
 
 ### Survival
 
-Pick one of six heroes, one of 12 auto attacks and one of 14 ultimates. Select **Begin run**. Move with **WASD**, dodge with **Space**, cast with **Q** and pause with **Esc**. On level-up, press **1–3** or select one of the three upgrades. Skills evolve at rank III. Clear the sixth wave to win.
+Pick one of six heroes, one of 12 auto attacks and one of 14 ultimates. Select **Begin run**. Move with **WASD**, dodge with **Space**, cast with **Q** and pause with **Esc**. On level-up, press **1–3** or select one of the three upgrades. Skills evolve at rank III. Clear the sixth wave to win. Floating numbers show normal hits in gold, ultimates in purple and incoming hits in red. **Damage dealt** tracks enemy HP removed during the run and on the results screen, excluding overkill.
 
 The offline build embeds the original articulated armor library in `apps/studio/src/astral-guard.glb`. After editing the model sources, run `node apps/studio/tools/survival-models/bake.mjs` from the repository root before rebuilding.
 
+To refresh the six embedded portraits after changing the armor, run `node apps/studio/tools/survival-models/capture-portraits.mjs`.
+
 ### Scenes
 
-The library holds the mage duels Vault of Embers and Afterglow, plus Samurai Duel, Dragon Boss, Floating Islands, Cyber Arena, Frozen Lake and Army Battle. Choose Play or start at an act. Switch from Cinematic to Side view to orbit freely. The arrows step through shots. Export saves the current frame as a PNG. Stars are stored locally when browser storage is available.
+The eight scenes use the six Survival heroes in roles chosen for each setting. Dragon Boss retains its dragon and Army Battle retains its supporting ranks. The library holds the mage duels Vault of Embers and Afterglow, plus Samurai Duel, Dragon Boss, Floating Islands, Cyber Arena, Frozen Lake and Army Battle. Choose Play or start at an act. Switch from Cinematic to Side view to orbit freely. The arrows step through shots. Export saves the current frame as a PNG. Stars are stored locally when browser storage is available.
 
 ### Combat
 
