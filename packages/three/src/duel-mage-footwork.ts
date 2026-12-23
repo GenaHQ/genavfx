@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import type { DuelCostume } from "./duel-costume";
 
 /**
  * Build a mage's hips, legs and coat tails under `stance`.
@@ -13,6 +14,7 @@ export function createFootwork(
 	mantle: THREE.Material,
 	leather: THREE.Material,
 	gold: THREE.Material,
+	costume?: DuelCostume,
 ) {
 	const hips = new THREE.Group();
 	stance.add(hips);
@@ -32,8 +34,10 @@ export function createFootwork(
 		mesh.position.y = y;
 		return mesh;
 	}
-	band(hips, cloak, -0.085, 0.21, 0.28, 0.2);
-	band(hips, gold, -0.17, 0.28, 0.283, 0.022);
+	if (!costume) {
+		band(hips, cloak, -0.085, 0.21, 0.28, 0.2);
+		band(hips, gold, -0.17, 0.28, 0.283, 0.022);
+	}
 	const length = 0.46;
 	function leg(sign: number) {
 		const thigh = new THREE.Group();
@@ -45,14 +49,17 @@ export function createFootwork(
 		shin.position.y = -length;
 		shin.add(foot);
 		foot.position.y = -length;
-		band(thigh, cloak, -0.22, 0.136, 0.102, 0.49);
-		band(thigh, mantle, -0.354, 0.118, 0.113, 0.08);
-		band(shin, leather, -0.21, 0.112, 0.076, 0.49);
-		band(shin, gold, -0.084, 0.118, 0.115, 0.032);
-		const boot = new THREE.Mesh(new THREE.SphereGeometry(1, 12, 8), leather);
-		boot.scale.set(0.1, 0.085, 0.175);
-		boot.position.z = 0.055;
-		foot.add(boot);
+		if (costume) costume.leg(thigh, shin, foot);
+		else {
+			band(thigh, cloak, -0.22, 0.136, 0.102, 0.49);
+			band(thigh, mantle, -0.354, 0.118, 0.113, 0.08);
+			band(shin, leather, -0.21, 0.112, 0.076, 0.49);
+			band(shin, gold, -0.084, 0.118, 0.115, 0.032);
+			const boot = new THREE.Mesh(new THREE.SphereGeometry(1, 12, 8), leather);
+			boot.scale.set(0.1, 0.085, 0.175);
+			boot.position.z = 0.055;
+			foot.add(boot);
+		}
 
 		return (cycle: number, stride: number, air: number) => {
 			const swing = sign * Math.sin(cycle);
@@ -75,15 +82,17 @@ export function createFootwork(
 	const lead = leg(1);
 	const rear = leg(-1);
 	// Split coat tails pivot separately so the leading knee can clear the hem.
-	const tails = [-1, 1].map((sign) => {
-		const tail = new THREE.Group();
-		tail.position.set(sign * 0.11, 0, -0.15);
-		hips.add(tail);
-		band(tail, cloak, -0.39, 0.135, 0.215, 0.79).scale.z = 0.33;
-		band(tail, mantle, -0.71, 0.204, 0.22, 0.09).scale.z = 0.35;
-		band(tail, gold, -0.765, 0.221, 0.224, 0.026).scale.z = 0.35;
-		return tail;
-	});
+	const tails = costume
+		? []
+		: [-1, 1].map((sign) => {
+				const tail = new THREE.Group();
+				tail.position.set(sign * 0.11, 0, -0.15);
+				hips.add(tail);
+				band(tail, cloak, -0.39, 0.135, 0.215, 0.79).scale.z = 0.33;
+				band(tail, mantle, -0.71, 0.204, 0.22, 0.09).scale.z = 0.35;
+				band(tail, gold, -0.765, 0.221, 0.224, 0.026).scale.z = 0.35;
+				return tail;
+			});
 	function move(
 		time: number,
 		cast: number,
@@ -93,6 +102,7 @@ export function createFootwork(
 		air: number,
 		stride: number,
 	) {
+		costume?.animate(time, stride, air, hit, windup);
 		const cycle = time * 8 + side;
 		const step = Math.abs(stride) * (1 - air);
 		const brace = Math.max(windup, guard, hit);

@@ -1,4 +1,5 @@
 import * as T from "three";
+import type { DuelCostume } from "./duel-costume";
 import { createFootwork } from "./duel-mage-footwork";
 import { cue, sceneSkill } from "./duel-script";
 import { armor, joint, parts } from "./ultimate-cast-parts";
@@ -15,7 +16,7 @@ const draw = [
 	[1.96, -0.34, -0.38, 0.47],
 ];
 
-export function fighter(index: number, side: 1 | -1) {
+export function fighter(index: number, side: 1 | -1, costume?: DuelCostume) {
 	const samurai = index === 2,
 		cyber = index === 5,
 		ice = index === 6;
@@ -38,67 +39,84 @@ export function fighter(index: number, side: 1 | -1) {
 		textile,
 		black,
 		trim,
+		costume,
 	);
 	const body = joint(hips);
-	taper(body, black, 0.26, 0.28, 0.17, 0.52).scale.z = 0.78;
-	for (let i = 0; i < 3; i++) {
-		taper(
-			body,
-			i === 2 ? textile : steel,
-			0.15 + i * 0.121,
-			0.236 + i * 0.036,
-			0.208 + i * 0.03,
-			0.146,
-		).scale.z = 0.8;
-	}
-	taper(body, trim, 0.06, 0.215, 0.22, 0.058);
-	box(body, trim, 0, 0.35, 0.208, 0.157, 0.157, 0.065).rotation.z = Math.PI / 4;
-	box(body, glow, 0, 0.35, 0.249, 0.092, 0.092, 0.026).rotation.z = Math.PI / 4;
 	const head = joint(body, 0, 0.54);
-	shell(head, steel, 0, 0.17, 0, 0.234, 0.254, 0.224);
-	shell(head, black, 0, 0.16, 0.076, 0.226, 0.211, 0.192);
-	shell(head, glow, 0, 0.197, 0.116, 0.229, cyber ? 0.055 : 0.032, 0.169);
-	taper(head, textile, 0.037, 0.224, 0.291, 0.14);
 	const scarf = joint(head, 0, 0.06, -0.175);
-	box(scarf, textile, 0, 0, -0.384, 0.054, 0.133, 0.78);
-	box(scarf, trim, 0, 0, -0.71, 0.056, 0.136, 0.039);
-	if (samurai) {
-		taper(head, trim, 0.373, 0.048, 0.492, 0.22);
-		taper(head, black, 0.352, 0.064, 0.51, 0.213);
-		taper(head, textile, 0.3, 0.388, 0.411, 0.031);
-	} else if (cyber) {
-		for (const s of [-1, 1]) {
-			box(head, steel, s * 0.217, 0.184, 0, 0.065, 0.178, 0.227);
-			box(head, glow, s * 0.22, 0.286, -0.087, 0.024, 0.217, 0.032).rotation.x =
-				-0.38;
+	if (costume) costume.torso(body, head);
+	else {
+		taper(body, black, 0.26, 0.28, 0.17, 0.52).scale.z = 0.78;
+		for (let i = 0; i < 3; i++) {
+			taper(
+				body,
+				i === 2 ? textile : steel,
+				0.15 + i * 0.121,
+				0.236 + i * 0.036,
+				0.208 + i * 0.03,
+				0.146,
+			).scale.z = 0.8;
 		}
-	} else {
-		box(head, trim, 0, 0.24, 0.256, 0.046, 0.276, 0.041);
-		shell(head, textile, 0, 0.41, -0.104, 0.073, 0.155, 0.314).rotation.x =
-			0.31;
-		if (ice)
-			for (const s of [-1, 1])
-				spike(
+		taper(body, trim, 0.06, 0.215, 0.22, 0.058);
+		box(body, trim, 0, 0.35, 0.208, 0.157, 0.157, 0.065).rotation.z =
+			Math.PI / 4;
+		box(body, glow, 0, 0.35, 0.249, 0.092, 0.092, 0.026).rotation.z =
+			Math.PI / 4;
+		shell(head, steel, 0, 0.17, 0, 0.234, 0.254, 0.224);
+		shell(head, black, 0, 0.16, 0.076, 0.226, 0.211, 0.192);
+		shell(head, glow, 0, 0.197, 0.116, 0.229, cyber ? 0.055 : 0.032, 0.169);
+		taper(head, textile, 0.037, 0.224, 0.291, 0.14);
+		box(scarf, textile, 0, 0, -0.384, 0.054, 0.133, 0.78);
+		box(scarf, trim, 0, 0, -0.71, 0.056, 0.136, 0.039);
+		if (samurai) {
+			taper(head, trim, 0.373, 0.048, 0.492, 0.22);
+			taper(head, black, 0.352, 0.064, 0.51, 0.213);
+			taper(head, textile, 0.3, 0.388, 0.411, 0.031);
+		} else if (cyber) {
+			for (const s of [-1, 1]) {
+				box(head, steel, s * 0.217, 0.184, 0, 0.065, 0.178, 0.227);
+				box(
 					head,
 					glow,
-					s * 0.186,
-					0.389,
-					-0.091,
-					0.071,
-					0.26,
-					0.092,
-				).rotation.x = -0.48;
+					s * 0.22,
+					0.286,
+					-0.087,
+					0.024,
+					0.217,
+					0.032,
+				).rotation.x = -0.38;
+			}
+		} else {
+			box(head, trim, 0, 0.24, 0.256, 0.046, 0.276, 0.041);
+			shell(head, textile, 0, 0.41, -0.104, 0.073, 0.155, 0.314).rotation.x =
+				0.31;
+			if (ice)
+				for (const s of [-1, 1])
+					spike(
+						head,
+						glow,
+						s * 0.186,
+						0.389,
+						-0.091,
+						0.071,
+						0.26,
+						0.092,
+					).rotation.x = -0.48;
+		}
 	}
 	function arm(s: number) {
 		const upper = joint(body, s * 0.28, 0.407);
-		shell(upper, steel, 0, 0, 0, 0.152, 0.149, 0.172);
-		taper(upper, trim, -0.076, 0.157, 0.163, 0.028);
-		taper(upper, black, -0.186, 0.11, 0.09, 0.23);
 		const lower = joint(upper, 0, -0.282);
-		taper(lower, textile, -0.141, 0.093, 0.12, 0.282);
-		taper(lower, trim, -0.262, 0.121, 0.12, 0.045);
 		const hand = joint(lower, 0, -0.339);
-		shell(hand, black, 0, 0, 0, 0.099, 0.109, 0.094);
+		if (costume) costume.arm(upper, lower, hand);
+		else {
+			shell(upper, steel, 0, 0, 0, 0.152, 0.149, 0.172);
+			taper(upper, trim, -0.076, 0.157, 0.163, 0.028);
+			taper(upper, black, -0.186, 0.11, 0.09, 0.23);
+			taper(lower, textile, -0.141, 0.093, 0.12, 0.282);
+			taper(lower, trim, -0.262, 0.121, 0.12, 0.045);
+			shell(hand, black, 0, 0, 0, 0.099, 0.109, 0.094);
+		}
 		return { upper, lower, hand };
 	}
 	const swordArm = arm(side),

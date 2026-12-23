@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import type { DuelCostume } from "./duel-costume";
 import { createFootwork } from "./duel-mage-footwork";
 
 /**
@@ -8,7 +9,11 @@ import { createFootwork } from "./duel-mage-footwork";
  * @returns The `root` group, the staff `tip` and `pose`. Pose takes the time in seconds, then cast, hit, guard, windup
  * and air weights from 0 to 1 and a signed stride from -1 to 1. It leaves the root transform unchanged.
  */
-export function createDuelMage(color: number, side: 1 | -1) {
+export function createDuelMage(
+	color: number,
+	side: 1 | -1,
+	costume?: DuelCostume,
+) {
 	const root = new THREE.Group();
 	const tint = new THREE.Color(color);
 	function fabric(base: number, blend: number) {
@@ -100,41 +105,47 @@ export function createDuelMage(color: number, side: 1 | -1) {
 		mantle,
 		leather,
 		gold,
+		costume,
 	);
 	const sash = joint(hips, 0, 0, 0.21);
-	detail(sash, gold, 0, -0.25, 0, true).scale.set(0.132, 0.34, 0.037);
-	detail(sash, mantle, 0, -0.25, 0.014, true).scale.set(0.112, 0.31, 0.04);
 	const body = joint(hips, 0, 0, 0);
-	taper(body, cloak, 0.216, 0.265, 0.185, 0.46).scale.z = 0.78;
-	taper(body, leather, 0.034, 0.213, 0.217, 0.12);
-	taper(body, gold, 0.04, 0.22, 0.22, 0.022);
-	detail(body, gold, 0, 0.034, 0.218, true).scale.set(0.087, 0.095, 0.044);
-	taper(body, mantle, 0.476, 0.19, 0.365, 0.19).scale.z = 0.79;
-	taper(body, gold, 0.389, 0.356, 0.376, 0.024).scale.z = 0.79;
-	detail(body, gold, 0, 0.407, 0.265, true).scale.set(0.089, 0.128, 0.05);
-	detail(body, light, 0, 0.407, 0.302, true).scale.set(0.045, 0.074, 0.025);
-
 	const hood = joint(body, 0, 0.545, 0);
-	detail(hood, cloak, 0, 0.21, -0.032).scale.set(0.26, 0.3, 0.27);
-	taper(hood, mantle, 0.077, 0.232, 0.301, 0.171);
-	detail(hood, gold, 0, 0.208, 0.144).scale.set(0.213, 0.235, 0.135);
-	detail(hood, shadow, 0, 0.202, 0.164).scale.set(0.198, 0.22, 0.135);
-	detail(hood, jewel, 0, 0.42, 0.217, true).scale.set(0.045, 0.078, 0.04);
-	for (const sign of [-1, 1]) {
-		const eye = detail(hood, light, sign * 0.073, 0.21, 0.288);
-		eye.scale.set(0.041, 0.017, 0.014);
-		eye.rotation.z = sign * 0.24;
-	}
+	if (costume) costume.torso(body, hood);
+	else {
+		detail(sash, gold, 0, -0.25, 0, true).scale.set(0.132, 0.34, 0.037);
+		detail(sash, mantle, 0, -0.25, 0.014, true).scale.set(0.112, 0.31, 0.04);
+		taper(body, cloak, 0.216, 0.265, 0.185, 0.46).scale.z = 0.78;
+		taper(body, leather, 0.034, 0.213, 0.217, 0.12);
+		taper(body, gold, 0.04, 0.22, 0.22, 0.022);
+		detail(body, gold, 0, 0.034, 0.218, true).scale.set(0.087, 0.095, 0.044);
+		taper(body, mantle, 0.476, 0.19, 0.365, 0.19).scale.z = 0.79;
+		taper(body, gold, 0.389, 0.356, 0.376, 0.024).scale.z = 0.79;
+		detail(body, gold, 0, 0.407, 0.265, true).scale.set(0.089, 0.128, 0.05);
+		detail(body, light, 0, 0.407, 0.302, true).scale.set(0.045, 0.074, 0.025);
 
+		detail(hood, cloak, 0, 0.21, -0.032).scale.set(0.26, 0.3, 0.27);
+		taper(hood, mantle, 0.077, 0.232, 0.301, 0.171);
+		detail(hood, gold, 0, 0.208, 0.144).scale.set(0.213, 0.235, 0.135);
+		detail(hood, shadow, 0, 0.202, 0.164).scale.set(0.198, 0.22, 0.135);
+		detail(hood, jewel, 0, 0.42, 0.217, true).scale.set(0.045, 0.078, 0.04);
+		for (const sign of [-1, 1]) {
+			const eye = detail(hood, light, sign * 0.073, 0.21, 0.288);
+			eye.scale.set(0.041, 0.017, 0.014);
+			eye.rotation.z = sign * 0.24;
+		}
+	}
 	function arm(sign: number) {
 		const shoulder = joint(body, sign * 0.277, 0.393, 0);
-		detail(shoulder, mantle, 0, 0, 0).scale.set(0.136, 0.126, 0.153);
-		taper(shoulder, cloak, -0.143, 0.112, 0.087, 0.29);
 		const elbow = joint(shoulder, 0, -0.27, 0);
-		taper(elbow, mantle, -0.134, 0.091, 0.128, 0.284);
-		taper(elbow, gold, -0.263, 0.13, 0.131, 0.029);
 		const hand = joint(elbow, 0, -0.337, 0);
-		detail(hand, leather, 0, 0, 0).scale.set(0.084, 0.093, 0.083);
+		if (costume) costume.arm(shoulder, elbow, hand);
+		else {
+			detail(shoulder, mantle, 0, 0, 0).scale.set(0.136, 0.126, 0.153);
+			taper(shoulder, cloak, -0.143, 0.112, 0.087, 0.29);
+			taper(elbow, mantle, -0.134, 0.091, 0.128, 0.284);
+			taper(elbow, gold, -0.263, 0.13, 0.131, 0.029);
+			detail(hand, leather, 0, 0, 0).scale.set(0.084, 0.093, 0.083);
+		}
 		return { shoulder, elbow, hand };
 	}
 	const wand = arm(side);

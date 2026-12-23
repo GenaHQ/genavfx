@@ -2,6 +2,7 @@ import * as T from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { type Action, action } from "./duel-action";
 import { director } from "./duel-camera";
+import type { DuelCostumeFactory } from "./duel-costume";
 import { sceneSkill } from "./duel-script";
 import { createDuelSet } from "./duel-sets";
 import { createSpell } from "./duel-spell";
@@ -12,9 +13,14 @@ import { createWorld, worldFog } from "./ultimate-worlds";
 /**
  * Create a self-contained duel renderer, exported from `@genavfx/three/scenes`. It follows the canvas CSS size.
  * @param index Index into `duels`: selects the set and cast.
+ * @param costume Optional factory for dressing each human actor on the existing animated joints.
  * @returns Playback and view controls. Call `dispose` when finished.
  */
-export function createDuelStage(canvas: HTMLCanvasElement, index: number) {
+export function createDuelStage(
+	canvas: HTMLCanvasElement,
+	index: number,
+	costume?: DuelCostumeFactory,
+) {
 	const renderer = new T.WebGLRenderer({
 		canvas,
 		antialias: true,
@@ -36,7 +42,7 @@ export function createDuelStage(canvas: HTMLCanvasElement, index: number) {
 	const world = extended ? createWorld(index, scene) : undefined;
 	if (!extended) scene.add(createDuelSet(index === 1));
 	const colors = [0x56dfff, 0xff681d];
-	const cast = createCast(index, scene);
+	const cast = createCast(index, scene, costume);
 	const ultimate = extended ? ultimateEffects(scene) : undefined;
 	const spells = extended ? [] : colors.map(createSpell);
 	const shadows = cast.map(() => {
