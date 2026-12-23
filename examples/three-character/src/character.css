@@ -55,6 +55,15 @@ header {
 strong {
 	color: var(--accent);
 }
+header strong::before {
+	content: "";
+	flex: none;
+	height: 22px;
+	aspect-ratio: 174 / 128;
+	background:
+		url("../../../apps/studio/src/brand-fox-mark.webp?inline") center / contain
+		no-repeat;
+}
 h1 {
 	font-size: 13px;
 }
