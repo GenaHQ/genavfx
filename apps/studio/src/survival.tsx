@@ -1,33 +1,24 @@
 import {
-	BowArrow,
 	ChevronRight,
-	Flame,
-	Hammer,
+	ChevronUp,
 	Heart,
-	MoveRight,
-	Orbit,
 	Pause,
-	Shield,
-	Sword,
 	Swords,
 	Wind,
-	Zap,
 } from "lucide-react";
 import { useState } from "react";
 import { techniques, ultimateSkills } from "../../../packages/combat/src";
 import { useSurvival } from "./survival-session";
+import { SkillBadge } from "./survival-skill-badge";
 import { WorkspaceNav } from "./workspace-nav";
 import "./survival.css";
+import "./survival-metal.css";
+import "./survival-roster.css";
+import "./survival-skills.css";
 
-const heroes = [
-	["Dawn Knight", "Sword", Sword, 0],
-	["Sky Lancer", "Spear", MoveRight, 2],
-	["Ember Titan", "Hammer", Hammer, 8],
-	["Frost Ranger", "Bow", BowArrow, 5],
-	["Storm Sage", "Staff", Zap, 10],
-	["Tide Mystic", "Orb", Orbit, 9],
-] as const;
-const attacks = techniques();
+import { heroes } from "./hero-roster";
+
+const attacks = techniques().slice(0, 12);
 const clock = (t: number) =>
 	[Math.floor(t / 60), Math.floor(t % 60)]
 		.map((n) => String(n).padStart(2, "0"))
@@ -38,6 +29,7 @@ export function Survival() {
 		[ult, setUlt] = useState(0);
 	const {
 		canvas,
+		hitLayer,
 		frame: f,
 		menu,
 		paused,
@@ -45,6 +37,15 @@ export function Survival() {
 	} = useSurvival(hero, basic, ult);
 	const act = actions.current;
 	const [name, weapon] = heroes[hero];
+	const special = attacks.length + ult;
+	const badges = [
+		basic,
+		special,
+		"health",
+		"speed",
+		"interval",
+		"damage",
+	] as const;
 	const over = f?.state === "victory" || f?.state === "defeat";
 	const upgrades = [
 		[
@@ -76,90 +77,124 @@ export function Survival() {
 	return (
 		<main className="survival">
 			<canvas ref={canvas} aria-label="Survival arena" />
+			<div
+				className="sv-hits"
+				hidden={menu || over}
+				aria-hidden="true"
+				ref={hitLayer}
+			/>
 			<div className="sv-nav">
 				<WorkspaceNav current="Survival" />
 			</div>
 			{f &&
 				(menu ? (
-					<div className="sv-lobby">
-						<section className="sv-roster">
-							<div className="sv-kicker">GenaVFX / Arena</div>
-							<h1>Survival</h1>
-							<p>Clear six waves at the Astral Shrine.</p>
-							<div className="sv-heroes">
-								{heroes.map(([title, gear, Icon, spell], i) => (
-									<button
-										type="button"
-										key={title}
-										aria-pressed={hero === i}
-										onClick={() => {
-											setHero(i);
-											setBasic(i);
-											setUlt(spell);
-										}}
-									>
-										<Icon />
-										<span>
-											{title}
-											<small>{gear}</small>
-										</span>
-									</button>
-								))}
-							</div>
-						</section>
-						<section className="sv-kit">
-							<div className="sv-kicker">{weapon} · Loadout</div>
-							<h2>{name}</h2>
-							<div className="sv-stats">
-								<span>
-									<Heart />
-									{f.maxHp} HP
-								</span>
-								<span>
-									<Swords />
-									{f.damage} DMG
-								</span>
-								<span>
-									<Wind />
-									{f.speed.toFixed(1)} m/s
-								</span>
-							</div>
-							<label>
-								Auto attack
-								<select
-									value={basic}
-									onChange={(e) => setBasic(+e.target.value)}
+					<details open className="sv-selection">
+						<summary>
+							<ChevronUp aria-hidden="true" /> Loadout
+						</summary>
+						<div className="sv-lobby">
+							<section className="sv-roster">
+								<div className="sv-kicker">GenaVFX / Arena</div>
+								<h1>Survival</h1>
+								<p>Clear six waves at the Astral Shrine.</p>
+								<div className="sv-heroes">
+									{heroes.map(([title, gear, spell], i) => (
+										<button
+											type="button"
+											key={title}
+											aria-pressed={hero === i}
+											onClick={() => {
+												setHero(i);
+												setBasic(i);
+												setUlt(spell);
+											}}
+										>
+											<span
+												aria-hidden="true"
+												className="sv-portrait"
+												style={{ backgroundPositionX: `${i * 20}%` }}
+											/>
+											<span>
+												{title}
+												<small>{gear}</small>
+											</span>
+										</button>
+									))}
+								</div>
+							</section>
+							<section className="sv-kit">
+								<div className="sv-kicker">{weapon} · Loadout</div>
+								<h2>{name}</h2>
+								<div className="sv-stats">
+									<span>
+										<Heart />
+										{f.maxHp} HP
+									</span>
+									<span>
+										<Swords />
+										{f.damage} DMG
+									</span>
+									<span>
+										<Wind />
+										{f.speed.toFixed(1)} m/s
+									</span>
+								</div>
+								<label>
+									Auto attack
+									<span className="sv-picker">
+										<SkillBadge skill={basic} />
+										<select
+											value={basic}
+											onChange={(e) => setBasic(+e.target.value)}
+										>
+											{attacks.map((a, i) => (
+												<option key={a} value={i}>
+													{a}
+												</option>
+											))}
+										</select>
+									</span>
+								</label>
+								<label>
+									Ultimate · Q
+									<span className="sv-picker">
+										<SkillBadge skill={special} />
+										<select
+											value={ult}
+											onChange={(e) => setUlt(+e.target.value)}
+										>
+											{ultimateSkills.map((a, i) => (
+												<option key={a} value={i}>
+													{a}
+												</option>
+											))}
+										</select>
+									</span>
+								</label>
+								<p className="sv-shortcuts">
+									<kbd>WASD</kbd> move · <kbd>Space</kbd> dodge · <kbd>Q</kbd>{" "}
+									ultimate
+									<br />
+									<kbd>Esc</kbd> pause · <kbd>1–3</kbd> choose upgrade
+								</p>
+								<button
+									type="button"
+									className="sv-primary"
+									onClick={act.start}
 								>
-									{attacks.slice(0, 12).map((a, i) => (
-										<option key={a} value={i}>
-											{a}
-										</option>
-									))}
-								</select>
-							</label>
-							<label>
-								Ultimate · Q
-								<select value={ult} onChange={(e) => setUlt(+e.target.value)}>
-									{ultimateSkills.map((a, i) => (
-										<option key={a} value={i}>
-											{a}
-										</option>
-									))}
-								</select>
-							</label>
-							<p>
-								WASD move · Space dodge · Q ultimate
-								<br />
-								Esc pause · 1–3 choose upgrade
-							</p>
-							<button type="button" className="sv-primary" onClick={act.start}>
-								Begin run <ChevronRight />
-							</button>
-						</section>
-					</div>
+									Begin run <ChevronRight />
+								</button>
+							</section>
+						</div>
+					</details>
 				) : (
 					<>
 						<section className="sv-hud">
+							<span
+								className="sv-portrait"
+								aria-hidden="true"
+								style={{ backgroundPositionX: `${hero * 20}%` }}
+							/>
 							<div>
 								<strong>{name}</strong>
 								<span>
@@ -174,6 +209,9 @@ export function Survival() {
 								</span>
 							</div>
 							<progress aria-label="Experience" value={f.xp} max={f.needed} />
+							<div className="sv-total">
+								Damage dealt <strong>{f.totalDamage}</strong>
+							</div>
 						</section>
 						<div className="sv-score">
 							<b>Wave {f.wave} / 6</b>
@@ -191,11 +229,11 @@ export function Survival() {
 						</div>
 						<section className="sv-bar">
 							<span>
-								<Sword />
+								<SkillBadge skill={basic} />
 								{attacks[basic]} · {f.rank === 3 ? "Evolved" : f.rank}
 							</span>
 							<button type="button" {...hold("Space")} disabled={f.dodgeCd > 0}>
-								<Shield />{" "}
+								<SkillBadge skill="dodge" />{" "}
 								{f.dodgeCd > 0 ? `${f.dodgeCd.toFixed(1)}s` : "Space · Dodge"}
 							</button>
 							<button
@@ -203,7 +241,7 @@ export function Survival() {
 								{...hold("KeyQ")}
 								disabled={f.ultimateCd > 0}
 							>
-								<Flame />Q · {ultimateSkills[ult]} ·{" "}
+								<SkillBadge skill={special} />Q · {ultimateSkills[ult]} ·{" "}
 								{f.ultimateCd > 0
 									? `${f.ultimateCd.toFixed(1)}s`
 									: f.power === 3
@@ -230,16 +268,23 @@ export function Survival() {
 													? "Victory"
 													: "Defeat"}
 									</h2>
+									{over && (
+										<p className="sv-total">
+											Damage dealt <strong>{f.totalDamage}</strong>
+										</p>
+									)}
 									{f.state === "upgrade" ? (
 										<>
 											<p>Choose one upgrade. Rank III evolves a skill.</p>
 											{f.choices.map((id, i) => (
 												<button
 													type="button"
+													className="sv-choice"
 													key={id}
 													onClick={() => act.choose(i)}
 												>
-													{i + 1}
+													<kbd>{i + 1}</kbd>
+													<SkillBadge skill={badges[id]} />
 													<span>
 														{upgrades[id][0]}
 														<small>{upgrades[id][1]}</small>

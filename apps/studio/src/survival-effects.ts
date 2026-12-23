@@ -17,7 +17,7 @@ import { groundEffects } from "./survival-effects-ground";
 import { strike } from "./survival-effects-strike";
 
 // Combat technique presets in techniques() order, followed by the shared ultimates.
-const colors = [
+export const colors = [
 	0xff7142, 0x6ffaff, 0xff4826, 0x57caff, 0xc6a5ff, 0xff8215, 0xffb526,
 	0x79ffbe, 0xff3820, 0x45ffd4, 0xff6118, 0x568aff,
 ];
