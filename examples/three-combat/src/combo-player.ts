@@ -1,5 +1,5 @@
 import { type Beat, Combo, type Technique } from "@genavfx/combat";
-import type { PerspectiveCamera, WebGLRenderer } from "three";
+import type { PerspectiveCamera, Texture, WebGLRenderer } from "three";
 import type { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import {
 	moves,
@@ -11,7 +11,7 @@ import { cinemaFocus } from "./cinema-focus";
 import { comboCamera } from "./combo-camera";
 import { comboStage } from "./combo-stage";
 import type { Pair } from "./element-pairs";
-import { fightPlans } from "./fight-plans";
+import { defaultHeroes, fightPlans } from "./fight-plans";
 
 function title(beat: Beat) {
 	if (beat.outcome !== "hit") return responseLabel(beat);
@@ -34,6 +34,7 @@ export function comboPlayer(
 	camera: PerspectiveCamera,
 	controls: OrbitControls,
 	renderer: WebGLRenderer,
+	environment: Texture,
 	markers: HTMLElement[],
 	restart: () => void,
 	preview: (time: number) => void,
@@ -46,6 +47,7 @@ export function comboPlayer(
 	let length = 1;
 	let currentAttack: Technique = "Crescent Cleave";
 	let custom: Combo | undefined;
+	let actors: [number, number] | undefined;
 	let plan: Combo | undefined;
 	const buttons = Array.from({ length: 6 }, (_, i) => {
 		const b = node("combo").appendChild(document.createElement("button"));
@@ -71,7 +73,8 @@ export function comboPlayer(
 						dash,
 					}))
 				: [{ attacker: 0, attack: currentAttack, outcome: "hit", dash: true }],
-		(next, index) => {
+		(next, index, cast) => {
+			actors = cast;
 			custom = next;
 			if (!next) {
 				restart();
@@ -102,7 +105,9 @@ export function comboPlayer(
 		);
 		if (!plan) return;
 		stage ??= comboStage();
-		stage.prepare(plan);
+		stage.scene.environment = environment;
+		stage.scene.environmentIntensity = 0.58;
+		stage.prepare(plan, actors ?? defaultHeroes);
 		node("name").textContent = custom ? "Fight Plans" : `${attack} ×${length}`;
 		phases.replaceChildren(
 			...plan.beats.map((beat) => {

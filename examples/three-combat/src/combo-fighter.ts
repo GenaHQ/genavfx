@@ -15,7 +15,18 @@ export function comboFighter(side: 1 | -1) {
 	const root = new T.Group();
 	const facing = group(root);
 	facing.rotation.y = side === 1 ? Math.PI : 0;
-	const rig = knight(facing, side === 1);
+	const rigs = new Map<number, ReturnType<typeof knight>>();
+	let rig: ReturnType<typeof knight>;
+	function selectHero(id: number) {
+		if (rig) rig.root.visible = false;
+		let next = rigs.get(id);
+		if (!next) {
+			next = knight(facing, id);
+			rigs.set(id, next);
+		}
+		rig = next;
+		rig.root.visible = true;
+	}
 	const hand = group(facing),
 		tip = group(hand);
 	let bowString: T.Object3D[] = [];
@@ -193,7 +204,7 @@ export function comboFighter(side: 1 | -1) {
 		hand.quaternion.copy(rotation);
 		if (weapon === "Bow") poseBowString(bowString, m.draw);
 		hand.position.copy(m.wrist);
-		rig(m, time);
+		rig.pose(m, time);
 	}
-	return { root, hand, tip, pose, apply };
+	return { root, hand, tip, pose, apply, selectHero };
 }

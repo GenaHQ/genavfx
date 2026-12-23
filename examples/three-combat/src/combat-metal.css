@@ -1,0 +1,106 @@
+#combat #shots button {
+	border-radius: 4px;
+}
+#combat {
+	background: #07131e;
+}
+#combat header nav {
+	padding-top: 0;
+	padding-bottom: 2px;
+}
+#combat .label {
+	padding-top: 7px;
+}
+#combat :is(#attacks, #combo, #sequence) {
+	gap: 7px 5px;
+}
+#combat #attacks button {
+	--face:
+		radial-gradient(
+			ellipse 48px 40px at 13px 50%,
+			color-mix(in srgb, var(--color) 26%, transparent),
+			transparent
+		),
+		linear-gradient(#243d51, #10202c);
+	min-height: 44px;
+}
+#combat #attacks button::before {
+	width: 11px;
+	height: 11px;
+	border-radius: 2px;
+	background:
+		linear-gradient(135deg, #ffffffd6, transparent 47%, #06132873), var(--color);
+	box-shadow:
+		0 0 0 1px #0c1925,
+		0 0 0 2px var(--color),
+		0 0 7px var(--color);
+}
+#combat #attacks button[aria-pressed="true"] {
+	--face: var(--gilt);
+}
+#combat #attacks button[aria-pressed="true"]::before {
+	box-shadow: 0 0 0 2px #3c2816;
+}
+#combat #director summary {
+	line-height: 24px;
+	padding: 10px;
+	margin-bottom: 5px;
+	color: var(--accent);
+}
+#combat #sequence {
+	padding: 3px 2px 5px;
+}
+#combat #sequence button {
+	--face: linear-gradient(
+		110deg,
+		color-mix(in srgb, var(--team) 22%, #10202e),
+		#101e2a
+	);
+}
+#combat #sequence button[aria-pressed="true"],
+#combat #sequence button.drop {
+	--rim: var(--brass);
+	--face: linear-gradient(115deg, #66462b, #2b211b);
+	text-shadow: 0 1px #181009;
+	color: #ffe8b4;
+}
+#combat #sequence button.drop {
+	outline: 2px solid var(--accent);
+	outline-offset: -3px;
+}
+#combat #sequence button:active {
+	translate: none;
+}
+
+#combat #phases div {
+	background: linear-gradient(#324c60, #152638);
+	box-shadow:
+		inset 0 1px #91b2c761,
+		inset 0 -2px #01091696;
+}
+#combat #phases .active,
+#combat #shots button.active {
+	background: var(--gilt);
+	text-shadow: 0 1px #fff5c6;
+	color: #241c11;
+}
+#combat #shots {
+	gap: 3px;
+	padding-bottom: 3px;
+}
+#combat .plan-row {
+	margin-bottom: 9px;
+}
+#combat #notice {
+	border: 1px solid #ce8e65;
+	border-radius: 8px;
+	box-shadow: var(--panel-shadow);
+}
+@media (max-width: 860px) {
+	#combat .models {
+		padding-bottom: 8px;
+	}
+	#combat header nav {
+		gap: 2px;
+	}
+}

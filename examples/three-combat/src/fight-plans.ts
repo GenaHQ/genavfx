@@ -1,4 +1,5 @@
 import {
+	attacks as baseAttacks,
 	Combo,
 	elements,
 	type FightStep,
@@ -6,6 +7,7 @@ import {
 	techniques,
 	ultimateSkills,
 } from "@genavfx/combat";
+import { heroes } from "../../../apps/studio/src/hero-roster";
 import {
 	directorFields,
 	moves,
@@ -16,15 +18,24 @@ import { elementLabel } from "./element-types";
 import { samplePlans } from "./sample-plans";
 import "./fight-plans.css";
 
+type Cast = readonly [number, number];
+export const defaultHeroes: Cast = [0, 2];
+function validCast(value: unknown): value is Cast {
+	return (
+		Array.isArray(value) &&
+		value.length === 2 &&
+		value.every((id) => Number.isInteger(id) && id >= 0 && id < heroes.length)
+	);
+}
 const storage = "genavfx.combat.plans.v1";
 function readPlans() {
-	const plans = new Map<string, FightStep[]>();
+	const plans = new Map<string, { steps: FightStep[]; cast: Cast }>();
 	try {
 		const entries = JSON.parse(localStorage.getItem(storage) ?? "[]");
 		if (Array.isArray(entries))
 			for (const entry of entries) {
 				if (!Array.isArray(entry)) continue;
-				const [name, steps] = entry;
+				const [name, steps, cast] = entry;
 				if (
 					typeof name === "string" &&
 					name.trim() &&
@@ -32,7 +43,10 @@ function readPlans() {
 					steps.length &&
 					steps.every(isFightStep)
 				)
-					plans.set(name, steps);
+					plans.set(name, {
+						steps,
+						cast: validCast(cast) ? cast : defaultHeroes,
+					});
 			}
 	} catch {
 		/* File URLs may disable storage. Editing still works in memory. */
@@ -46,7 +60,11 @@ const colors = ["Blue", "Red"];
 
 export function fightPlans(
 	seed: () => FightStep[],
-	apply: (plan: Combo | undefined, index: number) => void,
+	apply: (
+		plan: Combo | undefined,
+		index: number,
+		cast?: [number, number],
+	) => void,
 ) {
 	const toggle = get("plans"),
 		editor = get("plan-editor"),
@@ -61,6 +79,22 @@ export function fightPlans(
 	const save = get("save-plan"),
 		load = get("load-plan"),
 		status = get("plan-status");
+	const selectors = [
+		get<HTMLSelectElement>("blue-hero"),
+		get<HTMLSelectElement>("red-hero"),
+	] as const;
+	for (const field of selectors) {
+		for (const [id, [title]] of heroes.entries())
+			field.add(new Option(title, String(id)));
+		field.onchange = () => refresh(selected);
+	}
+	function setRoster(pair: readonly [number, number]) {
+		for (const [i, field] of selectors.entries()) field.selectedIndex = pair[i];
+	}
+	setRoster(defaultHeroes);
+	function roster(): [number, number] {
+		return [selectors[0].selectedIndex, selectors[1].selectedIndex];
+	}
 	const director = directorFields();
 	const element = get<HTMLSelectElement>("element");
 	for (const key of elements) element.add(new Option(elementLabel(key), key));
@@ -85,9 +119,15 @@ export function fightPlans(
 	for (const skill of ultimateSkills) opposing.add(new Option(skill, skill));
 	const group = document.createElement("optgroup");
 	group.label = "Ultimate Skills";
-	for (const item of attacks) {
-		if (item === ultimateSkills[0]) attack.append(group);
-		(group.parentNode ? group : attack).append(new Option(item, item));
+	const base = document.createElement("optgroup");
+	base.label = "Base attacks";
+	const variants = document.createElement("optgroup");
+	variants.label = "Variants";
+	attack.append(base, variants, group);
+	for (const [index, item] of attacks.entries()) {
+		const section = index < baseAttacks.length ? base : variants;
+		const ultimate = index >= attacks.length - ultimateSkills.length;
+		(ultimate ? group : section).append(new Option(item, item));
 	}
 	for (const key of saved.keys()) personal.append(new Option(key, key));
 	function select(index: number) {
@@ -152,7 +192,7 @@ export function fightPlans(
 				b.append(number, label);
 				b.onclick = () => {
 					select(i);
-					apply(plan, i);
+					apply(plan, i, roster());
 				};
 				b.ondragstart = (e) => {
 					drag = i;
@@ -179,7 +219,11 @@ export function fightPlans(
 			}),
 		);
 		select(index);
-		apply(plan, index);
+		for (const field of selectors) {
+			const portrait = field.previousElementSibling as HTMLElement;
+			portrait.style.backgroundPositionX = `${field.selectedIndex * 20}%, center`;
+		}
+		apply(plan, index, roster());
 	}
 	toggle.onclick = () => {
 		const open = editor.hidden;
@@ -244,8 +288,10 @@ export function fightPlans(
 	};
 	load.onclick = () => {
 		const sample = templates.get(library.selectedOptions[0]);
-		const steps = sample ?? saved.get(library.value);
+		const personalPlan = sample ? undefined : saved.get(library.value);
+		const steps = sample ?? personalPlan?.steps;
 		if (!steps) return;
+		setRoster(personalPlan?.cast ?? defaultHeroes);
 		draft = structuredClone(steps);
 		name.value = sample ? "" : library.value;
 		name.dispatchEvent(new Event("input"));
@@ -254,12 +300,17 @@ export function fightPlans(
 	save.onclick = () => {
 		const key = name.value.trim();
 		if (!saved.has(key)) personal.append(new Option(key, key));
-		saved.set(key, structuredClone(draft));
+		saved.set(key, { steps: structuredClone(draft), cast: roster() });
 		library.selectedIndex = 1 + templates.size + [...saved.keys()].indexOf(key);
 		load.disabled = false;
 		save.textContent = "Update";
 		try {
-			localStorage.setItem(storage, JSON.stringify([...saved]));
+			localStorage.setItem(
+				storage,
+				JSON.stringify(
+					[...saved].map(([title, { steps, cast }]) => [title, steps, cast]),
+				),
+			);
 			status.textContent = "Saved";
 		} catch {
 			status.textContent = "Saved for this session only";

@@ -1,5 +1,4 @@
 import { expect, test } from "bun:test";
-import { comboStage } from "../../examples/three-combat/src/combo-stage";
 import { samplePlans } from "../../examples/three-combat/src/sample-plans";
 import {
 	baseAttack,
@@ -7,6 +6,7 @@ import {
 	isFightStep,
 	ultimateSkills,
 } from "../../packages/combat/src";
+import { comboStage } from "./armored-stage";
 
 test("Every ultimate pairing shares one centered blocked event and both recoil", () => {
 	const stage = comboStage();
@@ -34,7 +34,7 @@ test("Every ultimate pairing shares one centered blocked event and both recoil",
 						},
 					]);
 					expect(beat.target[0]).toBeCloseTo((beat.to[0] + beat.to[1]) / 2);
-					stage.prepare(plan);
+					stage.prepare(plan, [0, 2]);
 					const sample = (p: number) => {
 						const { actor, defender, target } = stage.draw(
 							beat,

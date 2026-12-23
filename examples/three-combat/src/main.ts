@@ -14,11 +14,15 @@ import { createRuntime } from "@genavfx/core";
 import {
 	PCFShadowMap,
 	PerspectiveCamera,
+	PMREMGenerator,
 	Scene,
 	Vector3,
 	WebGLRenderer,
 } from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import armorModel from "../../../apps/studio/src/astral-guard.glb?inline&url";
+import { loadArmor } from "../../../apps/studio/src/survival-hero-armor";
 import { ultimateEffects } from "../../../packages/three/src/ultimate-effects";
 import { Arena, release, weapons } from "./arena";
 import { attackCamera } from "./attack-camera";
@@ -28,7 +32,10 @@ import { Effects, type Sample, techniquePreset } from "./effects";
 import { elementPairs, type Pair } from "./element-pairs";
 import { elementPlayback, trainingHits } from "./element-playback";
 import { elementLabel } from "./element-types";
+import { defaultHeroes } from "./fight-plans";
 import "./combat.css";
+import "../../../apps/studio/src/workspace-metal.css";
+import "./combat-metal.css";
 
 function el<T extends HTMLElement = HTMLInputElement>(id: string) {
 	return document.getElementById(id) as T;
@@ -37,11 +44,10 @@ if (location.protocol !== "file:" && !location.pathname.endsWith(".html")) {
 	for (const a of document.querySelectorAll<HTMLAnchorElement>(
 		"a[data-workspace]",
 	)) {
+		const studio = new URL("/", location.href);
+		if (location.port === "4287") studio.port = "4285";
 		a.href =
-			location.protocol +
-			"//" +
-			location.hostname +
-			":4285/" +
+			studio.href +
 			(a.dataset.workspace === "VFX" ? "" : a.dataset.workspace?.toLowerCase());
 	}
 }
@@ -65,7 +71,15 @@ async function start() {
 	const renderer = new WebGLRenderer({ canvas, antialias: true });
 	renderer.shadowMap.enabled = true;
 	renderer.shadowMap.type = PCFShadowMap;
-	const arena = new Arena(scene);
+	await loadArmor(armorModel);
+	const room = new RoomEnvironment();
+	const pmrem = new PMREMGenerator(renderer);
+	const env = pmrem.fromScene(room, 0.04, 0.1, 100, { size: 64 });
+	room.dispose();
+	pmrem.dispose();
+	scene.environment = env.texture;
+	scene.environmentIntensity = 0.58;
+	const arena = new Arena(scene, defaultHeroes[0]);
 	const layer = new Scene();
 	scene.add(layer);
 	const ultimate = ultimateEffects(layer);
@@ -99,6 +113,7 @@ async function start() {
 		camera,
 		controls,
 		renderer,
+		env.texture,
 		markers,
 		restart,
 		(time) => {
@@ -132,7 +147,10 @@ async function start() {
 	});
 	const selector = el<HTMLSelectElement>("weapon");
 	for (const name of weapons) selector.add(new Option(name, name));
-	const buttons = moves.map((name) => {
+	const buttons = moves.map((name, index) => {
+		if (index === attacks.length)
+			el("attacks").appendChild(document.createElement("h3")).textContent =
+				"Variants";
 		if (name === ultimateSkills[0])
 			el("attacks").appendChild(document.createElement("h2")).textContent =
 				"Ultimate Skills";
@@ -297,7 +315,9 @@ async function start() {
 		play.textContent = playing ? "Pause" : "Play";
 		slider.value = String(t);
 	}
-	const resize = new ResizeObserver(() => {
+	const panel = el<HTMLElement>("combat-tools");
+	const tools = el<HTMLButtonElement>("tools-toggle");
+	function frameArena() {
 		const w = canvas.clientWidth,
 			h = canvas.clientHeight;
 		if (!w || !h) return;
@@ -305,13 +325,25 @@ async function start() {
 		renderer.setSize(w, h, false);
 		camera.clearViewOffset();
 		camera.aspect = w / h;
-		const overlay = window.innerWidth > 860 && window.innerHeight > 360;
-		if (overlay) camera.setViewOffset(w, h, 158, 46, w, h);
-		const available = (overlay ? w - 332 : w) / h;
+		const overlay = getComputedStyle(el("stage")).position === "absolute";
+		const reserved = overlay && !panel.hidden ? w - panel.offsetLeft : 0;
+		if (overlay) camera.setViewOffset(w, h, reserved / 2, 46, w, h);
+		const available = (w - reserved) / h;
 		camera.fov =
 			(2 * Math.atan(Math.max(0.255, 0.415 / available)) * 180) / Math.PI;
 		camera.updateProjectionMatrix();
 		draw();
+	}
+	const resize = new ResizeObserver(frameArena);
+	function showTools(open: boolean) {
+		panel.hidden = !open;
+		tools.setAttribute("aria-expanded", String(open));
+		frameArena();
+	}
+	tools.onclick = () => showTools(!!panel.hidden);
+	el("plans").addEventListener("click", () => {
+		showTools(true);
+		panel.scrollTop = 0;
 	});
 	configure();
 	mode.onclick = () => {
@@ -413,6 +445,7 @@ async function start() {
 		effects.dispose();
 		combo.dispose();
 		arena.dispose();
+		env.dispose();
 		renderer.dispose();
 	});
 }

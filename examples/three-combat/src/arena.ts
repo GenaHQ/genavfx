@@ -41,7 +41,7 @@ export class Arena {
 	private root = new T.Group();
 	private key = stage(this.root);
 	private actor = group(this.root);
-	private pose = knight(this.actor);
+	private pose: ReturnType<typeof knight>["pose"];
 	private targets = [
 		dummy(this.root, 0),
 		dummy(this.root, 1.6),
@@ -60,7 +60,11 @@ export class Arena {
 	private background: T.Scene["background"];
 	private fog: T.Scene["fog"];
 
-	constructor(private scene: T.Scene) {
+	constructor(
+		private scene: T.Scene,
+		hero: number,
+	) {
+		this.pose = knight(this.actor, hero).pose;
 		this.background = scene.background;
 		this.fog = scene.fog;
 		scene.background = new T.Color(0x0a101c);
