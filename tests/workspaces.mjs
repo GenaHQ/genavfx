@@ -26,7 +26,9 @@ try {
 	const link = (name) =>
 		page.locator("nav[aria-label=Workspaces]").getByText(name, { exact: true });
 	const mobile = async (name) => {
-		for (const width of [320, 390, 820]) {
+		for (const width of name === "VFX"
+			? [320, 390, 600, 740, 820]
+			: [320, 390, 820]) {
 			await page.setViewportSize({ width, height: 844 });
 			await photo(name + width);
 			if (name === "VFX") {

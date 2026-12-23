@@ -1,0 +1,319 @@
+/* "Ink and flame": the skin of the VFX workspace.
+   Flat ink-navy cards with hairline borders. Flame orange is kept for the
+   primary action, the current selection and playback progress. */
+#root > main.catalog {
+	--deep: #050914;
+	--surface: #0c1322;
+	--raised: #121b30;
+	--line: #1e2a40;
+	--line-strong: #2c3b58;
+	--field-line: #54678c;
+	--ink: #eef2f8;
+	--muted: #9fb0c8;
+	--flame: #ff5a00;
+	--flame-lit: #ff7a2e;
+	--on-flame: #1a0a00;
+	--accent: var(--flame);
+	--focus: #ffffff;
+	--ease: 0.14s;
+	background: var(--deep);
+	color: var(--ink);
+	accent-color: var(--flame);
+	scrollbar-color: var(--line-strong) transparent;
+
+	/* Cards. */
+	& > .workspace-nav,
+	& :is(header, article, aside, footer) {
+		background: var(--surface);
+		border: 1px solid var(--line);
+		border-radius: 10px;
+		box-shadow: none;
+	}
+	& :is(.viewport nav, .catalog-live) {
+		background: var(--surface);
+		border: 1px solid var(--line);
+		border-radius: 8px;
+		color: var(--muted);
+	}
+	& .viewport {
+		background:
+			radial-gradient(ellipse at 50% 24%, #111c33 0%, transparent 60%),
+			var(--deep);
+	}
+	&.with-grid .viewport::before {
+		background-image:
+			linear-gradient(#9fb0c81f 1px, transparent 1px),
+			linear-gradient(90deg, #9fb0c81f 1px, transparent 1px);
+	}
+
+	/* Controls. */
+	& :is(button, select) {
+		background: transparent;
+		border: 1px solid var(--line);
+		border-radius: 6px;
+		box-shadow: none;
+		color: var(--ink);
+		text-shadow: none;
+		transition:
+			background-color var(--ease),
+			border-color var(--ease),
+			color var(--ease);
+		-webkit-tap-highlight-color: transparent;
+	}
+	& :is(button, select, h2, h3, .catalog-live, .search, .saved) svg {
+		color: var(--muted);
+	}
+	& :is(button, select):enabled:hover {
+		background: var(--raised);
+		border-color: var(--line-strong);
+		color: var(--ink);
+	}
+	& :is(button, select):enabled:active {
+		background: var(--line);
+	}
+	& :is(.primary, .play) {
+		background: var(--flame);
+		border-color: var(--flame);
+		color: var(--on-flame);
+		& svg {
+			color: inherit;
+		}
+	}
+	& button[aria-pressed="true"] {
+		background: var(--raised);
+		border-color: var(--flame);
+		color: var(--ink);
+		& svg {
+			color: var(--flame);
+		}
+	}
+	& :is(.primary, .play):enabled:hover {
+		background: var(--flame-lit);
+		border-color: var(--flame-lit);
+		color: var(--on-flame);
+	}
+	& :is(.primary, .play):enabled:active {
+		background: #e65100;
+	}
+	& :is(button, select, input):disabled {
+		opacity: 0.4;
+		cursor: default;
+	}
+	& :focus-visible,
+	& :is(.search, .track):focus-within {
+		outline: 2px solid var(--focus);
+		outline-offset: 2px;
+	}
+	& .search input:focus-visible {
+		outline: none;
+	}
+	& :is(option, optgroup) {
+		background: var(--surface);
+		color: var(--ink);
+	}
+
+	/* Fields sit darker than their card and carry a stronger edge. */
+	& :is(.search, .swatch, input[type="number"]) {
+		background: var(--deep);
+		border: 1px solid var(--field-line);
+		border-radius: 6px;
+		box-shadow: none;
+		color: var(--ink);
+	}
+	& input[type="search"] {
+		color: var(--ink);
+	}
+	& input::placeholder {
+		color: var(--muted);
+		opacity: 1;
+	}
+	& input[type="range"]:not(#track) {
+		appearance: none;
+		height: 16px;
+		background: transparent;
+	}
+	& input[type="range"]:not(#track)::-webkit-slider-runnable-track {
+		height: 4px;
+		background: var(--line-strong);
+		border-radius: 2px;
+	}
+	& input[type="range"]:not(#track)::-webkit-slider-thumb {
+		appearance: none;
+		width: 14px;
+		height: 14px;
+		margin-top: -5px;
+		background: var(--ink);
+		border-radius: 50%;
+	}
+	& input[type="range"]:not(#track)::-moz-range-track {
+		height: 4px;
+		background: var(--line-strong);
+		border-radius: 2px;
+	}
+	& input[type="range"]:not(#track)::-moz-range-progress {
+		height: 4px;
+		background: var(--flame);
+		border-radius: 2px;
+	}
+	& input[type="range"]:not(#track)::-moz-range-thumb {
+		width: 14px;
+		height: 14px;
+		background: var(--ink);
+		border: 0;
+		border-radius: 50%;
+	}
+
+	/* Workspace tabs. */
+	& .workspace-nav a {
+		background: transparent;
+		border-radius: 6px;
+		color: var(--muted);
+		transition:
+			background-color var(--ease),
+			color var(--ease);
+	}
+	& .workspace-nav a:hover {
+		background: var(--raised);
+		color: var(--ink);
+	}
+	& .workspace-nav a[aria-current] {
+		background: var(--flame);
+		color: var(--on-flame);
+	}
+	& .workspace-nav button[title="GenaVFX"] {
+		border-color: transparent;
+		color: var(--ink);
+	}
+
+	/* Text. */
+	& :is(h1, h2, h3, .row, label) {
+		color: var(--ink);
+	}
+	& :is(small, code, .saved, .metrics h4, section:first-of-type) {
+		color: var(--muted);
+	}
+	& :is(#time, .stats span) {
+		color: var(--ink);
+	}
+	& .inspector > h2 {
+		background: var(--surface);
+		border-bottom: 1px solid var(--line);
+	}
+	& .inspector > section {
+		border-top: 0;
+	}
+	& .inspector > section + section {
+		border-top: 1px solid var(--line);
+	}
+	& .readings {
+		background: var(--deep);
+		border: 1px solid var(--line);
+		border-radius: 8px;
+		color: var(--muted);
+	}
+	& .readings div + div {
+		border-left-color: var(--line);
+	}
+	& .metrics {
+		border-top-color: var(--line);
+	}
+	& summary {
+		border: 1px solid var(--line);
+		border-radius: 6px;
+		transition: background-color var(--ease);
+	}
+	& summary:hover {
+		background: var(--raised);
+	}
+
+	/* Timeline: the bar fills with flame up to the cursor. */
+	& .clip {
+		background: linear-gradient(
+			90deg,
+			var(--flame) calc(6px + (100% - 12px) * var(--played, 0)),
+			var(--line-strong) 0
+		);
+		border: 0;
+		border-radius: 2px;
+	}
+	& #cursor {
+		background: var(--ink);
+		border: 0;
+		border-radius: 50%;
+		box-shadow: 0 0 0 3px var(--surface);
+	}
+
+	/* Effect strip. */
+	& .library button {
+		background: transparent;
+		border: 1px solid var(--line);
+		border-radius: 8px;
+		box-shadow: none;
+		color: var(--ink);
+	}
+	& .library button:enabled:hover {
+		background: var(--raised);
+		border-color: var(--line-strong);
+	}
+	& .library button[aria-pressed="true"] {
+		background: var(--raised);
+		border-color: var(--flame);
+		box-shadow: none;
+	}
+	& .library img {
+		background: var(--deep);
+		border-radius: 5px;
+	}
+
+	& [role="alert"] {
+		background: #3b1218;
+		border: 1px solid #a8323f;
+		border-radius: 10px;
+		color: #ffe9ec;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		--ease: 0s;
+	}
+}
+
+@supports (appearance: base-select) {
+	#root > main.catalog {
+		& select,
+		& select::picker(select) {
+			appearance: base-select;
+		}
+		& select {
+			align-items: center;
+			overflow: hidden;
+			white-space: nowrap;
+			text-overflow: ellipsis;
+		}
+		& select::picker-icon {
+			color: var(--muted);
+			font-size: 11px;
+		}
+		& select::picker(select) {
+			max-height: min(54dvh, 460px);
+			min-width: fit-content;
+			padding: 4px;
+			background: var(--surface);
+			border: 1px solid var(--line-strong);
+			border-radius: 8px;
+			box-shadow: 0 12px 32px #000a;
+			color: var(--ink);
+		}
+		& option {
+			padding: 7px 9px;
+			background: transparent;
+			border-radius: 5px;
+		}
+		& option:is(:hover, :focus-visible) {
+			background: var(--raised);
+		}
+		& option:checked {
+			background: var(--flame);
+			color: var(--on-flame);
+		}
+	}
+}

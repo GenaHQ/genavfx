@@ -1,5 +1,6 @@
 import { ChevronRight, X } from "lucide-react";
 import { useEffect, useRef } from "react";
+import { createPortal } from "react-dom";
 import combat from "./previews/Combat.jpg?inline";
 import scenes from "./previews/Hall.jpg?inline";
 import lab from "./previews/Lab.jpg?inline";
@@ -16,7 +17,9 @@ const destinations = [
 		name: "Combat",
 		href: local
 			? "../../../examples/three-combat/dist/GenaVFX-Combat.html"
-			: `${location.protocol}//${location.hostname}:4287/`,
+			: location.port === "4285"
+				? `${location.protocol}//${location.hostname}:4287/`
+				: "/combat/",
 		preview: combat,
 	},
 	{
@@ -30,17 +33,6 @@ const destinations = [
 		preview: survival,
 	},
 ];
-function Brand() {
-	return (
-		<>
-			<svg viewBox="0 0 32 32" aria-hidden="true">
-				<path fill="currentColor" d="M0 4h8l8 15L24 4h8L16 32Z" />
-				<path fill="#fff2ce" d="M11 1h11l-6 11z" />
-			</svg>
-			GenaVFX
-		</>
-	);
-}
 export function WorkspaceNav({
 	current,
 }: {
@@ -78,30 +70,42 @@ export function WorkspaceNav({
 					title="GenaVFX"
 					onClick={() => modal.current?.showModal()}
 				>
-					<Brand />
+					GenaVFX
 				</button>
 				{links()}
 			</nav>
-			<dialog
-				ref={modal}
-				className="workspace-dialog"
-				aria-label="GenaVFX"
-				onPointerDown={(e) => {
-					if (e.target === modal.current) modal.current.close();
-				}}
-			>
-				<button
-					type="button"
-					title="Close"
-					onClick={() => modal.current?.close()}
+			{/* The chooser is a drawer that looks the same from every workspace, so
+			    it lives outside the workspace root and its skin. */}
+			{createPortal(
+				<dialog
+					ref={modal}
+					className="workspace-dialog"
+					aria-label="GenaVFX"
+					onPointerDown={(e) => {
+						// Only a press on the backdrop closes it, not one on the
+						// drawer's own blank space.
+						const box = e.currentTarget.getBoundingClientRect();
+						if (
+							e.clientX < box.left ||
+							e.clientX > box.right ||
+							e.clientY < box.top ||
+							e.clientY > box.bottom
+						)
+							e.currentTarget.close();
+					}}
 				>
-					<X />
-				</button>
-				<h2>
-					<Brand />
-				</h2>
-				<div>{links(true)}</div>
-			</dialog>
+					<button
+						type="button"
+						title="Close"
+						onClick={() => modal.current?.close()}
+					>
+						<X />
+					</button>
+					<h2>GenaVFX</h2>
+					<div>{links(true)}</div>
+				</dialog>,
+				document.body,
+			)}
 		</>
 	);
 }
