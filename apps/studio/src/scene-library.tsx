@@ -69,19 +69,6 @@ export function SceneLibrary({
 					.toLowerCase()
 					.includes(search.trim().toLowerCase()),
 		);
-	function choice(name: string, count = duels.length) {
-		return (
-			<button
-				type="button"
-				key={name}
-				aria-pressed={filter === name}
-				onClick={() => setFilter(name)}
-			>
-				{name}
-				<small>{count}</small>
-			</button>
-		);
-	}
 	function random() {
 		const pick = results[Math.floor(Math.random() * results.length)];
 		if (pick) play(pick.index, 0);
@@ -112,6 +99,24 @@ export function SceneLibrary({
 						onChange={(event) => setSearch(event.target.value)}
 					/>
 				</label>
+				<select
+					aria-label="Scene theme"
+					value={filter}
+					onChange={(e) => setFilter(e.target.value)}
+				>
+					<option>All scenes</option>
+					<optgroup label="Category">
+						<option>{category}</option>
+					</optgroup>
+					<optgroup label="Theme">
+						{themes.map((theme) => (
+							<option key={theme} value={theme}>
+								{theme} (
+								{duels.filter((scene) => scene.themes.includes(theme)).length})
+							</option>
+						))}
+					</optgroup>
+				</select>
 				<button
 					type="button"
 					aria-pressed={saved}
@@ -125,22 +130,25 @@ export function SceneLibrary({
 					Random
 				</button>
 			</div>
-			<div className="scene-filters">
-				{choice("All scenes")}
-				<b>Category</b>
-				{choice(category)}
-				<b>Theme</b>
-				{themes.map((theme) =>
-					choice(
-						theme,
-						duels.filter((scene) => scene.themes.includes(theme)).length,
-					),
-				)}
-			</div>
 			<div className="scene-results">
 				<b aria-live="polite">
 					{results.length} / {duels.length} scenes
 				</b>
+				{!results.length && (
+					<div className="scene-empty">
+						No matching scenes
+						<button
+							type="button"
+							onClick={() => {
+								setFilter("All scenes");
+								setSaved(false);
+								setSearch("");
+							}}
+						>
+							Show all scenes
+						</button>
+					</div>
+				)}
 				{results.map(({ scene, index }) => (
 					<div className="scene-card" key={scene.name}>
 						<div className="scene-cover">

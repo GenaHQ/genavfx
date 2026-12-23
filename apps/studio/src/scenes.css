@@ -162,3 +162,52 @@ main.scenes {
 		max-width: calc(100% - 315px);
 	}
 }
+
+.scenes .scene-panel[hidden] {
+	display: none;
+}
+.scenes .scene-panel:not(.scene-id) :is(button, select),
+.scenes .scene-id > div button {
+	min-height: 36px;
+}
+.scene-id > div span {
+	min-width: 0;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+.scene-deck {
+	width: min(770px, 100% - 16px);
+}
+@media (max-width: 1400px) and (min-width: 1261px) {
+	.scene-deck {
+		width: calc(100% - 680px);
+	}
+}
+@media (max-width: 780px) {
+	.scene-view {
+		bottom: 146px;
+	}
+	.scene-grade {
+		top: 120px;
+	}
+	.scene-id > div button {
+		padding-inline: 6px;
+	}
+	.scene-panel :is(select, button) {
+		min-width: 0;
+	}
+}
+@media (max-width: 370px) {
+	.scene-id > div button svg:not(:only-child) {
+		display: none;
+	}
+	.scene-view {
+		bottom: 166px;
+	}
+}
+@media (max-height: 500px) and (min-width: 660px) {
+	.scene-view {
+		bottom: 8px;
+	}
+}

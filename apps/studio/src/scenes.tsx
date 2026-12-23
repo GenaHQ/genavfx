@@ -1,5 +1,7 @@
 import { createDuelStage, cue, duels } from "@genavfx/three/scenes";
 import {
+	ChevronsDown,
+	ChevronsUp,
 	Crosshair,
 	Dices,
 	Download,
@@ -14,15 +16,28 @@ import {
 	StepForward,
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { sceneArmor } from "./scene-armor";
 import { SceneLibrary } from "./scene-library";
 import { WorkspaceNav } from "./workspace-nav";
 import "./scenes.css";
 
+// Survival roster indices for the two human roles, in duel script order.
+const cast: number[][] = [
+	[5, 4], // Vault of Embers
+	[4, 5], // Afterglow
+	[1, 0], // Samurai Duel
+	[0], // Dragon Boss
+	[5, 1], // Floating Islands
+	[1, 4], // Cyber Arena
+	[3, 2], // Frozen Lake
+	[0, 2], // Army Battle
+];
 const styles = ["Cinema", "Natural", "Stylized", "Ink", "Cartoon", "Stepped"];
 export function Scenes() {
 	const canvas = useRef<HTMLCanvasElement>(null);
 	const stage = useRef<ReturnType<typeof createDuelStage> | null>(null);
 	const [index, setIndex] = useState(0);
+	const [tools, setTools] = useState(true);
 	const [library, setLibrary] = useState(true);
 	const [playing, setPlaying] = useState(true);
 	const [loop, setLoop] = useState(false);
@@ -50,7 +65,9 @@ export function Scenes() {
 	}
 	useEffect(() => {
 		if (!canvas.current) return;
-		const world = createDuelStage(canvas.current, index);
+		const world = createDuelStage(canvas.current, index, (scene, side) =>
+			sceneArmor(cast[scene][side < 0 ? 0 : 1]),
+		);
 		stage.current = world;
 		return () => world.dispose();
 	}, [index]);
@@ -140,9 +157,18 @@ export function Scenes() {
 						Random
 					</button>
 					<span>{film.name}</span>
+					<button
+						type="button"
+						title={tools ? "Hide camera tools" : "Show camera tools"}
+						aria-expanded={tools}
+						aria-controls="scene-grade scene-view"
+						onClick={() => setTools(!tools)}
+					>
+						{tools ? <ChevronsUp /> : <ChevronsDown />}
+					</button>
 				</div>
 			</div>
-			<div className="scene-panel scene-grade">
+			<div id="scene-grade" hidden={!tools} className="scene-panel scene-grade">
 				<select
 					aria-label="Style"
 					value={style}
@@ -164,7 +190,7 @@ export function Scenes() {
 					Export
 				</button>
 			</div>
-			<div className="scene-panel scene-view">
+			<div id="scene-view" hidden={!tools} className="scene-panel scene-view">
 				<button
 					type="button"
 					aria-pressed={!cinema}

@@ -2,13 +2,13 @@ dialog.scene-library {
 	--line: #e9c27c55;
 	--accent: #f3cf8c;
 	--ink: #fcf4e6;
-	width: min(1130px, 96vw);
-	height: min(648px, 90dvh);
+	width: min(1240px, 96vw);
+	height: min(880px, 92dvh);
 	padding: 0;
 	background: linear-gradient(130deg, #272f32, #171e22);
 	color: var(--ink);
 	font:
-		600 13px "Segoe UI",
+		600 14px "Segoe UI",
 		sans-serif;
 	border: 1px solid #957c52;
 	border-radius: 10px;
@@ -20,7 +20,7 @@ dialog.scene-library {
 }
 .scene-library[open] {
 	display: grid;
-	grid-template: auto auto minmax(0, 1fr) / 178px minmax(0, 1fr);
+	grid-template: auto auto minmax(0, 1fr) / minmax(0, 1fr);
 }
 .scene-library :is(h2, h3) {
 	font:
@@ -42,7 +42,7 @@ dialog.scene-library {
 	color: var(--ink);
 	border: 1px solid var(--line);
 	border-radius: 6px;
-	height: 35px;
+	height: 39px;
 	font: inherit;
 	gap: 6px;
 	padding-inline: 9px;
@@ -53,13 +53,12 @@ dialog.scene-library {
 	border-color: transparent;
 }
 .scene-library :is(h2, label) > svg,
-.scene-results,
-.scene-filters b {
+.scene-results {
 	color: var(--accent);
 }
 .scene-query label {
 	margin-right: auto;
-	width: min(520px, 60%);
+	flex: 1;
 	min-width: 0;
 }
 .scene-query label:focus-within {
@@ -78,32 +77,10 @@ dialog.scene-library {
 .scene-library :is(button[aria-pressed="true"], .scene-start button):hover {
 	background: #ffe2a3;
 }
-.scene-filters,
 .scene-results {
 	overflow: auto;
 	padding: 12px;
 	scrollbar-color: #8a785a transparent;
-}
-.scene-filters {
-	border-right: 1px solid var(--line);
-}
-.scene-filters button {
-	width: 100%;
-	background: none;
-	border: none;
-	height: 31px;
-	text-align: left;
-}
-.scene-filters b {
-	border-top: 1px solid var(--line);
-	margin-top: 9px;
-	padding: 9px 7px 5px;
-	text-transform: uppercase;
-	font-size: 11px;
-	letter-spacing: 1px;
-}
-.scene-filters small {
-	opacity: 0.8;
 }
 .scene-results {
 	display: grid;
@@ -171,39 +148,60 @@ dialog.scene-library {
 .scene-start option {
 	background: #222c32;
 }
-@media (max-width: 850px) {
-	.scene-library[open] {
-		grid-template: auto auto auto minmax(0, 1fr) / minmax(0, 1fr);
-	}
-	.scene-filters {
-		display: flex;
-		gap: 6px;
-		border-bottom: 1px solid var(--line);
-		white-space: nowrap;
-	}
-	.scene-filters b {
-		display: none;
-	}
-	.scene-filters button {
-		width: auto;
-		flex: none;
-	}
-	.scene-results {
-		grid-template-columns: repeat(auto-fit, minmax(min(100%, 315px), 1fr));
-	}
+
+.scene-query select {
+	width: min(25%, 210px);
+	min-width: 0;
 }
-@media (max-width: 520px) {
+
+.scene-query input {
+	min-width: 0;
+}
+.scene-empty {
+	grid-column: 1 / -1;
+	display: grid;
+	justify-items: center;
+	gap: 16px;
+	padding: 36px;
+}
+@media (max-width: 740px) {
 	.scene-query {
-		flex-wrap: wrap;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto auto;
+		padding: 10px;
 	}
 	.scene-query label {
+		grid-column: 1 / -1;
 		width: 100%;
 	}
-	.scene-query button {
-		flex: 1;
+	.scene-query select {
+		width: 100%;
+	}
+	.scene-results {
+		grid-template-columns: minmax(0, 1fr);
+		padding: 10px;
 	}
 	.scene-library :is(select, input[type="search"]) {
 		font-size: 16px;
+	}
+	.scene-library :is(button, select, label) {
+		height: 42px;
+		padding-inline: 7px;
+	}
+	.scene-query button svg {
+		display: none;
+	}
+	.scene-library h2 {
+		padding: 6px 10px;
+	}
+}
+@media (max-height: 520px) {
+	.scene-library[open] {
+		overflow: auto;
+		grid-template-rows: auto auto auto;
+	}
+	.scene-results {
+		overflow: visible;
 	}
 }
 @media (pointer: coarse) {
