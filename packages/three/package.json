@@ -1,7 +1,6 @@
 {
   "name": "@genavfx/three",
   "version": "0.1.0-alpha.1",
-  "private": true,
   "type": "module",
   "license": "Apache-2.0",
   "description": "Three.js WebGL2 adapter for GenaVFX render packets, with a standalone preview, a composition renderer and a showcase duel stage.",
