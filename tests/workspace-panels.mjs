@@ -71,10 +71,7 @@ try {
 			} else {
 				const hero = selector(".sv-heroes button").last();
 				await hero.click();
-				const toggle = selector(".sv-selection summary");
-				await toggle.click();
-				assert(!(await hero.isVisible()));
-				await toggle.click();
+				await fold(button("Loadout"));
 				assert.equal(await hero.getAttribute("aria-pressed"), "true");
 			}
 			assert(

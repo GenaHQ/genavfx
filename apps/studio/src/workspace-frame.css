@@ -1,0 +1,508 @@
+/* The frame every workspace shares, so a control keeps its place from one
+   workspace to the next.
+   A rail of workspaces runs down the left edge. Beside it, top to bottom:
+   - the bar: what is open, the tools of the workspace, then its main action;
+   - the work row: the stage, with a panel docked on either side of it;
+   - the deck: transport, scrubber and clock;
+   - an optional tray under the deck.
+   Panels dock beside the stage and never cover it. Closing one hands its room
+   to the stage. Narrow screens stack the same parts: the stage stays in sight
+   at the top while the deck and the panels scroll under it.
+   Colours and shapes live in ink-and-flame-skin.css. */
+.frame {
+	--rail: 86px;
+	--panel-start: clamp(240px, 19vw, 300px);
+	--panel-end: clamp(272px, 23vw, 330px);
+	--stage-min: clamp(220px, 38dvh, 440px);
+	--control: 36px;
+	--gap: 8px;
+	display: flex;
+	flex-direction: row;
+	gap: var(--gap);
+	width: auto;
+	height: 100dvh;
+	margin: 0;
+	padding: var(--gap);
+	overflow: hidden;
+	isolation: isolate;
+	font:
+		600 13px "Segoe UI Variable",
+		"Segoe UI",
+		sans-serif;
+}
+.frame [hidden] {
+	/* biome-ignore lint/complexity/noImportantStyles: a hidden part stays hidden, whatever display its layout gives it. */
+	display: none !important;
+}
+.frame :is(button, select, .file) {
+	height: var(--control);
+	gap: 6px;
+	font: inherit;
+	white-space: nowrap;
+}
+.frame :is(button, select, .file, h2, h3) svg {
+	flex: none;
+	width: 16px;
+	height: 16px;
+}
+
+/* Workspace rail. Narrow screens turn it into a row of tabs that scrolls
+   sideways, so every workspace stays within reach. */
+.frame > .workspace-nav {
+	flex: none;
+	display: flex;
+	align-items: center;
+	gap: 2px;
+	margin: 0;
+	padding: 2px 6px;
+	font-size: 13px;
+	font-weight: 650;
+}
+.frame .workspace-nav > :is(a, h1) {
+	margin: 0;
+	padding: 6px 10px;
+	font: inherit;
+	text-decoration: none;
+}
+.frame .workspace-nav > :is(button, strong) {
+	display: flex;
+	align-items: center;
+	gap: 5px;
+	height: 30px;
+	margin: 0;
+	padding: 0 7px;
+	border: 1px solid transparent;
+	font:
+		bold italic 17px "Segoe UI",
+		sans-serif;
+	letter-spacing: -0.65px;
+}
+/* The fox mark is a background, so the chooser's only images stay its previews. */
+.frame .workspace-nav > :is(button, strong)::before {
+	content: "";
+	flex: none;
+	height: 24px;
+	aspect-ratio: 174 / 128;
+	background: url("./brand-fox-mark.webp?inline") center / contain no-repeat;
+}
+@media (min-width: 661px) {
+	.frame > .workspace-nav {
+		flex-direction: column;
+		align-items: stretch;
+		gap: 4px;
+		width: var(--rail);
+		padding: 8px 6px;
+		overflow: hidden auto;
+	}
+	.frame .workspace-nav > :is(button, strong) {
+		flex-direction: column;
+		gap: 5px;
+		height: auto;
+		margin-bottom: 8px;
+		padding: 6px 0 8px;
+		font-size: 14px;
+		letter-spacing: -0.5px;
+	}
+	.frame .workspace-nav > :is(button, strong)::before {
+		height: 36px;
+	}
+	.frame .workspace-nav > :is(a, h1) {
+		padding: 9px 0;
+		text-align: center;
+	}
+}
+
+/* Everything beside the rail. */
+.frame-body {
+	flex: 1;
+	min-width: 0;
+	min-height: 0;
+	display: flex;
+	flex-direction: column;
+	gap: var(--gap);
+	overflow: hidden auto;
+}
+
+/* Bar: the name on the left, tools in the middle, files and the main action
+   on the right. When the row runs short the tools take a row of their own
+   under the name, which keeps the main action in its corner. */
+.frame .frame-bar {
+	container: frame-bar / inline-size;
+	position: static;
+	flex: none;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px 14px;
+	min-height: 50px;
+	margin: 0;
+	padding: 6px 8px 6px 14px;
+}
+.frame .frame-title {
+	flex: 1 1 140px;
+	min-width: 0;
+	display: flex;
+	align-items: center;
+	gap: 14px;
+}
+.frame .frame-name {
+	display: block;
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+	font-size: 15px;
+	font-weight: 700;
+	line-height: 1.25;
+	letter-spacing: 0;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+.frame .frame-name small {
+	display: block;
+	margin: 0;
+	font:
+		600 12px / 1.3 "Segoe UI Variable",
+		"Segoe UI",
+		sans-serif;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+.frame :is(.frame-tools, .frame-actions) {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 4px;
+}
+.frame .frame-tools {
+	flex: none;
+	max-width: 100%;
+}
+.frame .frame-actions {
+	flex: 1 1 0;
+	flex-wrap: nowrap;
+	justify-content: flex-end;
+	gap: 6px;
+	min-width: max-content;
+}
+@container frame-bar (max-width: 640px) {
+	.frame .frame-tools {
+		order: 3;
+		flex: 1 0 100%;
+	}
+}
+.frame :is(.secondary, .primary, .file) {
+	margin: 0;
+	padding: 0 12px;
+}
+/* A rule between two groups of tools. */
+.frame .frame-rule {
+	align-self: stretch;
+	width: 1px;
+	margin: 6px 4px;
+}
+
+/* Work row: the stage, with a panel docked before or after it. */
+.frame-work {
+	flex: 1 0 220px;
+	min-height: 0;
+	display: flex;
+	gap: var(--gap);
+}
+.frame .frame-stage {
+	position: relative;
+	order: 0;
+	flex: 1;
+	display: block;
+	min-width: 0;
+	min-height: 0;
+	height: auto;
+	margin: 0;
+	padding: 0;
+	overflow: hidden;
+}
+.frame .frame-stage > canvas {
+	position: absolute;
+	inset: 0;
+	display: block;
+	width: 100%;
+	height: 100%;
+}
+/* Two small bars float in the bottom corners of the stage: the camera on the
+   left, live readings on the right. */
+.frame :is(.frame-stage-tools, .frame-stage-live) {
+	position: absolute;
+	bottom: 10px;
+	z-index: 1;
+	display: flex;
+	align-items: center;
+	margin: 0;
+	padding: 3px;
+}
+.frame .frame-stage-tools {
+	left: 10px;
+	gap: 2px;
+}
+.frame .frame-stage-live {
+	right: 10px;
+	gap: 8px;
+	padding-right: 12px;
+	font-variant-numeric: tabular-nums;
+}
+/* Buttons in the stage bars and the deck are icons unless marked .text. */
+.frame :is(.frame-stage-tools, .frame-deck > nav) button {
+	width: var(--control);
+	padding: 0;
+}
+.frame :is(.frame-stage-tools, .frame-deck > nav) button.text {
+	width: auto;
+	padding: 0 12px;
+}
+
+.frame .frame-panel {
+	position: static;
+	order: 0;
+	flex: none;
+	display: flex;
+	flex-direction: column;
+	width: var(--panel-end);
+	max-height: none;
+	min-width: 0;
+	min-height: 0;
+	margin: 0;
+	padding: 0;
+	overflow: hidden auto;
+}
+.frame .frame-panel.frame-start {
+	width: var(--panel-start);
+}
+/* Panel head: its name, a short detail, then the button that hides it. */
+.frame .frame-panel-head {
+	position: sticky;
+	top: 0;
+	z-index: 1;
+	flex: none;
+	display: flex;
+	align-items: center;
+	gap: 9px;
+	min-height: 52px;
+	margin: 0;
+	padding: 8px 8px 8px 14px;
+	font-size: 14px;
+	font-weight: 700;
+	letter-spacing: 0;
+}
+.frame .frame-panel-head small {
+	min-width: 0;
+	margin: 0;
+	font:
+		600 12px / 1.3 "Segoe UI Variable",
+		"Segoe UI",
+		sans-serif;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+.frame .frame-panel > .frame-panel-head button {
+	flex: none;
+	width: var(--control);
+	margin-left: auto;
+	padding: 0;
+}
+
+/* Deck: transport on the left, the scrubber in the middle, the clock on the
+   right. */
+.frame .frame-deck {
+	position: static;
+	order: 0;
+	flex: none;
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	margin: 0;
+	padding: 6px 14px 6px 6px;
+}
+.frame .frame-deck > nav {
+	flex: none;
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	margin: 0;
+	padding: 0;
+}
+.frame .frame-deck > nav .play {
+	min-width: 44px;
+}
+.frame .frame-deck > nav select {
+	margin: 0;
+	padding: 0 8px;
+}
+.frame .frame-scrub {
+	flex: 1;
+	min-width: 60px;
+	margin: 0;
+}
+.frame .frame-clock {
+	flex: none;
+	display: flex;
+	gap: 6px;
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+.frame .frame-clock :is(code, output) {
+	font:
+		12px Consolas,
+		monospace;
+}
+.frame .frame-tray {
+	order: 0;
+	flex: none;
+	min-width: 0;
+	margin: 0;
+}
+
+/* Fullscreen preview keeps only the stage and its camera bar. */
+.frame.focus {
+	display: block;
+	padding: 0;
+}
+.frame.focus :is(.frame-body, .frame-work) {
+	display: block;
+}
+.frame.focus
+	:is(
+		.workspace-nav,
+		.frame-bar,
+		.frame-panel,
+		.frame-deck,
+		.frame-tray,
+		.frame-stage-live
+	) {
+	display: none;
+}
+.frame.focus .frame-stage {
+	height: 100dvh;
+}
+
+/* Stacked parts. The work row dissolves, so the stage, the deck and the
+   panels follow one another down the page: the stage stays in sight at the top
+   and the rest scrolls under it. One panel stacks below 800px. Two panels
+   would squeeze the stage sooner, so they stack below 940px. */
+@media (max-width: 800px) {
+	.frame-work {
+		display: contents;
+	}
+	.frame .frame-stage {
+		position: sticky;
+		top: 0;
+		z-index: 2;
+		order: 1;
+		flex: 1 0 var(--stage-min);
+	}
+	.frame .frame-deck {
+		order: 2;
+	}
+	.frame :is(.frame-panel, .frame-panel.frame-start, .frame-tray) {
+		order: 3;
+		width: auto;
+		overflow: visible;
+	}
+	.frame .frame-panel-head {
+		position: static;
+	}
+	/* Text this size keeps a phone from zooming in on a focused field. */
+	.frame .frame-body :is(input, select) {
+		font-size: 16px;
+	}
+}
+@media (min-width: 801px) and (max-width: 940px) {
+	.frame-body:has(.frame-panel ~ .frame-panel) {
+		& .frame-work {
+			display: contents;
+		}
+		& .frame-stage {
+			position: sticky;
+			top: 0;
+			z-index: 2;
+			order: 1;
+			flex: 1 0 var(--stage-min);
+		}
+		& .frame-deck {
+			order: 2;
+		}
+		& :is(.frame-panel, .frame-tray) {
+			order: 3;
+			width: auto;
+			overflow: visible;
+		}
+		& .frame-panel-head {
+			position: static;
+		}
+	}
+}
+@media (max-width: 660px) {
+	.frame {
+		--control: 44px;
+		--gap: 6px;
+		flex-direction: column;
+	}
+	.frame > .workspace-nav {
+		overflow: auto hidden;
+		scrollbar-width: none;
+	}
+	.frame .workspace-nav > :is(a, h1) {
+		flex: none;
+		padding: 12px 9px;
+	}
+	.frame .workspace-nav > :is(button, strong) {
+		flex: none;
+		height: 42px;
+	}
+	.frame .frame-bar {
+		padding: 6px 6px 6px 12px;
+	}
+	/* The name gives way first, so the files stay on its row. */
+	.frame .frame-title {
+		flex-basis: 0;
+		gap: 10px;
+	}
+	.frame .frame-actions {
+		flex: none;
+	}
+	.frame .frame-stage-live {
+		top: 10px;
+		bottom: auto;
+	}
+	.frame .frame-deck {
+		flex-wrap: wrap;
+		gap: 4px 12px;
+		padding: 6px 12px 10px 6px;
+	}
+	/* The transport takes its own row above the scrubber. */
+	.frame .frame-deck:has(.frame-scrub) > nav {
+		flex: 1 0 100%;
+	}
+	.frame .frame-deck > nav button:not(.text) {
+		flex: 0 1 48px;
+		min-width: 32px;
+		width: auto;
+	}
+	.frame .frame-deck > nav .play {
+		flex-basis: 58px;
+	}
+	.frame .frame-scrub {
+		margin-left: 12px;
+	}
+}
+/* Phones keep the mark and drop the wordmark beside it. */
+@media (max-width: 500px) {
+	.frame .workspace-nav > :is(button, strong) {
+		gap: 0;
+		padding: 3px;
+		font-size: 0;
+	}
+	.frame .workspace-nav > :is(a, h1) {
+		padding-inline: 5px;
+	}
+}

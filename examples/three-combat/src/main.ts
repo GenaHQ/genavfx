@@ -1,3 +1,7 @@
+// The base and the shared frame load before any module that brings styles of
+// its own, and the skin loads last so that its colours win.
+import "../../../apps/studio/src/plain-workspace-base.css";
+import "../../../apps/studio/src/workspace-frame.css";
 import {
 	Attachments,
 	attacks,
@@ -34,23 +38,13 @@ import { elementPlayback, trainingHits } from "./element-playback";
 import { elementLabel } from "./element-types";
 import { defaultHeroes } from "./fight-plans";
 import "./combat.css";
-import "../../../apps/studio/src/workspace-metal.css";
-import "./combat-metal.css";
+import { linkWorkspaces } from "../../../apps/studio/src/workspace-links";
+import "../../../apps/studio/src/ink-and-flame-skin.css";
 
 function el<T extends HTMLElement = HTMLInputElement>(id: string) {
 	return document.getElementById(id) as T;
 }
-if (location.protocol !== "file:" && !location.pathname.endsWith(".html")) {
-	for (const a of document.querySelectorAll<HTMLAnchorElement>(
-		"a[data-workspace]",
-	)) {
-		const studio = new URL("/", location.href);
-		if (location.port === "4287") studio.port = "4285";
-		a.href =
-			studio.href +
-			(a.dataset.workspace === "VFX" ? "" : a.dataset.workspace?.toLowerCase());
-	}
-}
+linkWorkspaces("Combat");
 const canvas = document.querySelector("canvas") as HTMLCanvasElement;
 const play = el<HTMLButtonElement>("play");
 const slider = el("time");
@@ -310,10 +304,15 @@ async function start() {
 				el("shake").checked,
 			);
 		else drawSingle(t);
-		el("clock").textContent =
-			`${t.toFixed(2)} / ${(combo.plan?.duration ?? duration).toFixed(2)} s`;
-		play.textContent = playing ? "Pause" : "Play";
+		const length = combo.plan?.duration ?? duration;
+		el("clock").textContent = `${t.toFixed(2)} / ${length.toFixed(2)} s`;
+		// The button shows a mark and keeps its name in the span beside it.
+		play.dataset.playing = String(playing);
+		(play.lastElementChild as HTMLElement).textContent = playing
+			? "Pause"
+			: "Play";
 		slider.value = String(t);
+		slider.style.setProperty("--played", String(t / length));
 	}
 	const panel = el<HTMLElement>("combat-tools");
 	const tools = el<HTMLButtonElement>("tools-toggle");
@@ -323,14 +322,10 @@ async function start() {
 		if (!w || !h) return;
 		renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 		renderer.setSize(w, h, false);
-		camera.clearViewOffset();
+		// The tools dock beside the stage, so the whole canvas is in view.
 		camera.aspect = w / h;
-		const overlay = getComputedStyle(el("stage")).position === "absolute";
-		const reserved = overlay && !panel.hidden ? w - panel.offsetLeft : 0;
-		if (overlay) camera.setViewOffset(w, h, reserved / 2, 46, w, h);
-		const available = (w - reserved) / h;
 		camera.fov =
-			(2 * Math.atan(Math.max(0.255, 0.415 / available)) * 180) / Math.PI;
+			(2 * Math.atan(Math.max(0.255, 0.415 / camera.aspect)) * 180) / Math.PI;
 		camera.updateProjectionMatrix();
 		draw();
 	}

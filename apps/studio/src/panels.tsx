@@ -47,7 +47,7 @@ export function LibraryPanel({
 			?.scrollIntoView({ block: "nearest", inline: "nearest" });
 	}, [selected]);
 	return (
-		<aside id="effects-panel" className="catalog-library">
+		<aside id="effects-panel" className="frame-tray catalog-library">
 			<div className="catalog-library-head">
 				<h2>
 					<Library />
@@ -208,8 +208,8 @@ export function Inspector({
 }: Props & { close: () => void }) {
 	const base = presets.find((p) => p.id === effect.id);
 	return (
-		<aside id="tuning-panel" className="inspector">
-			<h2>
+		<aside id="tuning-panel" className="frame-panel inspector">
+			<h2 className="frame-panel-head">
 				<SlidersHorizontal />
 				Inspector
 				<button type="button" title="Hide inspector" onClick={close}>

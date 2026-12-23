@@ -18,7 +18,7 @@ export function useLabPreviewPlayback({
 	const canvas = useRef<HTMLCanvasElement>(null);
 	const timeline = useRef<HTMLInputElement>(null);
 	const cursor = useRef<HTMLDivElement>(null);
-	const readout = useRef<HTMLSpanElement>(null);
+	const readout = useRef<HTMLElement>(null);
 	const stats = useRef<HTMLDivElement>(null);
 	const [playing, setPlaying] = useState(
 		() => !matchMedia("(prefers-reduced-motion: reduce)").matches,

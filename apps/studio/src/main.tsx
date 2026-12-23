@@ -1,21 +1,21 @@
 // Vite entry: loads the runtime and mounts the workspace for the current URL.
 import { createRuntime } from "@genavfx/core";
 import { createRoot } from "react-dom/client";
-import armorModel from "./astral-guard.glb?inline&url";
-import { thumbnails } from "./player";
-// Load the shared metal treatment after each workspace layout.
-import { Scenes } from "./scenes";
+// The base and the shared frame load before each workspace layout, so a
+// workspace can adjust the frame.
 import "./studio.css";
+import "./workspace-frame.css";
+import armorModel from "./astral-guard.glb?inline&url";
 import "./catalog.css";
 import { Lab } from "./lab";
+import { thumbnails } from "./player";
+import { Scenes } from "./scenes";
 import { Studio } from "./studio";
 import { Survival } from "./survival";
 import { loadArmor } from "./survival-hero-armor";
 
-import "./workspace-metal.css";
-import "./editor-metal.css";
-// The VFX workspace has its own skin instead of the metal one.
-import "./vfx-ink-and-flame-skin.css";
+// The shared skin loads after every workspace layout.
+import "./ink-and-flame-skin.css";
 
 const root = createRoot(document.getElementById("root") as HTMLElement);
 root.render("Loading GenaVFX…");

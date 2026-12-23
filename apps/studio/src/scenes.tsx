@@ -1,7 +1,6 @@
 import { createDuelStage, cue, duels } from "@genavfx/three/scenes";
 import {
-	ChevronsDown,
-	ChevronsUp,
+	Camera,
 	Crosshair,
 	Dices,
 	Download,
@@ -15,7 +14,7 @@ import {
 	StepBack,
 	StepForward,
 } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { type CSSProperties, useEffect, useRef, useState } from "react";
 import { sceneArmor } from "./scene-armor";
 import { SceneLibrary } from "./scene-library";
 import { WorkspaceNav } from "./workspace-nav";
@@ -140,174 +139,211 @@ export function Scenes() {
 		setPlaying(false);
 	}
 	return (
-		<main className="scenes">
-			<canvas ref={canvas} data-style={style} aria-label={film.name} />
-			<div className="scene-id scene-panel">
-				<WorkspaceNav current="Scenes" />
-				<div>
-					<button type="button" onClick={() => setLibrary(true)}>
-						<Library />
-						Library
-					</button>
-					<button
-						type="button"
-						onClick={() => play(Math.floor(Math.random() * duels.length), 0)}
-					>
-						<Dices />
-						Random
-					</button>
-					<span>{film.name}</span>
-					<button
-						type="button"
-						title={tools ? "Hide camera tools" : "Show camera tools"}
-						aria-expanded={tools}
-						aria-controls="scene-grade scene-view"
-						onClick={() => setTools(!tools)}
-					>
-						{tools ? <ChevronsUp /> : <ChevronsDown />}
-					</button>
+		<main className="frame scenes">
+			<WorkspaceNav current="Scenes" />
+			<div className="frame-body">
+				<header className="frame-bar">
+					<div className="frame-title">
+						<div className="frame-name">{film.name}</div>
+						<button type="button" onClick={() => setLibrary(true)}>
+							<Library />
+							Library
+						</button>
+						<button
+							type="button"
+							onClick={() => play(Math.floor(Math.random() * duels.length), 0)}
+						>
+							<Dices />
+							Random
+						</button>
+					</div>
+					<div className="frame-actions">
+						<button
+							type="button"
+							className="scene-fold"
+							title={tools ? "Hide camera tools" : "Show camera tools"}
+							aria-expanded={tools}
+							aria-pressed={tools}
+							aria-controls="scene-grade scene-view"
+							onClick={() => setTools(!tools)}
+						>
+							<Camera />
+						</button>
+						<div id="scene-grade" hidden={!tools} className="scene-grade">
+							<select
+								aria-label="Style"
+								value={style}
+								onChange={(e) => setStyle(e.target.value)}
+							>
+								{styles.map((s) => (
+									<option key={s}>{s}</option>
+								))}
+							</select>
+							<button
+								type="button"
+								aria-pressed={mist}
+								onClick={() => setMist(!mist)}
+							>
+								Mist
+							</button>
+							<button
+								type="button"
+								className="primary"
+								title="Export PNG"
+								onClick={capture}
+							>
+								<Download />
+								Export
+							</button>
+						</div>
+					</div>
+				</header>
+				<div className="frame-work">
+					<div className="frame-stage">
+						<canvas ref={canvas} data-style={style} aria-label={film.name} />
+						<div
+							id="scene-view"
+							hidden={!tools}
+							className="frame-stage-tools scene-view"
+						>
+							<button
+								type="button"
+								className="text"
+								aria-pressed={!cinema}
+								onClick={() => {
+									stage.current?.reset();
+									setCinema(false);
+								}}
+							>
+								Side view
+							</button>
+							<button
+								type="button"
+								className="text"
+								aria-pressed={cinema}
+								onClick={() => setCinema(true)}
+							>
+								Cinematic
+							</button>
+							<button
+								type="button"
+								title="Zoom out"
+								onClick={() => scale(0.85)}
+							>
+								<Minus />
+							</button>
+							<button
+								type="button"
+								title="Reset camera"
+								onClick={() => {
+									setZoom(1);
+									stage.current?.reset();
+								}}
+							>
+								<Crosshair />
+							</button>
+							<button
+								type="button"
+								title="Zoom in"
+								onClick={() => scale(1 / 0.85)}
+							>
+								<Plus />
+							</button>
+						</div>
+					</div>
 				</div>
-			</div>
-			<div id="scene-grade" hidden={!tools} className="scene-panel scene-grade">
-				<select
-					aria-label="Style"
-					value={style}
-					onChange={(e) => setStyle(e.target.value)}
-				>
-					{styles.map((s) => (
-						<option key={s}>{s}</option>
-					))}
-				</select>
-				<button
-					type="button"
-					aria-pressed={mist}
-					onClick={() => setMist(!mist)}
-				>
-					Mist
-				</button>
-				<button type="button" title="Export PNG" onClick={capture}>
-					<Download />
-					Export
-				</button>
-			</div>
-			<div id="scene-view" hidden={!tools} className="scene-panel scene-view">
-				<button
-					type="button"
-					aria-pressed={!cinema}
-					onClick={() => {
-						stage.current?.reset();
-						setCinema(false);
-					}}
-				>
-					Side view
-				</button>
-				<button
-					type="button"
-					aria-pressed={cinema}
-					onClick={() => setCinema(true)}
-				>
-					Cinematic
-				</button>
-				<button type="button" title="Zoom out" onClick={() => scale(0.85)}>
-					<Minus />
-				</button>
-				<button
-					type="button"
-					title="Reset camera"
-					onClick={() => {
-						setZoom(1);
-						stage.current?.reset();
-					}}
-				>
-					<Crosshair />
-				</button>
-				<button type="button" title="Zoom in" onClick={() => scale(1 / 0.85)}>
-					<Plus />
-				</button>
-			</div>
-			<div className="scene-panel scene-deck">
-				<div>
-					<button type="button" title="Restart" onClick={() => seek(0)}>
-						<RotateCcw />
-					</button>
-					<button
-						type="button"
-						title="Previous shot"
-						disabled={!shot}
-						onClick={() => step(-1)}
-					>
-						<StepBack />
-					</button>
-					<button
-						type="button"
-						className="scene-play"
-						title={playing ? "Pause" : "Play"}
-						onClick={() => {
-							if (!playing && time >= film.duration) seek(0);
-							setPlaying(!playing);
-						}}
-					>
-						{playing ? <Pause /> : <Play />}
-					</button>
-					<button
-						type="button"
-						title="Next shot"
-						disabled={shot === film.shots - 1}
-						onClick={() => step(1)}
-					>
-						<StepForward />
-					</button>
-					<button
-						type="button"
-						title="Loop"
-						aria-pressed={loop}
-						onClick={() => setLoop(!loop)}
-					>
-						<Repeat2 />
-					</button>
-					<select
-						aria-label="Speed"
-						value={speed}
-						onChange={(e) => setSpeed(Number(e.target.value))}
-					>
-						{[0.25, 0.5, 1, 1.5, 2].map((s) => (
-							<option key={s} value={s}>
-								{s}×
-							</option>
-						))}
-					</select>
-					<output>
-						{time.toFixed(2)} / {film.duration.toFixed(2)} s
-					</output>
-					<select
-						aria-label="Act"
-						value={act}
-						onChange={(e) =>
-							seek(
-								(Number(e.target.value) * film.duration) / film.acts.length +
-									0.00001,
-							)
-						}
-					>
-						{film.acts.map((a, i) => (
-							<option key={a} value={i}>
-								{i + 1} · {a}
-							</option>
-						))}
-					</select>
-					<span>
-						{shot + 1} / {film.shots}
-					</span>
-				</div>
-				<input
-					aria-label="Scene time"
-					type="range"
-					step=".001"
-					min="0"
-					max={film.duration}
-					value={time}
-					onChange={(e) => seek(Number(e.target.value))}
-				/>
+				<footer className="frame-deck scene-deck">
+					<nav>
+						<button
+							type="button"
+							className="play"
+							title={playing ? "Pause" : "Play"}
+							onClick={() => {
+								if (!playing && time >= film.duration) seek(0);
+								setPlaying(!playing);
+							}}
+						>
+							{playing ? (
+								<Pause fill="currentColor" />
+							) : (
+								<Play fill="currentColor" />
+							)}
+						</button>
+						<button type="button" title="Restart" onClick={() => seek(0)}>
+							<RotateCcw />
+						</button>
+						<button
+							type="button"
+							title="Previous shot"
+							disabled={!shot}
+							onClick={() => step(-1)}
+						>
+							<StepBack />
+						</button>
+						<button
+							type="button"
+							title="Next shot"
+							disabled={shot === film.shots - 1}
+							onClick={() => step(1)}
+						>
+							<StepForward />
+						</button>
+						<button
+							type="button"
+							title="Loop"
+							aria-pressed={loop}
+							onClick={() => setLoop(!loop)}
+						>
+							<Repeat2 />
+						</button>
+						<select
+							aria-label="Speed"
+							value={speed}
+							onChange={(e) => setSpeed(Number(e.target.value))}
+						>
+							{[0.25, 0.5, 1, 1.5, 2].map((s) => (
+								<option key={s} value={s}>
+									{s}×
+								</option>
+							))}
+						</select>
+						<select
+							aria-label="Act"
+							value={act}
+							onChange={(e) =>
+								seek(
+									(Number(e.target.value) * film.duration) / film.acts.length +
+										0.00001,
+								)
+							}
+						>
+							{film.acts.map((a, i) => (
+								<option key={a} value={i}>
+									{i + 1} · {a}
+								</option>
+							))}
+						</select>
+						<span className="scene-shot">
+							{shot + 1} / {film.shots}
+						</span>
+					</nav>
+					<input
+						className="frame-scrub"
+						aria-label="Scene time"
+						type="range"
+						step=".001"
+						min="0"
+						max={film.duration}
+						value={time}
+						style={{ "--played": time / film.duration } as CSSProperties}
+						onChange={(e) => seek(Number(e.target.value))}
+					/>
+					<div className="frame-clock">
+						<output>
+							{time.toFixed(2)} / {film.duration.toFixed(2)} s
+						</output>
+					</div>
+				</footer>
 			</div>
 			{library && <SceneLibrary play={play} close={() => setLibrary(false)} />}
 		</main>
