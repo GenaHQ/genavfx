@@ -75,8 +75,8 @@ export abstract class MechanicalHandle {
 		}
 	}
 
-	/** Called by `MechanicalEffects` once per update. */
-	step(seconds: number, paused: boolean): void {
+	/** Called by `MechanicalEffects` once per update. `time` is the time of the host after the step, when it gave one. */
+	step(seconds: number, paused: boolean, time?: number): void {
 		if (this.ended) return;
 		this.suspended = paused;
 		this.present = !this.parent || this.context.shows(this.parent);
@@ -91,7 +91,8 @@ export abstract class MechanicalHandle {
 			goal > this.shown
 				? Math.min(goal, this.shown + change)
 				: Math.max(goal, this.shown - change);
-		this.advance(seconds);
+		// A paused handle keeps its phase, whatever the time of the host does.
+		this.advance(seconds, paused ? undefined : time);
 	}
 	/** Called by `MechanicalEffects` to write the lines of this frame. */
 	render(): void {
@@ -112,7 +113,11 @@ export abstract class MechanicalHandle {
 	protected available(): boolean {
 		return true;
 	}
-	protected abstract advance(seconds: number): void;
+	/**
+	 * @param time Time of the host after the step, if it gave one. A handle that loops takes its phase from it, so
+	 * that the same time shows the same picture.
+	 */
+	protected abstract advance(seconds: number, time?: number): void;
 	protected draw(): void {}
 	protected free(): void {}
 	/** Turn a point of the parent into a world position. */

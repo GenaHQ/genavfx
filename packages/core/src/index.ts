@@ -26,6 +26,7 @@ export {
 	pointVelocity,
 } from "./attached-emitter";
 export { AttachedEmitterSet, type SwapOptions } from "./attached-emitter-set";
+export { fitScale } from "./fit-scale";
 export {
 	type ImpactMaterial,
 	type ImpactMaterialName,

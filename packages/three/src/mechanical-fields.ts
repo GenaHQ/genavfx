@@ -124,8 +124,11 @@ export class Airflow extends MechanicalHandle {
 	protected override available(): boolean {
 		return finitePoint(this.field.origin);
 	}
-	protected advance(seconds: number): void {
-		this.travel += this.field.speed * seconds;
+	protected advance(seconds: number, time?: number): void {
+		this.travel =
+			time === undefined
+				? this.travel + this.field.speed * seconds
+				: this.field.speed * time;
 	}
 	protected override draw(): void {
 		const { origin, direction, length, width, angle, strength } = this.field;
@@ -202,6 +205,8 @@ export interface MagneticFieldOptions {
 	width?: number;
 	/** Opacity, 0–1. Defaults to 1. */
 	strength?: number;
+	/** Pace of the running light and of the turning arcs. Defaults to 1. 0 holds them still. */
+	speed?: number;
 }
 
 /** Curved arcs between two moving points, with light that runs from the first to the second. */
@@ -210,6 +215,7 @@ export class MagneticField extends MechanicalHandle {
 	private readonly ends = [new Vector3(), new Vector3()];
 	private known = false;
 	private time = 0;
+	private speed = 1;
 	private strength = 1;
 	private readonly color: Color;
 	private readonly arcs: number;
@@ -229,6 +235,7 @@ export class MagneticField extends MechanicalHandle {
 			throw RangeError("bulge must be 0–2");
 		this.width = above(options.width ?? 0.06, "width");
 		this.setStrength(options.strength ?? 1);
+		this.setSpeed(options.speed ?? 1);
 	}
 	/** Move the ends. While one is missing, the arcs fade out where they were. */
 	setEndpoints(start: MechanicalAnchor, end: MechanicalAnchor): void {
@@ -237,6 +244,12 @@ export class MagneticField extends MechanicalHandle {
 	/** Change the opacity, 0–1. */
 	setStrength(strength: number): void {
 		this.strength = share(strength);
+	}
+	/** Change the pace, for example to 0 for a viewer who asked for reduced motion. */
+	setSpeed(speed: number): void {
+		if (!(speed >= 0 && Number.isFinite(speed)))
+			throw RangeError("speed must be 0 or above");
+		this.speed = speed;
 	}
 	/** Forget where the ends were. */
 	reset(): void {
@@ -250,8 +263,11 @@ export class MagneticField extends MechanicalHandle {
 				: finitePoint(anchor),
 		);
 	}
-	protected advance(seconds: number): void {
-		this.time = (this.time + seconds) % 3600;
+	protected advance(seconds: number, time?: number): void {
+		this.time =
+			(time === undefined
+				? this.time + seconds * this.speed
+				: time * this.speed) % 3600;
 		if (!this.available()) return;
 		this.known = true;
 		for (const [i, anchor] of this.anchors.entries())

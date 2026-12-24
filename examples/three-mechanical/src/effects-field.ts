@@ -238,6 +238,8 @@ export const fieldEffects: readonly BenchEffect[] = [
 			toggle("on", "Lamp on", true, true),
 			range("angle", "Mirror °", 12, -40, 40, 0.5, true),
 			range("width", "Width (m)", 0.05, 0.02, 0.15, 0.01),
+			range("core", "Core", 0.95, 0, 1, 0.05),
+			range("flow", "Flow (m/s)", 0, 0, 4, 0.1),
 			color("color", "Color", "#ff6b5c"),
 		],
 		document: () => "beam-spark",
@@ -252,6 +254,8 @@ export const fieldEffects: readonly BenchEffect[] = [
 			const ray = effects.beam({
 				color: String(values.color),
 				width: number("width"),
+				core: number("core"),
+				flow: number("flow"),
 			});
 			return {
 				update() {

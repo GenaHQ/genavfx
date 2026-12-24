@@ -120,7 +120,8 @@ export class PathPulse extends MechanicalHandle {
 		let piece = 0;
 		for (let i = 1; i < stops.length; i++) {
 			const middle = (stops[i - 1] + stops[i]) / 2;
-			while (piece < path.count - 1 && path.marks[piece + 1] <= middle) piece++;
+			// Two stops at the very end of the path can round to its length. They still belong to the last piece.
+			while (piece < path.count - 2 && path.marks[piece + 1] <= middle) piece++;
 			along.subVectors(path.points[piece + 1], path.points[piece]).normalize();
 			const starts = i === 1 || stops[i - 1] === path.marks[piece];
 			if (starts) ribbons.open(0.35);
@@ -176,13 +177,34 @@ export interface OpticalBeamOptions extends MechanicalHandleOptions {
 	color?: ColorRepresentation;
 	/** Width of the bright core in meters. Defaults to 0.05. */
 	width?: number;
+	/**
+	 * Opacity of the bright core, 0–1. Defaults to 0.95. With 0 only the soft light around the ray is drawn, and
+	 * that only adds light: for a host that draws the ray itself and wants nothing to cover or double it.
+	 */
+	core?: number;
+	/**
+	 * Speed in m/s of light that runs along the ray, away from its source. Defaults to 0, a steady ray. It shows
+	 * in the soft light around the ray, so not at low quality.
+	 */
+	flow?: number;
 	/** Sparkle where the ray ends. Defaults to true. */
 	hit?: boolean;
 	/** Effect that loops at the end. Defaults to `beam-spark`. */
 	hitEffect?: string;
+	/** Size of the sparkle, as `scale` of the effect. Defaults to 20 widths of the core. */
+	hitScale?: number;
+	/**
+	 * Where the sparkle stands, measured from the end of the ray in the space of the points. Defaults to the end
+	 * itself. A ray that ends inside the outline of the thing it lands on, as the camera sees it, would hide its
+	 * sparkle there: an offset toward the camera shows it.
+	 */
+	hitOffset?: MechanicalPoint;
 	/** Seed of the sparkle. Defaults to 1. */
 	seed?: number;
 }
+
+/** Distance between two bright stretches of running light, in widths of the core. */
+const beads = 36;
 
 /** Draws exactly the ray segments it is given. It neither reflects nor shortens them. */
 export class OpticalBeam extends MechanicalHandle {
@@ -193,17 +215,31 @@ export class OpticalBeam extends MechanicalHandle {
 		this.world(point, target);
 	private readonly color: Color;
 	private readonly width: number;
+	private readonly core: number;
+	private readonly flow: number;
 	private readonly spark: HeldEffect;
+	private readonly offset: MechanicalPoint;
 	private points: MechanicalPoint[] = [];
+	/** Meters the running light has come. */
+	private travel = 0;
 
 	/** Use `MechanicalEffects.beam`. */
 	constructor(context: MechanicalContext, options: OpticalBeamOptions) {
 		super(context, options, 0.12);
 		this.color = new Color(options.color ?? "#ff6b5c");
 		this.width = above(options.width ?? 0.05, "width");
+		this.core = options.core ?? 0.95;
+		if (!(this.core >= 0 && this.core <= 1))
+			throw RangeError("core must be 0–1");
+		this.flow = options.flow ?? 0;
+		if (!(this.flow >= 0 && Number.isFinite(this.flow)))
+			throw RangeError("flow must be 0 or above");
 		this.hit = options.hit ?? true;
+		this.offset = options.hitOffset ?? [0, 0, 0];
+		if (!this.offset.every(Number.isFinite))
+			throw RangeError("hitOffset must be finite");
 		this.spark = new HeldEffect(context, options.hitEffect ?? "beam-spark", {
-			scale: this.width * 20,
+			scale: above(options.hitScale ?? this.width * 20, "hitScale"),
 			seed: options.seed,
 		});
 		this.setPoints(options.points ?? []);
@@ -217,12 +253,19 @@ export class OpticalBeam extends MechanicalHandle {
 		this.spark.reset();
 	}
 
-	protected advance(): void {
+	protected advance(seconds: number, time?: number): void {
+		this.travel =
+			time === undefined ? this.travel + this.flow * seconds : this.flow * time;
 		this.path.set(this.points, false, this.place);
 		const total = this.path.length;
 		this.path.at(total, at, along);
 		const visible =
 			this.hit && total > 0 && this.context.detail > 0 && this.emitting;
+		if (visible) {
+			const [x, y, z] = this.points[this.points.length - 1];
+			const [dx, dy, dz] = this.offset;
+			this.place([x + dx, y + dy, z + dz], at);
+		}
 		// The sparks fly back from the surface.
 		this.spark.update(visible, at, along.negate(), 1);
 	}
@@ -231,6 +274,7 @@ export class OpticalBeam extends MechanicalHandle {
 		const { ribbons, detail } = this.context;
 		// Every segment is a strip of its own, so a sharp bounce keeps its width.
 		for (let layer = detail > 0 ? 0 : 1; layer < 2; layer++) {
+			if (layer && !this.core) continue;
 			const wide = layer ? 1 : 4;
 			tone.copy(this.color);
 			if (layer) tone.lerp(white, 0.55);
@@ -239,15 +283,38 @@ export class OpticalBeam extends MechanicalHandle {
 				const to = path.points[i];
 				along.subVectors(to, from).normalize();
 				ribbons.open(layer ? 0.3 : 1);
+				if (!layer && this.flow) {
+					this.stream(from, path.marks[i - 1], path.marks[i]);
+					continue;
+				}
 				for (const point of [from, to])
 					ribbons.add(
 						point,
 						along,
 						this.width * wide,
 						tone,
-						(layer ? 0.95 : 0.32) * this.level,
+						(layer ? this.core : 0.32) * this.level,
 					);
 			}
+		}
+	}
+	/** The soft light of one segment, with brighter stretches that run along the whole ray at the speed of `flow`. */
+	private stream(from: Vector3, start: number, end: number) {
+		const { ribbons } = this.context;
+		const period = this.width * beads;
+		const steps = Math.max(1, Math.ceil((end - start) / (period / 8)));
+		for (let k = 0; k <= steps; k++) {
+			const d = start + ((end - start) * k) / steps;
+			const place = ((((d - this.travel) / period) % 1) + 1) % 1;
+			const bead = Math.exp(-(((place - 0.5) / 0.16) ** 2));
+			spot.copy(from).addScaledVector(along, d - start);
+			ribbons.add(
+				spot,
+				along,
+				this.width * (3.4 + 2.2 * bead),
+				tone,
+				(0.2 + 0.55 * bead) * this.level,
+			);
 		}
 	}
 	protected override free(): void {
