@@ -38,6 +38,15 @@
         "pixi.js": "8.24.0",
       },
     },
+    "examples/three-attached": {
+      "name": "@genavfx/three-attached",
+      "version": "0.1.0-alpha.1",
+      "dependencies": {
+        "@genavfx/core": "workspace:*",
+        "@genavfx/three": "workspace:*",
+        "three": "0.188.0",
+      },
+    },
     "examples/three-drawing": {
       "name": "@genavfx/three-drawing",
       "version": "0.1.0-alpha.1",
@@ -174,6 +183,8 @@
     "@genavfx/studio": ["@genavfx/studio@workspace:apps/studio"],
 
     "@genavfx/three": ["@genavfx/three@workspace:packages/three"],
+
+    "@genavfx/three-attached": ["@genavfx/three-attached@workspace:examples/three-attached"],
 
     "@genavfx/three-drawing": ["@genavfx/three-drawing@workspace:examples/three-drawing"],
 

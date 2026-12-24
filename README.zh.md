@@ -37,6 +37,10 @@ bun run dev
 | Survival | 撑过六波敌人 | `bun run dev`，然后打开 [/survival](http://localhost:4285/survival) | `apps/studio/dist/GenaVFX-Survival.html` |
 | [Combat](docs/guides/combat.md) | 攻击、连招和可编辑的 Fight Plans | `bun run dev`，然后打开 [/combat](http://localhost:4285/combat) | `apps/studio/dist/GenaVFX-Combat.html` |
 | [Character](docs/guides/character.md) | 将特效绑定到你自己的带骨骼绑定的 GLB 或 glTF 模型的某根骨骼上，或绑定到其手中的武器上 | `bun run dev`，然后打开 [/character](http://localhost:4285/character) | `apps/studio/dist/GenaVFX-Character.html` |
+| [Particles](docs/guides/particles.md) | 游戏玩法特效：播放、调节和编辑 68 个粒子预设，并在可旋转的房间中查看 | `bun run particles`（端口 4291） | 无。`bun run build-examples` 生成常规的 Web 构建 |
+| [Planet](docs/guides/planets.md) | 小行星上的海洋、河流、瀑布、摇曳和生长的植物、云、光晕、光束和粒子，带滑块 | `bun run planet`（端口 4292） | 无。`bun run build-examples` 生成常规的 Web 构建 |
+| [Drawing](docs/guides/strokes.md) | 实时墨迹、线帽、虚线、显现、溶解、符文、激光、沿路径的特效，以及蝴蝶、鱼和萤火虫的[群体](docs/guides/swarms.md) | `bun run drawing`（端口 4293） | 无。`bun run build-examples` 生成常规的 Web 构建 |
+| [Attached effects](docs/guides/attached-effects.md) | 运动部件上的特效：旋转喷嘴的尾焰、可更换的挂点、接触尘雾、气泡尾迹，以及两个移动点之间的电弧 | `bun run attached`（端口 4297） | 无。`bun run build-examples` 生成常规的 Web 构建 |
 | [three-minimal](examples/three-minimal/src/main.ts) | 最精简的 Three.js 集成 | `bun x vite examples/three-minimal` | 无。`bun run build-examples` 生成常规的 Web 构建 |
 | [pixi-minimal](examples/pixi-minimal/src/main.ts) | 最精简的 PixiJS 集成 | `bun x vite examples/pixi-minimal` | 无。`bun run build-examples` 生成常规的 Web 构建 |
 
@@ -135,6 +139,10 @@ export async function play(renderer: WebGLRenderer, scene: Scene, camera: Camera
 |---|---|---|
 | `@genavfx/core` | `createRuntime`、运行时、预设和 Lab 组合 | 无 |
 | `@genavfx/three` | `ThreeAdapter`、`Preview`、`AtlasCache` | `three` ^0.188.0 |
+| `@genavfx/three/particles` | 用于[游戏玩法粒子](docs/guides/particles.md)的 `ParticleView`，用于网格高亮的 `GlowPulse` | `three` ^0.187.0 或 ^0.188.0 |
+| `@genavfx/three/mount` | `objectMount`，把场景中的对象变成[运动部件特效](docs/guides/attached-effects.md)的挂点 | `three` ^0.187.0 或 ^0.188.0 |
+| `@genavfx/three/flow`、`/water`、`/foliage`、`/atmosphere`、`/surface-presets` | [表面流动条带](docs/guides/surface-flow.md)，以及[水、植物和空气](docs/guides/planets.md) | `three` ^0.187.0 或 ^0.188.0 |
+| `@genavfx/three/stroke`、`/swarm` | [笔画和路径](docs/guides/strokes.md)，以及[群体](docs/guides/swarms.md) | `three` ^0.187.0 或 ^0.188.0 |
 | `@genavfx/three/lab` | 用于 Lab 组合的 `LabRenderer` | `three` ^0.188.0 |
 | `@genavfx/three/scenes` | 用于动画场景的 `cue`、`duels` 和 `createDuelStage` | `three` ^0.188.0 |
 | `@genavfx/pixi` | 面向 PixiJS WebGL 的 `PixiAdapter`、`createPreview` | `pixi.js` ^8.24.0 |

@@ -37,6 +37,10 @@ Truy cập http://localhost:4285 và nhấn Ctrl+C để dừng.
 | Survival | Sinh tồn qua sáu đợt quái | `bun run dev`, rồi mở [/survival](http://localhost:4285/survival) | `apps/studio/dist/GenaVFX-Survival.html` |
 | [Combat](docs/guides/combat.md) | Đòn đánh, combo và Fight Plans chỉnh sửa được | `bun run dev`, rồi mở [/combat](http://localhost:4285/combat) | `apps/studio/dist/GenaVFX-Combat.html` |
 | [Character](docs/guides/character.md) | Gắn hiệu ứng vào xương của mô hình GLB hoặc glTF có rig của bạn, hoặc vào vũ khí trên tay nó | `bun run dev`, rồi mở [/character](http://localhost:4285/character) | `apps/studio/dist/GenaVFX-Character.html` |
+| [Particles](docs/guides/particles.md) | Hiệu ứng cho gameplay: phát, tinh chỉnh và sửa 68 preset hạt, rồi xem chúng trong một căn phòng xoay được | `bun run particles` (cổng 4291) | Không có. `bun run build-examples` tạo bản build web thông thường |
+| [Planet](docs/guides/planets.md) | Đại dương, sông, thác nước, cây đung đưa và mọc lên, mây, quầng sáng, chùm sáng và hạt trên một hành tinh nhỏ, có thanh trượt | `bun run planet` (cổng 4292) | Không có. `bun run build-examples` tạo bản build web thông thường |
+| [Drawing](docs/guides/strokes.md) | Nét mực vẽ trực tiếp, đầu nét, nét đứt, hiện dần, tan biến, rune, laser, hiệu ứng dọc theo đường vẽ, và [bầy đàn](docs/guides/swarms.md) bướm, cá, đom đóm | `bun run drawing` (cổng 4293) | Không có. `bun run build-examples` tạo bản build web thông thường |
+| [Attached effects](docs/guides/attached-effects.md) | Hiệu ứng trên bộ phận chuyển động: luồng phụt từ vòi đang xoay, điểm gắn thay được, bụi khi va chạm, vệt bọt khí và tia điện giữa hai điểm di chuyển | `bun run attached` (cổng 4297) | Không có. `bun run build-examples` tạo bản build web thông thường |
 | [three-minimal](examples/three-minimal/src/main.ts) | Cách tích hợp Three.js ngắn gọn nhất | `bun x vite examples/three-minimal` | Không có. `bun run build-examples` tạo bản build web thông thường |
 | [pixi-minimal](examples/pixi-minimal/src/main.ts) | Cách tích hợp PixiJS ngắn gọn nhất | `bun x vite examples/pixi-minimal` | Không có. `bun run build-examples` tạo bản build web thông thường |
 
@@ -137,6 +141,10 @@ Nếu chưa có scene riêng, `Preview` từ `@genavfx/three` vẽ cùng các pa
 |---|---|---|
 | `@genavfx/core` | `createRuntime`, runtime, các preset và bản phối của Lab | Không có |
 | `@genavfx/three` | `ThreeAdapter`, `Preview`, `AtlasCache` | `three` ^0.188.0 |
+| `@genavfx/three/particles` | `ParticleView` cho [hạt trong gameplay](docs/guides/particles.md), `GlowPulse` để làm sáng mesh | `three` ^0.187.0 hoặc ^0.188.0 |
+| `@genavfx/three/mount` | `objectMount`, biến một object trong scene thành điểm gắn của [hiệu ứng trên bộ phận chuyển động](docs/guides/attached-effects.md) | `three` ^0.187.0 hoặc ^0.188.0 |
+| `@genavfx/three/flow`, `/water`, `/foliage`, `/atmosphere`, `/surface-presets` | [Dải chảy trên bề mặt](docs/guides/surface-flow.md), cùng [nước, cây cối và không khí](docs/guides/planets.md) | `three` ^0.187.0 hoặc ^0.188.0 |
+| `@genavfx/three/stroke`, `/swarm` | [Nét vẽ và đường đi](docs/guides/strokes.md), cùng [bầy đàn](docs/guides/swarms.md) | `three` ^0.187.0 hoặc ^0.188.0 |
 | `@genavfx/three/lab` | `LabRenderer` cho bản phối của Lab | `three` ^0.188.0 |
 | `@genavfx/three/scenes` | `cue`, `duels` và `createDuelStage` cho các cảnh hoạt hình | `three` ^0.188.0 |
 | `@genavfx/pixi` | `PixiAdapter`, `createPreview` cho PixiJS WebGL | `pixi.js` ^8.24.0 |

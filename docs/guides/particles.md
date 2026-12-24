@@ -4,7 +4,7 @@
 
 It is separate from the layered effects of the Studio. Those sample a closed-form shape and can jump to any time. The stage steps its particles, so an emitter can move, turn, stop early and react to gravity that changes while particles fly. See [decision 0002](../decisions/0002-stateful-particles.md).
 
-For effects along a line see [strokes and paths](strokes.md). All presets are in the Effects library of the Studio, which plays, scrubs, imports and exports them. To change their emitters use `bun run particles` at http://localhost:4291. See [Playground](#playground).
+For effects along a line see [strokes and paths](strokes.md), and for effects that follow a moving part see [effects on moving parts](attached-effects.md). All presets are in the Effects library of the Studio, which plays, scrubs, imports and exports them. To change their emitters use `bun run particles` at http://localhost:4291. See [Playground](#playground).
 
 ## Install
 
@@ -66,6 +66,7 @@ The result of `play` stays safe to use after the effect ended: `playing` is fals
 | To end | Use |
 |---|---|
 | Emission, and let living particles finish | `effect.stop()`, `trail.release()` |
+| Emission for a while, and keep the effect | `effect.pause()`, then `effect.resume()` |
 | One effect at once | `effect.kill()` |
 | Everything in the stage, but keep the definitions | `stage.clear()` |
 | The stage and its Wasm memory | `stage.dispose()` |
@@ -113,6 +114,8 @@ socket.matrixWorld.decompose(position, rotation, scale)
 effect.place(position.toArray(), rotation.toArray())
 ```
 
+`place` counts as travel: the stage derives the velocity of the emitter from it, and `perMeter` emits along the way. After a teleport use `warp(position, rotation)`, which moves without travel. `setVelocity([x, y, z])` gives the velocity that `inheritVelocity` uses instead of the derived one, and `setVelocity(null)` returns to it. `setStrength` changes the strength of a playing effect. [`AttachedEmitter`](attached-effects.md) does all of this for a socket on a moving part.
+
 `place` sets both position and rotation. Leaving out the rotation turns the emitter back to +Y up. `position`, `normal`, gravity and wind are always in world space, in meters with +Y up.
 
 Turning the emitter turns the direction of new `world` particles and all `local` ones. A scene that rotates needs nothing else: compute the world position and normal of the contact and play the effect there.
@@ -136,22 +139,23 @@ stage.setGround([0, 0, 0], 5)           // land on a ball of radius 5
 
 | Category | Presets |
 |---|---|
-| impact | `landing-dust`, `settling-dust`, `impact-ring`, `debris-burst`, `impact-burst`, `cartoon-star`, `wood-debris`, `wood-dust`, `rubber-puff` |
+| impact | `landing-dust`, `settling-dust`, `impact-ring`, `debris-burst`, `impact-burst`, `cartoon-star`, `wood-debris`, `wood-dust`, `rubber-puff`, `snap-sparks` |
 | collectible | `sparkle` (loop), `collect-burst`, `key-unlock`, `fruit-bits` |
 | celebration | `confetti` |
-| movement | `foot-strike`, `rotation-wind`, `speed-lines` (loop, needs movement), `respawn-burst`, `spring-pop`, `motion-streaks` (loop, needs movement) |
+| movement | `foot-strike`, `rotation-wind`, `speed-lines` (loop, needs movement), `respawn-burst`, `spring-pop`, `motion-streaks` (loop, needs movement), `skid-dust` (loop), `foot-puff`, `spring-ring` (stays with its emitter), `wing-ribbons` (loop, needs movement) |
+| propulsion | `thruster-plume` (loop), `nozzle-glow` (loop, stays with its emitter) |
 | magic | `portal` (loop), `portal-open` |
 | environment | `floating-dust` (loop), `floating-pollen` (loop, fills a shell of about 6 meters around its origin), `fireflies` (loop), `wind-stream` (loop), `chimney-smoke` (loop), `steam-train` (loop, denser while it moves), `blowing-sand` (loop), `autumn-leaves` (loop), `wind-streak` (loop, blows along the emitter normal) |
-| water | `water-splash`, `water-ripple`, `water-mist` (loop), `water-foam` (loop), `surface-wake` (loop, needs movement) |
+| water | `water-splash`, `water-ripple`, `water-mist` (loop), `water-foam` (loop), `surface-wake` (loop, needs movement), `bubble-wake` (loop, bubbles rise against gravity) |
 | vegetation | `tree-growth`, `flower-bloom`, `falling-leaves`, `leaf-burst` |
 | planetary | `orbital-particles` (loop), `spherical-emission` (loop), `radial-gravity` (loop, needs a gravity center and a ground) |
-| energy | `energy-charge` (loop), `energy-burst`, `bell-resonance`, `beam-spark` (loop) |
-| transition | `cloud-wipe` (covers about six meters for a moment, so swap the scene behind it), `pixel-dissolve` |
+| energy | `energy-charge` (loop), `energy-burst`, `bell-resonance`, `beam-spark` (loop), `magnet-arcs` (loop, needs movement, made for a [`LinkEmitter`](attached-effects.md#links)) |
+| transition | `cloud-wipe` (covers about six meters for a moment, so swap the scene behind it), `pixel-dissolve`, `swap-poof` |
 | status | `dizzy-stars`, `sweat-drop`, `surprise-lines` |
 | ink | `ink-drop`, `ink-splash`, `ink-trail` (loop, needs movement), `ink-dust` |
 | honey | `honey-splash`, `honey-drip` (loop) |
 
-A motion trail is not a preset but [`stage.trail`](#trails), and a glow pulse is [`GlowPulse`](#highlight-a-mesh), because they follow a path and a mesh.
+A motion trail is not a preset but [`stage.trail`](#trails), and a glow pulse is [`GlowPulse`](#highlight-a-mesh), because they follow a path and a mesh. The presets for thrusters, wheels, feet, springs, wings, wakes, magnets and sockets are described with their signals under [effects on moving parts](attached-effects.md#presets).
 
 For runs with speed, portals or a rewind, see [temporal effects](temporal-effects.md). For machines, [mechanical effects](mechanical.md) choose among these presets and add lines such as pulses, beams and airflow.
 
@@ -249,5 +253,6 @@ The Wasm memory had the same size before and after each repeated operation. The 
 - `contact` knows one ball as ground and nothing else of the scene. There is no particle that emits others. Play a second effect where the game detects a hit.
 - Results repeat for the same calls, seeds and time steps. Different time steps give slightly different paths.
 - At most 512 effects, 64 trails and 256 definitions per stage.
+- One emitter starts at most 2,000 particles per update from `rate` and `perMeter` together, however long the frame or far the move. What is above that is dropped.
 - Only a Three.js view exists. The streams are documented in the Rust module `genavfx_core::particles`.
 - Colors are not tone mapped.

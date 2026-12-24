@@ -2,7 +2,8 @@
 //
 // Installs them into a throwaway folder outside the workspace, type-checks and
 // bundles the two minimal examples, two usage examples of the particle
-// playground and those of the mechanical bench and the temporal track there,
+// playground and those of the attached effects, the mechanical bench and the
+// temporal track there,
 // checks that the pages draw and that the packages hold no path of the machine
 // they were built on. Run `bun run build-packages` first.
 // THREE_VERSION=0.187.0 checks another version of the peer range.
@@ -26,6 +27,10 @@ import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
 import { PNG } from "pngjs";
 import { preview } from "vite";
+import {
+	attachedUsage,
+	usageDemos,
+} from "../examples/three-attached/src/usage-example.ts";
 import {
 	usageExample as mechanicalExample,
 	usageNames,
@@ -151,9 +156,42 @@ addEventListener("pagehide", () => {
 	renderer.dispose();
 });
 `;
+// The attached effects playground writes a program per demo. Each one runs as a
+// page, and the other sources of the emitter velocity are type-checked only.
+const attached = {
+	direction: 30,
+	speed: 1,
+	inherit: 0.5,
+	intensity: 1.5,
+	seed: 3,
+	velocity: "body",
+	timeScale: 1,
+	budget: [1, 10000],
+	background: "#101828",
+};
+const attachedPages = usageDemos.map((demo) => ({
+	page: `attached-${demo}`,
+	demo,
+}));
+const attachedVariants = [
+	{ demo: "nozzle", velocity: "derived", timeScale: 0.5, budget: [0.4, 1500] },
+	{ demo: "nozzle", velocity: "none", direction: -90, intensity: 0 },
+	{ demo: "sockets", velocity: "derived" },
+	{ demo: "sockets", velocity: "none" },
+];
+// What the attached emitters add to the published packages.
+const published = {
+	core: [
+		"types/attached-emitter.d.ts",
+		"types/attached-emitter-set.d.ts",
+		"types/link-emitter.d.ts",
+	],
+	three: ["mount.js", "types/mount.d.ts"],
+};
 const allPages = [
 	...pages,
 	...particlePages,
+	...attachedPages,
 	...mechanicalPages,
 	...temporalPages,
 ];
@@ -368,10 +406,45 @@ async function createProject(dir) {
 			template.replace("/src/main.ts", `/src/${page}.ts`),
 		);
 	}
+	for (const { page, demo } of attachedPages) {
+		await writeFile(
+			join(dir, `src/${page}.ts`),
+			attachedUsage({ ...attached, demo }),
+		);
+		await writeFile(
+			join(dir, `${page}.html`),
+			template.replace("/src/main.ts", `/src/${page}.ts`),
+		);
+	}
+	for (const [index, variant] of attachedVariants.entries())
+		await writeFile(
+			join(dir, `src/attached-variant-${index}.ts`),
+			attachedUsage({ ...attached, ...variant }),
+		);
+	// A host that only computes a velocity and a mount must not get the stage.
+	await writeFile(
+		join(dir, "src/shaken.ts"),
+		`import { pointVelocity } from "@genavfx/core";
+import { objectMount } from "@genavfx/three/mount";
+
+export { objectMount, pointVelocity };
+`,
+	);
+	// Another small function of the core, to compare the size with.
+	await writeFile(
+		join(dir, "src/baseline.ts"),
+		`export { makeLayer } from "@genavfx/core";\n`,
+	);
+	for (const name of ["baseline", "shaken"])
+		await writeFile(
+			join(dir, `vite.${name}.config.js`),
+			`export default { build: { outDir: "${name}", lib: { entry: "src/${name}.ts", formats: ["es"], fileName: "${name}" }, rolldownOptions: { external: ["three"] } } };\n`,
+		);
 	// Broken declarations resolve to any, which would accept these mistakes.
 	await writeFile(
 		join(dir, "src/entries.ts"),
 		`import { Combat, Combo } from "@genavfx/combat";
+import { AttachedEmitter, AttachedEmitterSet, type AttachedEmitterOptions, type BodyMotion, LinkEmitter, type MountPose, type MountSource, pointVelocity } from "@genavfx/core";
 import { AmbientEmitter, CameraImpulse, Composition, createParticleStage, createRuntime, floorContacts, FootImpacts, impactResponse, makeLayer, PresentationTimeline, ShiftableStage, TemporalEventBridge, type ParticleDocument, type PlayOptions, type TrailOptions } from "@genavfx/core";
 import { createPreview, PixiAdapter } from "@genavfx/pixi";
 import { exportSpriteSheet } from "@genavfx/recorder";
@@ -381,6 +454,7 @@ import { SurfaceFlow } from "@genavfx/three/flow";
 import { Foliage } from "@genavfx/three/foliage";
 import { LabRenderer } from "@genavfx/three/lab";
 import { MechanicalEffects, type MotionTrail, type PathPulse } from "@genavfx/three/mechanical";
+import { objectMount } from "@genavfx/three/mount";
 import { GlowPulse, ParticleView } from "@genavfx/three/particles";
 import { createDuelStage, cue } from "@genavfx/three/scenes";
 import { surfacePresets } from "@genavfx/three/surface-presets";
@@ -432,6 +506,11 @@ export const entries = [
 	typed<typeof LabRenderer>(LabRenderer),
 	typed<typeof createDuelStage>(createDuelStage),
 	typed<typeof cue>(cue),
+	typed<typeof AttachedEmitter>(AttachedEmitter),
+	typed<typeof AttachedEmitterSet>(AttachedEmitterSet),
+	typed<typeof LinkEmitter>(LinkEmitter),
+	typed<typeof pointVelocity>(pointVelocity),
+	typed<typeof objectMount>(objectMount),
 ];
 
 export async function mistakes(canvas: HTMLCanvasElement) {
@@ -484,6 +563,36 @@ export async function mistakes(canvas: HTMLCanvasElement) {
 	createDuelStage(canvas, "hall");
 	// @ts-expect-error The viewport size is required.
 	new PixiAdapter().update(new Float32Array());
+	// An emitter follows a mount, which is a function that gives a pose or nothing.
+	const pose: MountPose = { position: [0, 1, 0], rotation: [0, 0, 0, 1] };
+	const mount: MountSource = () => pose;
+	const follow: AttachedEmitterOptions = { offset: [0, 0.1, 0], direction: [0, 0, 1], inherit: 0.5 };
+	const motion: BodyMotion = { linear: [1, 0, 0], angular: [0, 2, 0], center: [0, 0, 0] };
+	const emitter = new AttachedEmitter(stage, "thruster-plume", mount, follow);
+	emitter.update(motion);
+	emitter.update(pointVelocity(motion.linear, motion.angular, [0.5, 0, 0]));
+	emitter.attach(objectMount(new ParticleView().object));
+	emitter.burst("snap-sparks", { strength: 2 })?.stop();
+	const sockets = new AttachedEmitterSet<"left" | "right">(stage);
+	sockets.attach("left", "skid-dust", mount).setStrength(0);
+	sockets.swap("left", "wing-ribbons", { burst: "swap-poof" })?.reset();
+	sockets.update((key) => (key === "left" ? motion : undefined));
+	new LinkEmitter(stage, "magnet-arcs", { strands: 2 }).update(0.016, [0, 0, 0], null);
+	stage.play("sparkle").setVelocity(null);
+	// @ts-expect-error A mount is a function, not a pose.
+	emitter.attach(pose);
+	// @ts-expect-error The offset needs three numbers.
+	new AttachedEmitter(stage, "sparkle", null, { offset: [0, 1] });
+	// @ts-expect-error The angular velocity needs three numbers.
+	pointVelocity([0, 0, 0], [0, 1], [0, 0, 0]);
+	// @ts-expect-error The set has no such key.
+	sockets.attach("middle", "sparkle", null);
+	// @ts-expect-error A link has no such option.
+	new LinkEmitter(stage, "magnet-arcs", { beads: 3 });
+	// @ts-expect-error A mount comes from an object of the scene.
+	objectMount("socket");
+	// @ts-expect-error The strength is a number.
+	stage.play("sparkle").setStrength("full");
 }
 `,
 	);
@@ -583,6 +692,75 @@ async function bundle(dir) {
 	return `/${relative(join(dir, "dist"), wasm[0]).replaceAll("\\", "/")}`;
 }
 
+// The attached emitters ship their declarations and the mount entry, the packages
+// still promise no side effects, and the consumer has Three.js once.
+async function verifyPublished(dir) {
+	for (const [name, wanted] of Object.entries(published)) {
+		const files = (await filesIn(join(built, name))).map((file) =>
+			relative(join(built, name), file).replaceAll("\\", "/"),
+		);
+		for (const file of wanted)
+			assert(files.includes(file), `@genavfx/${name} lacks ${file}`);
+		const manifest = await readJson(join(built, name, "package.json"));
+		assert.equal(manifest.sideEffects, false, `@genavfx/${name} sideEffects`);
+	}
+	const three = await readJson(join(built, "three/package.json"));
+	assert.deepEqual(three.exports["./mount"], {
+		types: "./types/mount.d.ts",
+		default: "./mount.js",
+	});
+	// Every folder named three right below a node_modules folder is a copy of it.
+	const copies = [];
+	const search = async (modules) => {
+		for (const entry of await readdir(modules).catch(() => [])) {
+			const path = join(modules, entry);
+			if (entry === "three") copies.push(path);
+			const packages = entry.startsWith("@")
+				? (await readdir(path)).map((name) => join(path, name))
+				: [path];
+			for (const one of packages) await search(join(one, "node_modules"));
+		}
+	};
+	await search(join(dir, "node_modules"));
+	assert.equal(copies.length, 1, `Three.js is installed at ${copies}`);
+	console.log("The attached emitter files are published, Three.js once");
+}
+
+// Importing two small functions must leave the stage, its Wasm and the presets
+// out. The generated Wasm glue registers its classes when the module loads, so
+// every bundle that uses the core keeps that part: compare with a bundle that
+// imports another small function of the core.
+async function shake(dir) {
+	const vite = await binary(
+		join(dir, "node_modules/vite/package.json"),
+		"vite",
+	);
+	await mkdir(captures, { recursive: true });
+	const sizes = {};
+	for (const name of ["baseline", "shaken"]) {
+		node(dir, vite, "build", "--config", `vite.${name}.config.js`);
+		const files = await filesIn(join(dir, name));
+		assert.deepEqual(
+			files.map((file) => basename(file)),
+			[`${name}.js`],
+		);
+		const code = await readFile(files[0], "utf8");
+		await writeFile(join(captures, `${name}.js`), code);
+		assert(
+			!/\.wasm|WebAssembly|thruster|strength must be/.test(code),
+			`${name}.js kept the stage`,
+		);
+		sizes[name] = code.length;
+	}
+	console.log(
+		`shaken.js is ${sizes.shaken} bytes, the bundle to compare with ${sizes.baseline}`,
+	);
+	assert(
+		sizes.shaken < sizes.baseline + 2000,
+		`The attached helpers add ${sizes.shaken - sizes.baseline} bytes`,
+	);
+}
+
 function litPixels(png) {
 	const { data } = PNG.sync.read(png);
 	let lit = 0;
@@ -661,7 +839,9 @@ try {
 	install(dir);
 	await verifyInstalled(dir);
 	await verifySingleThree(dir);
+	await verifyPublished(dir);
 	await typecheck(dir);
+	await shake(dir);
 	await verifyPages(dir, await bundle(dir));
 	console.log("The built packages work outside the workspace");
 } finally {
