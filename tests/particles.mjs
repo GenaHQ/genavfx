@@ -76,12 +76,21 @@ try {
 		const button = page.locator("#list button").nth(i);
 		const name = await button.evaluate((b) => b.firstChild.textContent);
 		await button.click();
-		// Effects differ in rhythm, so sample until one frame shows the effect.
-		const deadline = Date.now() + patient(6000);
+		// Effects differ in rhythm, so sample until one frame shows the effect. A
+		// burst of 0.3 seconds can end before the first capture, so play it again
+		// once nothing has been alive for a while. Sparse ambient effects need more
+		// time.
+		const deadline = Date.now() + patient(15000);
 		let most = 0;
+		let idle = 0;
 		while (most < 40 && Date.now() < deadline) {
 			await page.waitForTimeout(140);
 			most = Math.max(most, changed(empty, await shot(`${output}/${i}.png`)));
+			idle = (await stat("particles")) === 0 ? idle + 1 : 0;
+			if (most < 40 && idle === 8) {
+				await button.click();
+				idle = 0;
+			}
 		}
 		console.log(name, most);
 		assert(most >= 40, `${name} changed only ${most} pixels`);
