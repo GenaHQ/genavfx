@@ -21,7 +21,7 @@ bun run build
 bun run dev
 ```
 
-Studio runs at http://localhost:4285. Run `bun run combat` or `bun run character` in a second terminal for those examples.
+Studio runs at http://localhost:4285, with the other workspaces at /lab, /combat, /scenes, /survival and /character.
 
 For Rust work, install the CLI once and rebuild the glue after every change under `crates/`:
 
@@ -105,8 +105,8 @@ For the area you touched:
 | Area | Command |
 |---|---|
 | Studio | `bun run smoke` |
-| Combat example | `bun run test-combat` |
-| Character example | `bun run test-character` |
+| Combat | `bun run test-combat` |
+| Character | `bun run test-character` |
 | Minimal examples | `bun run build-examples`, then `bun run test-examples` |
 | Lab | `bun run test-lab` |
 | Scenes and links between workspaces | `bun run test-workspaces` |
@@ -119,6 +119,18 @@ For the area you touched:
 | SDK packages (exports, manifests, public types) | `bun run build-packages`, then `bun run test-packages` |
 
 Captures and measurements are written to `test-results/`. The [CI workflow](.github/workflows/verify.yml) defines what runs on pushes to `main` and on pull requests. It passed on GitHub-hosted runners on 2026-12-22. `bun run smoke` is the only browser test it runs, so run the others above on your machine. The other workflows are started by hand only, and nothing is published automatically. If you could not run a relevant check, say so in the pull request.
+
+## Publish the website
+
+Maintainers publish the site by hand. It is the Studio build with all six workspaces, served by Cloudflare as static files. [wrangler.jsonc](wrangler.jsonc) names the domain. The commands need Rust for the notices and [Wrangler](https://developers.cloudflare.com/workers/wrangler/) with a login to the Cloudflare account that owns the domain.
+
+```sh
+bun run build
+node tools/site.mjs
+wrangler deploy
+```
+
+The folder has a page for each workspace and one for unknown addresses. Browsers keep the files under `assets/`, whose names change with their content. `wrangler dev` serves `dist/site` on your machine first, with the same rules. Stop it before you collect the site again. `wrangler rollback` returns to the previous version.
 
 ## Commits and pull requests
 
