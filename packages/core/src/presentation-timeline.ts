@@ -2,8 +2,12 @@
 export interface PresentationHost {
 	/** Remove everything that events started. Called before a seek and at the start of a run. */
 	clear(): void;
-	/** Advance the picture by seconds. 0 must still start what was just played. */
-	advance(seconds: number): void;
+	/**
+	 * Advance the picture by seconds. 0 must still start what was just played.
+	 * @param time Presentation time after the step. A host that keeps a recording can set its lasting effects from it,
+	 * so that they are rebuilt during a seek as well.
+	 */
+	advance(seconds: number, time: number): void;
 }
 
 /** What an event knows about itself while it is played. */
@@ -180,7 +184,7 @@ export class PresentationTimeline<E> {
 			const passed = this.next;
 			this.next = this.after(from, passed);
 			this.skipped += this.next - passed;
-			this.host.advance(Math.min(longest, from - this.now));
+			this.host.advance(Math.min(longest, from - this.now), from);
 			this.now = from;
 		}
 		this.march(target, longest, false);
@@ -250,12 +254,12 @@ export class PresentationTimeline<E> {
 			if (this.now >= target) break;
 			const due = this.events[this.next]?.time ?? target;
 			const stop = Math.min(target, due, this.now + step);
-			this.host.advance(stop - this.now);
+			this.host.advance(stop - this.now, stop);
 			this.now = stop;
 			fresh = false;
 		}
 		// What just started has no particles until the host has seen it once.
-		if (fresh) this.host.advance(0);
+		if (fresh) this.host.advance(0, this.now);
 	}
 	private show({ key, event, time, seed }: Recorded<E>, replay: boolean) {
 		this.played++;

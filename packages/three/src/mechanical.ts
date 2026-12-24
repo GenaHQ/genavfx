@@ -245,13 +245,19 @@ export class MechanicalEffects {
 	/**
 	 * Move and draw the handles. Call it before `ParticleStage.update` with the same seconds.
 	 * With 0 seconds nothing advances, but changed positions show.
+	 * @param time Time of the host after the step in seconds, such as the position in a recording. With it the
+	 * lines that loop (air, magnetic arcs, light that runs along a beam) take their phase from this time and not from
+	 * the seconds they counted, so the same moment looks the same after a jump. Leave it out for a host without a
+	 * time of its own.
 	 */
-	update(seconds: number): void {
+	update(seconds: number, time?: number): void {
 		if (this.disposed) return;
 		if (!(seconds >= 0 && Number.isFinite(seconds)))
 			throw RangeError("seconds must be 0 or above");
+		if (time !== undefined && !Number.isFinite(time))
+			throw RangeError("time must be finite");
 		for (const handle of this.handles) {
-			handle.step(this.paused ? 0 : seconds, this.paused);
+			handle.step(this.paused ? 0 : seconds, this.paused, time);
 			if (!handle.active) this.handles.delete(handle);
 		}
 		this.ribbons.begin();

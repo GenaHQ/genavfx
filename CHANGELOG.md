@@ -17,6 +17,8 @@ This file follows the structure of [Keep a Changelog](https://keepachangelog.com
 - Effects on moving parts: `AttachedEmitter`, `AttachedEmitterSet`, `LinkEmitter` and `pointVelocity` in `@genavfx/core`, `objectMount` in `@genavfx/three/mount`, and `warp`, `setVelocity`, `setStrength`, `pause` and `resume` on `ParticleEffect`. Ten presets: `thruster-plume` and `nozzle-glow` in the new category `propulsion`, `skid-dust`, `foot-puff`, `spring-ring`, `wing-ribbons`, `bubble-wake`, `magnet-arcs`, `snap-sparks` and `swap-poof`. See the [guide](docs/guides/attached-effects.md) and the playground in `examples/three-attached`.
 - 15 particle presets in `ink/`, `honey/`, `impact/`, `status/`, `movement/`, `vegetation/`, `collectible/` and `environment/`.
 - `MechanicalEffects` in `@genavfx/three/mechanical`: impacts by material, path pulses, springs, bells, airflow, magnetic fields, light beams, splashes, wakes, trails and a goal flourish next to a particle stage. `impactResponse` and `PresentationTimeline` in `@genavfx/core` bound impacts and replay recorded events after a seek. Five particle presets: `wood-dust`, `rubber-puff`, `bell-resonance`, `beam-spark` and `surface-wake`. See the [guide](docs/guides/mechanical.md) and the bench in `examples/three-mechanical`.
+- `fitScale` in `@genavfx/core` prepares a particle document for a small or large world.
+- `MechanicalEffects.update(seconds, time)` takes the time of the host, so that air, magnetic arcs and running light show the same phase at the same moment after a seek. `beam` takes `core` (0 leaves the bright line to a host that draws the ray itself), `flow` (light that runs along the ray), and `hitScale` and `hitOffset` for the size and the place of the sparkle at its end. `magnet` takes `speed`, and `trail` takes `spacing`.
 - `@genavfx/three/temporal`: effects for moving worlds that can be sought and played backward: `SpeedStreaks`, `TravelRibbon`, `DashBurst`, `TemporalEcho`, `ClockFragments`, `LayeredPortal`, `FractureFront`, `MaterialSweep` and `TemporalGroup`. In `@genavfx/core`: `TemporalEventBridge` for runs with branches, `ShiftableStage` for origin shifts, `CameraImpulse`, `FootImpacts` and `AmbientEmitter`. `PresentationTimeline` gained `has` and `truncate`. Three particle presets: `foot-strike`, `blowing-sand` and `autumn-leaves`. See the [guide](docs/guides/temporal-effects.md) and the track in `examples/three-temporal`.
 - `OceanMaterial`, `Waterfall`, `Foliage`, `WindField`, `CloudMaterial`, `AtmosphereGlow` and `LightBeam` with tuned `surfacePresets`. See the [guide](docs/guides/planets.md) and the playground in `examples/three-planet`.
 - Particles on round surfaces: `setGravityCenter`, `setGround` and the emitter fields `align`, `cling` and `contact`, and 14 presets in `water/`, `vegetation/`, `planetary/` and `environment/`.
@@ -87,6 +89,7 @@ This file follows the structure of [Keep a Changelog](https://keepachangelog.com
 
 ### Fixed
 
+- A path pulse no longer throws and stops the picture when its tail is shorter than a rounding step at the end of the path.
 - Documentation of the render packet fields, the PixiJS view and the sprite-sheet frame size limits.
 
 ### Removed
