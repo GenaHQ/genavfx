@@ -13,7 +13,7 @@ type Mesh = import("three").Mesh;
 type Scene = import("three").Scene;
 type ShaderMaterial = import("three").ShaderMaterial;
 
-const sculpted = [14, 15, 16, 17, 18, 19, 20];
+const sculpted = ultimateSkills.map((_, id) => id).slice(14);
 const shown = (root: Scene) => {
 	const meshes: Mesh[] = [];
 	root.traverseVisible((o) => {
@@ -62,8 +62,8 @@ function arena() {
 	};
 }
 
-test("Seven sculpted ultimates follow the fourteen earlier ones", () => {
-	expect(ultimateSkills).toHaveLength(21);
+test("The sculpted ultimates follow the fourteen earlier ones", () => {
+	expect(ultimateSkills).toHaveLength(47);
 	expect(ultimateColors).toHaveLength(ultimateSkills.length);
 	expect(sculpted.map((id) => ultimateSkills[id])).toEqual([
 		"Imperial Dragon",
@@ -73,6 +73,32 @@ test("Seven sculpted ultimates follow the fourteen earlier ones", () => {
 		"Dharma Colossus",
 		"Myriad Swords",
 		"Buddha Palm",
+		"Kun Peng",
+		"Thunder Suanni",
+		"Six Realms Wheel",
+		"Bell of Ages",
+		"Nine-Leaf Sword",
+		"Mirrored Selves",
+		"Divine Willow",
+		"Heavenly Tribulation",
+		"Repentant Dragon Palm",
+		"Soaring Dragon Palm",
+		"Field Dragon Palm",
+		"Wild Goose Palm",
+		"Hidden Dragon Palm",
+		"River Dragon Palm",
+		"Coiling Dragon Palm",
+		"Abyss Dragon Palm",
+		"Twin Dragon Palm",
+		"Tail Sweep Palm",
+		"Sudden Dragon Palm",
+		"Six Dragon Palm",
+		"Cloud Dragon Palm",
+		"Waning Dragon Palm",
+		"Warring Dragon Palm",
+		"Frost Dragon Palm",
+		"Ram Horn Palm",
+		"Quaking Dragon Palm",
 	]);
 });
 
@@ -81,12 +107,17 @@ test.each(sculpted)(
 	(id) => {
 		const { cast } = arena();
 		for (const dir of [1, -1])
-			for (const options of [{}, { miss: true }, { contested: true }]) {
+			for (const options of [
+				{ miss: false },
+				{ miss: true },
+				{ miss: false, contested: true },
+			]) {
 				const first = [0.2, 0.45, 0.6, 0.7, 0.9].map((t) =>
 					cast(id, t, dir, options),
 				);
 				for (const frame of first) {
-					expect(frame.length).toBeGreaterThan(100);
+					// Little is left at the end of a strike that met nothing.
+					expect(frame.length).toBeGreaterThan(options.miss ? 60 : 100);
 					expect(frame.every(Number.isFinite)).toBe(true);
 				}
 				expect(cast(id, 0.6, dir, options)).toEqual(first[2]);
@@ -129,7 +160,7 @@ test("Sculptures have finite unit normals, valid triangles and a bounded size", 
 
 test("A form is built in advance once, and only for an ultimate that has one", () => {
 	const { effects, cast } = arena();
-	expect([-1, 0, 13, 21].map((id) => effects.prepare(id))).toEqual([
+	expect([-1, 0, 13, 47].map((id) => effects.prepare(id))).toEqual([
 		false,
 		false,
 		false,

@@ -126,8 +126,8 @@ try {
 		[0, false],
 	]);
 	const options = p.locator("#plan-library optgroup:first-of-type option");
-	assert.equal(await options.count(), 36);
-	assert.equal(await p.locator("#technique option").count(), 33);
+	assert.equal(await options.count(), 62);
+	assert.equal(await p.locator("#technique option").count(), 59);
 	const ultimateNames = await p
 		.locator('#technique optgroup[label="Ultimate Skills"] option')
 		.allTextContents();
@@ -135,7 +135,7 @@ try {
 		ultimateNames,
 		await p.locator("#attacks h2 ~ button").allTextContents(),
 	);
-	assert.equal(ultimateNames.length, 21);
+	assert.equal(ultimateNames.length, 47);
 	const loadSample = async (key) => {
 		await p.locator("#plan-library").selectOption(`sample:${key}`);
 		await click("load-plan");
@@ -164,6 +164,32 @@ try {
 		"Dharma Colossus",
 		"Myriad Swords",
 		"Buddha Palm",
+		"Kun Peng",
+		"Thunder Suanni",
+		"Six Realms Wheel",
+		"Bell of Ages",
+		"Nine-Leaf Sword",
+		"Mirrored Selves",
+		"Divine Willow",
+		"Heavenly Tribulation",
+		"Repentant Dragon Palm",
+		"Soaring Dragon Palm",
+		"Field Dragon Palm",
+		"Wild Goose Palm",
+		"Hidden Dragon Palm",
+		"River Dragon Palm",
+		"Coiling Dragon Palm",
+		"Abyss Dragon Palm",
+		"Twin Dragon Palm",
+		"Tail Sweep Palm",
+		"Sudden Dragon Palm",
+		"Six Dragon Palm",
+		"Cloud Dragon Palm",
+		"Waning Dragon Palm",
+		"Warring Dragon Palm",
+		"Frost Dragon Palm",
+		"Ram Horn Palm",
+		"Quaking Dragon Palm",
 	]);
 	const played = new Set();
 	for (const script of scripts) {

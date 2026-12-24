@@ -44,15 +44,7 @@ test("the library holds every bundled effect once", () => {
 });
 
 test("the sculpted ultimates point at their skills", () => {
-	expect(summons.map((e) => e.name)).toEqual([
-		"Imperial Dragon",
-		"Vermilion Phoenix",
-		"White Tiger",
-		"Black Tortoise",
-		"Dharma Colossus",
-		"Myriad Swords",
-		"Buddha Palm",
-	]);
+	expect(summons.map((e) => e.name)).toEqual(ultimateSkills.slice(14));
 	for (const { name, ultimate } of summons)
 		expect(ultimateSkills[ultimate] as string).toBe(name);
 });

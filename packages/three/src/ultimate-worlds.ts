@@ -1,8 +1,9 @@
 import * as T from "three";
 import { Masonry } from "./duel-set-geometry";
+import { astralAltar } from "./ultimate-world-astral-altar";
 import { celestialCourt } from "./ultimate-world-celestial-court";
-import { weathered } from "./ultimate-world-celestial-details";
 import { orchard } from "./ultimate-world-orchard";
+import { weathered } from "./ultimate-world-stonework";
 import { ground, sky } from "./ultimate-world-surfaces";
 
 // Horizon, zenith, sun, key light, ambient sky, haze density.
@@ -14,7 +15,11 @@ const palettes: Record<number, number[]> = {
 	6: [0x74b8dc, 0x132654, 0xc2faff, 0x88eaff, 0xc5edff, 0.033],
 	7: [0xd38b55, 0x43324a, 0xffb434, 0xffbd68, 0xffe2cc, 0.028],
 	8: [0xc27256, 0x181a4b, 0xffbe72, 0xffc68c, 0xbcbcff, 0.021],
+	9: [0x26407c, 0x050720, 0xe2f0ff, 0xd6e2ff, 0x9aa2dc, 0.016],
 };
+
+/** The two settings with a sky and worn stone of their own. */
+const moods: Record<number, "dusk" | "night"> = { 8: "dusk", 9: "night" };
 
 export function worldFog(index: number) {
 	const p = palettes[index];
@@ -230,7 +235,7 @@ export function createWorld(index: number, scene: T.Scene) {
 	const [horizon, zenith, sun, key, ambient] = palettes[index];
 	const clock = { value: 0 };
 	scene.background = new T.Color(horizon);
-	sky(scene, horizon, zenith, sun, clock, index === 8);
+	sky(scene, horizon, zenith, sun, clock, moods[index]);
 	const light = new T.DirectionalLight(key, 2.6);
 	light.position.set(-5, 8, -6);
 	scene.add(light, new T.HemisphereLight(ambient, 0x7c6381, 1.64));
@@ -242,13 +247,16 @@ export function createWorld(index: number, scene: T.Scene) {
 	if (index === 4) islands(stone);
 	if (index === 6 || index === 7) frontier(stone, index === 6);
 	if (index === 8) celestialCourt(scene, stone, glow, clock);
+	const turn = index === 9 ? astralAltar(scene, stone, glow, clock) : undefined;
 	const masonry = stone.mesh(false);
-	if (index === 8) weathered(masonry.material as T.MeshPhongMaterial);
+	if (moods[index])
+		weathered(masonry.material as T.MeshPhongMaterial, moods[index]);
 	scene.add(masonry);
-	if (index === 2 || index === 3 || index === 5 || index === 8)
+	if (index === 2 || index === 3 || index === 5 || moods[index])
 		scene.add(glow.mesh(true));
 	return (time: number, phase: number, target: T.Vector3) => {
 		clock.value = time;
+		turn?.();
 		update?.(phase, target);
 	};
 }

@@ -1,12 +1,21 @@
 import type * as T from "three";
 import type { Palette } from "../ultimate-palette";
+import { bellOfAges } from "./bell-of-ages";
 import { blackTortoise } from "./black-tortoise";
 import { buddhaPalm } from "./buddha-palm";
 import { dharmaColossus } from "./dharma-colossus";
+import { divineWillow } from "./divine-willow";
+import { dragonPalms } from "./dragon-palms";
 import { firstSummon } from "./first-summon";
+import { heavenlyTribulation } from "./heavenly-tribulation";
 import { imperialDragon } from "./imperial-dragon";
+import { kunPeng } from "./kun-peng";
+import { mirroredSelves } from "./mirrored-selves";
 import { myriadSwords } from "./myriad-swords";
+import { nineLeafSword } from "./nine-leaf-sword";
+import { sixRealmsWheel } from "./six-realms-wheel";
 import { type Cast, type Summon, summonStage } from "./stage";
+import { thunderSuanni } from "./thunder-suanni";
 import { vermilionPhoenix } from "./vermilion-phoenix";
 import { whiteTiger } from "./white-tiger";
 
@@ -18,6 +27,15 @@ const forms = [
 	dharmaColossus,
 	myriadSwords,
 	buddhaPalm,
+	kunPeng,
+	thunderSuanni,
+	sixRealmsWheel,
+	bellOfAges,
+	nineLeafSword,
+	mirroredSelves,
+	divineWillow,
+	heavenlyTribulation,
+	...dragonPalms,
 ];
 
 /** Sculpted ultimates. Each form is built when a player first casts it, or prepares it. */

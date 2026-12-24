@@ -33,6 +33,11 @@ export interface FigureState {
 	spirit?: number;
 	heat?: number;
 	flash?: number;
+	/** Colours of the light and the outline, when they differ from the look. */
+	tint?: number;
+	rim?: number;
+	/** Colour that the paint is multiplied by. White by default. */
+	dye?: number;
 }
 
 /** Numbers of the surface patterns on a sculpture. */
@@ -88,6 +93,7 @@ function skin(
 		spirit: { value: 0 },
 		heat: { value: 0 },
 		flash: { value: 0 },
+		dye: { value: new T.Color(0xffffff) },
 	};
 	const group = new T.Group();
 	parent.add(group);
@@ -136,6 +142,7 @@ function skin(
 			spirit = 0,
 			heat = 0,
 			flash = 0,
+			...colors
 		}: FigureState) {
 			group.visible = form > 0.01 && opacity > 0.004;
 			uniforms.clock.value = clock;
@@ -144,6 +151,9 @@ function skin(
 			uniforms.spirit.value = spirit;
 			uniforms.heat.value = heat;
 			uniforms.flash.value = flash;
+			uniforms.tint.value.set(colors.tint ?? tint);
+			uniforms.rim.value.set(colors.rim ?? rim);
+			uniforms.dye.value.set(colors.dye ?? 0xffffff);
 		},
 	};
 }

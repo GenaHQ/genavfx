@@ -2,6 +2,7 @@ import { duels } from "@genavfx/three/scenes";
 import { Dice5, Layers, Play, Search, Star, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import army from "./previews/ArmyBattle.jpg?inline";
+import altar from "./previews/AstralAltar.jpg?inline";
 import celestial from "./previews/CelestialCourt.jpg?inline";
 import cyber from "./previews/CyberArena.jpg?inline";
 import dragon from "./previews/DragonBoss.jpg?inline";
@@ -21,6 +22,7 @@ const previews = [
 	lake,
 	army,
 	celestial,
+	altar,
 ];
 const category = "Anime Duels";
 const themes = [...new Set(duels.flatMap((scene) => scene.themes))];

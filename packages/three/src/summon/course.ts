@@ -47,7 +47,10 @@ export function course(points: readonly Vector3[], samples = 180) {
 				best = i;
 		return reach[best];
 	}
-	return { length, at, nearest };
+	/** Distance at which the path passes the given point of `points`. */
+	const passes = (i: number) =>
+		reach[Math.round((i / (points.length - 1)) * samples)];
+	return { length, at, nearest, passes };
 }
 export type Course = ReturnType<typeof course>;
 

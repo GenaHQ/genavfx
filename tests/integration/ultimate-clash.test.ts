@@ -54,7 +54,8 @@ test.each([0, 1] as const)(
 			stage.dispose();
 		}
 	},
-	20_000,
+	// 47 by 47 pairings.
+	90_000,
 );
 test("Pairing rejects ordinary techniques and incompatible responses, preserving weapon clash", () => {
 	const step = {
@@ -76,7 +77,7 @@ test("Pairing rejects ordinary techniques and incompatible responses, preserving
 	const samples = Object.values(samplePlans).filter((steps) =>
 		steps.some((s) => "opposingUltimate" in s && s.opposingUltimate),
 	);
-	expect(samples.length).toBe(13);
+	expect(samples.length).toBe(39);
 	for (const steps of samples)
 		expect(
 			new Combo(steps).beats.filter((b) => b.opposingUltimate),

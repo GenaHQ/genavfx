@@ -82,7 +82,7 @@ void main(){
 /** Lights a sculpture that uses the given surface patterns. `PREPASS` keeps only the
  * dissolve, to fill the depth buffer. */
 export const spiritFragment = (used: ReadonlySet<number>) => `
-uniform vec3 tint,rim,sun;
+uniform vec3 tint,rim,sun,dye;
 uniform float clock,form,opacity,spirit,heat,flash,relief;
 varying vec3 vPaint,vWorld,vNormal,vRest;
 varying vec2 vCell,vOpen;
@@ -152,7 +152,7 @@ void main(){
  vec3 n=normalize(vNormal);
  float open=vOpen.x;
  if(dot(n,view)<0.){n=-n;open=vOpen.y;}
- vec3 base=vPaint;
+ vec3 base=vPaint*dye;
  float gloss=vSurface.z,metal=0.,h=0.,shade=1.,light=vSurface.y,pearl=0.,thin=0.;
  vec2 g=vCell,q=fract(g);
  float far=1.-smoothstep(.22,.75,max(fwidth(g.x),fwidth(g.y)));

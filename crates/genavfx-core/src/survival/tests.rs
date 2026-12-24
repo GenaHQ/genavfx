@@ -8,7 +8,7 @@ fn place_enemy(run: &mut Run, distance: f32) {
 
 #[test]
 fn all_attacks_damage_the_target_on_contact() {
-    for id in 0..33 {
+    for id in 0..59 {
         let ultimate = id >= 12;
         let mut run = Run::new(0, id, if ultimate { id - 12 } else { 0 });
         place_enemy(&mut run, 2.);
@@ -34,6 +34,63 @@ fn all_attacks_damage_the_target_on_contact() {
             if ultimate { "ultimate" } else { "normal" }
         );
         assert_eq!(run.total_damage, damage as u32);
+    }
+}
+
+#[test]
+fn an_ultimate_strikes_along_a_line_or_around_its_target() {
+    // The nearest enemy draws the aim, and a second one stands far behind it.
+    let far_is_hit = |ultimate: usize| {
+        let mut run = Run::new(0, 0, ultimate);
+        place_enemy(&mut run, 3.);
+        run.spawn();
+        run.enemies[1].x = 12.;
+        run.enemies[1].z = 0.;
+        run.enemies[0].hp = 150;
+        run.enemies[1].hp = 150;
+        run.timer = 5.;
+        run.attack = 12 + ultimate as i32;
+        run.dx = 1.;
+        run.dz = 0.;
+        run.target = [3., 0.];
+        run.phase = 0.679;
+        run.advance(DT, 0., 0., false, false);
+        assert!(run.enemies[0].hp < 150, "ultimate {ultimate}");
+        run.enemies[1].hp < 150
+    };
+    let lines = [
+        2, 6, 7, 9, 10, 13, 14, 18, 19, 21, 25, 29, 31, 32, 34, 35, 42, 43, 44, 45,
+    ];
+    for ultimate in 0..47 {
+        assert_eq!(
+            far_is_hit(ultimate),
+            lines.contains(&ultimate),
+            "{ultimate}"
+        );
+    }
+}
+
+#[test]
+fn some_ultimates_hold_or_draw_in_the_enemy() {
+    let after = |ultimate: usize| {
+        let mut run = Run::new(0, 0, ultimate);
+        place_enemy(&mut run, 3.);
+        run.enemies[0].hp = 150;
+        run.timer = 5.;
+        run.attack = 12 + ultimate as i32;
+        run.dx = 1.;
+        run.dz = 0.;
+        run.target = [3., 0.];
+        run.phase = 0.679;
+        run.advance(DT, 0., 0., false, false);
+        (run.enemies[0].slow > 0., run.enemies[0].x < 3.)
+    };
+    assert_eq!(after(23), (true, true), "the wheel holds and draws in");
+    for ultimate in [24, 27, 41, 44] {
+        assert_eq!(after(ultimate), (true, false), "ultimate {ultimate}");
+    }
+    for ultimate in [21, 29, 46] {
+        assert_eq!(after(ultimate), (false, false), "ultimate {ultimate}");
     }
 }
 
