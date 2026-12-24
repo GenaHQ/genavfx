@@ -9,6 +9,16 @@ This file follows the structure of [Keep a Changelog](https://keepachangelog.com
 **Runtime and rendering**
 
 - Initial Rust/Wasm simulation, TypeScript workspace SDK, Three.js adapter, ten procedural presets and local Studio with JSON and PNG export.
+- Particle stage for gameplay: pooled, seeded and stateful particle effects and trails in Rust, 35 presets, a JSON format with schema, `createParticleStage` in `@genavfx/core` and `ParticleView` and `GlowPulse` in `@genavfx/three/particles`. See the [guide](docs/guides/particles.md).
+- Particle playground in `examples/three-particles` with an inspector, quality profiles, camera views, JSON import and export, generated usage examples and a showcase room. The new preset categories `energy` and `transition` hold `energy-charge`, `energy-burst`, `cloud-wipe` and `pixel-dissolve`.
+- `SurfaceFlow` in `@genavfx/three/flow`: lit strips on any surface that fill along their length and keep flowing. See the [guide](docs/guides/surface-flow.md).
+- `Stroke` and `StrokeGeometry` in `@genavfx/three/stroke`: paths that grow point by point, with caps, joins, dashes, gradients, textures, a lit relief, and reveal, erase, dissolve, drying, shine and hit effects. `Path` and `PathEmitter` in `@genavfx/core` start effects at equal distances. See the [guide](docs/guides/strokes.md) and the playground in `examples/three-drawing`.
+- `Swarm`, `createSwarm` and `swarmStyles` in `@genavfx/core` with `SwarmView` in `@genavfx/three/swarm`. See the [guide](docs/guides/swarms.md).
+- 15 particle presets in `ink/`, `honey/`, `impact/`, `status/`, `movement/`, `vegetation/`, `collectible/` and `environment/`.
+- `MechanicalEffects` in `@genavfx/three/mechanical`: impacts by material, path pulses, springs, bells, airflow, magnetic fields, light beams, splashes, wakes, trails and a goal flourish next to a particle stage. `impactResponse` and `PresentationTimeline` in `@genavfx/core` bound impacts and replay recorded events after a seek. Five particle presets: `wood-dust`, `rubber-puff`, `bell-resonance`, `beam-spark` and `surface-wake`. See the [guide](docs/guides/mechanical.md) and the bench in `examples/three-mechanical`.
+- `@genavfx/three/temporal`: effects for moving worlds that can be sought and played backward: `SpeedStreaks`, `TravelRibbon`, `DashBurst`, `TemporalEcho`, `ClockFragments`, `LayeredPortal`, `FractureFront`, `MaterialSweep` and `TemporalGroup`. In `@genavfx/core`: `TemporalEventBridge` for runs with branches, `ShiftableStage` for origin shifts, `CameraImpulse`, `FootImpacts` and `AmbientEmitter`. `PresentationTimeline` gained `has` and `truncate`. Three particle presets: `foot-strike`, `blowing-sand` and `autumn-leaves`. See the [guide](docs/guides/temporal-effects.md) and the track in `examples/three-temporal`.
+- `OceanMaterial`, `Waterfall`, `Foliage`, `WindField`, `CloudMaterial`, `AtmosphereGlow` and `LightBeam` with tuned `surfacePresets`. See the [guide](docs/guides/planets.md) and the playground in `examples/three-planet`.
+- Particles on round surfaces: `setGravityCenter`, `setGround` and the emitter fields `align`, `cling` and `contact`, and 14 presets in `water/`, `vegetation/`, `planetary/` and `environment/`.
 - PixiJS WebGL, native wgpu frame capture, directional PNG sheets with JSON metadata, and cross-renderer comparison tests.
 - Pooled playback, adaptive quality, visibility and priority budgets, native GPU instancing, shader warm-up, atlas caching, Studio performance metrics and repeatable browser stress tests.
 
@@ -37,6 +47,7 @@ This file follows the structure of [Keep a Changelog](https://keepachangelog.com
 
 **Project**
 
+- `tools/pack-local.mjs` packs the built packages into tarballs for another repository. `@genavfx/three` accepts Three.js 0.187 as well as 0.188.
 - Fingerprint of the Rust sources behind the generated Wasm glue. `node tools/wasm-stamp.mjs --check` fails when the glue is older than its sources.
 - `bun run build-packages` builds each SDK package into an installable folder under `dist/npm` with ES modules, type declarations and, for core, the Wasm binary. `bun run test-packages` installs them in a project outside the repository, type-checks, bundles with Vite and renders with Three.js and PixiJS. The packages stay private and unpublished.
 - Manually started workflows for a GitHub Pages deployment of the standalone pages and for a draft release archive. The Pages workflow has run and published the pages at https://genahq.github.io/genavfx/. The release workflow has not run yet.

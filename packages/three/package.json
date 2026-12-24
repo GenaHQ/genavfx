@@ -19,15 +19,26 @@
   },
   "exports": {
     ".": "./src/index.ts",
+    "./atmosphere": "./src/atmosphere.ts",
+    "./flow": "./src/surface-flow.ts",
+    "./foliage": "./src/foliage.ts",
     "./lab": "./src/lab.ts",
-    "./scenes": "./src/scenes.ts"
+    "./mechanical": "./src/mechanical.ts",
+    "./mount": "./src/mount.ts",
+    "./particles": "./src/particles.ts",
+    "./scenes": "./src/scenes.ts",
+    "./stroke": "./src/stroke.ts",
+    "./surface-presets": "./src/surface-presets.ts",
+    "./swarm": "./src/swarm.ts",
+    "./temporal": "./src/temporal.ts",
+    "./water": "./src/water.ts"
   },
   "files": [
     "src"
   ],
   "sideEffects": false,
   "peerDependencies": {
-    "three": "^0.188.0"
+    "three": "^0.187.0 || ^0.188.0"
   },
   "devDependencies": {
     "three": "0.188.0"

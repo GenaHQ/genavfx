@@ -1,0 +1,160 @@
+{
+  "schemaVersion": "1.0",
+  "id": "cloud-wipe",
+  "name": "Cloud Wipe",
+  "category": "transition",
+  "emitters": [
+    {
+      "sprite": "disc",
+      "facing": "camera",
+      "space": "local",
+      "volume": {
+        "kind": "sphere",
+        "radius": 1,
+        "inner": 0
+      },
+      "burst": 14,
+      "lifetime": [
+        1.25,
+        1.45
+      ],
+      "speed": [
+        -0.25,
+        0.25
+      ],
+      "size": [
+        1.5,
+        2.3
+      ],
+      "colors": [
+        "#ffffff",
+        "#eef7ff",
+        "#dcedfb"
+      ],
+      "sizeCurve": [
+        [
+          0,
+          0
+        ],
+        [
+          0.22,
+          1.06
+        ],
+        [
+          0.3,
+          1
+        ],
+        [
+          0.62,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "sprite": "disc",
+      "facing": "camera",
+      "space": "local",
+      "volume": {
+        "kind": "sphere",
+        "radius": 2.2,
+        "inner": 0.5
+      },
+      "burst": 34,
+      "delay": 0.1,
+      "lifetime": [
+        1.25,
+        1.45
+      ],
+      "speed": [
+        -0.25,
+        0.25
+      ],
+      "size": [
+        1.5,
+        2.3
+      ],
+      "colors": [
+        "#ffffff",
+        "#eef7ff",
+        "#dcedfb"
+      ],
+      "sizeCurve": [
+        [
+          0,
+          0
+        ],
+        [
+          0.22,
+          1.06
+        ],
+        [
+          0.3,
+          1
+        ],
+        [
+          0.62,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "sprite": "disc",
+      "facing": "camera",
+      "space": "local",
+      "volume": {
+        "kind": "sphere",
+        "radius": 3.4,
+        "inner": 0.7
+      },
+      "burst": 60,
+      "delay": 0.2,
+      "lifetime": [
+        1.25,
+        1.45
+      ],
+      "speed": [
+        -0.25,
+        0.25
+      ],
+      "size": [
+        1.5,
+        2.3
+      ],
+      "colors": [
+        "#ffffff",
+        "#eef7ff",
+        "#dcedfb"
+      ],
+      "sizeCurve": [
+        [
+          0,
+          0
+        ],
+        [
+          0.22,
+          1.06
+        ],
+        [
+          0.3,
+          1
+        ],
+        [
+          0.62,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    }
+  ]
+}

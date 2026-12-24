@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GenaVFX · Particles</title><link rel="icon" href="data:,">
+<link rel="stylesheet" href="/src/style.css">
+</head><body data-mode="presets">
+<div id="view"><canvas aria-label="Effect preview. Drag to orbit, scroll to zoom."></canvas><p id="caption" role="status" hidden></p></div>
+<header>
+  <h1>Particles</h1>
+  <div class="row" role="group" aria-label="Mode"><button id="mode-presets" aria-pressed="true">Presets</button><button id="mode-showcase" aria-pressed="false">Showcase</button></div>
+  <dl id="stats" aria-label="Performance"></dl>
+</header>
+<nav aria-label="Effects">
+  <div class="row"><input id="search" type="search" placeholder="Search effects" aria-label="Search effects"><select id="category" aria-label="Category"></select></div>
+  <ul id="list"></ul>
+</nav>
+<section id="controls" aria-label="Playback and scene">
+  <div class="row">
+    <button id="play" class="preset-only">Play</button><button id="restart">Restart</button><button id="pause">Pause</button><button id="stop" class="preset-only">Stop</button><button id="clear" class="preset-only">Clear</button>
+    <label class="preset-only"><input id="loop" type="checkbox" checked> Loop</label>
+    <button id="turn" class="preset-only">Turn platform</button>
+  </div>
+  <div class="columns">
+    <div class="column">
+      <label class="slider">Time scale <input id="speed" type="range" min="0.1" max="2" step="0.1" value="1"><output></output></label>
+      <label class="slider preset-only">Strength <input id="strength" type="range" min="0.2" max="3" step="0.1" value="1"><output></output></label>
+      <label class="slider preset-only">Scale <input id="scale" type="range" min="0.3" max="2.5" step="0.1" value="1"><output></output></label>
+      <div class="row preset-only">
+        <label><input id="tinted" type="checkbox"> Tint</label><input id="tint" type="color" value="#6ec6f2" aria-label="Tint color">
+        <label><input id="fixed-seed" type="checkbox"> Fixed seed</label><input id="seed" type="number" min="0" max="4294967295" step="1" value="1" aria-label="Seed">
+      </div>
+    </div>
+    <div class="column">
+      <div class="row field"><label for="quality">Quality</label><select id="quality"><option value="low">Low</option><option value="medium">Medium</option><option value="high" selected>High</option></select></div>
+      <div class="row field"><label for="backdrop">Background</label><select id="backdrop"><option value="#a9dcf5">Sky</option><option value="#fff5da">Cream</option><option value="#1b2436">Night</option><option value="custom">Custom</option></select><input id="backdrop-color" type="color" value="#6b5b95" aria-label="Custom background color" hidden></div>
+      <div class="row field" role="group" aria-label="Camera"><span>Camera</span><button data-camera="front">Front</button><button data-camera="side">Side</button><button data-camera="top">Top</button><button data-camera="reset">Reset</button></div>
+    </div>
+  </div>
+</section>
+<section id="panel" aria-label="Effect document">
+  <div role="tablist" aria-label="Effect document"><button role="tab" id="tab-inspector" aria-controls="inspector" aria-selected="true">Inspector</button><button role="tab" id="tab-source" aria-controls="source" aria-selected="false" tabindex="-1">JSON</button><button role="tab" id="tab-usage" aria-controls="usage" aria-selected="false" tabindex="-1">Usage</button></div>
+  <p id="message" role="alert"></p>
+  <div id="inspector" role="tabpanel" aria-labelledby="tab-inspector"></div>
+  <div id="source" role="tabpanel" aria-labelledby="tab-source" hidden>
+    <div class="row"><button id="apply">Apply</button><button id="save">Export JSON</button><label class="file">Import JSON<input id="open" type="file" accept=".json"></label></div>
+    <textarea id="json" spellcheck="false" aria-label="Effect document as JSON"></textarea>
+  </div>
+  <div id="usage" role="tabpanel" aria-labelledby="tab-usage" hidden>
+    <div class="row"><button id="copy">Copy usage example</button><span id="copied" role="status"></span></div>
+    <textarea id="example" readonly spellcheck="false" aria-label="Usage example in TypeScript"></textarea>
+  </div>
+</section>
+<script type="module" src="/src/main.ts"></script>
+</body></html>

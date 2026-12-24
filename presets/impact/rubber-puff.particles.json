@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0",
+  "id": "rubber-puff",
+  "name": "Rubber Puff",
+  "category": "impact",
+  "emitters": [
+    {
+      "sprite": "ring",
+      "facing": "surface",
+      "space": "world",
+      "volume": {
+        "kind": "point"
+      },
+      "burst": 1,
+      "lifetime": [
+        0.26,
+        0.26
+      ],
+      "size": [
+        0.75,
+        0.75
+      ],
+      "sizeCurve": [
+        [
+          0,
+          0.35
+        ],
+        [
+          0.5,
+          0.9
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "opacityCurve": [
+        [
+          0,
+          0.7
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "colors": [
+        "#ffd9cf"
+      ]
+    },
+    {
+      "sprite": "puff",
+      "facing": "camera",
+      "space": "world",
+      "volume": {
+        "kind": "disc",
+        "radius": 0.1,
+        "inner": 0.7
+      },
+      "burst": 7,
+      "lifetime": [
+        0.22,
+        0.42
+      ],
+      "speed": [
+        1,
+        1.9
+      ],
+      "lift": [
+        0.05,
+        0.3
+      ],
+      "drag": 6,
+      "angle": [
+        -3,
+        3
+      ],
+      "size": [
+        0.14,
+        0.26
+      ],
+      "sizeCurve": [
+        [
+          0,
+          0.5
+        ],
+        [
+          0.25,
+          1
+        ],
+        [
+          1,
+          0.3
+        ]
+      ],
+      "opacityCurve": [
+        [
+          0,
+          0.9
+        ],
+        [
+          0.6,
+          0.7
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "colors": [
+        "#ffc2b3",
+        "#ffe3da",
+        "#ff9f8a"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "schemaVersion": "1.0",
+  "id": "wind-streak",
+  "name": "Wind Streak",
+  "category": "environment",
+  "emitters": [
+    {
+      "sprite": "streak",
+      "facing": "velocity",
+      "space": "world",
+      "volume": {
+        "kind": "box",
+        "size": [
+          1,
+          5,
+          0.6
+        ]
+      },
+      "rate": 7,
+      "loop": true,
+      "lifetime": [
+        0.7,
+        1.1
+      ],
+      "speed": [
+        0,
+        0
+      ],
+      "lift": [
+        7,
+        10
+      ],
+      "aspect": 16,
+      "size": [
+        0.9,
+        1.7
+      ],
+      "opacityCurve": [
+        [
+          0,
+          0
+        ],
+        [
+          0.3,
+          0.55
+        ],
+        [
+          0.7,
+          0.4
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "turbulence": {
+        "strength": 2,
+        "frequency": 0.5
+      },
+      "colors": [
+        "#ffffff",
+        "#e8fbff"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "schemaVersion": "1.0",
+  "id": "floating-pollen",
+  "name": "Floating Pollen",
+  "category": "environment",
+  "emitters": [
+    {
+      "sprite": "glow",
+      "facing": "camera",
+      "space": "local",
+      "volume": {
+        "kind": "sphere",
+        "radius": 6.4,
+        "inner": 0.86
+      },
+      "rate": 7,
+      "loop": true,
+      "lifetime": [
+        3.5,
+        6
+      ],
+      "orbit": 0.05,
+      "turbulence": {
+        "strength": 0.12,
+        "frequency": 0.2
+      },
+      "additive": 0.4,
+      "sizeCurve": [
+        [
+          0,
+          0
+        ],
+        [
+          0.25,
+          1
+        ],
+        [
+          0.75,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "size": [
+        0.09,
+        0.17
+      ],
+      "colors": [
+        "#fff3b8",
+        "#fffdf4",
+        "#e7ffc4"
+      ]
+    }
+  ]
+}

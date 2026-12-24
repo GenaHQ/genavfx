@@ -1,0 +1,201 @@
+{
+  "schemaVersion": "1.0",
+  "id": "nozzle-glow",
+  "name": "Nozzle Glow",
+  "category": "propulsion",
+  "emitters": [
+    {
+      "sprite": "glow",
+      "facing": "camera",
+      "space": "local",
+      "volume": {
+        "kind": "point"
+      },
+      "rate": 9,
+      "loop": true,
+      "lifetime": [
+        0.4,
+        0.55
+      ],
+      "size": [
+        0.55,
+        0.75
+      ],
+      "sizeCurve": [
+        [
+          0,
+          0.8
+        ],
+        [
+          0.5,
+          1
+        ],
+        [
+          1,
+          0.85
+        ]
+      ],
+      "opacityCurve": [
+        [
+          0,
+          0
+        ],
+        [
+          0.4,
+          0.6
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "colors": [
+        "#ffb347",
+        "#ff9140"
+      ],
+      "intensity": 0.9,
+      "additive": 0.9
+    },
+    {
+      "sprite": "disc",
+      "facing": "camera",
+      "space": "local",
+      "volume": {
+        "kind": "point"
+      },
+      "rate": 11,
+      "loop": true,
+      "lifetime": [
+        0.24,
+        0.34
+      ],
+      "size": [
+        0.15,
+        0.21
+      ],
+      "sizeCurve": [
+        [
+          0,
+          0.7
+        ],
+        [
+          0.5,
+          1
+        ],
+        [
+          1,
+          0.75
+        ]
+      ],
+      "opacityCurve": [
+        [
+          0,
+          0
+        ],
+        [
+          0.4,
+          0.95
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "colors": [
+        "#fff8de",
+        "#ffeeb8"
+      ],
+      "additive": 0.5
+    },
+    {
+      "sprite": "ring",
+      "facing": "surface",
+      "space": "local",
+      "volume": {
+        "kind": "point"
+      },
+      "rate": 3.5,
+      "loop": true,
+      "lifetime": [
+        0.5,
+        0.6
+      ],
+      "size": [
+        0.34,
+        0.4
+      ],
+      "sizeCurve": [
+        [
+          0,
+          0.8
+        ],
+        [
+          1,
+          1.35
+        ]
+      ],
+      "opacityCurve": [
+        [
+          0,
+          0
+        ],
+        [
+          0.3,
+          0.7
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "colors": [
+        "#ffd9a0",
+        "#ffc27a"
+      ],
+      "additive": 0.9
+    },
+    {
+      "sprite": "sparkle",
+      "facing": "camera",
+      "space": "local",
+      "volume": {
+        "kind": "disc",
+        "radius": 0.11,
+        "inner": 0
+      },
+      "rate": 12,
+      "loop": true,
+      "lifetime": [
+        0.2,
+        0.36
+      ],
+      "lift": [
+        0.4,
+        1.0
+      ],
+      "size": [
+        0.05,
+        0.1
+      ],
+      "opacityCurve": [
+        [
+          0,
+          0
+        ],
+        [
+          0.3,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "colors": [
+        "#ffffff",
+        "#ffe6a8"
+      ],
+      "additive": 1
+    }
+  ]
+}

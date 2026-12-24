@@ -72,6 +72,504 @@ export class Composition {
 if (Symbol.dispose) Composition.prototype[Symbol.dispose] = Composition.prototype.free;
 
 /**
+ * A flock with a borrowed output stream of 8 floats per member.
+ */
+export class Flock {
+    __destroy_into_raw() {
+        const ptr = this.__wbg_ptr;
+        this.__wbg_ptr = 0;
+        FlockFinalization.unregister(this);
+        return ptr;
+    }
+    free() {
+        const ptr = this.__destroy_into_raw();
+        wasm.__wbg_flock_free(ptr, 0);
+    }
+    /**
+     * Sets the goals from XYZ triples.
+     * @param {Float32Array | number[]} values
+     */
+    goals(values) {
+        const ptr0 = passArrayF32ToWasm0(values, wasm.__wbindgen_malloc);
+        const len0 = WASM_VECTOR_LEN;
+        const ret = wasm.flock_goals(this.__wbg_ptr, ptr0, len0);
+        if (ret[1]) {
+            throw takeFromExternrefTable0(ret[0]);
+        }
+    }
+    /**
+     * Creates members around XYZ.
+     * @param {number} count
+     * @param {number} x
+     * @param {number} y
+     * @param {number} z
+     * @param {number} radius
+     * @param {number} seed
+     */
+    constructor(count, x, y, z, radius, seed) {
+        const ret = wasm.flock_new(count, x, y, z, radius, seed);
+        if (ret[2]) {
+            throw takeFromExternrefTable0(ret[1]);
+        }
+        this.__wbg_ptr = ret[0];
+        FlockFinalization.register(this, this.__wbg_ptr, this);
+        return this;
+    }
+    /**
+     * Throws members within `reach` of XYZ away.
+     * @param {number} x
+     * @param {number} y
+     * @param {number} z
+     * @param {number} reach
+     * @param {number} speed
+     */
+    scatter(x, y, z, reach, speed) {
+        wasm.flock_scatter(this.__wbg_ptr, x, y, z, reach, speed);
+    }
+    /**
+     * Length of the stream in floats.
+     * @returns {number}
+     */
+    streamLength() {
+        const ret = wasm.flock_streamLength(this.__wbg_ptr);
+        return ret >>> 0;
+    }
+    /**
+     * Byte offset of the stream.
+     * @returns {number}
+     */
+    streamPointer() {
+        const ret = wasm.flock_streamPointer(this.__wbg_ptr);
+        return ret >>> 0;
+    }
+    /**
+     * Sets speed, agility, sight, separation, alignment, cohesion, attraction, reach, orbit,
+     * wander and the XYZ drift, in this order.
+     * @param {Float32Array | number[]} values
+     */
+    style(values) {
+        const ptr0 = passArrayF32ToWasm0(values, wasm.__wbindgen_malloc);
+        const len0 = WASM_VECTOR_LEN;
+        const ret = wasm.flock_style(this.__wbg_ptr, ptr0, len0);
+        if (ret[1]) {
+            throw takeFromExternrefTable0(ret[0]);
+        }
+    }
+    /**
+     * Advances by up to one second.
+     * @param {number} seconds
+     */
+    update(seconds) {
+        wasm.flock_update(this.__wbg_ptr, seconds);
+    }
+}
+if (Symbol.dispose) Flock.prototype[Symbol.dispose] = Flock.prototype.free;
+
+/**
+ * Pool of particle effects and trails with borrowed output streams.
+ *
+ * The streams are read through pointers into WebAssembly memory. Read them before the next call
+ * into WebAssembly, which may move them or grow the memory.
+ */
+export class Particles {
+    __destroy_into_raw() {
+        const ptr = this.__wbg_ptr;
+        this.__wbg_ptr = 0;
+        ParticlesFinalization.unregister(this);
+        return ptr;
+    }
+    free() {
+        const ptr = this.__destroy_into_raw();
+        wasm.__wbg_particles_free(ptr, 0);
+    }
+    /**
+     * Sets the emitted share, 0–1, and the largest number of living particles.
+     * @param {number} density
+     * @param {number} limit
+     */
+    budget(density, limit) {
+        const ret = wasm.particles_budget(this.__wbg_ptr, density, limit);
+        if (ret[1]) {
+            throw takeFromExternrefTable0(ret[0]);
+        }
+    }
+    /**
+     * Removes every effect, particle and trail.
+     */
+    clear() {
+        wasm.particles_clear(this.__wbg_ptr);
+    }
+    /**
+     * Breaks a trail, for example after a teleport.
+     * @param {number} id
+     */
+    cutTrail(id) {
+        wasm.particles_cutTrail(this.__wbg_ptr, id);
+    }
+    /**
+     * Validates and stores a particle document and returns its definition handle.
+     * @param {string} json
+     * @returns {number}
+     */
+    define(json) {
+        const ptr0 = passStringToWasm0(json, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+        const len0 = WASM_VECTOR_LEN;
+        const ret = wasm.particles_define(this.__wbg_ptr, ptr0, len0);
+        if (ret[2]) {
+            throw takeFromExternrefTable0(ret[1]);
+        }
+        return ret[0] >>> 0;
+    }
+    /**
+     * Adds the current position of the followed object to a trail.
+     * @param {number} id
+     * @param {number} x
+     * @param {number} y
+     * @param {number} z
+     * @returns {boolean}
+     */
+    extendTrail(id, x, y, z) {
+        const ret = wasm.particles_extendTrail(this.__wbg_ptr, id, x, y, z);
+        if (ret[2]) {
+            throw takeFromExternrefTable0(ret[1]);
+        }
+        return ret[0] !== 0;
+    }
+    /**
+     * Handles of effects that ended since the last call.
+     * @returns {Uint32Array}
+     */
+    finished() {
+        const ret = wasm.particles_finished(this.__wbg_ptr);
+        var v1 = getArrayU32FromWasm0(ret[0], ret[1]).slice();
+        wasm.__wbindgen_free(ret[0], ret[1] * 4, 4);
+        return v1;
+    }
+    /**
+     * Pulls particles toward XYZ with one acceleration in m/s² instead of along a direction.
+     * @param {number} x
+     * @param {number} y
+     * @param {number} z
+     * @param {number} acceleration
+     */
+    gravityCenter(x, y, z, acceleration) {
+        const ret = wasm.particles_gravityCenter(this.__wbg_ptr, x, y, z, acceleration);
+        if (ret[1]) {
+            throw takeFromExternrefTable0(ret[0]);
+        }
+    }
+    /**
+     * Sets gravity in m/s².
+     * @param {number} x
+     * @param {number} y
+     * @param {number} z
+     */
+    gravity(x, y, z) {
+        const ret = wasm.particles_gravity(this.__wbg_ptr, x, y, z);
+        if (ret[1]) {
+            throw takeFromExternrefTable0(ret[0]);
+        }
+    }
+    /**
+     * Sets the ball that particles with a `contact` land on. A radius of zero removes it.
+     * @param {number} x
+     * @param {number} y
+     * @param {number} z
+     * @param {number} radius
+     */
+    ground(x, y, z, radius) {
+        const ret = wasm.particles_ground(this.__wbg_ptr, x, y, z, radius);
+        if (ret[1]) {
+            throw takeFromExternrefTable0(ret[0]);
+        }
+    }
+    /**
+     * Removes an effect and its particles at once.
+     * @param {number} id
+     */
+    kill(id) {
+        wasm.particles_kill(this.__wbg_ptr, id);
+    }
+    /**
+     * Creates an empty stage with gravity (0, −9.81, 0).
+     */
+    constructor() {
+        const ret = wasm.particles_new();
+        this.__wbg_ptr = ret;
+        ParticlesFinalization.register(this, this.__wbg_ptr, this);
+        return this;
+    }
+    /**
+     * Length of the particle stream in floats.
+     * @returns {number}
+     */
+    packetLength() {
+        const ret = wasm.particles_packetLength(this.__wbg_ptr);
+        return ret >>> 0;
+    }
+    /**
+     * Byte offset of the particle stream, 16 floats per particle.
+     * @returns {number}
+     */
+    packetPointer() {
+        const ret = wasm.particles_packetPointer(this.__wbg_ptr);
+        return ret >>> 0;
+    }
+    /**
+     * Suspends emission and keeps the slot. Returns false when the effect has finished.
+     * @param {number} id
+     * @returns {boolean}
+     */
+    pause(id) {
+        const ret = wasm.particles_pause(this.__wbg_ptr, id);
+        return ret !== 0;
+    }
+    /**
+     * Moves an effect to XYZ and an XYZW quaternion. Returns false when it has finished.
+     * @param {number} id
+     * @param {Float32Array | number[]} pose
+     * @returns {boolean}
+     */
+    place(id, pose) {
+        const val2 = +id;
+        const ptr0 = passArrayF32ToWasm0(pose, wasm.__wbindgen_malloc);
+        const len0 = WASM_VECTOR_LEN;
+        const ret = wasm.particles_place(this.__wbg_ptr, val2, ptr0, len0);
+        if (ret[2]) {
+            throw takeFromExternrefTable0(ret[1]);
+        }
+        return ret[0] !== 0;
+    }
+    /**
+     * Starts an effect from XYZ and an XYZW quaternion and returns its handle.
+     * @param {number} definition
+     * @param {Float32Array | number[]} pose
+     * @param {number} scale
+     * @param {number} strength
+     * @param {number} seed
+     * @returns {number}
+     */
+    play(definition, pose, scale, strength, seed) {
+        const val2 = +definition;
+        const val3 = +scale;
+        const val4 = +strength;
+        const val5 = +seed;
+        const ptr0 = passArrayF32ToWasm0(pose, wasm.__wbindgen_malloc);
+        const len0 = WASM_VECTOR_LEN;
+        const ret = wasm.particles_play(this.__wbg_ptr, val2, ptr0, len0, val3, val4, val5);
+        if (ret[2]) {
+            throw takeFromExternrefTable0(ret[1]);
+        }
+        return ret[0] >>> 0;
+    }
+    /**
+     * Whether an effect is still playing.
+     * @param {number} id
+     * @returns {boolean}
+     */
+    playing(id) {
+        const ret = wasm.particles_playing(this.__wbg_ptr, id);
+        return ret !== 0;
+    }
+    /**
+     * Lets a trail fade out and frees it afterwards.
+     * @param {number} id
+     */
+    releaseTrail(id) {
+        wasm.particles_releaseTrail(this.__wbg_ptr, id);
+    }
+    /**
+     * Continues emission after `pause`. Returns false when the effect has finished.
+     * @param {number} id
+     * @returns {boolean}
+     */
+    resume(id) {
+        const ret = wasm.particles_resume(this.__wbg_ptr, id);
+        return ret !== 0;
+    }
+    /**
+     * Length of the trail vertices in floats.
+     * @returns {number}
+     */
+    ribbonLength() {
+        const ret = wasm.particles_ribbonLength(this.__wbg_ptr);
+        return ret >>> 0;
+    }
+    /**
+     * Byte offset of the trail vertices, 13 floats each.
+     * @returns {number}
+     */
+    ribbonPointer() {
+        const ret = wasm.particles_ribbonPointer(this.__wbg_ptr);
+        return ret >>> 0;
+    }
+    /**
+     * Playing effects, living particles, trails and particles dropped so far.
+     * @returns {Uint32Array}
+     */
+    statistics() {
+        const ret = wasm.particles_statistics(this.__wbg_ptr);
+        var v1 = getArrayU32FromWasm0(ret[0], ret[1]).slice();
+        wasm.__wbindgen_free(ret[0], ret[1] * 4, 4);
+        return v1;
+    }
+    /**
+     * Stops emitting and lets living particles finish.
+     * @param {number} id
+     * @returns {boolean}
+     */
+    stop(id) {
+        const ret = wasm.particles_stop(this.__wbg_ptr, id);
+        return ret !== 0;
+    }
+    /**
+     * Changes the energy of a playing effect, 0–8. Returns false when it has finished.
+     * @param {number} id
+     * @param {number} strength
+     * @returns {boolean}
+     */
+    strength(id, strength) {
+        const ret = wasm.particles_strength(this.__wbg_ptr, id, strength);
+        if (ret[2]) {
+            throw takeFromExternrefTable0(ret[1]);
+        }
+        return ret[0] !== 0;
+    }
+    /**
+     * Vertex count of each trail strip.
+     * @returns {Uint32Array}
+     */
+    strips() {
+        const ret = wasm.particles_strips(this.__wbg_ptr);
+        var v1 = getArrayU32FromWasm0(ret[0], ret[1]).slice();
+        wasm.__wbindgen_free(ret[0], ret[1] * 4, 4);
+        return v1;
+    }
+    /**
+     * Replaces the palette of one effect with packed `0xRRGGBB` colors.
+     * @param {number} id
+     * @param {Uint32Array | number[]} colors
+     * @returns {boolean}
+     */
+    tint(id, colors) {
+        const val2 = +id;
+        const ptr0 = passArray32ToWasm0(colors, wasm.__wbindgen_malloc);
+        const len0 = WASM_VECTOR_LEN;
+        const ret = wasm.particles_tint(this.__wbg_ptr, val2, ptr0, len0);
+        return ret !== 0;
+    }
+    /**
+     * Creates a trail from width, lifetime, spacing, opacity, additivity, point limit and two
+     * packed `0xRRGGBB` colors.
+     * @param {number} width
+     * @param {number} lifetime
+     * @param {number} spacing
+     * @param {number} opacity
+     * @param {number} additive
+     * @param {number} points
+     * @param {number} head
+     * @param {number} tail
+     * @returns {number}
+     */
+    trail(width, lifetime, spacing, opacity, additive, points, head, tail) {
+        const ret = wasm.particles_trail(this.__wbg_ptr, width, lifetime, spacing, opacity, additive, points, head, tail);
+        if (ret[2]) {
+            throw takeFromExternrefTable0(ret[1]);
+        }
+        return ret[0] >>> 0;
+    }
+    /**
+     * Removes a definition. Playing effects continue.
+     * @param {number} id
+     */
+    undefine(id) {
+        wasm.particles_undefine(this.__wbg_ptr, id);
+    }
+    /**
+     * Advances by 0–10 seconds and rebuilds the streams.
+     * @param {number} seconds
+     */
+    update(seconds) {
+        const ret = wasm.particles_update(this.__wbg_ptr, seconds);
+        if (ret[1]) {
+            throw takeFromExternrefTable0(ret[0]);
+        }
+    }
+    /**
+     * Validates a particle document and returns it as normalized JSON without storing it.
+     * @param {string} json
+     * @returns {string}
+     */
+    validate(json) {
+        let deferred3_0;
+        let deferred3_1;
+        try {
+            const ptr0 = passStringToWasm0(json, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+            const len0 = WASM_VECTOR_LEN;
+            const ret = wasm.particles_validate(this.__wbg_ptr, ptr0, len0);
+            var ptr2 = ret[0];
+            var len2 = ret[1];
+            if (ret[3]) {
+                ptr2 = 0; len2 = 0;
+                throw takeFromExternrefTable0(ret[2]);
+            }
+            deferred3_0 = ptr2;
+            deferred3_1 = len2;
+            return getStringFromWasm0(ptr2, len2);
+        } finally {
+            wasm.__wbindgen_free(deferred3_0, deferred3_1, 1);
+        }
+    }
+    /**
+     * Sets the world velocity that new particles inherit from XYZ in m/s. An empty slice derives
+     * it again from the distance per update. Returns false when the effect has finished.
+     * @param {number} id
+     * @param {Float32Array | number[]} velocity
+     * @returns {boolean}
+     */
+    velocity(id, velocity) {
+        const val2 = +id;
+        const ptr0 = passArrayF32ToWasm0(velocity, wasm.__wbindgen_malloc);
+        const len0 = WASM_VECTOR_LEN;
+        const ret = wasm.particles_velocity(this.__wbg_ptr, val2, ptr0, len0);
+        if (ret[2]) {
+            throw takeFromExternrefTable0(ret[1]);
+        }
+        return ret[0] !== 0;
+    }
+    /**
+     * Moves an effect to XYZ and an XYZW quaternion without travel: no velocity and no `perMeter`
+     * particles come from the jump. Returns false when it has finished.
+     * @param {number} id
+     * @param {Float32Array | number[]} pose
+     * @returns {boolean}
+     */
+    warp(id, pose) {
+        const val2 = +id;
+        const ptr0 = passArrayF32ToWasm0(pose, wasm.__wbindgen_malloc);
+        const len0 = WASM_VECTOR_LEN;
+        const ret = wasm.particles_warp(this.__wbg_ptr, val2, ptr0, len0);
+        if (ret[2]) {
+            throw takeFromExternrefTable0(ret[1]);
+        }
+        return ret[0] !== 0;
+    }
+    /**
+     * Sets wind in m/s².
+     * @param {number} x
+     * @param {number} y
+     * @param {number} z
+     */
+    wind(x, y, z) {
+        const ret = wasm.particles_wind(this.__wbg_ptr, x, y, z);
+        if (ret[1]) {
+            throw takeFromExternrefTable0(ret[0]);
+        }
+    }
+}
+if (Symbol.dispose) Particles.prototype[Symbol.dispose] = Particles.prototype.free;
+
+/**
  * A single local survival run.
  */
 export class SurvivalRun {
@@ -486,6 +984,12 @@ function __wbg_get_imports() {
 const CompositionFinalization = (typeof FinalizationRegistry === 'undefined')
     ? { register: () => {}, unregister: () => {} }
     : new FinalizationRegistry(ptr => wasm.__wbg_composition_free(ptr, 1));
+const FlockFinalization = (typeof FinalizationRegistry === 'undefined')
+    ? { register: () => {}, unregister: () => {} }
+    : new FinalizationRegistry(ptr => wasm.__wbg_flock_free(ptr, 1));
+const ParticlesFinalization = (typeof FinalizationRegistry === 'undefined')
+    ? { register: () => {}, unregister: () => {} }
+    : new FinalizationRegistry(ptr => wasm.__wbg_particles_free(ptr, 1));
 const SurvivalRunFinalization = (typeof FinalizationRegistry === 'undefined')
     ? { register: () => {}, unregister: () => {} }
     : new FinalizationRegistry(ptr => wasm.__wbg_survivalrun_free(ptr, 1));
@@ -501,6 +1005,11 @@ function getArrayF32FromWasm0(ptr, len) {
 function getArrayF64FromWasm0(ptr, len) {
     ptr = ptr >>> 0;
     return getFloat64ArrayMemory0().subarray(ptr / 8, ptr / 8 + len);
+}
+
+function getArrayU32FromWasm0(ptr, len) {
+    ptr = ptr >>> 0;
+    return getUint32ArrayMemory0().subarray(ptr / 4, ptr / 4 + len);
 }
 
 let cachedFloat32ArrayMemory0 = null;
@@ -524,6 +1033,14 @@ function getStringFromWasm0(ptr, len) {
     return decodeText(getUint8ArrayMemory0().subarray(ptr, ptr + len));
 }
 
+let cachedUint32ArrayMemory0 = null;
+function getUint32ArrayMemory0() {
+    if (cachedUint32ArrayMemory0 === null || cachedUint32ArrayMemory0.byteLength === 0) {
+        cachedUint32ArrayMemory0 = new Uint32Array(wasm.memory.buffer);
+    }
+    return cachedUint32ArrayMemory0;
+}
+
 let cachedUint8ArrayMemory0 = null;
 function getUint8ArrayMemory0() {
     if (cachedUint8ArrayMemory0 === null || cachedUint8ArrayMemory0.byteLength === 0) {
@@ -534,6 +1051,13 @@ function getUint8ArrayMemory0() {
 
 function isLikeNone(x) {
     return x === undefined || x === null;
+}
+
+function passArray32ToWasm0(arg, malloc) {
+    const ptr = malloc(arg.length * 4, 4) >>> 0;
+    getUint32ArrayMemory0().set(arg, ptr / 4);
+    WASM_VECTOR_LEN = arg.length;
+    return ptr;
 }
 
 function passArrayF32ToWasm0(arg, malloc) {
@@ -629,6 +1153,7 @@ function __wbg_finalize_init(instance, module) {
     wasmModule = module;
     cachedFloat32ArrayMemory0 = null;
     cachedFloat64ArrayMemory0 = null;
+    cachedUint32ArrayMemory0 = null;
     cachedUint8ArrayMemory0 = null;
     wasm.__wbindgen_start();
     return wasm;

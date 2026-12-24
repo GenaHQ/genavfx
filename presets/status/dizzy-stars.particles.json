@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "1.0",
+  "id": "dizzy-stars",
+  "name": "Dizzy Stars",
+  "category": "status",
+  "emitters": [
+    {
+      "sprite": "star",
+      "facing": "camera",
+      "space": "local",
+      "volume": {
+        "kind": "disc",
+        "radius": 0.34,
+        "inner": 1
+      },
+      "burst": 4,
+      "lifetime": [
+        0.9,
+        1.2
+      ],
+      "orbit": 5.5,
+      "spin": [
+        -3,
+        3
+      ],
+      "sizeCurve": [
+        [
+          0,
+          0
+        ],
+        [
+          0.12,
+          1
+        ],
+        [
+          0.8,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "size": [
+        0.13,
+        0.19
+      ],
+      "colors": [
+        "#ffd45c",
+        "#ffb52e"
+      ]
+    }
+  ]
+}

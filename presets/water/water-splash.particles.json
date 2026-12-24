@@ -1,0 +1,148 @@
+{
+  "schemaVersion": "1.0",
+  "id": "water-splash",
+  "name": "Water Splash",
+  "category": "water",
+  "emitters": [
+    {
+      "sprite": "disc",
+      "facing": "camera",
+      "space": "world",
+      "volume": {
+        "kind": "disc",
+        "radius": 0.14,
+        "inner": 0.3
+      },
+      "burst": 14,
+      "lifetime": [
+        0.4,
+        0.75
+      ],
+      "speed": [
+        0.5,
+        1.3
+      ],
+      "lift": [
+        1.4,
+        2.8
+      ],
+      "gravity": 0.75,
+      "drag": 0.4,
+      "sizeCurve": [
+        [
+          0,
+          0.7
+        ],
+        [
+          0.3,
+          1
+        ],
+        [
+          1,
+          0.1
+        ]
+      ],
+      "size": [
+        0.06,
+        0.15
+      ],
+      "colors": [
+        "#72e3da",
+        "#bff4f0",
+        "#ffffff"
+      ]
+    },
+    {
+      "sprite": "ring",
+      "facing": "surface",
+      "space": "world",
+      "volume": {
+        "kind": "point"
+      },
+      "burst": 1,
+      "lifetime": [
+        0.6,
+        0.6
+      ],
+      "sizeCurve": [
+        [
+          0,
+          0.25
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "opacityCurve": [
+        [
+          0,
+          0.9
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "size": [
+        1.1,
+        1.1
+      ],
+      "colors": [
+        "#e8fffc"
+      ]
+    },
+    {
+      "sprite": "puff",
+      "facing": "camera",
+      "space": "world",
+      "volume": {
+        "kind": "disc",
+        "radius": 0.12,
+        "inner": 0.2
+      },
+      "burst": 5,
+      "lifetime": [
+        0.35,
+        0.6
+      ],
+      "speed": [
+        0.4,
+        0.9
+      ],
+      "lift": [
+        0.4,
+        1
+      ],
+      "drag": 3,
+      "opacityCurve": [
+        [
+          0,
+          0.7
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "sizeCurve": [
+        [
+          0,
+          0.5
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "size": [
+        0.18,
+        0.3
+      ],
+      "colors": [
+        "#e8fffc",
+        "#ffffff"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,368 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "description": "GenaVFX particle document. Rust also checks that ranges are ordered, that curve ages rise and that an emitter emits something.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "id", "name", "category", "emitters"],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]{1,64}$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80,
+      "pattern": "\\S"
+    },
+    "category": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80,
+      "pattern": "\\S"
+    },
+    "emitters": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 16,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "sprite",
+          "facing",
+          "space",
+          "volume",
+          "lifetime",
+          "size",
+          "colors"
+        ],
+        "properties": {
+          "sprite": {
+            "enum": [
+              "puff",
+              "disc",
+              "sparkle",
+              "star",
+              "ring",
+              "square",
+              "streak",
+              "arc",
+              "glow",
+              "chunk"
+            ]
+          },
+          "facing": {
+            "enum": ["camera", "velocity", "surface", "tumble"]
+          },
+          "space": {
+            "enum": ["world", "local"]
+          },
+          "volume": {
+            "oneOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["kind"],
+                "properties": {
+                  "kind": {
+                    "enum": ["point"]
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["kind", "radius", "inner"],
+                "properties": {
+                  "kind": {
+                    "enum": ["sphere", "hemisphere", "disc"]
+                  },
+                  "radius": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 100
+                  },
+                  "inner": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["kind", "radius", "angle"],
+                "properties": {
+                  "kind": {
+                    "enum": ["cone"]
+                  },
+                  "radius": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 100
+                  },
+                  "angle": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 3.1415927
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["kind", "size"],
+                "properties": {
+                  "kind": {
+                    "enum": ["box"]
+                  },
+                  "size": {
+                    "type": "array",
+                    "minItems": 3,
+                    "maxItems": 3,
+                    "items": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "align": {
+            "enum": ["emitter", "volume"]
+          },
+          "cling": {
+            "type": "boolean"
+          },
+          "contact": {
+            "enum": ["none", "rest", "end"]
+          },
+          "burst": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2000
+          },
+          "rate": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 2000
+          },
+          "perMeter": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 200
+          },
+          "delay": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 60
+          },
+          "duration": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 600
+          },
+          "loop": {
+            "type": "boolean"
+          },
+          "lifetime": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "number",
+              "minimum": 0.02,
+              "maximum": 60
+            }
+          },
+          "speed": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "number",
+              "minimum": -200,
+              "maximum": 200
+            }
+          },
+          "lift": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "number",
+              "minimum": -200,
+              "maximum": 200
+            }
+          },
+          "swirl": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "number",
+              "minimum": -200,
+              "maximum": 200
+            }
+          },
+          "inheritVelocity": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "size": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          "aspect": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 40
+          },
+          "angle": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "number",
+              "minimum": -100,
+              "maximum": 100
+            }
+          },
+          "spin": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "number",
+              "minimum": -100,
+              "maximum": 100
+            }
+          },
+          "gravity": {
+            "type": "number",
+            "minimum": -10,
+            "maximum": 10
+          },
+          "drag": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 60
+          },
+          "orbit": {
+            "type": "number",
+            "minimum": -100,
+            "maximum": 100
+          },
+          "attract": {
+            "type": "number",
+            "minimum": -200,
+            "maximum": 200
+          },
+          "wind": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 10
+          },
+          "turbulence": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["strength", "frequency"],
+            "properties": {
+              "strength": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 200
+              },
+              "frequency": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 20
+              }
+            }
+          },
+          "colors": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 8,
+            "items": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            }
+          },
+          "endColor": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$"
+          },
+          "intensity": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 8
+          },
+          "additive": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "sizeCurve": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 8,
+            "items": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 16
+                }
+              ]
+            }
+          },
+          "opacityCurve": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 8,
+            "items": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 16
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

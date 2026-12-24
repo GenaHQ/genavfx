@@ -1,0 +1,125 @@
+{
+  "schemaVersion": "1.0",
+  "id": "foot-puff",
+  "name": "Foot Puff",
+  "category": "movement",
+  "emitters": [
+    {
+      "sprite": "puff",
+      "facing": "camera",
+      "space": "world",
+      "volume": {
+        "kind": "disc",
+        "radius": 0.1,
+        "inner": 0.5
+      },
+      "burst": 10,
+      "lifetime": [
+        0.36,
+        0.62
+      ],
+      "speed": [
+        1.1,
+        2.3
+      ],
+      "lift": [
+        0.15,
+        0.6
+      ],
+      "drag": 4.2,
+      "gravity": -0.04,
+      "angle": [
+        -3,
+        3
+      ],
+      "spin": [
+        -1.5,
+        1.5
+      ],
+      "size": [
+        0.26,
+        0.44
+      ],
+      "sizeCurve": [
+        [
+          0,
+          0.45
+        ],
+        [
+          0.3,
+          1
+        ],
+        [
+          1,
+          0.7
+        ]
+      ],
+      "opacityCurve": [
+        [
+          0,
+          0.9
+        ],
+        [
+          0.5,
+          0.7
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "colors": [
+        "#fff5da",
+        "#f3e2bd",
+        "#ffffff"
+      ]
+    },
+    {
+      "sprite": "disc",
+      "facing": "camera",
+      "space": "world",
+      "volume": {
+        "kind": "disc",
+        "radius": 0.08,
+        "inner": 0.4
+      },
+      "burst": 5,
+      "lifetime": [
+        0.26,
+        0.44
+      ],
+      "speed": [
+        0.8,
+        1.8
+      ],
+      "lift": [
+        0.9,
+        1.9
+      ],
+      "drag": 1,
+      "gravity": 0.9,
+      "size": [
+        0.04,
+        0.075
+      ],
+      "sizeCurve": [
+        [
+          0,
+          1
+        ],
+        [
+          0.7,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "colors": [
+        "#f3e2bd",
+        "#fffdf5"
+      ]
+    }
+  ]
+}

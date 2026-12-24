@@ -82,6 +82,8 @@ function entriesOf(pkg) {
 async function bundle(name, pkg, entries) {
 	const result = await Bun.build({
 		entrypoints: entries.map(({ stem }) => `packages/${name}/src/${stem}.ts`),
+		// Shared chunks land next to the entries only when the root is fixed.
+		root: `packages/${name}/src`,
 		target: "browser",
 		format: "esm",
 		packages: "external",

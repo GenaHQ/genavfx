@@ -1,0 +1,388 @@
+* {
+	box-sizing: border-box;
+}
+button,
+select,
+input[type="search"],
+input[type="number"],
+.file {
+	font: inherit;
+	padding: 5px 10px;
+	border: 1px solid #8a99b1;
+	border-radius: 8px;
+	background: #fff;
+	color: inherit;
+}
+input[type="search"] {
+	flex: 1;
+	min-width: 0;
+}
+input[type="number"] {
+	min-width: 0;
+	padding: 3px 6px;
+}
+input[type="number"]:read-only {
+	background: #eef2f8;
+}
+#seed {
+	width: 100px;
+}
+input[type="color"] {
+	width: 32px;
+	height: 28px;
+	padding: 1px 2px;
+	border: 1px solid #8a99b1;
+	border-radius: 6px;
+	background: #fff;
+}
+input[type="range"] {
+	width: 100%;
+	margin: 0;
+	accent-color: #1f5fae;
+}
+input[type="checkbox"] {
+	accent-color: #1f5fae;
+}
+.file {
+	position: relative;
+}
+button,
+.file,
+select {
+	cursor: pointer;
+}
+button:hover,
+.file:hover {
+	background: #eef4fc;
+}
+button:disabled {
+	opacity: 0.45;
+	cursor: default;
+}
+.row {
+	display: flex;
+	gap: 6px;
+	align-items: center;
+	flex-wrap: wrap;
+}
+body {
+	margin: 0;
+	height: 100vh;
+	overflow: hidden;
+	font:
+		14px / 1.4 system-ui,
+		sans-serif;
+	color: #1f2b40;
+	display: grid;
+	grid-template: auto minmax(0, 1fr) auto / 230px 1fr 330px;
+	gap: 12px;
+	padding: 12px;
+}
+body[data-mode="showcase"] :is(nav, #panel, .preset-only) {
+	display: none;
+}
+#view {
+	position: fixed;
+	inset: 0;
+}
+canvas {
+	width: 100%;
+	height: 100%;
+	display: block;
+	touch-action: none;
+}
+#caption {
+	position: absolute;
+	top: 18px;
+	left: 50%;
+	transform: translateX(-50%);
+	width: max-content;
+	max-width: min(560px, calc(100% - 32px));
+	background: #1f2b40e6;
+	color: #fff;
+	font-size: 17px;
+	text-align: center;
+	text-wrap: balance;
+	padding: 8px 18px;
+	border-radius: 14px;
+}
+header,
+nav,
+section {
+	z-index: 1;
+	background: #fffffff2;
+	border-radius: 14px;
+	padding: 12px;
+	box-shadow: 0 6px 24px #1f2b4026;
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	min-height: 0;
+}
+header {
+	grid-area: 1 / 1;
+}
+nav {
+	grid-area: 2 / 1 / 4 / 2;
+}
+h1 {
+	font-size: 18px;
+	margin: 0;
+}
+p,
+dl,
+dd {
+	margin: 0;
+}
+#stats {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 0 14px;
+	font-size: 12px;
+	font-variant-numeric: tabular-nums;
+}
+#stats div {
+	display: flex;
+	justify-content: space-between;
+	gap: 6px;
+}
+dt {
+	color: #52617a;
+}
+ul {
+	list-style: none;
+	margin: 0;
+	padding: 3px;
+	overflow: auto;
+	display: grid;
+	gap: 4px;
+	align-content: start;
+}
+#controls {
+	grid-area: 3 / 2;
+	justify-self: center;
+	width: min(100%, 640px);
+}
+body[data-mode="showcase"] #controls {
+	grid-column: 1 / -1;
+}
+.columns {
+	display: grid;
+	grid-template-columns: 1fr 1.18fr;
+	gap: 8px 18px;
+}
+.column {
+	display: grid;
+	gap: 8px;
+	align-content: start;
+}
+.slider {
+	display: grid;
+	grid-template-columns: 74px minmax(0, 1fr) 24px;
+	align-items: center;
+	gap: 8px;
+}
+#panel {
+	grid-area: 1 / 3 / 4 / 4;
+}
+[role="tablist"] {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 4px;
+}
+[role="tabpanel"]:not([hidden]) {
+	flex: 1;
+	min-height: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	/* Room for focus rings inside the scrolling box. */
+	margin: -3px;
+	padding: 3px;
+}
+#inspector {
+	overflow: auto;
+}
+#inspector > .row {
+	justify-content: space-between;
+}
+summary {
+	cursor: pointer;
+	font-weight: 600;
+	padding: 4px 0;
+}
+fieldset {
+	border: 0;
+	border-top: 1px solid #d9e1ed;
+	margin: 0 0 8px;
+	padding: 6px 0 0;
+	display: grid;
+	gap: 4px;
+	min-width: 0;
+}
+legend {
+	padding: 0 8px 0 0;
+	color: #52617a;
+	font-size: 12px;
+}
+#inspector .field {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	font-size: 13px;
+}
+#inspector .field > span {
+	flex: 0 0 116px;
+}
+#inspector .field > input[type="range"],
+#inspector .field > select {
+	flex: 1;
+	min-width: 0;
+}
+#inspector .field > input[type="number"] {
+	flex: 0 1 68px;
+}
+.colors {
+	flex-wrap: wrap;
+}
+textarea {
+	flex: 1;
+	min-height: 0;
+	resize: none;
+	border: 1px solid #8a99b1;
+	border-radius: 8px;
+	padding: 8px;
+	color: inherit;
+	background: #fff;
+	font:
+		12px / 1.45 ui-monospace,
+		monospace;
+	tab-size: 2;
+}
+#message {
+	color: #b3261e;
+	overflow-wrap: anywhere;
+}
+#message:empty {
+	display: none;
+}
+.row.field > :is(label, span):first-child {
+	flex: 0 0 76px;
+}
+.row.field > button {
+	padding-inline: 6px;
+}
+#category {
+	max-width: 104px;
+}
+ul button {
+	width: 100%;
+	text-align: left;
+	display: flex;
+	justify-content: space-between;
+	align-items: baseline;
+	gap: 8px;
+}
+ul small {
+	color: #52617a;
+}
+:is([aria-pressed="true"], [aria-selected="true"]) {
+	background: #1f5fae;
+	border-color: #1f5fae;
+	color: #fff;
+}
+:is([aria-pressed="true"], [aria-selected="true"]):hover {
+	background: #194f92;
+}
+[aria-pressed="true"] small {
+	color: #dbe8fa;
+}
+[aria-invalid="true"] {
+	border-color: #b3261e;
+	outline: 1px solid #b3261e;
+}
+:is(button, input, select, textarea, summary):focus-visible,
+.file:focus-within {
+	outline: 3px solid #f0932b;
+	outline-offset: 1px;
+}
+/* Hidden from view but not from the keyboard. */
+.file input {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	opacity: 0;
+	cursor: pointer;
+}
+@media (max-width: 860px) {
+	body {
+		display: flex;
+		flex-direction: column;
+		height: auto;
+		min-height: 100dvh;
+		overflow: visible;
+		padding: 0 0 12px;
+		background: #e8eef7;
+	}
+	#view {
+		position: sticky;
+		inset: 0 0 auto;
+		flex: none;
+		height: 42dvh;
+		z-index: 2;
+	}
+	body[data-mode="showcase"] #view {
+		height: 66dvh;
+	}
+	/* Problems stay below the preview while the inspector scrolls. */
+	#message {
+		position: sticky;
+		top: calc(42dvh + 6px);
+		z-index: 1;
+		padding: 6px 10px;
+		border-radius: 8px;
+		background: #fdeceb;
+	}
+	.file {
+		display: inline-flex;
+		align-items: center;
+	}
+	#caption {
+		top: 10px;
+		font-size: 15px;
+	}
+	header,
+	nav,
+	section {
+		margin: 0 12px;
+		width: auto;
+	}
+	#controls {
+		justify-self: stretch;
+		width: auto;
+	}
+	#stats {
+		grid-template-columns: repeat(3, 1fr);
+	}
+	/* One row that scrolls sideways keeps the controls close. */
+	#list {
+		grid-auto-flow: column;
+		grid-auto-columns: max-content;
+	}
+	#list small {
+		display: none;
+	}
+	.columns {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	button,
+	select,
+	input[type="search"],
+	.file {
+		min-height: 40px;
+	}
+	textarea {
+		flex: none;
+		height: 50dvh;
+	}
+}

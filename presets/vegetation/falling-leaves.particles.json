@@ -1,0 +1,73 @@
+{
+  "schemaVersion": "1.0",
+  "id": "falling-leaves",
+  "name": "Falling Leaves",
+  "category": "vegetation",
+  "emitters": [
+    {
+      "sprite": "square",
+      "facing": "tumble",
+      "space": "world",
+      "volume": {
+        "kind": "sphere",
+        "radius": 0.4,
+        "inner": 0.4
+      },
+      "rate": 9,
+      "duration": 1.4,
+      "lifetime": [
+        2.4,
+        3.8
+      ],
+      "speed": [
+        0.1,
+        0.4
+      ],
+      "lift": [
+        -0.05,
+        0.35
+      ],
+      "gravity": 0.07,
+      "drag": 1.1,
+      "wind": 0.5,
+      "aspect": 1.9,
+      "contact": "rest",
+      "spin": [
+        1.5,
+        4
+      ],
+      "turbulence": {
+        "strength": 1.6,
+        "frequency": 0.55
+      },
+      "sizeCurve": [
+        [
+          0,
+          0
+        ],
+        [
+          0.1,
+          1
+        ],
+        [
+          0.85,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "size": [
+        0.1,
+        0.17
+      ],
+      "colors": [
+        "#87ce65",
+        "#b9e77a",
+        "#ffd35a",
+        "#f4a65b"
+      ]
+    }
+  ]
+}

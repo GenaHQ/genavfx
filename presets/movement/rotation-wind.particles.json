@@ -1,0 +1,120 @@
+{
+  "schemaVersion": "1.0",
+  "id": "rotation-wind",
+  "name": "Rotation Wind",
+  "category": "movement",
+  "emitters": [
+    {
+      "sprite": "arc",
+      "facing": "surface",
+      "space": "local",
+      "volume": {
+        "kind": "point"
+      },
+      "burst": 5,
+      "duration": 0,
+      "lifetime": [
+        0.4,
+        0.62
+      ],
+      "angle": [
+        -3.14,
+        3.14
+      ],
+      "spin": [
+        4.5,
+        6.5
+      ],
+      "sizeCurve": [
+        [
+          0,
+          0.92
+        ],
+        [
+          1,
+          1.04
+        ]
+      ],
+      "opacityCurve": [
+        [
+          0,
+          0
+        ],
+        [
+          0.25,
+          0.75
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "size": [
+        1.55,
+        2.3
+      ],
+      "colors": [
+        "#ffffff",
+        "#dff4ff"
+      ]
+    },
+    {
+      "sprite": "streak",
+      "facing": "velocity",
+      "space": "local",
+      "volume": {
+        "kind": "disc",
+        "radius": 1.12,
+        "inner": 0.72
+      },
+      "rate": 60,
+      "duration": 0.28,
+      "lifetime": [
+        0.3,
+        0.55
+      ],
+      "swirl": [
+        0.4,
+        0.6
+      ],
+      "orbit": 3.6,
+      "aspect": 9,
+      "sizeCurve": [
+        [
+          0,
+          0.3
+        ],
+        [
+          0.3,
+          1
+        ],
+        [
+          1,
+          0.4
+        ]
+      ],
+      "opacityCurve": [
+        [
+          0,
+          0
+        ],
+        [
+          0.3,
+          0.85
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "size": [
+        0.16,
+        0.36
+      ],
+      "colors": [
+        "#ffffff",
+        "#bfe9ff"
+      ]
+    }
+  ]
+}

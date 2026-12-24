@@ -35,6 +35,11 @@ To get standalone HTML files, run `bun run build`. Each file contains its script
 | Survival | Survive six waves | `bun run dev`, then [/survival](http://localhost:4285/survival) | `apps/studio/dist/GenaVFX-Survival.html` |
 | [Combat](docs/guides/combat.md) | Attacks, combos and editable Fight Plans | `bun run combat` (port 4287) | `examples/three-combat/dist/GenaVFX-Combat.html` |
 | [Character](docs/guides/character.md) | Attach an effect to a bone of your own rigged GLB or glTF, or to a weapon in its hand | `bun run character` (port 4288) | `examples/three-character/dist/GenaVFX-Character.html` |
+| [Particles](docs/guides/particles.md) | Gameplay effects: play, tune and edit 68 particle presets, and watch them in a room that turns | `bun run particles` (port 4291) | None. `bun run build-examples` makes a regular web build |
+| [Planet](docs/guides/planets.md) | Ocean, rivers, waterfall, swaying and growing plants, clouds, halo, light beam and particles on a small planet, with sliders | `bun run planet` (port 4292) | None. `bun run build-examples` makes a regular web build |
+| [Drawing](docs/guides/strokes.md) | Live ink, caps, dashes, reveal, dissolve, rune, laser, effects along a path, and [swarms](docs/guides/swarms.md) of butterflies, fish and fireflies | `bun run drawing` (port 4293) | None. `bun run build-examples` makes a regular web build |
+| [Mechanical](docs/guides/mechanical.md) | Impacts by material, path pulses, spring, bell, airflow, magnetic field, light beam, splash, wake and trail on a bench, with a sequence that can be sought and slowed down | `bun run mechanical` (port 4294) | None. `bun run build-examples` makes a regular web build |
+| [Temporal](docs/guides/temporal-effects.md) | Speed streaks, ribbon, dash, afterimages, clock fragments, portals, breaking ground, outfit sweep, foot dust and air around a ride that can be reversed, sought and shifted | `bun run temporal` (port 4296) | None. `bun run build-examples` makes a regular web build |
 | [three-minimal](examples/three-minimal/src/main.ts) | Smallest Three.js integration | `bun x vite examples/three-minimal` | None. `bun run build-examples` makes a regular web build |
 | [pixi-minimal](examples/pixi-minimal/src/main.ts) | Smallest PixiJS integration | `bun x vite examples/pixi-minimal` | None. `bun run build-examples` makes a regular web build |
 
@@ -122,15 +127,22 @@ Without a scene of your own, `Preview` from `@genavfx/three` draws the same pack
 
 | Import | Provides | Peer dependency |
 |---|---|---|
-| `@genavfx/core` | `createRuntime`, the runtime, the presets and Lab compositions | None |
+| `@genavfx/core` | `createRuntime`, the runtime, the presets and Lab compositions, `createParticleStage` for gameplay particles, `impactResponse`, `PresentationTimeline`, `TemporalEventBridge`, `ShiftableStage`, `CameraImpulse`, `FootImpacts`, `AmbientEmitter` | None |
 | `@genavfx/three` | `ThreeAdapter`, `Preview`, `AtlasCache` | `three` ^0.188.0 |
+| `@genavfx/three/particles` | `ParticleView` for [gameplay particles](docs/guides/particles.md), `GlowPulse` for mesh highlights | `three` ^0.187.0 or ^0.188.0 |
+| `@genavfx/three/flow`, `/water`, `/foliage`, `/atmosphere`, `/surface-presets` | [Flowing strips](docs/guides/surface-flow.md), and [water, plants and air](docs/guides/planets.md) | `three` ^0.187.0 or ^0.188.0 |
+| `@genavfx/three/stroke`, `/swarm` | [Strokes and paths](docs/guides/strokes.md), and [swarms](docs/guides/swarms.md) | `three` ^0.187.0 or ^0.188.0 |
+| `@genavfx/three/mechanical` | `MechanicalEffects` for [machines and contraptions](docs/guides/mechanical.md), next to a particle stage | `three` ^0.187.0 or ^0.188.0 |
+| `@genavfx/three/temporal` | [Seekable effects for moving worlds](docs/guides/temporal-effects.md): streaks, ribbon, dash, echo, clock, portal, fracture front and material sweep | `three` ^0.187.0 or ^0.188.0 |
 | `@genavfx/three/lab` | `LabRenderer` for Lab compositions | `three` ^0.188.0 |
 | `@genavfx/three/scenes` | `cue`, `duels` and `createDuelStage` for the animated scenes | `three` ^0.188.0 |
 | `@genavfx/pixi` | `PixiAdapter`, `createPreview` for PixiJS WebGL | `pixi.js` ^8.24.0 |
 | `@genavfx/recorder` | `exportSpriteSheet` for directional PNG sheets | `three` ^0.188.0 |
 | `@genavfx/combat` | Combat timing, `Combo`, `Attachments` and weapon trails | None |
 
-Effect documents follow the [effect schema](packages/schema/effect.schema.json). Lab documents follow the [composition schema](packages/schema/composition.schema.json).
+Effect documents follow the [effect schema](packages/schema/effect.schema.json) and particle documents the [particle schema](packages/schema/particles.schema.json). Lab documents follow the [composition schema](packages/schema/composition.schema.json).
+
+To use the packages in a repository that must install without this one, run `bun run build-packages` and `node tools/pack-local.mjs <folder> core three`. It writes one tarball per package, which the other repository commits and depends on by relative path.
 
 ## Cross-engine rendering
 

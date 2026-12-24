@@ -1,0 +1,140 @@
+{
+  "schemaVersion": "1.0",
+  "id": "cartoon-star",
+  "name": "Cartoon Star",
+  "category": "impact",
+  "emitters": [
+    {
+      "sprite": "star",
+      "facing": "camera",
+      "space": "world",
+      "volume": {
+        "kind": "point"
+      },
+      "burst": 1,
+      "lifetime": [
+        0.34,
+        0.34
+      ],
+      "size": [
+        0.75,
+        0.75
+      ],
+      "angle": [
+        -0.4,
+        0.4
+      ],
+      "sizeCurve": [
+        [
+          0,
+          0.2
+        ],
+        [
+          0.25,
+          1.15
+        ],
+        [
+          0.6,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "colors": [
+        "#ffffff"
+      ]
+    },
+    {
+      "sprite": "star",
+      "facing": "camera",
+      "space": "world",
+      "volume": {
+        "kind": "point"
+      },
+      "burst": 1,
+      "lifetime": [
+        0.34,
+        0.34
+      ],
+      "delay": 0.02,
+      "size": [
+        0.52,
+        0.52
+      ],
+      "angle": [
+        -0.4,
+        0.4
+      ],
+      "sizeCurve": [
+        [
+          0,
+          0.2
+        ],
+        [
+          0.25,
+          1.15
+        ],
+        [
+          0.6,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "colors": [
+        "#ffd43b"
+      ]
+    },
+    {
+      "sprite": "star",
+      "facing": "camera",
+      "space": "world",
+      "volume": {
+        "kind": "sphere",
+        "radius": 0.1,
+        "inner": 0
+      },
+      "burst": 4,
+      "lifetime": [
+        0.4,
+        0.6
+      ],
+      "speed": [
+        1.2,
+        2.2
+      ],
+      "gravity": 0.4,
+      "drag": 2,
+      "spin": [
+        -6,
+        6
+      ],
+      "size": [
+        0.1,
+        0.17
+      ],
+      "sizeCurve": [
+        [
+          0,
+          1
+        ],
+        [
+          0.6,
+          0.85
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "colors": [
+        "#ffd43b",
+        "#ff921f"
+      ]
+    }
+  ]
+}

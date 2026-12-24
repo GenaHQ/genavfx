@@ -25,6 +25,189 @@ export class Composition {
 }
 
 /**
+ * A flock with a borrowed output stream of 8 floats per member.
+ */
+export class Flock {
+    free(): void;
+    [Symbol.dispose](): void;
+    /**
+     * Sets the goals from XYZ triples.
+     */
+    goals(values: Float32Array | number[]): void;
+    /**
+     * Creates members around XYZ.
+     */
+    constructor(count: number, x: number, y: number, z: number, radius: number, seed: number);
+    /**
+     * Throws members within `reach` of XYZ away.
+     */
+    scatter(x: number, y: number, z: number, reach: number, speed: number): void;
+    /**
+     * Length of the stream in floats.
+     */
+    streamLength(): number;
+    /**
+     * Byte offset of the stream.
+     */
+    streamPointer(): number;
+    /**
+     * Sets speed, agility, sight, separation, alignment, cohesion, attraction, reach, orbit,
+     * wander and the XYZ drift, in this order.
+     */
+    style(values: Float32Array | number[]): void;
+    /**
+     * Advances by up to one second.
+     */
+    update(seconds: number): void;
+}
+
+/**
+ * Pool of particle effects and trails with borrowed output streams.
+ *
+ * The streams are read through pointers into WebAssembly memory. Read them before the next call
+ * into WebAssembly, which may move them or grow the memory.
+ */
+export class Particles {
+    free(): void;
+    [Symbol.dispose](): void;
+    /**
+     * Sets the emitted share, 0–1, and the largest number of living particles.
+     */
+    budget(density: number, limit: number): void;
+    /**
+     * Removes every effect, particle and trail.
+     */
+    clear(): void;
+    /**
+     * Breaks a trail, for example after a teleport.
+     */
+    cutTrail(id: number): void;
+    /**
+     * Validates and stores a particle document and returns its definition handle.
+     */
+    define(json: string): number;
+    /**
+     * Adds the current position of the followed object to a trail.
+     */
+    extendTrail(id: number, x: number, y: number, z: number): boolean;
+    /**
+     * Handles of effects that ended since the last call.
+     */
+    finished(): Uint32Array;
+    /**
+     * Pulls particles toward XYZ with one acceleration in m/s² instead of along a direction.
+     */
+    gravityCenter(x: number, y: number, z: number, acceleration: number): void;
+    /**
+     * Sets gravity in m/s².
+     */
+    gravity(x: number, y: number, z: number): void;
+    /**
+     * Sets the ball that particles with a `contact` land on. A radius of zero removes it.
+     */
+    ground(x: number, y: number, z: number, radius: number): void;
+    /**
+     * Removes an effect and its particles at once.
+     */
+    kill(id: number): void;
+    /**
+     * Creates an empty stage with gravity (0, −9.81, 0).
+     */
+    constructor();
+    /**
+     * Length of the particle stream in floats.
+     */
+    packetLength(): number;
+    /**
+     * Byte offset of the particle stream, 16 floats per particle.
+     */
+    packetPointer(): number;
+    /**
+     * Suspends emission and keeps the slot. Returns false when the effect has finished.
+     */
+    pause(id: number): boolean;
+    /**
+     * Moves an effect to XYZ and an XYZW quaternion. Returns false when it has finished.
+     */
+    place(id: number, pose: Float32Array | number[]): boolean;
+    /**
+     * Starts an effect from XYZ and an XYZW quaternion and returns its handle.
+     */
+    play(definition: number, pose: Float32Array | number[], scale: number, strength: number, seed: number): number;
+    /**
+     * Whether an effect is still playing.
+     */
+    playing(id: number): boolean;
+    /**
+     * Lets a trail fade out and frees it afterwards.
+     */
+    releaseTrail(id: number): void;
+    /**
+     * Continues emission after `pause`. Returns false when the effect has finished.
+     */
+    resume(id: number): boolean;
+    /**
+     * Length of the trail vertices in floats.
+     */
+    ribbonLength(): number;
+    /**
+     * Byte offset of the trail vertices, 13 floats each.
+     */
+    ribbonPointer(): number;
+    /**
+     * Playing effects, living particles, trails and particles dropped so far.
+     */
+    statistics(): Uint32Array;
+    /**
+     * Stops emitting and lets living particles finish.
+     */
+    stop(id: number): boolean;
+    /**
+     * Changes the energy of a playing effect, 0–8. Returns false when it has finished.
+     */
+    strength(id: number, strength: number): boolean;
+    /**
+     * Vertex count of each trail strip.
+     */
+    strips(): Uint32Array;
+    /**
+     * Replaces the palette of one effect with packed `0xRRGGBB` colors.
+     */
+    tint(id: number, colors: Uint32Array | number[]): boolean;
+    /**
+     * Creates a trail from width, lifetime, spacing, opacity, additivity, point limit and two
+     * packed `0xRRGGBB` colors.
+     */
+    trail(width: number, lifetime: number, spacing: number, opacity: number, additive: number, points: number, head: number, tail: number): number;
+    /**
+     * Removes a definition. Playing effects continue.
+     */
+    undefine(id: number): void;
+    /**
+     * Advances by 0–10 seconds and rebuilds the streams.
+     */
+    update(seconds: number): void;
+    /**
+     * Validates a particle document and returns it as normalized JSON without storing it.
+     */
+    validate(json: string): string;
+    /**
+     * Sets the world velocity that new particles inherit from XYZ in m/s. An empty slice derives
+     * it again from the distance per update. Returns false when the effect has finished.
+     */
+    velocity(id: number, velocity: Float32Array | number[]): boolean;
+    /**
+     * Moves an effect to XYZ and an XYZW quaternion without travel: no velocity and no `perMeter`
+     * particles come from the jump. Returns false when it has finished.
+     */
+    warp(id: number, pose: Float32Array | number[]): boolean;
+    /**
+     * Sets wind in m/s².
+     */
+    wind(x: number, y: number, z: number): void;
+}
+
+/**
  * A single local survival run.
  */
 export class SurvivalRun {
@@ -195,12 +378,54 @@ export type InitInput = RequestInfo | URL | Response | BufferSource | WebAssembl
 export interface InitOutput {
     readonly memory: WebAssembly.Memory;
     readonly __wbg_composition_free: (a: number, b: number) => void;
+    readonly __wbg_flock_free: (a: number, b: number) => void;
+    readonly __wbg_particles_free: (a: number, b: number) => void;
     readonly __wbg_survivalrun_free: (a: number, b: number) => void;
     readonly __wbg_world_free: (a: number, b: number) => void;
     readonly composition_new: (a: number, b: number) => [number, number, number];
     readonly composition_seek: (a: number, b: number) => [number, number, number, number];
     readonly composition_serialize: (a: number) => [number, number, number, number];
+    readonly flock_goals: (a: number, b: number, c: number) => [number, number];
+    readonly flock_new: (a: number, b: number, c: number, d: number, e: number, f: number) => [number, number, number];
+    readonly flock_scatter: (a: number, b: number, c: number, d: number, e: number, f: number) => void;
+    readonly flock_streamLength: (a: number) => number;
+    readonly flock_streamPointer: (a: number) => number;
+    readonly flock_style: (a: number, b: number, c: number) => [number, number];
+    readonly flock_update: (a: number, b: number) => void;
     readonly floorContacts: (a: number, b: number) => [number, number];
+    readonly particles_budget: (a: number, b: number, c: number) => [number, number];
+    readonly particles_clear: (a: number) => void;
+    readonly particles_cutTrail: (a: number, b: number) => void;
+    readonly particles_define: (a: number, b: number, c: number) => [number, number, number];
+    readonly particles_extendTrail: (a: number, b: number, c: number, d: number, e: number) => [number, number, number];
+    readonly particles_finished: (a: number) => [number, number];
+    readonly particles_gravity: (a: number, b: number, c: number, d: number) => [number, number];
+    readonly particles_gravityCenter: (a: number, b: number, c: number, d: number, e: number) => [number, number];
+    readonly particles_ground: (a: number, b: number, c: number, d: number, e: number) => [number, number];
+    readonly particles_kill: (a: number, b: number) => void;
+    readonly particles_new: () => number;
+    readonly particles_packetLength: (a: number) => number;
+    readonly particles_packetPointer: (a: number) => number;
+    readonly particles_pause: (a: number, b: number) => number;
+    readonly particles_place: (a: number, b: number, c: number, d: number) => [number, number, number];
+    readonly particles_play: (a: number, b: number, c: number, d: number, e: number, f: number, g: number) => [number, number, number];
+    readonly particles_playing: (a: number, b: number) => number;
+    readonly particles_releaseTrail: (a: number, b: number) => void;
+    readonly particles_resume: (a: number, b: number) => number;
+    readonly particles_ribbonLength: (a: number) => number;
+    readonly particles_ribbonPointer: (a: number) => number;
+    readonly particles_statistics: (a: number) => [number, number];
+    readonly particles_stop: (a: number, b: number) => number;
+    readonly particles_strength: (a: number, b: number, c: number) => [number, number, number];
+    readonly particles_strips: (a: number) => [number, number];
+    readonly particles_tint: (a: number, b: number, c: number, d: number) => number;
+    readonly particles_trail: (a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: number, i: number) => [number, number, number];
+    readonly particles_undefine: (a: number, b: number) => void;
+    readonly particles_update: (a: number, b: number) => [number, number];
+    readonly particles_validate: (a: number, b: number, c: number) => [number, number, number, number];
+    readonly particles_velocity: (a: number, b: number, c: number, d: number) => [number, number, number];
+    readonly particles_warp: (a: number, b: number, c: number, d: number) => [number, number, number];
+    readonly particles_wind: (a: number, b: number, c: number, d: number) => [number, number];
     readonly survivalrun_advance: (a: number, b: number, c: number, d: number, e: number, f: number) => void;
     readonly survivalrun_choose: (a: number, b: number) => void;
     readonly survivalrun_frame: (a: number) => [number, number];

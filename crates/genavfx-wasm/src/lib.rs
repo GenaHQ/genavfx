@@ -1,7 +1,8 @@
 //! WebAssembly bindings for the GenaVFX simulation.
 //!
 //! [`World`] plays effect documents and exposes their render packets through a borrowed buffer.
-//! `Composition` samples multi-layer compositions into owned arrays. Fallible exports throw
+//! `Composition` samples multi-layer compositions into owned arrays. `Particles` steps pooled
+//! particle effects and trails. Fallible exports throw
 //! their error message as a string in JavaScript.
 #![warn(missing_docs)]
 
@@ -9,8 +10,10 @@ use genavfx_core::{Effect, render_detail, valid_color};
 use std::collections::BTreeMap;
 use std::rc::Rc;
 mod composition;
+mod particles;
 mod quality;
 mod survival;
+mod swarm;
 use quality::{Policy, View};
 #[cfg(test)]
 mod tests;

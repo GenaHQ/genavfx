@@ -1,0 +1,48 @@
+{
+  "schemaVersion": "1.0",
+  "id": "motion-streaks",
+  "name": "Motion Streaks",
+  "category": "movement",
+  "emitters": [
+    {
+      "sprite": "streak",
+      "facing": "velocity",
+      "space": "world",
+      "volume": {
+        "kind": "sphere",
+        "radius": 0.16,
+        "inner": 0
+      },
+      "perMeter": 3.5,
+      "loop": true,
+      "lifetime": [
+        0.16,
+        0.28
+      ],
+      "inheritVelocity": 0.45,
+      "drag": 5,
+      "aspect": 9,
+      "size": [
+        0.4,
+        0.75
+      ],
+      "opacityCurve": [
+        [
+          0,
+          0
+        ],
+        [
+          0.3,
+          0.75
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "colors": [
+        "#ffffff"
+      ]
+    }
+  ]
+}

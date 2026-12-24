@@ -1,0 +1,82 @@
+{
+  "schemaVersion": "1.0",
+  "id": "chimney-smoke",
+  "name": "Chimney Smoke",
+  "category": "environment",
+  "emitters": [
+    {
+      "sprite": "puff",
+      "facing": "camera",
+      "space": "world",
+      "volume": {
+        "kind": "disc",
+        "radius": 0.03,
+        "inner": 0
+      },
+      "rate": 2.6,
+      "loop": true,
+      "lifetime": [
+        1.5,
+        2.3
+      ],
+      "lift": [
+        0.28,
+        0.42
+      ],
+      "wind": 0.5,
+      "drag": 0.25,
+      "angle": [
+        -3,
+        3
+      ],
+      "spin": [
+        -0.6,
+        0.6
+      ],
+      "turbulence": {
+        "strength": 0.12,
+        "frequency": 0.5
+      },
+      "sizeCurve": [
+        [
+          0,
+          0.3
+        ],
+        [
+          0.3,
+          0.75
+        ],
+        [
+          1,
+          1.25
+        ]
+      ],
+      "opacityCurve": [
+        [
+          0,
+          0
+        ],
+        [
+          0.12,
+          0.85
+        ],
+        [
+          0.6,
+          0.55
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "size": [
+        0.16,
+        0.26
+      ],
+      "colors": [
+        "#ffffff",
+        "#f3efe6"
+      ]
+    }
+  ]
+}

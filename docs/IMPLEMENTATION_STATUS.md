@@ -11,6 +11,11 @@
 | Rendering laboratory | Verified locally | [Audit](audits/phase-02-audit.md), [20 primitives and five showcases](guides/laboratory.md), [browser measurements](performance/laboratory.md) |
 | Character example | Verified locally | [Bone attachment guide and limitations](guides/character.md) |
 | Minimal integrations | Verified locally | [Three.js](../examples/three-minimal/src/main.ts) and [PixiJS](../examples/pixi-minimal/src/main.ts) |
+| Gameplay particles | Verified locally | [Guide with measurements and limits](guides/particles.md), fifteen Rust tests, SDK tests, a browser test of the playground at desktop and phone width, and generated usage examples that run outside the repository |
+| Water, plants and air | Verified locally | [Guide and limits](guides/planets.md), tests that apply every patch to the installed Three.js shaders, and a browser test of the playground that needs a moving picture without warnings |
+| Strokes, paths and swarms | Verified locally | [Stroke guide](guides/strokes.md) and [swarm guide](guides/swarms.md) with their limits, integration tests of the strip, the effects, path emission and every swarm style, five Rust tests, and a browser test of the playground that draws a line with the mouse |
+| Mechanical effects | Verified locally | [Guide with mapping and limits](guides/mechanical.md), [measurements](performance/mechanical.md), integration tests of every effect, seek and disposal, a browser test of the bench at desktop and phone width, and usage examples that are type-checked outside the repository |
+| Temporal effects | Verified locally | [Guide with limits](guides/temporal-effects.md), [measurements](performance/temporal.md), integration tests of the event bridge and every effect, a browser test that reads pixels back after reverse, origin shifts and disposal, and usage examples that are type-checked outside the repository |
 | P6 onward | Planned | [Roadmap](../ROADMAP.md) |
 
 Initial P0–P2 Windows verification passed Rust formatting, Clippy with warnings denied, four native tests, release Wasm, frozen Bun install, strict TypeScript declarations, Biome lint, four integration tests (195 assertions), Vite production and standalone builds. Tested both Vite development and production playback. Fixed a negative initial browser timestep and invalid numeric handle coercion.

@@ -1,0 +1,120 @@
+{
+  "schemaVersion": "1.0",
+  "id": "water-foam",
+  "name": "Water Foam",
+  "category": "water",
+  "emitters": [
+    {
+      "sprite": "puff",
+      "facing": "surface",
+      "space": "world",
+      "volume": {
+        "kind": "disc",
+        "radius": 0.16,
+        "inner": 0.3
+      },
+      "rate": 9,
+      "loop": true,
+      "lifetime": [
+        0.7,
+        1.2
+      ],
+      "speed": [
+        0.25,
+        0.5
+      ],
+      "drag": 1.2,
+      "angle": [
+        -3,
+        3
+      ],
+      "spin": [
+        -0.5,
+        0.5
+      ],
+      "sizeCurve": [
+        [
+          0,
+          0.5
+        ],
+        [
+          0.3,
+          1
+        ],
+        [
+          1,
+          0.5
+        ]
+      ],
+      "opacityCurve": [
+        [
+          0,
+          0
+        ],
+        [
+          0.15,
+          0.9
+        ],
+        [
+          0.6,
+          0.6
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "size": [
+        0.14,
+        0.26
+      ],
+      "colors": [
+        "#ffffff",
+        "#e8fffc"
+      ]
+    },
+    {
+      "sprite": "disc",
+      "facing": "camera",
+      "space": "world",
+      "volume": {
+        "kind": "disc",
+        "radius": 0.14,
+        "inner": 0.2
+      },
+      "rate": 7,
+      "loop": true,
+      "lifetime": [
+        0.35,
+        0.6
+      ],
+      "speed": [
+        0.2,
+        0.5
+      ],
+      "lift": [
+        0.8,
+        1.5
+      ],
+      "gravity": 0.5,
+      "sizeCurve": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0.2
+        ]
+      ],
+      "size": [
+        0.04,
+        0.09
+      ],
+      "colors": [
+        "#ffffff",
+        "#bff4f0"
+      ]
+    }
+  ]
+}

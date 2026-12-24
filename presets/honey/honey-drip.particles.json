@@ -1,0 +1,57 @@
+{
+  "schemaVersion": "1.0",
+  "id": "honey-drip",
+  "name": "Honey Drip",
+  "category": "honey",
+  "emitters": [
+    {
+      "sprite": "streak",
+      "facing": "velocity",
+      "space": "world",
+      "volume": {
+        "kind": "disc",
+        "radius": 0.12,
+        "inner": 0
+      },
+      "rate": 1.4,
+      "loop": true,
+      "lifetime": [
+        0.8,
+        1.1
+      ],
+      "lift": [
+        -0.25,
+        -0.1
+      ],
+      "gravity": 0.35,
+      "aspect": 1.7,
+      "size": [
+        0.1,
+        0.16
+      ],
+      "sizeCurve": [
+        [
+          0,
+          0
+        ],
+        [
+          0.25,
+          1
+        ],
+        [
+          0.85,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "colors": [
+        "#ffb52e",
+        "#ff9f1c",
+        "#ffd45c"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,148 @@
+{
+  "schemaVersion": "1.0",
+  "id": "spring-ring",
+  "name": "Spring Ring",
+  "category": "movement",
+  "emitters": [
+    {
+      "sprite": "ring",
+      "facing": "surface",
+      "space": "local",
+      "volume": {
+        "kind": "point"
+      },
+      "burst": 1,
+      "lifetime": [
+        0.42,
+        0.42
+      ],
+      "size": [
+        1.1,
+        1.1
+      ],
+      "sizeCurve": [
+        [
+          0,
+          0.22
+        ],
+        [
+          0.6,
+          0.85
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "opacityCurve": [
+        [
+          0,
+          0.95
+        ],
+        [
+          0.6,
+          0.6
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "colors": [
+        "#ffffff"
+      ]
+    },
+    {
+      "sprite": "ring",
+      "facing": "surface",
+      "space": "local",
+      "volume": {
+        "kind": "point"
+      },
+      "burst": 1,
+      "delay": 0.08,
+      "lifetime": [
+        0.38,
+        0.38
+      ],
+      "size": [
+        0.75,
+        0.75
+      ],
+      "sizeCurve": [
+        [
+          0,
+          0.2
+        ],
+        [
+          0.6,
+          0.85
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "opacityCurve": [
+        [
+          0,
+          0.8
+        ],
+        [
+          0.6,
+          0.5
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "colors": [
+        "#ffe08a"
+      ]
+    },
+    {
+      "sprite": "streak",
+      "facing": "velocity",
+      "space": "local",
+      "volume": {
+        "kind": "disc",
+        "radius": 0.24,
+        "inner": 0.75
+      },
+      "burst": 8,
+      "lifetime": [
+        0.2,
+        0.32
+      ],
+      "lift": [
+        1.8,
+        3.2
+      ],
+      "drag": 3.2,
+      "aspect": 7,
+      "size": [
+        0.22,
+        0.36
+      ],
+      "sizeCurve": [
+        [
+          0,
+          0.4
+        ],
+        [
+          0.3,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "colors": [
+        "#ffffff",
+        "#ffe08a"
+      ]
+    }
+  ]
+}

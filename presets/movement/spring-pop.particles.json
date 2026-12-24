@@ -1,0 +1,91 @@
+{
+  "schemaVersion": "1.0",
+  "id": "spring-pop",
+  "name": "Spring Pop",
+  "category": "movement",
+  "emitters": [
+    {
+      "sprite": "streak",
+      "facing": "velocity",
+      "space": "world",
+      "volume": {
+        "kind": "disc",
+        "radius": 0.36,
+        "inner": 0.7
+      },
+      "burst": 10,
+      "lifetime": [
+        0.18,
+        0.34
+      ],
+      "lift": [
+        3,
+        6.5
+      ],
+      "drag": 3,
+      "aspect": 8,
+      "sizeCurve": [
+        [
+          0,
+          0.4
+        ],
+        [
+          0.3,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "size": [
+        0.3,
+        0.6
+      ],
+      "colors": [
+        "#ffffff",
+        "#ffd45c"
+      ]
+    },
+    {
+      "sprite": "ring",
+      "facing": "surface",
+      "space": "local",
+      "volume": {
+        "kind": "point"
+      },
+      "burst": 1,
+      "lifetime": [
+        0.35,
+        0.35
+      ],
+      "sizeCurve": [
+        [
+          0,
+          0.3
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "opacityCurve": [
+        [
+          0,
+          0.9
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "size": [
+        1.7,
+        1.7
+      ],
+      "colors": [
+        "#ffd45c"
+      ]
+    }
+  ]
+}

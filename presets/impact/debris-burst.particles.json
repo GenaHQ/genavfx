@@ -1,0 +1,121 @@
+{
+  "schemaVersion": "1.0",
+  "id": "debris-burst",
+  "name": "Debris Burst",
+  "category": "impact",
+  "emitters": [
+    {
+      "sprite": "chunk",
+      "facing": "tumble",
+      "space": "world",
+      "volume": {
+        "kind": "sphere",
+        "radius": 0.32,
+        "inner": 0
+      },
+      "burst": 14,
+      "lifetime": [
+        0.7,
+        1.15
+      ],
+      "speed": [
+        1.4,
+        4
+      ],
+      "lift": [
+        0.5,
+        2.2
+      ],
+      "gravity": 1,
+      "drag": 0.4,
+      "aspect": 1.35,
+      "spin": [
+        4,
+        12
+      ],
+      "sizeCurve": [
+        [
+          0,
+          1
+        ],
+        [
+          0.7,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "size": [
+        0.1,
+        0.24
+      ],
+      "colors": [
+        "#e9cfa0",
+        "#ce9360",
+        "#a96f42"
+      ]
+    },
+    {
+      "sprite": "puff",
+      "facing": "camera",
+      "space": "world",
+      "volume": {
+        "kind": "sphere",
+        "radius": 0.3,
+        "inner": 0
+      },
+      "burst": 9,
+      "lifetime": [
+        0.4,
+        0.8
+      ],
+      "speed": [
+        0.6,
+        1.9
+      ],
+      "drag": 4,
+      "angle": [
+        -3,
+        3
+      ],
+      "sizeCurve": [
+        [
+          0,
+          0.35
+        ],
+        [
+          0.35,
+          0.9
+        ],
+        [
+          1,
+          1.15
+        ]
+      ],
+      "opacityCurve": [
+        [
+          0,
+          0.9
+        ],
+        [
+          0.4,
+          0.7
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "size": [
+        0.3,
+        0.55
+      ],
+      "colors": [
+        "#f3e2bd",
+        "#fff5da"
+      ]
+    }
+  ]
+}

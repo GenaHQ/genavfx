@@ -1,0 +1,75 @@
+{
+  "schemaVersion": "1.0",
+  "id": "steam-train",
+  "name": "Steam Train",
+  "category": "environment",
+  "emitters": [
+    {
+      "sprite": "puff",
+      "facing": "camera",
+      "space": "world",
+      "volume": {
+        "kind": "disc",
+        "radius": 0.03,
+        "inner": 0
+      },
+      "perMeter": 7,
+      "rate": 2,
+      "loop": true,
+      "lifetime": [
+        0.8,
+        1.3
+      ],
+      "lift": [
+        0.5,
+        0.8
+      ],
+      "drag": 1.2,
+      "angle": [
+        -3,
+        3
+      ],
+      "spin": [
+        -1,
+        1
+      ],
+      "sizeCurve": [
+        [
+          0,
+          0.35
+        ],
+        [
+          0.35,
+          1
+        ],
+        [
+          1,
+          1.3
+        ]
+      ],
+      "opacityCurve": [
+        [
+          0,
+          0.95
+        ],
+        [
+          0.5,
+          0.8
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "size": [
+        0.17,
+        0.28
+      ],
+      "colors": [
+        "#ffffff",
+        "#fff8ea",
+        "#eef4f8"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,131 @@
+{
+  "schemaVersion": "1.0",
+  "id": "tree-growth",
+  "name": "Tree Growth",
+  "category": "vegetation",
+  "emitters": [
+    {
+      "sprite": "puff",
+      "facing": "camera",
+      "space": "world",
+      "volume": {
+        "kind": "disc",
+        "radius": 0.12,
+        "inner": 0.6
+      },
+      "burst": 7,
+      "lifetime": [
+        0.4,
+        0.7
+      ],
+      "speed": [
+        0.5,
+        1
+      ],
+      "lift": [
+        0.1,
+        0.4
+      ],
+      "drag": 4,
+      "angle": [
+        -3,
+        3
+      ],
+      "opacityCurve": [
+        [
+          0,
+          0.85
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "sizeCurve": [
+        [
+          0,
+          0.5
+        ],
+        [
+          0.4,
+          1
+        ],
+        [
+          1,
+          0.7
+        ]
+      ],
+      "size": [
+        0.12,
+        0.22
+      ],
+      "colors": [
+        "#e9dcb0",
+        "#cfe8a0"
+      ]
+    },
+    {
+      "sprite": "square",
+      "facing": "tumble",
+      "space": "world",
+      "volume": {
+        "kind": "sphere",
+        "radius": 0.3,
+        "inner": 0.5
+      },
+      "burst": 9,
+      "delay": 0.22,
+      "duration": 0.01,
+      "lifetime": [
+        0.8,
+        1.4
+      ],
+      "speed": [
+        0.4,
+        0.9
+      ],
+      "lift": [
+        0.4,
+        1.1
+      ],
+      "gravity": 0.12,
+      "drag": 1.8,
+      "aspect": 1.8,
+      "spin": [
+        2,
+        6
+      ],
+      "turbulence": {
+        "strength": 1,
+        "frequency": 0.7
+      },
+      "sizeCurve": [
+        [
+          0,
+          0.2
+        ],
+        [
+          0.2,
+          1
+        ],
+        [
+          0.75,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "size": [
+        0.07,
+        0.13
+      ],
+      "colors": [
+        "#b9e77a",
+        "#87ce65",
+        "#4da765"
+      ]
+    }
+  ]
+}
