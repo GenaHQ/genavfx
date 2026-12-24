@@ -17,10 +17,7 @@ try {
 	});
 	await mkdir("test-results/combat", { recursive: true });
 	await p.goto(
-		new URL(
-			"../examples/three-combat/dist/GenaVFX-Combat.html",
-			import.meta.url,
-		).href,
+		new URL("../apps/studio/dist/GenaVFX-Combat.html", import.meta.url).href,
 	);
 	const ready = () => p.locator("#attacks button").first().waitFor();
 	await ready();
@@ -35,7 +32,16 @@ try {
 		[1, 5, "hit"],
 	];
 	const click = (id) => p.locator(`#${id}`).click();
+	// Fight Plans opens at its top, also when the hidden tools were scrolled.
+	const scrolled = (to) =>
+		p.locator("#combat-tools").evaluate((el, top) => {
+			if (top !== undefined) el.scrollTop = top;
+			return el.scrollTop;
+		}, to);
+	assert.ok((await scrolled(300)) > 0);
+	await click("tools-toggle");
 	await click("plans");
+	assert.equal(await scrolled(), 0);
 	const blue = p.locator("#blue-hero"),
 		red = p.locator("#red-hero");
 	assert.equal(await blue.locator("option").count(), 6);
@@ -285,7 +291,14 @@ try {
 	assert.equal(await rows.count(), 5);
 	await loadSample("Vault Breaker");
 	assert.equal(await rows.count(), 6);
-	await p.locator("#plan-library").selectOption({ value: "Vault Breaker" });
+	await p.locator("#plan-library").selectOption("saved:Vault Breaker");
+	await click("load-plan");
+	assert.equal(await rows.count(), 5);
+	// A plan may even be named like the value of a bundled one.
+	await p.locator("#plan-name").fill("sample:Vault Breaker");
+	await click("save-plan");
+	await loadSample("Vault Breaker");
+	await p.locator("#plan-library").selectOption("saved:sample:Vault Breaker");
 	await click("load-plan");
 	assert.equal(await rows.count(), 5);
 	await rows.nth(1).click();

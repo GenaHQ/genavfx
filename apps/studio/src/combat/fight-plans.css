@@ -1,0 +1,196 @@
+/* Fight Plans: the editor that replaces the quick tools in the Combat panel,
+   and the director's shot strip over the timeline. Blue and red are the two
+   sides of a fight and keep their own colours. */
+.plan-row {
+	display: flex;
+	gap: 5px;
+	margin-bottom: 7px;
+}
+.plan-row :is(input, select, button:first-child) {
+	flex: 1;
+	min-width: 0;
+}
+#combat .plan-row input {
+	height: var(--control);
+	padding: 0 10px;
+	font: inherit;
+	cursor: text;
+}
+.plan-row button {
+	min-width: 44px;
+}
+#combat .plan-row :is(#up-step, #down-step, #remove-step) {
+	padding: 0;
+	font-size: 18px;
+}
+#plan-editor select {
+	width: 60%;
+}
+#step-fields {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 10px;
+	margin-bottom: 8px;
+}
+#step-fields > label {
+	display: grid;
+	grid-template-rows: auto 1fr;
+	justify-content: stretch;
+	gap: 4px;
+}
+#combat #step-fields > label select {
+	width: 100%;
+	min-width: 0;
+}
+#director {
+	grid-column: 1 / -1;
+	padding: 6px 0;
+}
+#director summary {
+	padding: 8px 10px;
+	font-weight: 700;
+	cursor: pointer;
+}
+#opponent-field[hidden] {
+	display: none;
+}
+#plan-status {
+	font-size: 12px;
+}
+#sequence {
+	display: grid;
+	gap: 5px;
+	max-height: clamp(155px, 28vh, 320px);
+	overflow: auto;
+}
+#combat #sequence button {
+	--team: #76e0ff;
+	position: relative;
+	justify-content: flex-start;
+	gap: 10px;
+	height: auto;
+	min-height: 44px;
+	padding: 6px 10px;
+	text-align: left;
+	white-space: normal;
+	cursor: grab;
+}
+#combat #sequence button[data-side="1"] {
+	--team: #ff9179;
+}
+#combat #sequence button:active {
+	cursor: grabbing;
+}
+#sequence span {
+	padding: 0 5px;
+	font-size: 15px;
+	color: var(--team);
+	border-right: 2px solid var(--team);
+}
+#sequence small {
+	display: block;
+	margin: 3px 0 0;
+	font: inherit;
+	font-size: smaller;
+}
+#sequence button div {
+	white-space: normal;
+	overflow-wrap: anywhere;
+}
+#sequence button.playing::after {
+	content: "▶";
+	margin-left: auto;
+}
+#phases div[data-side="0"] {
+	border-bottom: 2px solid #76e0ff;
+}
+#phases div[data-side="1"] {
+	border-bottom: 2px solid #ff9179;
+}
+
+/* Director shots, one per beat, as wide as the beat is long. */
+#shots:not([hidden]) {
+	display: flex;
+	gap: 2px;
+}
+#combat #shots > button[type="button"] {
+	display: block;
+	min-width: 0;
+	height: 24px;
+	padding: 0;
+	font-size: 11px;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+/* Hero choices carry the portrait strip of the Survival roster. */
+#plan-editor .hero-field {
+	gap: 6px;
+	margin-bottom: 6px;
+}
+#combat #plan-editor .hero-field select {
+	margin-left: auto;
+}
+#plan-editor .hero-field span {
+	flex: 0 0 34px;
+	height: 34px;
+	border: 1px solid currentColor;
+	border-radius: 6px;
+	background:
+		url("../previews/survival-portraits.webp?inline") no-repeat 0 50% / 600%
+		100%,
+		var(--deep);
+}
+
+#root > #combat {
+	& .plan-row input {
+		background: var(--deep);
+		border: 1px solid var(--field-line);
+		border-radius: 6px;
+		color: var(--ink);
+	}
+	& #plan-status,
+	& #sequence small {
+		color: var(--muted);
+	}
+	& #sequence button.drop {
+		background: var(--raised);
+		border-color: var(--flame);
+	}
+	& #sequence button.playing::after {
+		color: var(--flame);
+	}
+	& #shots > button[type="button"] {
+		background: var(--deep);
+		color: var(--muted);
+	}
+	& #shots > button[type="button"]:is(.active, :hover) {
+		background: var(--raised);
+		border-color: var(--flame);
+		color: var(--ink);
+	}
+	& #plan-editor .hero-field {
+		color: #76e0ff;
+	}
+	& #plan-editor .hero-field + .hero-field {
+		color: #ff9179;
+	}
+}
+
+@media (max-width: 860px) {
+	#phases div[data-side] span {
+		display: none;
+	}
+	#sequence {
+		max-height: none;
+	}
+	#combat #shots > button[type="button"] {
+		height: 28px;
+	}
+}
+@media (max-width: 420px) {
+	#step-fields {
+		grid-template-columns: 1fr;
+	}
+}

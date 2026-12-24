@@ -1,6 +1,6 @@
 import * as T from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
-import { group } from "../../../examples/three-combat/src/stage";
+import { group } from "./combat/stage";
 
 // Plate, fabric, edging and light. Use the same colors on both sides of the mantle.
 const colors = [

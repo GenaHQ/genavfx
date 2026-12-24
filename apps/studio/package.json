@@ -5,6 +5,7 @@
   "type": "module",
   "license": "Apache-2.0",
   "dependencies": {
+    "@genavfx/combat": "workspace:*",
     "@genavfx/core": "workspace:*",
     "@genavfx/three": "workspace:*",
     "react": "^19",

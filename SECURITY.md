@@ -23,7 +23,7 @@ Remove personal data and secrets from anything you attach.
 GenaVFX runs locally. It requires no service or account and has no telemetry. These boundaries apply to files you import:
 
 - **Effect documents are untrusted data.** They are parsed and validated, never executed. Unknown fields and out-of-range values are rejected by the [Rust parser](crates/genavfx-core/src/lib.rs) and described by the [JSON Schema](packages/schema/effect.schema.json).
-- **glTF and GLB files are untrusted data** and are never executed. The Combat and Character examples reject models that reference external URLs. See `loadModel` in [arena.ts](examples/three-combat/src/arena.ts) and `parse` in [load-character.ts](examples/three-character/src/load-character.ts).
+- **glTF and GLB files are untrusted data** and are never executed. Combat and Character reject models that reference external URLs. See `loadModel` in [arena.ts](apps/studio/src/combat/arena.ts) and `parse` in [load-character.ts](apps/studio/src/character/load-character.ts).
 
 Please report any way around these boundaries.
 

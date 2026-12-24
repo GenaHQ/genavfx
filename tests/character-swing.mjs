@@ -13,7 +13,7 @@ export async function verifySwing(page, { noError }) {
 	const slide = (id, number) =>
 		page.locator(`#${id}`).evaluate((el, number) => {
 			el.value = number;
-			el.dispatchEvent(new Event("input"));
+			el.dispatchEvent(new Event("input", { bubbles: true }));
 		}, number);
 	const shot = async () =>
 		PNG.sync.read(await page.locator("canvas").screenshot());

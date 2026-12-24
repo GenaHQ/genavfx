@@ -31,7 +31,7 @@ try {
 		for (const tab of ["Lab", "VFX", "Combat", "Scenes", "Survival"]) {
 			const path =
 				tab === "Combat"
-					? "../examples/three-combat/dist/GenaVFX-Combat.html"
+					? "../apps/studio/dist/GenaVFX-Combat.html"
 					: "../apps/studio/dist/GenaVFX" +
 						(tab === "VFX" ? "" : `-${tab}`) +
 						".html";

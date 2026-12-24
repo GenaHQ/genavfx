@@ -11,9 +11,6 @@ import { techniques, ultimateSkills } from "../../../packages/combat/src";
 import { useSurvival } from "./survival-session";
 import { SkillBadge } from "./survival-skill-badge";
 import { WorkspaceNav } from "./workspace-nav";
-import "./survival.css";
-import "./survival-roster.css";
-import "./survival-skills.css";
 
 import { heroes } from "./hero-roster";
 
@@ -76,7 +73,7 @@ export function Survival() {
 	}
 	return (
 		<main className="frame survival">
-			<WorkspaceNav current="Survival" />
+			<WorkspaceNav />
 			<div className="frame-body">
 				{f && menu && (
 					<header className="frame-bar">

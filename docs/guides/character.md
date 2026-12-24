@@ -7,10 +7,10 @@ The Character example attaches any of the 30 catalog effects to a bone of a rigg
 Follow the [setup](../../README.md), then run:
 
 ```sh
-bun run character
+bun run dev
 ```
 
-Open http://localhost:4288. After `bun run build` you can instead open `examples/three-character/dist/GenaVFX-Character.html` directly in Chrome.
+Open http://localhost:4285/character. After `bun run build` you can instead open `apps/studio/dist/GenaVFX-Character.html` directly in Chrome.
 
 1. Keep the sample or choose **Import GLB / glTF**. **Sample character** restores the sample after an import.
 2. Choose a clip under **Animation**. Pause or drag the timeline to inspect a pose. The sample has the clips Idle, Cast, Slash and Walk.
@@ -31,7 +31,7 @@ The model is scaled to 1.8 units tall and centered on the ground. A rejected fil
 
 ### Recognised bone names
 
-The table in [humanoid-anchors.ts](../../examples/three-character/src/humanoid-anchors.ts) decides which bones are offered. It removes a leading `mixamorig`, then splits the name into words at capital letters, digits, underscores and other separators. Case does not matter after that.
+The table in [humanoid-anchors.ts](../../apps/studio/src/character/humanoid-anchors.ts) decides which bones are offered. It removes a leading `mixamorig`, then splits the name into words at capital letters, digits, underscores and other separators. Case does not matter after that.
 
 | Attach to | Words the bone name must contain |
 |---|---|
@@ -76,7 +76,7 @@ The Three.js loader removes dots from node names before this step. `hand.R` ther
 
 For example, take a half-open fan that stands 1 unit tall along Y and 0.55 wide along X, with its pivot on the high X edge. It sits in a Mixamo right hand, pivot in the palm and arc towards the thumb, with **Grip X** 0.85, **Turn Y** 180 and **Size** 0.7. The values are not saved.
 
-[held-weapon.ts](../../examples/three-character/src/held-weapon.ts) places the weapon. In each frame it copies the world position and rotation of the hand bone, but not its scale, so the weapon keeps its size on a skeleton that is scaled internally. The rules for the starting grip and the tip are in [weapon-grip.ts](../../examples/three-character/src/weapon-grip.ts), which has no engine imports.
+[held-weapon.ts](../../apps/studio/src/character/held-weapon.ts) places the weapon. In each frame it copies the world position and rotation of the hand bone, but not its scale, so the weapon keeps its size on a skeleton that is scaled internally. The rules for the starting grip and the tip are in [weapon-grip.ts](../../apps/studio/src/character/weapon-grip.ts), which has no engine imports.
 
 ## Play on a swing
 
@@ -97,11 +97,11 @@ For example, take a half-open fan that stands 1 unit tall along Y and 0.55 wide 
 
 For example, the fan fitted under [Hold a weapon](#hold-a-weapon) moves its tip at up to 0.15 units per second in the Idle clip of the sample character, 1.3 in Walk, 5.2 in Cast and 7.2 in Slash. At the starting speed of 3, Slash plays the effect once, from its main cut at 1.97 s, Cast plays it more than once, and Idle and Walk never do. The bare right hand reaches 3.2 units per second in Cast and 7.3 in Slash, so both clips also play the effect without a weapon.
 
-[swing-detection.ts](../../examples/three-character/src/swing-detection.ts) finds the swings and has no engine imports. [swing-trigger.ts](../../examples/three-character/src/swing-trigger.ts) connects it to the page. When the clip, the point, the effect, the grip or the speed changes, it poses the clip 60 times per second of clip time, records where the point is, and keeps the times at which swings start. Each frame then asks how long ago the latest swing started. The answer depends only on the clip time, so a paused or dragged timeline shows the same picture as playback.
+[swing-detection.ts](../../apps/studio/src/character/swing-detection.ts) finds the swings and has no engine imports. [swing-trigger.ts](../../apps/studio/src/character/swing-trigger.ts) feeds it the motion of the followed point. When the clip, the point, the effect, the grip or the speed changes, it poses the clip 60 times per second of clip time, records where the point is, and keeps the times at which swings start. Each frame then asks how long ago the latest swing started. The answer depends only on the clip time, so a paused or dragged timeline shows the same picture as playback.
 
 ## How the effect is attached
 
-[attached-effect.ts](../../examples/three-character/src/attached-effect.ts) is the whole integration. It has three parts:
+[attached-effect.ts](../../apps/studio/src/character/attached-effect.ts) is the whole integration. It has three parts:
 
 1. **Follow a bone.** `follow` calls `Attachments.bind` from `@genavfx/combat` with a function that refreshes and returns the bone's world matrix. `resolve` calls that function each time, so it reads the current pose.
 2. **Sample the effect.** `draw` calls `runtime.seek` with an absolute time, then passes `runtime.getRenderPackets()` to `ThreeAdapter.update`. The packets are a view into Wasm memory, so they are used before the next runtime call. Called without a time, `draw` hides the effect.

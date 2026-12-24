@@ -62,7 +62,7 @@ export function Studio({
 				grid ? "with-grid" : "",
 			].join(" ")}
 		>
-			<WorkspaceNav current="VFX" />
+			<WorkspaceNav />
 			<div className="frame-body">
 				<StudioHeader
 					effect={effect}

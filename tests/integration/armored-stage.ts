@@ -1,5 +1,5 @@
 import { loadArmor } from "../../apps/studio/src/survival-hero-armor";
-import { comboStage } from "../../examples/three-combat/src/combo-stage";
+import { comboStage } from "../../apps/studio/src/combat/combo-stage";
 
 const model = new URL(
 	"../../apps/studio/src/astral-guard.glb",

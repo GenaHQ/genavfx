@@ -4,14 +4,14 @@ Cargo.lock and bun.lock identify exact dependencies from crates.io and npm. The 
 
 ## Notices in the standalone HTML files
 
-`tools/offline.mjs` embeds third-party notices in every standalone HTML file, in a comment after the doctype, and writes the same text to `THIRD-PARTY-NOTICES.txt` beside it. Keep both when redistributing. `tools/third-party-notices.mjs` generates the text for one target (`studio`, `combat` or `character`) by copying the license files of the installed packages:
+`tools/offline.mjs` embeds third-party notices in every standalone HTML file, in a comment after the doctype, and writes the same text to `THIRD-PARTY-NOTICES.txt` beside it. Keep both when redistributing. `tools/third-party-notices.mjs` generates the text by copying the license files of the installed packages:
 
 - npm: the runtime and peer dependencies of the app, followed through the workspace packages. Type declaration packages are skipped.
 - Rust: the normal dependencies of `genavfx-wasm` for `wasm32-unknown-unknown`, from `cargo metadata`. This includes procedural macros that only run at compile time.
 
 Where a package offers a choice, the notices use MIT. Generation fails when a license is outside the allow-list in the script. `tools/check-workspace.mjs` also fails when a license text is missing. A build without Cargo still works, but its notices are marked incomplete and must not be redistributed.
 
-The [Pages workflow](.github/workflows/pages.yml) publishes each `THIRD-PARTY-NOTICES.txt` beside its pages. At the root of the site it publishes `LICENSE`, `NOTICE`, `ASSETS-LICENSE.md`, this file and `RUST-STANDARD-LIBRARY-COPYRIGHT.html`, the document described in the next section.
+The [Pages workflow](.github/workflows/pages.yml) publishes `THIRD-PARTY-NOTICES.txt` beside the pages. At the root of the site it publishes `LICENSE`, `NOTICE`, `ASSETS-LICENSE.md`, this file and `RUST-STANDARD-LIBRARY-COPYRIGHT.html`, the document described in the next section.
 
 ## Notices for the committed Wasm module
 

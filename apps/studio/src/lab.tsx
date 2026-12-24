@@ -137,7 +137,7 @@ export function Lab() {
 	}
 	return (
 		<main className={`frame lab${dragged ? " lab-dragging" : ""}`}>
-			<WorkspaceNav current="Lab" />
+			<WorkspaceNav />
 			<div className="frame-body">
 				<LabBar
 					name={doc.name}

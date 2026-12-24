@@ -2,7 +2,7 @@ import { expect, test } from "bun:test";
 import {
 	detectAnchors,
 	tokens,
-} from "../../examples/three-character/src/humanoid-anchors";
+} from "../../apps/studio/src/character/humanoid-anchors";
 
 test("bone names split into words across naming styles", () => {
 	expect(tokens("mixamorigRightHandThumb1")).toEqual([

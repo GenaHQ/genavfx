@@ -78,7 +78,7 @@ export async function verifyWeapon(
 	const slide = (id, value) =>
 		page.locator(`#${id}`).evaluate((el, value) => {
 			el.value = value;
-			el.dispatchEvent(new Event("input"));
+			el.dispatchEvent(new Event("input", { bubbles: true }));
 		}, value);
 	const equip = async () => {
 		await page.locator("#weapon").setInputFiles(bladeFile());

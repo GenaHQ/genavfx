@@ -77,9 +77,8 @@ try {
 	await page.getByTitle("Effects", { exact: true }).click();
 	await mobile("VFX");
 	await link("Lab").click();
-	await page
-		.getByLabel("Showcase", { exact: true })
-		.selectOption("Glacial Judgment");
+	await page.getByRole("button", { name: "New", exact: true }).click();
+	await page.getByTitle("Add Glacial Judgment", { exact: true }).click();
 	await page.getByLabel("Time", { exact: true }).evaluate((el) => {
 		el.value = "2.6";
 		el.dispatchEvent(new Event("input", { bubbles: true }));

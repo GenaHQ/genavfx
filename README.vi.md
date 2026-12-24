@@ -10,7 +10,7 @@ GenaVFX là runtime tạo hiệu ứng hình ảnh (VFX) theo thủ tục, chạ
 
 | Trình chỉnh sửa Lab | Ví dụ Character |
 |---|---|
-| ![Lab đang chỉnh showcase Celestial Rebirth: danh sách layer ở bên trái, các vòng phép nhiều lớp và mái vòm phát sáng ở giữa, thuộc tính của layer ở bên phải](docs/media/lab-editor.jpg) | ![Ví dụ Character: một nhân vật 3D đội nón rộng, mặc trang phục nhiều lớp, đẩy tay phải ra trước, hiệu ứng Ember Arc đi theo bàn tay](docs/media/character.jpg) |
+| ![Lab đang chỉnh showcase Celestial Rebirth: thư viện ở bên trái, các vòng phép nhiều lớp và mái vòm phát sáng ở giữa, thuộc tính của layer ở bên phải](docs/media/lab-editor.jpg) | ![Ví dụ Character: một nhân vật 3D đội nón rộng, mặc trang phục nhiều lớp, đẩy tay phải ra trước, hiệu ứng Ember Arc đi theo bàn tay](docs/media/character.jpg) |
 
 ![Bảng ảnh năm showcase của Lab, mỗi hàng một showcase, chụp tại 10, 30, 50, 70 và 90 phần trăm timeline: Solar Rupture, Glacial Judgment, Tempest Fang, Astral Singularity và Celestial Rebirth](docs/media/lab-showcases.jpg)
 
@@ -35,12 +35,12 @@ Truy cập http://localhost:4285 và nhấn Ctrl+C để dừng.
 | [Lab](docs/guides/laboratory.md) | Ghép layer từ 20 primitive, có năm showcase | `bun run dev`, rồi mở [/lab](http://localhost:4285/lab) | `apps/studio/dist/GenaVFX-Lab.html` |
 | Scenes | Tám cảnh hoạt hình nguyên bản với góc máy dựng sẵn | `bun run dev`, rồi mở [/scenes](http://localhost:4285/scenes) | `apps/studio/dist/GenaVFX-Scenes.html` |
 | Survival | Sinh tồn qua sáu đợt quái | `bun run dev`, rồi mở [/survival](http://localhost:4285/survival) | `apps/studio/dist/GenaVFX-Survival.html` |
-| [Combat](docs/guides/combat.md) | Đòn đánh, combo và Fight Plans chỉnh sửa được | `bun run combat` (cổng 4287) | `examples/three-combat/dist/GenaVFX-Combat.html` |
-| [Character](docs/guides/character.md) | Gắn hiệu ứng vào xương của mô hình GLB hoặc glTF có rig của bạn, hoặc vào vũ khí trên tay nó | `bun run character` (cổng 4288) | `examples/three-character/dist/GenaVFX-Character.html` |
+| [Combat](docs/guides/combat.md) | Đòn đánh, combo và Fight Plans chỉnh sửa được | `bun run dev`, rồi mở [/combat](http://localhost:4285/combat) | `apps/studio/dist/GenaVFX-Combat.html` |
+| [Character](docs/guides/character.md) | Gắn hiệu ứng vào xương của mô hình GLB hoặc glTF có rig của bạn, hoặc vào vũ khí trên tay nó | `bun run dev`, rồi mở [/character](http://localhost:4285/character) | `apps/studio/dist/GenaVFX-Character.html` |
 | [three-minimal](examples/three-minimal/src/main.ts) | Cách tích hợp Three.js ngắn gọn nhất | `bun x vite examples/three-minimal` | Không có. `bun run build-examples` tạo bản build web thông thường |
 | [pixi-minimal](examples/pixi-minimal/src/main.ts) | Cách tích hợp PixiJS ngắn gọn nhất | `bun x vite examples/pixi-minimal` | Không có. `bun run build-examples` tạo bản build web thông thường |
 
-Nhấn logo GenaVFX trong VFX (tức Studio), Scenes, Survival hoặc Lab để mở bảng chọn chế độ. Các tab chế độ liên kết Lab, VFX, Combat, Scenes, Survival và Character. Để các liên kết hoạt động khi phát triển, chạy `bun run dev`, `bun run combat` và `bun run character` trong ba terminal riêng. Khi dùng ngoại tuyến, mỗi tệp HTML chạy độc lập, nhưng hãy giữ nguyên cấu trúc thư mục của repository để dùng được liên kết giữa các tệp.
+Nhấn logo GenaVFX trong bất kỳ chế độ nào để mở bảng chọn chế độ. Các tab chế độ liên kết Lab, VFX (tức Studio), Combat, Scenes, Survival và Character. Khi dùng ngoại tuyến, mỗi tệp HTML chạy độc lập, nhưng hãy để các tệp trong cùng một thư mục để dùng được liên kết giữa chúng.
 
 ### Studio
 
@@ -51,11 +51,11 @@ Nhấn logo GenaVFX trong VFX (tức Studio), Scenes, Survival hoặc Lab để 
 - Xuất JSON trước khi đổi máy hoặc xóa dữ liệu trình duyệt. Trình duyệt chỉ tự lưu một bản nháp, và cách lưu trữ với tệp mở trực tiếp từ ổ đĩa khác nhau tùy trình duyệt.
 - **Grid** bật hoặc tắt lưới nền của khung xem. Lưới không xuất hiện trong ảnh PNG nền trong suốt.
 
-Để mở rộng vùng xem, thu gọn **Layers**, **Properties** hoặc dòng thời gian trong Lab. Ở VFX, dùng **Effects** và **Tune** để đóng mở từng bảng. **Detailed metrics** nằm trong Tune. Nút **Tools** ẩn bảng Combat, nút hình máy ảnh phía trên cảnh ẩn các công cụ camera và **Loadout** thu gọn bảng chọn trong Survival. Mở lại bảng vẫn giữ lựa chọn hiện tại.
+Để mở rộng vùng xem, thu gọn **Library**, **Properties** hoặc dòng thời gian trong Lab. Ở VFX, dùng **Effects** và **Tune** để đóng mở từng bảng. **Detailed metrics** nằm trong Tune. Nút **Tools** ẩn bảng Combat, nút hình máy ảnh phía trên cảnh ẩn các công cụ camera và **Loadout** thu gọn bảng chọn trong Survival. Mở lại bảng vẫn giữ lựa chọn hiện tại.
 
 ### Lab
 
-Bấm **New** để bắt đầu một bản phối trống, chọn một showcase hoặc thử riêng một primitive, rồi chỉnh các layer. Chọn, di chuyển, xoay và phóng to layer ngay trên vùng xem bằng các công cụ ở góc hoặc phím 1 đến 4. Dùng Save và Load để lưu và mở lại bản phối dưới dạng JSON. Hãy lưu trước khi rời đi, vì Lab không tự lưu. Lưới trong Lab là lưới mặt đất, thay đổi theo camera. Xem [so sánh các showcase và số đo thời gian](docs/performance/visual-quality.md).
+Bấm **New** để bắt đầu một bản phối trống, rồi bấm các mục trong **Library** hoặc kéo chúng vào vùng xem hay timeline. Thư viện có năm showcase làm preset, 20 primitive, từng layer lẻ của các showcase và các bản phối của bạn trong **My FX**. Chọn, di chuyển, xoay và phóng to layer ngay trên vùng xem bằng các công cụ ở góc hoặc phím 1 đến 4. Dùng Save và Load để lưu và mở lại bản phối dưới dạng tệp JSON. My FX chỉ giữ bản phối trong trình duyệt này. Hãy lưu trước khi rời đi, vì Lab không tự lưu. Lưới trong Lab là lưới mặt đất, thay đổi theo camera. Xem [so sánh các showcase và số đo thời gian](docs/performance/visual-quality.md).
 
 ### Survival
 

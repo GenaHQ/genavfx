@@ -4,7 +4,7 @@ The original creative preset content under presets/ is offered under [CC BY 4.0]
 
 ## Character model
 
-`examples/three-character/src/insect-girl.glb`, titled “Insect girl”, is a rigged character with embedded textures and four animation clips. The Character page embeds the same file.
+`apps/studio/src/character/insect-girl.glb`, titled “Insect girl”, is a rigged character with embedded textures and four animation clips. The Character page embeds the same file.
 
 - **Source:** the project owner made it with Tripo Studio on a paid plan, including Tripo's retopology, automatic rig and preset animations, and exported it on 2026-12-22. The generator's own metadata is still in the file.
 - **Changes:** for this repository the textures were reduced to 2048 pixels at most and converted to WebP. The clips were renamed and put in a different order.

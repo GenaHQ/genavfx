@@ -1,11 +1,8 @@
 import * as T from "three";
-import { poseBowString } from "../../../examples/three-combat/src/armory";
-import { motion } from "../../../examples/three-combat/src/knight-motion";
-import { group } from "../../../examples/three-combat/src/stage";
-import {
-	armament,
-	techniqueMotion,
-} from "../../../examples/three-combat/src/technique-motion";
+import { poseBowString } from "./combat/armory";
+import { motion } from "./combat/knight-motion";
+import { group } from "./combat/stage";
+import { armament, techniqueMotion } from "./combat/technique-motion";
 import {
 	attacks,
 	baseAttack,
