@@ -1,6 +1,6 @@
-// VFX Studio workspace: the workspace rail on the left; beside it the effect
-// bar, the preview with its inspector, the timeline bar and the effect
-// filmstrip along the bottom.
+// VFX Studio workspace in the shared frame: the effect bar, the preview with
+// its inspector docked beside it, the timeline deck and the effect filmstrip
+// as the tray along the bottom.
 import type { ParticleStage, Runtime } from "@genavfx/core";
 import { Activity, X } from "lucide-react";
 import { useState } from "react";
@@ -59,15 +59,15 @@ export function Studio({
 	return (
 		<main
 			className={[
-				"catalog",
+				"frame catalog",
 				focus ? "focus" : "",
 				tune ? "tuning" : "",
 				library ? "browsing" : "",
 				grid ? "with-grid" : "",
 			].join(" ")}
 		>
-			<WorkspaceNav current="VFX" />
-			<div className="catalog-body">
+			<WorkspaceNav />
+			<div className="frame-body">
 				<StudioHeader
 					effect={effect}
 					list={list}
@@ -83,37 +83,39 @@ export function Studio({
 					library={library}
 					setLibrary={setLibrary}
 				/>
-				<article>
-					<StudioViewport
+				<div className="frame-work">
+					<article className="frame-stage">
+						<StudioViewport
+							effect={effect}
+							canvas={canvas}
+							player={player}
+							load={load}
+							focus={focus}
+							setFocus={setFocus}
+						/>
+						<div className="frame-stage-live">
+							<select
+								aria-label="Quality"
+								title="Quality"
+								value={profile}
+								onChange={(e) => setProfile(e.target.value as Profile)}
+							>
+								{quality.map((q) => (
+									<option key={q}>{q}</option>
+								))}
+							</select>
+							<Activity />
+							<span id="live-fps" /> FPS
+						</div>
+					</article>
+					<Inspector
+						close={() => setTune(false)}
 						effect={effect}
-						canvas={canvas}
-						player={player}
-						load={load}
-						focus={focus}
-						setFocus={setFocus}
+						edit={edit}
+						double={double}
+						toggle={() => setDouble(!double)}
 					/>
-					<div className="catalog-live">
-						<select
-							aria-label="Quality"
-							title="Quality"
-							value={profile}
-							onChange={(e) => setProfile(e.target.value as Profile)}
-						>
-							{quality.map((q) => (
-								<option key={q}>{q}</option>
-							))}
-						</select>
-						<Activity />
-						<span id="live-fps" /> FPS
-					</div>
-				</article>
-				<Inspector
-					close={() => setTune(false)}
-					effect={effect}
-					edit={edit}
-					double={double}
-					toggle={() => setDouble(!double)}
-				/>
+				</div>
 				<StudioTimeline
 					effect={effect}
 					edit={edit}

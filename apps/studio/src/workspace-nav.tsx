@@ -1,61 +1,49 @@
 import { ChevronRight, X } from "lucide-react";
 import { useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
+import character from "./previews/Character.jpg?inline";
 import combat from "./previews/Combat.jpg?inline";
 import scenes from "./previews/Hall.jpg?inline";
 import lab from "./previews/Lab.jpg?inline";
 import survival from "./previews/Survival.jpg?inline";
 import vfx from "./previews/VFX.jpg?inline";
-import "./workspace-nav.css";
+import {
+	revealCurrentTab,
+	type Workspace,
+	workspaceHref,
+	workspaces,
+} from "./workspace-links";
+import { follow, useWorkspace } from "./workspace-router";
 
-const local =
-	location.protocol === "file:" || location.pathname.endsWith(".html");
-const destinations = [
-	{ name: "Lab", href: local ? "./GenaVFX-Lab.html" : "/lab", preview: lab },
-	{ name: "VFX", href: local ? "./GenaVFX.html" : "/", preview: vfx },
-	{
-		name: "Combat",
-		href: local
-			? "../../../examples/three-combat/dist/GenaVFX-Combat.html"
-			: location.port === "4285"
-				? `${location.protocol}//${location.hostname}:4287/`
-				: "/combat/",
-		preview: combat,
-	},
-	{
-		name: "Scenes",
-		href: local ? "./GenaVFX-Scenes.html" : "/scenes",
-		preview: scenes,
-	},
-	{
-		name: "Survival",
-		href: local ? "./GenaVFX-Survival.html" : "/survival",
-		preview: survival,
-	},
-];
-export function WorkspaceNav({
-	current,
-}: {
-	current: "Lab" | "VFX" | "Scenes" | "Survival";
-}) {
+const previews: Record<Workspace, string> = {
+	Lab: lab,
+	VFX: vfx,
+	Combat: combat,
+	Scenes: scenes,
+	Survival: survival,
+	Character: character,
+};
+export function WorkspaceNav() {
+	const current = useWorkspace();
 	const modal = useRef<HTMLDialogElement>(null);
 	useEffect(() => {
+		revealCurrentTab();
 		if (location.hash === "#workspaces") modal.current?.showModal();
 	}, []);
 	const links = (cards = false) =>
-		destinations.map(({ name, href, preview }) => (
+		workspaces.map((name) => (
 			<a
-				href={href}
+				href={workspaceHref(name)}
 				key={name}
 				aria-current={current === name ? "page" : undefined}
 				onClick={(event) => {
 					if (current === name) {
 						event.preventDefault();
 						modal.current?.close();
-					}
+					} else follow(event, name);
 				}}
 			>
-				{cards && <img src={preview} alt="" />}
+				{cards && <img src={previews[name]} alt="" />}
 				<span>
 					{name}
 					{cards && <ChevronRight />}

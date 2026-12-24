@@ -40,7 +40,7 @@ export function StudioViewport({
 			}}
 		>
 			<canvas ref={canvas} aria-label={effect.name} />
-			<nav>
+			<nav className="frame-stage-tools">
 				<button
 					type="button"
 					title="Zoom out"

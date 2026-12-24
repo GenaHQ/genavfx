@@ -1,111 +1,128 @@
-// Lab preview canvas with its transport controls, layer tracks and scrubber.
+// The two Lab parts that follow the playback clock: the stage with its canvas
+// and readings, and the deck with the transport and the layer tracks.
 import type { DocumentVFX } from "@genavfx/core";
-import { ChevronDown, Pause, Play, RotateCcw } from "lucide-react";
-import { useState } from "react";
-import { bandStyle, layerKey, type View } from "./lab-view-helpers";
-import { useLabPreviewPlayback } from "./use-lab-preview-playback";
+import { RotateCcw } from "lucide-react";
+import type { ReactNode } from "react";
+import { bandStyle, layerKey } from "./lab-view-helpers";
+import { PlayButton } from "./playback-controls";
+import type { useLabDrop } from "./use-lab-drop";
+import type { useLabPreviewPlayback } from "./use-lab-preview-playback";
 
-export function Preview({
+type Playback = ReturnType<typeof useLabPreviewPlayback>;
+type Drop = ReturnType<typeof useLabDrop>;
+
+export function LabStage({
 	doc,
-	view,
-	report,
-	revision,
+	playback,
+	drop,
+	background,
+	children,
 }: {
-	revision: number;
 	doc: DocumentVFX;
-	view: View;
-	report: (error: string) => void;
+	playback: Playback;
+	drop: Drop;
+	background: string;
+	children: ReactNode;
 }) {
-	const [expanded, setExpanded] = useState(true);
-	const {
-		canvas,
-		timeline,
-		cursor,
-		readout,
-		stats,
-		clock,
-		playing,
-		setPlaying,
-		end,
-	} = useLabPreviewPlayback({ doc, view, report, revision });
 	return (
-		<div className="lab-stage">
-			<div className="lab-frame">
-				<canvas ref={canvas} aria-label={doc.name} />
-				<div
-					className="lab-metrics"
-					ref={stats}
-					title="Estimated geometry, instance and render target memory"
-				/>
+		<div
+			className="frame-stage lab-frame"
+			style={{ backgroundColor: background }}
+			{...drop.stage}
+		>
+			<canvas ref={playback.canvas} aria-label={doc.name} />
+			{children}
+			{!doc.layers.length && (
+				<p className="lab-empty">
+					No layers yet. Click an item in the Library or drag it here.
+				</p>
+			)}
+			<div className="lab-help">
+				Drag to orbit · Right-drag to pan · Scroll to zoom
 			</div>
-			<div className="lab-timeline">
-				<div className="lab-row lab-transport">
-					<button
-						type="button"
-						className="play"
-						aria-label={playing ? "Pause" : "Play"}
-						onClick={() => setPlaying(!playing)}
-					>
-						{playing ? <Pause /> : <Play />}
-					</button>
-					<button
-						type="button"
-						title="Restart"
-						aria-label="Restart"
-						onClick={() => {
-							clock.current.time = 0;
-							setPlaying(true);
-						}}
-					>
-						<RotateCcw />
-					</button>
-					<code>
-						<span className="lab-time" ref={readout} /> / {end.toFixed(2)} s
-					</code>
-					<h2 title={doc.name}>{doc.name}</h2>
-					<button
-						type="button"
-						className="lab-toggle-tracks"
-						aria-label="Timeline"
-						title="Timeline"
-						aria-expanded={expanded}
-						aria-controls="lab-tracks"
-						onClick={() => setExpanded(!expanded)}
-					>
-						<ChevronDown />
-					</button>
-				</div>
-				<div id="lab-tracks" className="lab-track-scroll" hidden={!expanded}>
-					<div className="lab-tracks">
-						<div className="lab-scale">
-							{[0, 1, 2, 3, 4, 5, 6, 7, 8].map((tick) => (
-								<code key={tick}>{((end * tick) / 8).toFixed(2)}</code>
-							))}
-						</div>
-						{doc.layers.map((layer, index) => (
-							<div className="lab-band" key={layerKey(doc.layers, index)}>
-								<span>{layer.kind}</span>
-								<i style={bandStyle(layer, end)} />
-							</div>
+			<div
+				className="frame-stage-live lab-metrics"
+				ref={playback.stats}
+				title="Estimated geometry, instance and render target memory"
+			/>
+		</div>
+	);
+}
+
+export function LabDeck({
+	doc,
+	playback,
+	drop,
+	tracks,
+}: {
+	doc: DocumentVFX;
+	playback: Playback;
+	drop: Drop;
+	tracks: boolean;
+}) {
+	const { timeline, cursor, readout, clock, playing, setPlaying, end } =
+		playback;
+	return (
+		<footer className="frame-deck lab-timeline">
+			<nav>
+				<PlayButton
+					playing={playing}
+					disabled={!end}
+					toggle={() => setPlaying(!playing)}
+				/>
+				<button
+					type="button"
+					title="Restart"
+					aria-label="Restart"
+					disabled={!end}
+					onClick={() => {
+						clock.current.time = 0;
+						setPlaying(true);
+					}}
+				>
+					<RotateCcw />
+				</button>
+			</nav>
+			<div className="frame-clock">
+				<code className="lab-time" ref={readout} />
+				<code>/ {end.toFixed(2)} s</code>
+			</div>
+			<div
+				id="lab-tracks"
+				className="lab-track-scroll"
+				hidden={!tracks || !end}
+				{...drop.tracks}
+			>
+				<div className="lab-tracks">
+					<div className="lab-scale">
+						{[0, 1, 2, 3, 4, 5, 6, 7, 8].map((tick) => (
+							<code key={tick}>{((end * tick) / 8).toFixed(2)}</code>
 						))}
-						<div className="lab-scrub">
-							<div ref={cursor} className="lab-cursor" />
-							<input
-								type="range"
-								ref={timeline}
-								aria-label="Time"
-								min={0}
-								max={end}
-								step="any"
-								onInput={(e) => {
-									setPlaying(false);
-									clock.current.time = e.currentTarget.valueAsNumber;
-								}}
-							/>
+					</div>
+					{doc.layers.map((layer, index) => (
+						<div className="lab-band" key={layerKey(doc.layers, index)}>
+							<span>{layer.kind}</span>
+							<i style={bandStyle(layer, end)} />
 						</div>
+					))}
+					<div className="lab-scrub">
+						<div ref={cursor} className="lab-cursor" />
+						<div ref={drop.line} className="lab-drop-line" hidden />
+						<input
+							type="range"
+							ref={timeline}
+							aria-label="Time"
+							min={0}
+							max={end}
+							step="any"
+							onInput={(e) => {
+								setPlaying(false);
+								clock.current.time = e.currentTarget.valueAsNumber;
+							}}
+						/>
 					</div>
 				</div>
 			</div>
-		</div>
+		</footer>
 	);
 }

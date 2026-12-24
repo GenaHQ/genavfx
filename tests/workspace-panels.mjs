@@ -31,13 +31,13 @@ try {
 		for (const tab of ["Lab", "VFX", "Combat", "Scenes", "Survival"]) {
 			const path =
 				tab === "Combat"
-					? "../examples/three-combat/dist/GenaVFX-Combat.html"
+					? "../apps/studio/dist/GenaVFX-Combat.html"
 					: "../apps/studio/dist/GenaVFX" +
 						(tab === "VFX" ? "" : `-${tab}`) +
 						".html";
 			await page.goto(new URL(path, import.meta.url).href);
 			if (tab === "Lab") {
-				for (const name of ["Layers", "Properties", "Timeline"])
+				for (const name of ["Library", "Properties", "Timeline"])
 					await fold(button(name));
 			} else if (tab === "VFX") {
 				const effects = page.getByTitle("Effects", { exact: true });
@@ -71,10 +71,7 @@ try {
 			} else {
 				const hero = selector(".sv-heroes button").last();
 				await hero.click();
-				const toggle = selector(".sv-selection summary");
-				await toggle.click();
-				assert(!(await hero.isVisible()));
-				await toggle.click();
+				await fold(button("Loadout"));
 				assert.equal(await hero.getAttribute("aria-pressed"), "true");
 			}
 			assert(

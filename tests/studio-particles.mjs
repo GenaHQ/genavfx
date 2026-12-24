@@ -27,7 +27,7 @@ export async function verifyParticleEffects(page) {
 
 	await choose("energy-burst");
 	assert.match(
-		await page.locator(".catalog-info").innerText(),
+		await page.locator(".frame-title").innerText(),
 		/energy burst\s+energy · one-shot/i,
 	);
 	assert(await page.getByTitle("Loop", { exact: true }).isDisabled());
@@ -71,7 +71,7 @@ export async function verifyParticleEffects(page) {
 		mimeType: "application/json",
 		buffer: Buffer.from(JSON.stringify(document)),
 	});
-	const name = page.locator(".catalog-info", { hasText: "My Burst" });
+	const name = page.locator(".frame-title", { hasText: "My Burst" });
 	await name.waitFor();
 	await page.getByLabel("Seed", { exact: true }).fill("42");
 	await page.keyboard.press("Tab");

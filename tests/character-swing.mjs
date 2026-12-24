@@ -3,8 +3,8 @@ import { PNG } from "pngjs";
 import { bladeFile } from "./character-weapon.mjs";
 
 /**
- * Check the Trigger controls on the sample character, whose Cast clip raises
- * the right arm once and lowers it again. Starts and ends with the effect
+ * Check the Trigger controls on the sample character. In its Cast clip of 5.4 s
+ * the right hand thrusts forward once, at 2.4 s. Starts and ends with the effect
  * playing all the time, the Idle clip and no weapon.
  */
 export async function verifySwing(page, { noError }) {
@@ -13,22 +13,15 @@ export async function verifySwing(page, { noError }) {
 	const slide = (id, number) =>
 		page.locator(`#${id}`).evaluate((el, number) => {
 			el.value = number;
-			el.dispatchEvent(new Event("input"));
+			el.dispatchEvent(new Event("input", { bubbles: true }));
 		}, number);
 	const shot = async () =>
 		PNG.sync.read(await page.locator("canvas").screenshot());
-	// The panel lies over the right of the canvas and its sliders move, so only
-	// the pixels to its left are compared.
-	const edge = Math.floor(
-		(await page.locator("aside").boundingBox()).x -
-			(await page.locator("canvas").boundingBox()).x,
-	);
 	// Pixels that `lit` brightens over `dark`, and their centre.
 	const gain = (dark, lit) => {
 		let count = 0,
 			y = 0;
 		for (let i = 0; i < lit.data.length; i += 4) {
-			if ((i / 4) % lit.width >= edge) continue;
 			const more =
 				lit.data[i] +
 				lit.data[i + 1] +
@@ -70,7 +63,7 @@ export async function verifySwing(page, { noError }) {
 	assert.equal(await value("swing-speed"), "3");
 	assert.equal(await page.locator("#swing").isVisible(), false);
 
-	// One pass of Piercing Thrust lasts 0.9 s, well inside the 2.4 s clip.
+	// One pass of Piercing Thrust lasts 0.9 s, well inside the Cast clip.
 	await choose("effect", "Piercing Thrust");
 	await choose("anchor", "Right hand");
 	await slide("time", 0.5);
@@ -84,12 +77,14 @@ export async function verifySwing(page, { noError }) {
 		"A hand at rest shows the effect only when it plays all the time",
 	);
 
-	// The bare hand peaks below 3 units a second and passes 2 only on the way up.
+	// The bare hand passes 3 units a second only in the thrust and never 4.
 	await choose("clip", "Cast");
-	await hidden(0.9, 3, "The hand never swings at the starting speed");
-	await shown(0.9, 2, "A slower speed catches the raised hand");
-	await hidden(0.2, 2, "No effect before the swing");
-	await hidden(1.8, 2, "No effect once its pass is over");
+	await hidden(2.1, 3, "No effect before the thrust");
+	await shown(2.6, 3, "The thrust starts the effect at the starting speed");
+	await hidden(3.5, 3, "No effect once its pass is over");
+	await hidden(2.6, 4, "A higher speed ignores the thrust");
+	await hidden(1.1, 3, "The wind-up is too slow to count");
+	await shown(1.1, 2, "A slower speed also catches the wind-up");
 
 	// A held weapon waits for a swing, and its tip moves faster than the hand.
 	await page.locator("#weapon").setInputFiles(bladeFile());
@@ -101,16 +96,18 @@ export async function verifySwing(page, { noError }) {
 	await hidden(0.2, 3, "No effect before the weapon swings");
 	const early = await shown(0.6, 3, "The swing starts the effect at the tip");
 	await page.screenshot({ path: "test-results/character/swing.png" });
-	const late = await shown(1.3, 3, "The effect lasts for its pass");
+	const late = await shown(1.2, 3, "The effect lasts for its pass");
 	assert(
 		late.y < early.y - late.height * 0.05,
 		"The effect rises with the weapon during its pass",
 	);
-	await hidden(1.8, 3, "Lowering the arm is too slow to count");
-	await shown(1.8, 2, "A slower speed also counts the way down");
-	// The scan follows the grip: the other hand does not move in this clip.
+	await hidden(1.7, 3, "No effect between two swings");
+	await hidden(3.75, 3, "The recovery begins too slowly to count");
+	await shown(3.75, 1.5, "A slower speed also counts the recovery");
+	// The scan follows the grip: the other hand swings later in this clip.
 	await choose("hand", "Left hand");
-	await hidden(0.6, 3, "A weapon in the resting hand never swings");
+	await hidden(0.6, 3, "A weapon in the other hand has not swung yet");
+	await shown(0.9, 3, "The other hand swings the weapon in its turn");
 	// The page keeps the chosen hand for the next weapon.
 	await choose("hand", "Right hand");
 

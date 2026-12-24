@@ -1,36 +1,34 @@
-import { ChevronDown, Layers, SlidersHorizontal } from "lucide-react";
-import { type ReactNode, useState } from "react";
+// The panel after the Lab stage: the properties of the selected layer.
+import { PanelRightClose, SlidersHorizontal } from "lucide-react";
+import type { ReactNode } from "react";
 
-export function LabPanel({
-	title,
+export function LabPropertiesPanel({
 	detail,
+	open,
+	close,
 	children,
 }: {
-	title: "Layers" | "Properties";
 	detail: string;
+	open: boolean;
+	close: () => void;
 	children: ReactNode;
 }) {
-	const [expanded, setExpanded] = useState(true);
-	const id = `lab-${title.toLowerCase()}`;
-	const Icon = title === "Layers" ? Layers : SlidersHorizontal;
 	return (
-		<aside aria-label={title} className={`${id}-panel`}>
-			<button
-				className="lab-fold"
-				type="button"
-				aria-label={title}
-				aria-controls={id}
-				aria-expanded={expanded}
-				onClick={() => setExpanded(!expanded)}
-			>
-				<Icon />
-				{title}
+		<aside
+			id="lab-properties"
+			aria-label="Properties"
+			className="frame-panel"
+			hidden={!open}
+		>
+			<h2 className="frame-panel-head">
+				<SlidersHorizontal />
+				Properties
 				<small>{detail}</small>
-				<ChevronDown />
-			</button>
-			<div id={id} className="lab-content" hidden={!expanded}>
-				{children}
-			</div>
+				<button type="button" title="Hide properties" onClick={close}>
+					<PanelRightClose />
+				</button>
+			</h2>
+			<div className="lab-content">{children}</div>
 		</aside>
 	);
 }

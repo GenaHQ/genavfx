@@ -9,7 +9,6 @@ import lake from "./previews/FrozenLake.jpg?inline";
 import hall from "./previews/Hall.jpg?inline";
 import meadow from "./previews/Meadow.jpg?inline";
 import samurai from "./previews/SamuraiDuel.jpg?inline";
-import "./scene-library.css";
 
 const previews = [hall, meadow, samurai, dragon, islands, cyber, lake, army];
 const category = "Anime Duels";
@@ -171,7 +170,11 @@ export function SceneLibrary({
 						</div>
 						<p>{scene.themes.join(" · ")}</p>
 						<div className="scene-start">
-							<button type="button" onClick={() => play(index, 0)}>
+							<button
+								type="button"
+								className="primary"
+								onClick={() => play(index, 0)}
+							>
 								<Play fill="currentColor" />
 								Play
 							</button>

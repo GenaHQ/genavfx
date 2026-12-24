@@ -1,0 +1,13 @@
+{
+	// The public site: static files only, no Worker code. tools/site.mjs collects
+	// them, with a page for each workspace and one for unknown addresses.
+	"$schema": "https://unpkg.com/wrangler/config-schema.json",
+	"name": "genavfx",
+	"compatibility_date": "2026-06-01",
+	"assets": {
+		"directory": "./dist/site",
+		"not_found_handling": "404-page"
+	},
+	"routes": [{ "pattern": "vfx.quickplaynow.com", "custom_domain": true }],
+	"workers_dev": false
+}

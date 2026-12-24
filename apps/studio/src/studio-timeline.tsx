@@ -1,7 +1,5 @@
 // Studio timeline bar: transport controls, the scrubber and the clock on one row.
 import {
-	Pause,
-	Play,
 	Repeat2,
 	RotateCcw,
 	Square,
@@ -10,6 +8,7 @@ import {
 } from "lucide-react";
 import type { RefObject } from "react";
 import { isParticles, type LibraryEffect } from "./library-effects";
+import { PlayButton } from "./playback-controls";
 import type { Player } from "./player";
 
 export function StudioTimeline({
@@ -26,20 +25,9 @@ export function StudioTimeline({
 	scrub: (time: number) => void;
 }) {
 	return (
-		<footer className="catalog-timeline">
+		<footer className="frame-deck catalog-timeline">
 			<nav>
-				<button
-					type="button"
-					className="play"
-					title={playing ? "Pause" : "Play"}
-					onClick={() => player.current?.toggle()}
-				>
-					{playing ? (
-						<Pause fill="currentColor" />
-					) : (
-						<Play fill="currentColor" />
-					)}
-				</button>
+				<PlayButton playing={playing} toggle={() => player.current?.toggle()} />
 				<button
 					type="button"
 					title="Restart"
@@ -92,7 +80,7 @@ export function StudioTimeline({
 					))}
 				</select>
 			</nav>
-			<div className="track">
+			<div className="frame-scrub track">
 				<div className="clip" />
 				<div id="cursor" />
 				<input
@@ -104,7 +92,7 @@ export function StudioTimeline({
 					onInput={(e) => scrub(e.currentTarget.valueAsNumber)}
 				/>
 			</div>
-			<div className="catalog-clock">
+			<div className="frame-clock">
 				<code id="time" />
 				<code>/ {effect.duration.toFixed(2)} s</code>
 			</div>

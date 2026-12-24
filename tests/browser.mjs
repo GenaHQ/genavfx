@@ -108,11 +108,6 @@ try {
 		console.log(name, lit);
 		assert(lit > 3000, name);
 	}
-	await verifyParticleEffects(page);
-	// The shader of the particles stays loaded, and the counters below are those of layered effects alone.
-	await page.evaluate(() => localStorage.clear());
-	await page.reload();
-	await page.locator('.library [data-effect="mana-convergence"]').click();
 	await click("Pause");
 	await verifyOrbit(page, "browser");
 	await click("Tune");
@@ -171,6 +166,10 @@ try {
 		buffer: Buffer.from("{}"),
 	});
 	await page.getByRole("alert").waitFor();
+	await click("Dismiss");
+	await click("Hide inspector");
+	// Their shader stays loaded, so they come after the counters above.
+	await verifyParticleEffects(page);
 	await page.goto(
 		new URL("../apps/studio/dist/GenaVFX.html", import.meta.url).href,
 	);

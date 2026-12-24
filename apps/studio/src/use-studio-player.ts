@@ -111,7 +111,6 @@ export function useStudioPlayer({
 			p.dispose();
 			preview.dispose();
 			runtime.disposeRuntime();
-			stage.dispose();
 		};
 	}, [runtime, stage, move, setError, setFocus, setTune, setLibrary]);
 	useEffect(() => {

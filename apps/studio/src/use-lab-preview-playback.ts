@@ -4,6 +4,15 @@ import { LabRenderer } from "@genavfx/three/lab";
 import { useEffect, useRef, useState } from "react";
 import { duration, type View } from "./lab-view-helpers";
 
+/** Snapshots of one layer to outline for a while, then null. */
+type Mark = {
+	sample: (now: number, time: number) => Float32Array | null;
+	free: () => void;
+};
+type Clip = Pick<Composition, "seek" | "free">;
+// Documents need a layer, so a new composition plays as nothing until it has one.
+const nothing: Clip = { seek: () => new Float32Array(), free() {} };
+
 export function useLabPreviewPlayback({
 	doc,
 	view,
@@ -18,7 +27,7 @@ export function useLabPreviewPlayback({
 	const canvas = useRef<HTMLCanvasElement>(null);
 	const timeline = useRef<HTMLInputElement>(null);
 	const cursor = useRef<HTMLDivElement>(null);
-	const readout = useRef<HTMLSpanElement>(null);
+	const readout = useRef<HTMLElement>(null);
 	const stats = useRef<HTMLDivElement>(null);
 	const [playing, setPlaying] = useState(
 		() => !matchMedia("(prefers-reduced-motion: reduce)").matches,
@@ -30,7 +39,9 @@ export function useLabPreviewPlayback({
 		end: duration(doc),
 		time: playing ? 0 : duration(doc) * 0.3,
 	});
-	const active = useRef<Composition | null>(null);
+	const active = useRef<Clip | null>(null);
+	const renderer = useRef<LabRenderer | null>(null);
+	const mark = useRef<Mark | null>(null);
 	const end = duration(doc);
 	useEffect(() => {
 		clock.current.view = view;
@@ -38,7 +49,9 @@ export function useLabPreviewPlayback({
 	}, [view, playing]);
 	useEffect(() => {
 		try {
-			const composition = new Composition(JSON.stringify(doc));
+			const composition = doc.layers.length
+				? new Composition(JSON.stringify(doc))
+				: nothing;
 			active.current = composition;
 			const state = clock.current;
 			state.end = duration(doc);
@@ -60,9 +73,10 @@ export function useLabPreviewPlayback({
 	useEffect(() => {
 		const element = canvas.current;
 		if (!element) return;
-		let renderer: LabRenderer;
+		let view: LabRenderer;
 		try {
-			renderer = new LabRenderer(element);
+			view = new LabRenderer(element);
+			renderer.current = view;
 		} catch (error) {
 			report(String(error));
 			return;
@@ -81,13 +95,15 @@ export function useLabPreviewPlayback({
 				readout.current &&
 				stats.current
 			) {
-				if (state.playing) state.time = (state.time + dt / 1000) % state.end;
+				if (state.playing && state.end)
+					state.time = (state.time + dt / 1000) % state.end;
 				timeline.current.value = String(state.time);
 				if (cursor.current)
-					cursor.current.style.left = `${(100 * state.time) / state.end}%`;
+					cursor.current.style.left = `${(100 * state.time) / (state.end || 1)}%`;
 				readout.current.textContent = state.time.toFixed(2);
 				try {
-					const result = renderer.render(
+					view.outline(mark.current?.sample(now, state.time) ?? null);
+					const result = view.render(
 						active.current.seek(state.time),
 						state.time,
 						state.view,
@@ -108,11 +124,16 @@ export function useLabPreviewPlayback({
 		frame = requestAnimationFrame(draw);
 		return () => {
 			cancelAnimationFrame(frame);
-			renderer.dispose();
+			mark.current?.free();
+			mark.current = null;
+			renderer.current = null;
+			view.dispose();
 		};
 	}, [report]);
 	return {
 		canvas,
+		renderer,
+		mark,
 		timeline,
 		cursor,
 		readout,

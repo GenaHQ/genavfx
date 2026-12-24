@@ -373,7 +373,7 @@ code {
 		monospace;
 	color: var(--muted);
 }
-#time {
+code#time {
 	color: var(--accent);
 	font-size: 14px;
 	min-width: 55px;
@@ -508,7 +508,7 @@ main.focus {
 	header b,
 	header button[title="Undo"],
 	header button[title="Redo"],
-	#time {
+	code#time {
 		display: none;
 	}
 	header .primary,

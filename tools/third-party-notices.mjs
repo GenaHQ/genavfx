@@ -14,8 +14,6 @@ import { fileURLToPath } from "node:url";
 const root = fileURLToPath(new URL("..", import.meta.url));
 export const noticeTargets = {
 	studio: "apps/studio",
-	combat: "examples/three-combat",
-	character: "examples/three-character",
 	// The committed Wasm module on its own, without an app around it.
 	wasm: null,
 };

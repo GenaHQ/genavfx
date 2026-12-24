@@ -112,6 +112,7 @@ const sampleAnchors = [
 	"Right foot",
 	"Left foot",
 ];
+const sampleClips = ["Idle", "Cast", "Slash", "Walk"];
 const browser = await chromium.launch({
 	channel: process.env.CI ? undefined : "chrome",
 	args: ["--enable-unsafe-swiftshader"],
@@ -134,15 +135,12 @@ try {
 	});
 	await mkdir("test-results/character", { recursive: true });
 	await page.goto(
-		new URL(
-			"../examples/three-character/dist/GenaVFX-Character.html",
-			import.meta.url,
-		).href,
+		new URL("../apps/studio/dist/GenaVFX-Character.html", import.meta.url).href,
 	);
 	await page.waitForFunction(
 		() =>
-			document.querySelector("#bone").textContent ||
-			!document.querySelector("#notice").hidden,
+			document.querySelector("#bone")?.textContent ||
+			document.querySelector("#notice")?.hidden === false,
 	);
 	const noError = async () =>
 		assert.equal(
@@ -153,17 +151,17 @@ try {
 	await noError();
 	const list = (id) => page.locator(`#${id} option`).allInnerTexts();
 	assert.deepEqual(await list("anchor"), sampleAnchors);
-	assert.deepEqual(await list("clip"), ["Idle", "Cast"]);
+	assert.deepEqual(await list("clip"), sampleClips);
 	assert.equal((await list("effect")).length, 30);
 	assert.equal(await page.locator("#effect").inputValue(), "Ember Arc");
-	assert.equal(await page.locator("#bone").innerText(), "RightHand");
+	assert.equal(await page.locator("#bone").innerText(), "mixamorigRightHand");
 
 	// Scrubbing pauses, so every capture below is a pure function of its inputs.
 	const frame = async (anchor, time) => {
 		await page.locator("#anchor").selectOption(anchor);
 		await page.locator("#time").evaluate((el, time) => {
 			el.value = time;
-			el.dispatchEvent(new Event("input"));
+			el.dispatchEvent(new Event("input", { bubbles: true }));
 		}, time);
 		return PNG.sync.read(await page.locator("canvas").screenshot());
 	};
@@ -201,15 +199,17 @@ try {
 	assert(right.x < left.x - 40, "Right hand is left of the left hand");
 	await page.screenshot({ path: "test-results/character/sample.png" });
 
-	// Cast raises the right arm to shoulder height. The effect travels with it.
+	// Cast swings the right arm up from the knee. The effect travels with it.
 	await page.locator("#clip").selectOption("Cast");
-	const lowered = await effectAt("Right hand", "Left foot", 0);
+	const lowered = await effectAt("Right hand", "Left foot", 1);
 	const raised = await effectAt("Right hand", "Left foot", 1.2);
 	assert(raised.y < lowered.y - raised.height * 0.05, "Effect follows the arm");
+	// The capture shows the arm at full reach. The README images use it.
+	await frame("Right hand", 2.6);
 	await page.screenshot({ path: "test-results/character/cast.png" });
 
 	await page.locator("#effect").selectOption("Frost Needle");
-	assert.equal(await page.locator("#play").innerText(), "Play");
+	assert.equal(await page.locator("#play").getAttribute("aria-label"), "Play");
 	await verifyOrbit(page, "character/orbit");
 
 	const model = riggedModel();
@@ -269,10 +269,27 @@ try {
 			assert.match(await page.locator("#notice").innerText(), message);
 			assert.deepEqual(await list("clip"), ["Wave"]);
 		}
+		// A file may give two clips one name. The list shows it once and drops it
+		// with the model.
+		const twins = structuredClone(model);
+		twins.animations[0].name = "mixamo.com";
+		twins.animations.push(twins.animations[0]);
+		await page.locator("#model").setInputFiles({
+			name: "twins.gltf",
+			buffer: Buffer.from(JSON.stringify(twins)),
+			mimeType: "application/octet-stream",
+		});
+		await page
+			.locator("#clip option", { hasText: "mixamo.com" })
+			.first()
+			.waitFor({ state: "attached" });
+		assert.deepEqual(await list("clip"), ["mixamo.com"]);
+		// The bundled file is parsed again, so the page swaps back a moment later.
 		await page.locator("#reset").click();
+		await page.locator("#reset").waitFor({ state: "hidden" });
 		await noError();
 		assert.deepEqual(await list("anchor"), sampleAnchors);
-		assert.equal(await page.locator("#reset").isVisible(), false);
+		assert.deepEqual(await list("clip"), sampleClips);
 	}
 	await verifySwing(page, { noError });
 	await verifyWeapon(page, {

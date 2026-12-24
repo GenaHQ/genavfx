@@ -1,22 +1,19 @@
-// Lab sidebar for choosing a showcase or primitive and managing the layer list.
-import { type DocumentVFX, kinds, type Layer, makeLayer } from "@genavfx/core";
+// The Layers tab of the Lab: the layer list, then adding and removing one.
+import { type DocumentVFX, kinds, type Layer } from "@genavfx/core";
 import { Plus, Trash2 } from "lucide-react";
 import { useState } from "react";
 import { bandStyle, duration, layerKey } from "./lab-view-helpers";
-import { showcases } from "./showcases";
 
 export function LayerSidebar({
 	doc,
 	index,
 	select,
-	open,
 	add,
 	remove,
 }: {
 	doc: DocumentVFX;
 	index: number;
 	select: (index: number) => void;
-	open: (next: DocumentVFX) => void;
 	add: (kind: Layer["kind"]) => void;
 	remove: () => void;
 }) {
@@ -25,45 +22,6 @@ export function LayerSidebar({
 	const total = duration(doc);
 	return (
 		<>
-			<div className="lab-fields">
-				<label>
-					Showcase
-					<select
-						aria-label="Showcase"
-						value={showcases.includes(doc) ? doc.name : ""}
-						onChange={(e) => {
-							const next = showcases.find((s) => s.name === e.target.value);
-							if (next) open(next);
-						}}
-					>
-						<option disabled value="">
-							Showcase
-						</option>
-						{showcases.map((s) => (
-							<option key={s.name}>{s.name}</option>
-						))}
-					</select>
-				</label>
-				<label>
-					Test alone
-					<select
-						aria-label="Primitive"
-						value={layers.length === 1 ? layers[0].kind : ""}
-						onChange={(e) => {
-							const chosen = e.target.value as Layer["kind"];
-							pick(chosen);
-							open({ version: 1, name: chosen, layers: [makeLayer(chosen)] });
-						}}
-					>
-						<option disabled value="">
-							Primitive
-						</option>
-						{kinds.map((k) => (
-							<option key={k}>{k}</option>
-						))}
-					</select>
-				</label>
-			</div>
 			<div className="lab-list">
 				{layers.map((l, i) => (
 					<button
@@ -100,7 +58,7 @@ export function LayerSidebar({
 						<Plus />
 						Add layer
 					</button>
-					<button type="button" disabled={layers.length === 1} onClick={remove}>
+					<button type="button" disabled={!layers.length} onClick={remove}>
 						<Trash2 />
 						Remove
 					</button>

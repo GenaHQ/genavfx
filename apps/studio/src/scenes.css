@@ -1,21 +1,7 @@
-main.scenes {
-	height: 100dvh;
-	--accent: #f3cf8c;
-	position: relative;
-	display: block;
-	overflow: hidden;
-	color: #fff6e7;
-	font:
-		600 13px "Segoe UI",
-		sans-serif;
-}
-.scenes > canvas {
-	position: absolute;
-	inset: 0;
-	width: 100%;
-	height: 100%;
-	display: block;
-}
+/* Scenes workspace: what it adds to the shared frame.
+   The bar names the film, opens the library and holds the look controls. The
+   camera bar floats on the stage. The deck steps through shots and acts.
+   The frame itself lives in workspace-frame.css. */
 .scenes [data-style="Cinema"] {
 	filter: contrast(1.1) saturate(1.18);
 }
@@ -28,186 +14,85 @@ main.scenes {
 .scenes [data-style="Cartoon"] {
 	filter: contrast(1.4) saturate(1.5) brightness(1.17);
 }
-.scene-panel {
-	position: absolute;
-	display: flex;
-	align-items: center;
-	gap: 4px;
-	padding: 5px;
-	border-radius: 9px;
-	background: #131b20ed;
-	border: 1px solid #e9c27c66;
-	box-shadow: 0 4px 22px #0004;
+
+/* Bar: the film, then the library and a random pick; the look controls fold
+   away behind the camera button. */
+.scenes .frame-title {
+	gap: 6px;
 }
-.scene-panel :is(button, select) {
-	font: inherit;
-	color: inherit;
-	gap: 5px;
+.scenes .frame-name {
+	margin-right: 8px;
 }
-.scene-panel button:hover {
-	background: #ffffff1c;
+.scenes .frame-title button {
+	flex: none;
+	padding: 0 12px;
 }
-.scene-panel
-	:is(.scene-play, [aria-pressed="true"], button[title="Export PNG"]) {
-	color: #201b14;
-	background: var(--accent);
-}
-.scene-id {
-	top: 12px;
-	left: 12px;
-	display: block;
-}
-.scene-id > div,
-.scene-deck > div {
-	display: flex;
-	align-items: center;
-	gap: 3px;
-}
-.scene-id > div {
-	border-top: 1px solid #fff2;
-	padding-top: 4px;
-}
-.scene-id > :where(div) > span,
-.scene-deck span {
-	margin: auto;
-	color: var(--accent);
+.scenes .scene-fold {
+	flex: none;
+	width: var(--control);
+	padding: 0;
 }
 .scene-grade {
-	right: 12px;
-	top: 12px;
-}
-.scene-view {
-	left: 12px;
-	bottom: 12px;
-}
-.scene-deck {
-	bottom: 12px;
-	left: 50%;
-	transform: translateX(-50%);
-	flex-direction: column;
-	padding: 9px;
-	max-width: calc(100% - 16px);
-}
-.scene-deck > div {
-	width: 100%;
-	flex-wrap: wrap;
-	justify-content: center;
-}
-.scene-deck output {
-	font: 12px monospace;
-	min-width: 119px;
-	text-align: center;
-}
-.scene-deck input[type="range"] {
-	width: 100%;
-	accent-color: var(--accent);
-	margin: 0;
-}
-@media (max-width: 1260px) {
-	.scene-view {
-		bottom: 106px;
-	}
-}
-@media (max-width: 665px) {
-	.scene-id {
-		top: 6px;
-		left: 6px;
-		right: 6px;
-	}
-	.scene-id nav {
-		justify-content: space-between;
-	}
-	.scene-grade {
-		top: 118px;
-		right: 6px;
-	}
-	.scene-view {
-		bottom: 144px;
-		left: 50%;
-		transform: translateX(-50%);
-		white-space: nowrap;
-	}
-	.scene-deck {
-		width: 100%;
-	}
-	.scene-deck span {
-		margin: 0;
-	}
-	.scene-panel {
-		font-size: 12px;
-	}
-	.scene-deck select[aria-label="Act"] {
-		max-width: 140px;
-	}
-}
-@media (max-width: 370px) {
-	.scene-deck output {
-		min-width: 98px;
-		font-size: 11px;
-	}
-	.scene-view {
-		bottom: 158px;
-	}
-}
-@media (max-height: 500px) {
-	.scene-view {
-		bottom: 8px;
-		left: 6px;
-		transform: none;
-	}
-	.scene-deck {
-		left: auto;
-		right: 6px;
-		transform: none;
-		max-width: calc(100% - 315px);
-	}
-}
-
-.scenes .scene-panel[hidden] {
-	display: none;
-}
-.scenes .scene-panel:not(.scene-id) :is(button, select),
-.scenes .scene-id > div button {
-	min-height: 36px;
-}
-.scene-id > div span {
+	display: flex;
+	align-items: center;
+	gap: 6px;
 	min-width: 0;
-	white-space: nowrap;
-	overflow: hidden;
-	text-overflow: ellipsis;
 }
-.scene-deck {
-	width: min(770px, 100% - 16px);
+.scenes .scene-grade :is(select, button) {
+	padding: 0 12px;
 }
-@media (max-width: 1400px) and (min-width: 1261px) {
-	.scene-deck {
-		width: calc(100% - 680px);
+@container frame-bar (max-width: 620px) {
+	.scenes .frame-actions:has(.scene-grade:not([hidden])) {
+		flex: 1 0 100%;
+		min-width: 0;
 	}
-}
-@media (max-width: 780px) {
-	.scene-view {
-		bottom: 146px;
+	.scenes .scene-grade {
+		flex: 1;
 	}
-	.scene-grade {
-		top: 120px;
-	}
-	.scene-id > div button {
-		padding-inline: 6px;
-	}
-	.scene-panel :is(select, button) {
+	.scenes .scene-grade select {
+		flex: 1;
 		min-width: 0;
 	}
 }
-@media (max-width: 370px) {
-	.scene-id > div button svg:not(:only-child) {
-		display: none;
+
+/* Deck: the scrubber takes a row of its own when the transport fills one. */
+.scenes .scene-deck {
+	flex-wrap: wrap;
+	row-gap: 6px;
+}
+.scenes .scene-deck .frame-scrub {
+	flex: 1 1 220px;
+}
+.scenes .scene-deck select[aria-label="Act"] {
+	min-width: 0;
+	max-width: 220px;
+}
+.scene-shot {
+	padding-inline: 8px;
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+#root > main.scenes .scene-shot {
+	color: var(--muted);
+}
+
+@media (max-width: 660px) {
+	.scenes .scene-deck > nav {
+		flex-wrap: wrap;
 	}
-	.scene-view {
-		bottom: 166px;
+	.scenes .scene-deck select[aria-label="Act"] {
+		flex: 1 1 120px;
+		max-width: none;
+	}
+	.scenes .scene-view {
+		max-width: calc(100% - 20px);
+		flex-wrap: wrap;
+	}
+	.scenes .scene-view button.text {
+		padding: 0 10px;
 	}
 }
-@media (max-height: 500px) and (min-width: 660px) {
-	.scene-view {
-		bottom: 8px;
-	}
+
+.scenes .scene-deck .frame-clock {
+	margin-left: auto;
 }

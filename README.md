@@ -6,11 +6,11 @@
 
 GenaVFX is a local procedural VFX runtime with a Studio for browsing and tuning effects. Thirty original presets run through one Rust simulation compiled to WebAssembly. The simulation outputs plain numeric packets, so the same effect plays in Three.js, in PixiJS and in an offscreen native wgpu prototype, or exports as a transparent sprite sheet. Everything runs on your machine, without a service, an account or telemetry. This is pre-release software. The SDK packages are [on npm](https://www.npmjs.com/~genavfx) as an alpha.
 
-![GenaVFX Studio with the Ember Arc fire effect in the viewport, the effect catalog on the right and the timeline below](docs/media/studio.jpg)
+![GenaVFX Studio with the Ember Arc fire effect in the viewport, the timeline below it and the effect catalog along the bottom](docs/media/studio.jpg)
 
 | Lab editor | Character example |
 |---|---|
-| ![Lab editing the Celestial Rebirth showcase: layer list on the left, layered magic circles and a glowing dome in the center, layer properties on the right](docs/media/lab-editor.jpg) | ![Character example: a simple blocky human raises its right arm while the Ember Arc effect follows the hand](docs/media/character.jpg) |
+| ![Lab editing the Celestial Rebirth showcase: the library on the left, layered magic circles and a glowing dome in the center, layer properties on the right](docs/media/lab-editor.jpg) | ![Character example: a 3D character in a wide hat and layered clothes thrusts its right hand forward while the Ember Arc effect follows the hand](docs/media/character.jpg) |
 
 ![Contact sheet of the five Lab showcases, one per row, each sampled at 10, 30, 50, 70 and 90 percent of its timeline: Solar Rupture, Glacial Judgment, Tempest Fang, Astral Singularity and Celestial Rebirth](docs/media/lab-showcases.jpg)
 
@@ -35,8 +35,8 @@ To get standalone HTML files, run `bun run build`. Each file contains its script
 | [Lab](docs/guides/laboratory.md) | Compose layers from 20 primitives, with five showcases | `bun run dev`, then [/lab](http://localhost:4285/lab) | `apps/studio/dist/GenaVFX-Lab.html` |
 | Scenes | Eight original animated scenes with authored cameras | `bun run dev`, then [/scenes](http://localhost:4285/scenes) | `apps/studio/dist/GenaVFX-Scenes.html` |
 | Survival | Survive six waves | `bun run dev`, then [/survival](http://localhost:4285/survival) | `apps/studio/dist/GenaVFX-Survival.html` |
-| [Combat](docs/guides/combat.md) | Attacks, combos and editable Fight Plans | `bun run combat` (port 4287) | `examples/three-combat/dist/GenaVFX-Combat.html` |
-| [Character](docs/guides/character.md) | Attach an effect to a bone of your own rigged GLB or glTF, or to a weapon in its hand | `bun run character` (port 4288) | `examples/three-character/dist/GenaVFX-Character.html` |
+| [Combat](docs/guides/combat.md) | Attacks, combos and editable Fight Plans | `bun run dev`, then [/combat](http://localhost:4285/combat) | `apps/studio/dist/GenaVFX-Combat.html` |
+| [Character](docs/guides/character.md) | Attach an effect to a bone of your own rigged GLB or glTF, or to a weapon in its hand | `bun run dev`, then [/character](http://localhost:4285/character) | `apps/studio/dist/GenaVFX-Character.html` |
 | [Particles](docs/guides/particles.md) | Gameplay effects: play, tune and edit 68 particle presets, and watch them in a room that turns | `bun run particles` (port 4291) | None. `bun run build-examples` makes a regular web build |
 | [Planet](docs/guides/planets.md) | Ocean, rivers, waterfall, swaying and growing plants, clouds, halo, light beam and particles on a small planet, with sliders | `bun run planet` (port 4292) | None. `bun run build-examples` makes a regular web build |
 | [Drawing](docs/guides/strokes.md) | Live ink, caps, dashes, reveal, dissolve, rune, laser, effects along a path, and [swarms](docs/guides/swarms.md) of butterflies, fish and fireflies | `bun run drawing` (port 4293) | None. `bun run build-examples` makes a regular web build |
@@ -45,7 +45,7 @@ To get standalone HTML files, run `bun run build`. Each file contains its script
 | [three-minimal](examples/three-minimal/src/main.ts) | Smallest Three.js integration | `bun x vite examples/three-minimal` | None. `bun run build-examples` makes a regular web build |
 | [pixi-minimal](examples/pixi-minimal/src/main.ts) | Smallest PixiJS integration | `bun x vite examples/pixi-minimal` | None. `bun run build-examples` makes a regular web build |
 
-Select the GenaVFX logo in VFX (the Studio), Scenes, Survival or Lab for the workspace chooser. The workspace tabs link Lab, VFX, Combat, Scenes and Survival. For linked development sessions run `bun run dev` and `bun run combat` in separate terminals. Offline, each HTML file runs independently, but keep the repository directory structure for links between files.
+Select the GenaVFX logo in any workspace for the workspace chooser. The workspace tabs link Lab, VFX (the Studio), Combat, Scenes, Survival and Character. Offline, each HTML file runs independently, but keep the files in one folder for links between them.
 
 ### Studio
 
@@ -56,11 +56,11 @@ Select the GenaVFX logo in VFX (the Studio), Scenes, Survival or Lab for the wor
 - Export JSON before switching machines or clearing browser storage. Autosave is a single browser-local draft, and storage for files opened from disk varies by browser.
 - **Grid** toggles a viewport backdrop. It is omitted from transparent PNG captures.
 
-To make room for the preview, collapse **Layers**, **Properties** or the timeline in Lab. In VFX use **Effects** and **Tune**, with **Detailed metrics** inside Tune. **Tools** hides Combat controls, the chevron beside the scene title hides camera controls, and **Loadout** hides Survival setup. Reopening a panel keeps its current selections.
+To make room for the preview, collapse **Library**, **Properties** or the timeline in Lab. In VFX use **Effects** and **Tune**, with **Detailed metrics** inside Tune. **Tools** hides Combat controls, the camera button above a scene hides its camera controls, and **Loadout** hides Survival setup. Reopening a panel keeps its current selections.
 
 ### Lab
 
-Choose a showcase or test one primitive alone, then edit its layers. Use Save and Load to keep compositions as JSON. Save before you leave, because Lab has no autosave. Its grid is a camera-aware ground guide. See the [showcase comparisons and timings](docs/performance/visual-quality.md).
+Start an empty composition with **New**, then click items in the **Library** or drag them to the preview or the timeline. It offers the five showcases as presets, the 20 primitives, the single layers of the showcases and your own compositions under **My FX**. Select, move, rotate and scale layers on the preview with the tools in its corner or the keys 1 to 4. Use Save and Load to keep compositions as JSON files. My FX keeps them in this browser only. Save before you leave, because Lab has no autosave. Its grid is a camera-aware ground guide. See the [showcase comparisons and timings](docs/performance/visual-quality.md).
 
 ### Survival
 
@@ -252,5 +252,5 @@ See [Contributing](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT.md
 ## License
 
 - **Source code**, including shaders, is under [Apache-2.0](LICENSE). See [NOTICE](NOTICE).
-- **Original presets** under `presets/` are under CC BY 4.0. See the [asset terms](ASSETS-LICENSE.md) for attribution. Using Studio does not change ownership of the effects you create.
+- **Original presets** under `presets/` and the bundled character model are under CC BY 4.0. See the [asset terms](ASSETS-LICENSE.md) for attribution. Using Studio does not change ownership of the effects you create.
 - **Third-party code** is covered in the [third-party notices](THIRD_PARTY.md). [Names](TRADEMARKS.md) covers the project name and third-party brands.

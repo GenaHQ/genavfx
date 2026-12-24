@@ -20,10 +20,7 @@ try {
 	});
 	await mkdir("test-results/combat", { recursive: true });
 	await page.goto(
-		new URL(
-			"../examples/three-combat/dist/GenaVFX-Combat.html",
-			import.meta.url,
-		).href,
+		new URL("../apps/studio/dist/GenaVFX-Combat.html", import.meta.url).href,
 	);
 	const combo = (n) => page.locator("#combo button").nth(n - 1);
 	const seek = (t) => page.locator("#time").fill(String(t));

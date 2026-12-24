@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { samplePlans } from "../../examples/three-combat/src/sample-plans";
+import { samplePlans } from "../../apps/studio/src/combat/sample-plans";
 import {
 	baseAttack,
 	Combo,

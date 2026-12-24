@@ -6,11 +6,11 @@
 
 GenaVFX 是一个在本地运行的程序化特效（VFX）运行时，附带用于浏览和调节特效的 Studio。三十个原创预设都通过同一套编译为 WebAssembly 的 Rust 模拟运行。模拟只输出纯数值数据包，因此同一个特效既可以在 Three.js、PixiJS 和离屏的原生 wgpu 原型中播放，也可以导出为透明背景的精灵图（sprite sheet）。一切都在你自己的机器上运行，不需要任何服务或账号，也不收集遥测数据。这是预发布软件。SDK 软件包已作为 alpha 版本[发布到 npm](https://www.npmjs.com/~genavfx)。
 
-![GenaVFX Studio：视口中是 Ember Arc 火焰特效，右侧是特效目录，下方是时间轴](docs/media/studio.jpg)
+![GenaVFX Studio：视口中是 Ember Arc 火焰特效，其下方是时间轴，最底部是特效目录](docs/media/studio.jpg)
 
 | Lab 编辑器 | Character 示例 |
 |---|---|
-| ![Lab 正在编辑 Celestial Rebirth 展示作品：左侧是图层列表，中央是多层魔法阵和发光穹顶，右侧是图层属性](docs/media/lab-editor.jpg) | ![Character 示例：一个简单的方块人形抬起右臂，Ember Arc 特效跟随手部移动](docs/media/character.jpg) |
+| ![Lab 正在编辑 Celestial Rebirth 展示作品：左侧是素材库，中央是多层魔法阵和发光穹顶，右侧是图层属性](docs/media/lab-editor.jpg) | ![Character 示例：一个头戴宽檐斗笠、身着多层服装的 3D 角色向前推出右手，Ember Arc 特效跟随手部移动](docs/media/character.jpg) |
 
 ![五个 Lab 展示作品的缩略图总览，每行一个，分别在时间轴的 10%、30%、50%、70% 和 90% 处采样：Solar Rupture、Glacial Judgment、Tempest Fang、Astral Singularity 和 Celestial Rebirth](docs/media/lab-showcases.jpg)
 
@@ -35,12 +35,12 @@ bun run dev
 | [Lab](docs/guides/laboratory.md) | 用 20 种基础图元组合图层，附五个展示作品 | `bun run dev`，然后打开 [/lab](http://localhost:4285/lab) | `apps/studio/dist/GenaVFX-Lab.html` |
 | Scenes | 八个带预设镜头的原创动画场景 | `bun run dev`，然后打开 [/scenes](http://localhost:4285/scenes) | `apps/studio/dist/GenaVFX-Scenes.html` |
 | Survival | 撑过六波敌人 | `bun run dev`，然后打开 [/survival](http://localhost:4285/survival) | `apps/studio/dist/GenaVFX-Survival.html` |
-| [Combat](docs/guides/combat.md) | 攻击、连招和可编辑的 Fight Plans | `bun run combat`（端口 4287） | `examples/three-combat/dist/GenaVFX-Combat.html` |
-| [Character](docs/guides/character.md) | 将特效绑定到你自己的带骨骼绑定的 GLB 或 glTF 模型的某根骨骼上，或绑定到其手中的武器上 | `bun run character`（端口 4288） | `examples/three-character/dist/GenaVFX-Character.html` |
+| [Combat](docs/guides/combat.md) | 攻击、连招和可编辑的 Fight Plans | `bun run dev`，然后打开 [/combat](http://localhost:4285/combat) | `apps/studio/dist/GenaVFX-Combat.html` |
+| [Character](docs/guides/character.md) | 将特效绑定到你自己的带骨骼绑定的 GLB 或 glTF 模型的某根骨骼上，或绑定到其手中的武器上 | `bun run dev`，然后打开 [/character](http://localhost:4285/character) | `apps/studio/dist/GenaVFX-Character.html` |
 | [three-minimal](examples/three-minimal/src/main.ts) | 最精简的 Three.js 集成 | `bun x vite examples/three-minimal` | 无。`bun run build-examples` 生成常规的 Web 构建 |
 | [pixi-minimal](examples/pixi-minimal/src/main.ts) | 最精简的 PixiJS 集成 | `bun x vite examples/pixi-minimal` | 无。`bun run build-examples` 生成常规的 Web 构建 |
 
-在 VFX（即 Studio）、Scenes、Survival 或 Lab 中点击 GenaVFX 徽标即可打开工作区选择器。工作区标签页链接到 Lab、VFX、Combat、Scenes 和 Survival。要在开发时使用相互链接的会话，请在两个终端中分别运行 `bun run dev` 和 `bun run combat`。离线使用时，每个 HTML 文件都可独立运行，但要让文件之间的链接生效，请保留仓库的目录结构。
+在任意工作区中点击 GenaVFX 徽标即可打开工作区选择器。工作区标签页链接到 Lab、VFX（即 Studio）、Combat、Scenes、Survival 和 Character。离线使用时，每个 HTML 文件都可独立运行，但要让文件之间的链接生效，请将它们放在同一个文件夹中。
 
 ### Studio
 
@@ -53,7 +53,7 @@ bun run dev
 
 ### Lab
 
-选择一个展示作品，或单独测试一种基础图元，然后编辑其图层。使用 Save 和 Load 以 JSON 格式保存组合。离开前请先保存，因为 Lab 没有自动保存。其网格是随相机变化的地面参考线。参见[展示作品对比与耗时数据](docs/performance/visual-quality.md)。
+点击 **New** 新建空白组合，然后在 **Library** 中点击条目，或将其拖到预览或时间轴上。素材库包含作为预设的五个展示作品、20 种基础图元、展示作品中的单个图层，以及 **My FX** 中你自己的组合。使用预览角落的工具或按键 1 到 4，可直接在预览中选择、移动、旋转和缩放图层。使用 Save 和 Load 以 JSON 文件保存和打开组合。My FX 只在当前浏览器中保存组合。离开前请先保存，因为 Lab 没有自动保存。其网格是随相机变化的地面参考线。参见[展示作品对比与耗时数据](docs/performance/visual-quality.md)。
 
 ### Survival
 
@@ -238,5 +238,5 @@ bun run benchmark-lab
 ## 许可证
 
 - **源代码**（包括着色器）采用 [Apache-2.0](LICENSE) 许可。参见 [NOTICE](NOTICE)。
-- `presets/` 下的**原创预设**采用 CC BY 4.0 许可。署名要求参见[素材条款](ASSETS-LICENSE.md)。使用 Studio 不会改变你所创作特效的所有权。
+- `presets/` 下的**原创预设**和随附的角色模型采用 CC BY 4.0 许可。署名要求参见[素材条款](ASSETS-LICENSE.md)。使用 Studio 不会改变你所创作特效的所有权。
 - **第三方代码**见[第三方声明](THIRD_PARTY.md)。[名称说明](TRADEMARKS.md)涵盖项目名称和第三方品牌。

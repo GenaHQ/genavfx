@@ -1,19 +1,19 @@
 # Character example
 
-The Character example attaches any of the 30 catalog effects to a bone of a rigged character, so that the effect follows the animation. The character can also hold an imported weapon, and the effect can follow the end of that weapon. It starts with a sample human built in [code](../../examples/three-character/src/sample-human.ts). No external model is bundled.
+The Character example attaches any of the 30 catalog effects to a bone of a rigged character, so that the effect follows the animation. The character can also hold an imported weapon, and the effect can follow the end of that weapon. It starts with a bundled 3D character that has a skeleton and four clips. The model was made with Tripo Studio. The [asset terms](../../ASSETS-LICENSE.md) give its source and license.
 
 ## Run it
 
 Follow the [setup](../../README.md), then run:
 
 ```sh
-bun run character
+bun run dev
 ```
 
-Open http://localhost:4288. After `bun run build` you can instead open `examples/three-character/dist/GenaVFX-Character.html` directly in Chrome.
+Open http://localhost:4285/character. After `bun run build` you can instead open `apps/studio/dist/GenaVFX-Character.html` directly in Chrome.
 
 1. Keep the sample or choose **Import GLB / glTF**. **Sample character** restores the sample after an import.
-2. Choose a clip under **Animation**. Pause or drag the timeline to inspect a pose. The sample has the clips Idle and Cast.
+2. Choose a clip under **Animation**. Pause or drag the timeline to inspect a pose. The sample has the clips Idle, Cast, Slash and Walk.
 3. Optionally choose **Import weapon GLB / glTF**. See [Hold a weapon](#hold-a-weapon).
 4. Choose a body point under **Attach to**. The name of the matching bone appears below it.
 5. Choose an effect. Drag the view to orbit and scroll to zoom.
@@ -31,7 +31,7 @@ The model is scaled to 1.8 units tall and centered on the ground. A rejected fil
 
 ### Recognised bone names
 
-The table in [humanoid-anchors.ts](../../examples/three-character/src/humanoid-anchors.ts) decides which bones are offered. It removes a leading `mixamorig`, then splits the name into words at capital letters, digits, underscores and other separators. Case does not matter after that.
+The table in [humanoid-anchors.ts](../../apps/studio/src/character/humanoid-anchors.ts) decides which bones are offered. It removes a leading `mixamorig`, then splits the name into words at capital letters, digits, underscores and other separators. Case does not matter after that.
 
 | Attach to | Words the bone name must contain |
 |---|---|
@@ -76,7 +76,7 @@ The Three.js loader removes dots from node names before this step. `hand.R` ther
 
 For example, take a half-open fan that stands 1 unit tall along Y and 0.55 wide along X, with its pivot on the high X edge. It sits in a Mixamo right hand, pivot in the palm and arc towards the thumb, with **Grip X** 0.85, **Turn Y** 180 and **Size** 0.7. The values are not saved.
 
-[held-weapon.ts](../../examples/three-character/src/held-weapon.ts) places the weapon. In each frame it copies the world position and rotation of the hand bone, but not its scale, so the weapon keeps its size on a skeleton that is scaled internally. The rules for the starting grip and the tip are in [weapon-grip.ts](../../examples/three-character/src/weapon-grip.ts), which has no engine imports.
+[held-weapon.ts](../../apps/studio/src/character/held-weapon.ts) places the weapon. In each frame it copies the world position and rotation of the hand bone, but not its scale, so the weapon keeps its size on a skeleton that is scaled internally. The rules for the starting grip and the tip are in [weapon-grip.ts](../../apps/studio/src/character/weapon-grip.ts), which has no engine imports.
 
 ## Play on a swing
 
@@ -95,13 +95,13 @@ For example, take a half-open fan that stands 1 unit tall along Y and 0.55 wide 
 - A pass that is longer than the rest of the clip continues into the next loop, so the start of a clip can show the end of the pass from its last swing.
 - A model without clips never shows the effect, and neither does a clip in which the point stays slow.
 
-For example, the fan fitted under [Hold a weapon](#hold-a-weapon) moves its tip at up to 0.15 units per second in the `idle` clip of that character, 1.3 in `walk`, 5.2 in `cast_a_spell` and 7.2 in `slash`. At the starting speed of 3, `slash` plays the effect once, from its main cut at 1.97 s, `cast_a_spell` plays it more than once, and `idle` and `walk` never do. The bare hand of the sample human reaches 2.75 units per second in `Cast`, so it needs a speed below that.
+For example, the fan fitted under [Hold a weapon](#hold-a-weapon) moves its tip at up to 0.15 units per second in the Idle clip of the sample character, 1.3 in Walk, 5.2 in Cast and 7.2 in Slash. At the starting speed of 3, Slash plays the effect once, from its main cut at 1.97 s, Cast plays it more than once, and Idle and Walk never do. The bare right hand reaches 3.2 units per second in Cast and 7.3 in Slash, so both clips also play the effect without a weapon.
 
-[swing-detection.ts](../../examples/three-character/src/swing-detection.ts) finds the swings and has no engine imports. [swing-trigger.ts](../../examples/three-character/src/swing-trigger.ts) connects it to the page. When the clip, the point, the effect, the grip or the speed changes, it poses the clip 60 times per second of clip time, records where the point is, and keeps the times at which swings start. Each frame then asks how long ago the latest swing started. The answer depends only on the clip time, so a paused or dragged timeline shows the same picture as playback.
+[swing-detection.ts](../../apps/studio/src/character/swing-detection.ts) finds the swings and has no engine imports. [swing-trigger.ts](../../apps/studio/src/character/swing-trigger.ts) feeds it the motion of the followed point. When the clip, the point, the effect, the grip or the speed changes, it poses the clip 60 times per second of clip time, records where the point is, and keeps the times at which swings start. Each frame then asks how long ago the latest swing started. The answer depends only on the clip time, so a paused or dragged timeline shows the same picture as playback.
 
 ## How the effect is attached
 
-[attached-effect.ts](../../examples/three-character/src/attached-effect.ts) is the whole integration. It has three parts:
+[attached-effect.ts](../../apps/studio/src/character/attached-effect.ts) is the whole integration. It has three parts:
 
 1. **Follow a bone.** `follow` calls `Attachments.bind` from `@genavfx/combat` with a function that refreshes and returns the bone's world matrix. `resolve` calls that function each time, so it reads the current pose.
 2. **Sample the effect.** `draw` calls `runtime.seek` with an absolute time, then passes `runtime.getRenderPackets()` to `ThreeAdapter.update`. The packets are a view into Wasm memory, so they are used before the next runtime call. Called without a time, `draw` hides the effect.
@@ -148,7 +148,7 @@ To play the effect on a swing, copy `swing-detection.ts` as well. Record the wor
 
 Run `bun run test-character` after `bun run build`. [The test](../../tests/character.mjs) opens the standalone page in Chrome and checks that:
 
-- all seven body points, both sample clips and 30 effects are offered;
+- all seven body points, the four sample clips and 30 effects are offered;
 - the effect appears higher at the head than at a foot, on the correct side for each hand, and moves with the raised arm;
 - a generated character with Mixamo-style names loads as glTF and as GLB, and its own clip moves the effect;
 - a model without a skeleton and a file with an external buffer are rejected, and the current character stays;
@@ -161,12 +161,12 @@ Run `bun run test-character` after `bun run build`. [The test](../../tests/chara
 
 ## Limitations
 
-- Bone detection only looks at names. The naming styles above were tested with generated files or name lists that use those names, not with files exported from Mixamo, VRoid or Unreal. The one real export checked by hand is a Tripo Studio character rigged with Tripo's Mixamo skeleton preset: all seven anchors and its four clips were recognised.
+- Bone detection only looks at names. The naming styles above were tested with generated files or name lists that use those names, not with files exported from Mixamo, VRoid or Unreal. The one real export is the sample character itself, which Tripo Studio rigged with its Mixamo skeleton preset: all seven body points and its four clips are recognised.
 - Blender Rigify numbering is not handled. In a numbered spine chain that continues into the neck and head, the highest number is offered as the chest.
 - The effect follows the position of the bone, not its rotation.
 - There is no control for the effect size in the page.
+- The bundled character makes the standalone page about 5.7 MB. Its textures need a browser that supports WebP.
 - A swing is any fast movement of the followed point. Its direction and the meaning of the clip are not considered, so a wind-up can trigger the effect as well as a cut. **Swing speed** is not shown as a number and is not saved.
 - A weapon is fitted by hand. The starting grip suits a weapon whose handle is at the low end of its longest side, and no rotation is guessed from the rig. The page neither saves the values nor shows them as numbers.
 - The weapon tip comes from the bounding box, not from the shape of the mesh. Animations and skeletons inside a weapon file are ignored. Only one weapon can be held.
-- One real pair was fitted by hand: the Tripo Studio character above with a Tripo Studio fan of 23,055 triangles. The values are the example under [Hold a weapon](#hold-a-weapon).
-- The workspace chooser in Studio does not link to this example.
+- One real pair was fitted by hand: the sample character with a Tripo Studio fan of 23,055 triangles. The values are the example under [Hold a weapon](#hold-a-weapon).
