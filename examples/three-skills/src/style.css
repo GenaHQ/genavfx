@@ -1,0 +1,172 @@
+:root {
+	color-scheme: dark;
+	font:
+		14px / 1.4 system-ui,
+		sans-serif;
+	color: #eef4ff;
+	background: #101624;
+}
+* {
+	box-sizing: border-box;
+}
+body {
+	margin: 0;
+	height: 100dvh;
+	overflow: hidden;
+}
+canvas {
+	position: fixed;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+}
+header,
+aside,
+#controls {
+	position: fixed;
+	background: #101624d9;
+	border-radius: 10px;
+	padding: 10px 12px;
+}
+header {
+	top: 12px;
+	left: 12px;
+	max-width: calc(100vw - 24px);
+}
+h1 {
+	margin: 0 0 6px;
+	font-size: 15px;
+}
+dl {
+	display: grid;
+	grid-template-columns: auto auto;
+	gap: 1px 14px;
+	margin: 0;
+	font-size: 12px;
+}
+dl div {
+	display: contents;
+}
+dt {
+	color: #a9b8d2;
+}
+dd {
+	margin: 0;
+	text-align: right;
+	font-variant-numeric: tabular-nums;
+}
+aside {
+	top: 12px;
+	right: 12px;
+	width: 300px;
+	max-height: calc(100dvh - 210px);
+	overflow: auto;
+}
+summary {
+	cursor: pointer;
+	padding: 4px 0;
+	font-weight: 600;
+}
+label {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin: 5px 0;
+}
+output {
+	min-width: 44px;
+	text-align: right;
+	font-variant-numeric: tabular-nums;
+}
+input,
+select,
+button,
+textarea {
+	font: inherit;
+	color: inherit;
+}
+select,
+textarea,
+button {
+	background: #24314a;
+	border: 1px solid #465878;
+	border-radius: 6px;
+	padding: 5px 9px;
+}
+button {
+	cursor: pointer;
+}
+button[aria-pressed="true"] {
+	background: #2f6fb4;
+}
+:focus-visible {
+	outline: 2px solid #8fd8ff;
+	outline-offset: 1px;
+}
+aside label:not(.check) > input,
+aside label > select {
+	flex: 1;
+	min-width: 0;
+	margin-left: auto;
+}
+#controls {
+	left: 12px;
+	right: 12px;
+	bottom: 12px;
+	max-height: 40dvh;
+	overflow: auto;
+}
+.row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+}
+#effects {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px 12px;
+	margin-bottom: 8px;
+}
+.group {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+}
+.group button {
+	padding: 3px 7px;
+	font-size: 12px;
+}
+#timeline {
+	flex: 1;
+	margin: 0;
+}
+#seek {
+	flex: 1;
+	min-width: 0;
+}
+#example {
+	width: 100%;
+	height: 230px;
+	margin-top: 6px;
+	font:
+		12px / 1.45 ui-monospace,
+		monospace;
+}
+.clean header,
+.clean aside,
+.clean #controls {
+	display: none;
+}
+@media (max-width: 720px) {
+	aside {
+		top: auto;
+		bottom: calc(40dvh + 20px);
+		width: auto;
+		left: 12px;
+		max-height: 24dvh;
+	}
+	header dl {
+		grid-template-columns: repeat(4, auto);
+	}
+}

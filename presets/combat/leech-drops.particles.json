@@ -1,0 +1,145 @@
+{
+  "schemaVersion": "1.0",
+  "id": "leech-drops",
+  "name": "Leech Drops",
+  "category": "combat",
+  "emitters": [
+    {
+      "sprite": "streak",
+      "facing": "velocity",
+      "space": "local",
+      "volume": {
+        "kind": "sphere",
+        "radius": 1,
+        "inner": 0.8
+      },
+      "rate": 26,
+      "loop": true,
+      "lifetime": [
+        0.34,
+        0.5
+      ],
+      "speed": [
+        -2,
+        -1.3
+      ],
+      "attract": 3,
+      "size": [
+        0.2,
+        0.34
+      ],
+      "aspect": 1.7,
+      "sizeCurve": [
+        [
+          0,
+          0
+        ],
+        [
+          0.25,
+          1
+        ],
+        [
+          0.8,
+          0.8
+        ],
+        [
+          1,
+          0.2
+        ]
+      ],
+      "colors": [
+        "#ff3355",
+        "#d8183f",
+        "#ff6a7d"
+      ]
+    },
+    {
+      "sprite": "disc",
+      "facing": "camera",
+      "space": "local",
+      "volume": {
+        "kind": "sphere",
+        "radius": 0.8,
+        "inner": 0.7
+      },
+      "rate": 14,
+      "loop": true,
+      "lifetime": [
+        0.3,
+        0.45
+      ],
+      "speed": [
+        -1.6,
+        -1
+      ],
+      "attract": 3,
+      "size": [
+        0.06,
+        0.11
+      ],
+      "sizeCurve": [
+        [
+          0,
+          0
+        ],
+        [
+          0.3,
+          1
+        ],
+        [
+          1,
+          0.3
+        ]
+      ],
+      "colors": [
+        "#ffc2cb",
+        "#ffffff"
+      ]
+    },
+    {
+      "sprite": "ring",
+      "facing": "camera",
+      "space": "local",
+      "volume": {
+        "kind": "point"
+      },
+      "rate": 2.5,
+      "loop": true,
+      "lifetime": [
+        0.4,
+        0.4
+      ],
+      "size": [
+        0.6,
+        0.6
+      ],
+      "sizeCurve": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0.25
+        ]
+      ],
+      "opacityCurve": [
+        [
+          0,
+          0
+        ],
+        [
+          0.4,
+          0.8
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "colors": [
+        "#ff3355"
+      ]
+    }
+  ]
+}

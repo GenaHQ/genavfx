@@ -149,7 +149,9 @@ stage.setGround([0, 0, 0], 5)           // land on a ball of radius 5
 | water | `water-splash`, `water-ripple`, `water-mist` (loop), `water-foam` (loop), `surface-wake` (loop, needs movement), `bubble-wake` (loop, bubbles rise against gravity) |
 | vegetation | `tree-growth`, `flower-bloom`, `falling-leaves`, `leaf-burst` |
 | planetary | `orbital-particles` (loop), `spherical-emission` (loop), `radial-gravity` (loop, needs a gravity center and a ground) |
-| energy | `energy-charge` (loop), `energy-burst`, `bell-resonance`, `beam-spark` (loop), `magnet-arcs` (loop, needs movement, made for a [`LinkEmitter`](attached-effects.md#links)) |
+| energy | `energy-charge` (loop), `energy-burst`, `merge-flare`, `bell-resonance`, `beam-spark` (loop), `magnet-arcs` (loop, needs movement, made for a [`LinkEmitter`](attached-effects.md#links)) |
+| combat | `leech-drops` (loop, runs into its origin), `web-threads`, `part-pop`, `stink-bubbles` (loop), `goo-bubbles` (loop) |
+| ice | `frost-flakes` (loop) |
 | transition | `cloud-wipe` (covers about six meters for a moment, so swap the scene behind it), `pixel-dissolve`, `swap-poof` |
 | status | `dizzy-stars`, `sweat-drop`, `surprise-lines` |
 | ink | `ink-drop`, `ink-splash`, `ink-trail` (loop, needs movement), `ink-dust` |
@@ -159,7 +161,7 @@ stage.setGround([0, 0, 0], 5)           // land on a ball of radius 5
 
 A motion trail is not a preset but [`stage.trail`](#trails), and a glow pulse is [`GlowPulse`](#highlight-a-mesh), because they follow a path and a mesh. The presets for thrusters, wheels, feet, springs, wings, wakes, magnets and sockets are described with their signals under [effects on moving parts](attached-effects.md#presets).
 
-For runs with speed, portals or a rewind, see [temporal effects](temporal-effects.md). For machines, [mechanical effects](mechanical.md) choose among these presets and add lines such as pulses, beams and airflow. For piles of boxes, see [parcel effects](parcel.md).
+For fights, [skill effects](skill-effects.md) draw slashes, beams, fields and warnings next to these presets. For runs with speed, portals or a rewind, see [temporal effects](temporal-effects.md). For machines, [mechanical effects](mechanical.md) choose among these presets and add lines such as pulses, beams and airflow. For piles of boxes, see [parcel effects](parcel.md).
 
 The presets are sized for objects of about one meter. Use `scale` for others, and `colors` for surfaces: green for grass, white for snow.
 

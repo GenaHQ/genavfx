@@ -1,0 +1,11 @@
+{
+  "name": "@genavfx/three-skills",
+  "version": "0.1.0-alpha.1",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "dependencies": {
+    "@genavfx/three": "workspace:*",
+    "three": "0.188.0"
+  }
+}
