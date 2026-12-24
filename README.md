@@ -31,18 +31,19 @@ To get standalone HTML files, run `bun run build`. Each file contains its script
 
 | Name | What it shows | Development command | Standalone file after `bun run build` |
 |---|---|---|---|
-| Studio | Browse, play and export 98 effects and tune the 30 layered ones | `bun run dev`, then [/](http://localhost:4285) | `apps/studio/dist/GenaVFX.html` |
+| Studio | Browse, play and export 103 effects and tune the 30 layered ones | `bun run dev`, then [/](http://localhost:4285) | `apps/studio/dist/GenaVFX.html` |
 | [Lab](docs/guides/laboratory.md) | Compose layers from 20 primitives, with five showcases | `bun run dev`, then [/lab](http://localhost:4285/lab) | `apps/studio/dist/GenaVFX-Lab.html` |
 | Scenes | Eight original animated scenes with authored cameras | `bun run dev`, then [/scenes](http://localhost:4285/scenes) | `apps/studio/dist/GenaVFX-Scenes.html` |
 | Survival | Survive six waves | `bun run dev`, then [/survival](http://localhost:4285/survival) | `apps/studio/dist/GenaVFX-Survival.html` |
 | [Combat](docs/guides/combat.md) | Attacks, combos and editable Fight Plans | `bun run dev`, then [/combat](http://localhost:4285/combat) | `apps/studio/dist/GenaVFX-Combat.html` |
 | [Character](docs/guides/character.md) | Attach an effect to a bone of your own rigged GLB or glTF, or to a weapon in its hand | `bun run dev`, then [/character](http://localhost:4285/character) | `apps/studio/dist/GenaVFX-Character.html` |
-| [Particles](docs/guides/particles.md) | Gameplay effects: play, tune and edit 68 particle presets, and watch them in a room that turns | `bun run particles` (port 4291) | None. `bun run build-examples` makes a regular web build |
+| [Particles](docs/guides/particles.md) | Gameplay effects: play, tune and edit 73 particle presets, and watch them in a room that turns | `bun run particles` (port 4291) | None. `bun run build-examples` makes a regular web build |
 | [Planet](docs/guides/planets.md) | Ocean, rivers, waterfall, swaying and growing plants, clouds, halo, light beam and particles on a small planet, with sliders | `bun run planet` (port 4292) | None. `bun run build-examples` makes a regular web build |
 | [Drawing](docs/guides/strokes.md) | Live ink, caps, dashes, reveal, dissolve, rune, laser, effects along a path, and [swarms](docs/guides/swarms.md) of butterflies, fish and fireflies | `bun run drawing` (port 4293) | None. `bun run build-examples` makes a regular web build |
 | [Attached effects](docs/guides/attached-effects.md) | Effects on moving parts: a plume on a spinning nozzle, sockets that are swapped, contact puffs, a bubble wake and arcs between two moving points | `bun run attached` (port 4297) | None. `bun run build-examples` makes a regular web build |
 | [Mechanical](docs/guides/mechanical.md) | Impacts by material, path pulses, spring, bell, airflow, magnetic field, light beam, splash, wake and trail on a bench, with a sequence that can be sought and slowed down | `bun run mechanical` (port 4294) | None. `bun run build-examples` makes a regular web build |
 | [Temporal](docs/guides/temporal-effects.md) | Speed streaks, ribbon, dash, afterimages, clock fragments, portals, breaking ground, outfit sweep, foot dust and air around a ride that can be reversed, sought and shifted | `bun run temporal` (port 4296) | None. `bun run build-examples` makes a regular web build |
+| [Parcel](docs/guides/parcel.md) | A pile of cardboard parcels that turns to glass, shakes and opens, with scraps, tape, foam peanuts, hearts and paw prints | `bun run parcel` (port 4299) | None. `bun run build-examples` makes a regular web build |
 | [three-minimal](examples/three-minimal/src/main.ts) | Smallest Three.js integration | `bun x vite examples/three-minimal` | None. `bun run build-examples` makes a regular web build |
 | [pixi-minimal](examples/pixi-minimal/src/main.ts) | Smallest PixiJS integration | `bun x vite examples/pixi-minimal` | None. `bun run build-examples` makes a regular web build |
 
@@ -149,6 +150,7 @@ Without a scene of your own, `Preview` from `@genavfx/three` draws the same pack
 | `@genavfx/three/mount` | `objectMount`, which makes an object of the scene the mount of an [effect on a moving part](docs/guides/attached-effects.md) | `three` ^0.187.0 or ^0.188.0 |
 | `@genavfx/three/mechanical` | `MechanicalEffects` for [machines and contraptions](docs/guides/mechanical.md), next to a particle stage | `three` ^0.187.0 or ^0.188.0 |
 | `@genavfx/three/temporal` | [Seekable effects for moving worlds](docs/guides/temporal-effects.md): streaks, ribbon, dash, echo, clock, portal, fracture front and material sweep | `three` ^0.187.0 or ^0.188.0 |
+| `@genavfx/three/parcel` | `XrayReveal`, `StackRipple` and `PanelBurst` for [piles of boxes](docs/guides/parcel.md) | `three` ^0.187.0 or ^0.188.0 |
 | `@genavfx/three/lab` | `LabRenderer` for Lab compositions | `three` ^0.188.0 |
 | `@genavfx/three/scenes` | `cue`, `duels` and `createDuelStage` for the animated scenes | `three` ^0.188.0 |
 | `@genavfx/pixi` | `PixiAdapter`, `createPreview` for PixiJS WebGL | `pixi.js` ^8.24.0 |

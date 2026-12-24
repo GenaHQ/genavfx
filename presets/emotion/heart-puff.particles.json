@@ -1,0 +1,175 @@
+{
+  "schemaVersion": "1.0",
+  "id": "heart-puff",
+  "name": "Heart Puff",
+  "category": "emotion",
+  "emitters": [
+    {
+      "sprite": "heart",
+      "facing": "camera",
+      "space": "world",
+      "volume": {
+        "kind": "disc",
+        "radius": 0.2,
+        "inner": 0.3
+      },
+      "burst": 4,
+      "lifetime": [
+        0.95,
+        1.45
+      ],
+      "speed": [
+        0.1,
+        0.4
+      ],
+      "lift": [
+        0.9,
+        1.7
+      ],
+      "drag": 1.5,
+      "gravity": -0.03,
+      "angle": [
+        -0.32,
+        0.32
+      ],
+      "spin": [
+        -0.35,
+        0.35
+      ],
+      "turbulence": {
+        "strength": 2.2,
+        "frequency": 0.8
+      },
+      "size": [
+        0.18,
+        0.3
+      ],
+      "sizeCurve": [
+        [
+          0,
+          0.1
+        ],
+        [
+          0.12,
+          1.2
+        ],
+        [
+          0.22,
+          0.95
+        ],
+        [
+          0.32,
+          1
+        ],
+        [
+          0.72,
+          0.95
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "opacityCurve": [
+        [
+          0,
+          1
+        ],
+        [
+          0.72,
+          1
+        ],
+        [
+          1,
+          0.3
+        ]
+      ],
+      "colors": [
+        "#ff7d9c",
+        "#ff9db2",
+        "#f9587f"
+      ]
+    },
+    {
+      "sprite": "heart",
+      "facing": "camera",
+      "space": "world",
+      "volume": {
+        "kind": "disc",
+        "radius": 0.28,
+        "inner": 0.4
+      },
+      "burst": 4,
+      "delay": 0.12,
+      "lifetime": [
+        0.7,
+        1.1
+      ],
+      "speed": [
+        0.1,
+        0.4
+      ],
+      "lift": [
+        0.6,
+        1.3
+      ],
+      "drag": 1.5,
+      "angle": [
+        -0.5,
+        0.5
+      ],
+      "spin": [
+        -0.6,
+        0.6
+      ],
+      "turbulence": {
+        "strength": 2.6,
+        "frequency": 1
+      },
+      "size": [
+        0.08,
+        0.14
+      ],
+      "sizeCurve": [
+        [
+          0,
+          0.1
+        ],
+        [
+          0.16,
+          1.2
+        ],
+        [
+          0.28,
+          1
+        ],
+        [
+          0.65,
+          0.95
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "opacityCurve": [
+        [
+          0,
+          1
+        ],
+        [
+          0.7,
+          1
+        ],
+        [
+          1,
+          0.3
+        ]
+      ],
+      "colors": [
+        "#ffc2cf",
+        "#ff9db2"
+      ]
+    }
+  ]
+}

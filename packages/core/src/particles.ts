@@ -18,6 +18,8 @@ export const particleSprites = [
 	"arc",
 	"glow",
 	"chunk",
+	"heart",
+	"paw",
 ] as const;
 
 /** Where particles start, in the emitter frame whose surface normal is +Y. */

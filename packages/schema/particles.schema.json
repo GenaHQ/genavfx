@@ -52,7 +52,9 @@
               "streak",
               "arc",
               "glow",
-              "chunk"
+              "chunk",
+              "heart",
+              "paw"
             ]
           },
           "facing": {
