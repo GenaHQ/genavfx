@@ -54,6 +54,15 @@ The Character example loads a self-contained rigged GLB or glTF, finds its hand,
 - The same pair was checked with Trigger on On swing at the starting speed of 3 and the effect Ember Arc, whose pass lasts 3 s, sampling the standalone page every 0.25 s. In `slash` (6.58 s) the effect was on screen from 2.00 s to 4.75 s, which is the pass that starts at the main cut. In `cast_a_spell` it was on screen at every sampled time, because its swings are less than 3 s apart and the last pass continues into the next loop. In `walk` and `idle` it never appeared. There were no page errors.
 - No model exported from Mixamo itself, VRoid or Unreal has been tested.
 
+## Shared page frame
+
+Lab, VFX, Combat, Scenes, Survival and Character use one layout from [workspace-frame.css](../apps/studio/src/workspace-frame.css) and one color scheme from [ink-and-flame-skin.css](../apps/studio/src/ink-and-flame-skin.css). These checks ran on 2026-12-23 against the standalone pages in Chrome on one Windows 11 machine.
+
+- `node tests/workspaces.mjs` passed. It opens all six pages through the workspace tabs and finds no sideways scrolling at widths from 320 to 820 pixels. Scenes is opened there but not resized.
+- `node tests/workspace-panels.mjs` passed. It folds and reopens the panels of Lab, VFX, Combat, Scenes and Survival at 1366 and 320 pixels.
+- All six pages were also compared by eye in captures at 1440, 1024 and 390 pixels.
+- No other browser, no physical phone and no screen reader was tested.
+
 ## Generated Wasm and native renderer
 
 The generated glue in packages/core/src/generated is meant to be committed, so TypeScript work needs no Rust toolchain. `bun run wasm` rebuilds it and records a fingerprint of the Rust sources. `node tools/wasm-stamp.mjs --check` compares the two. These checks ran on 2026-12-22 on the same machine.

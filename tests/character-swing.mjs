@@ -17,18 +17,11 @@ export async function verifySwing(page, { noError }) {
 		}, number);
 	const shot = async () =>
 		PNG.sync.read(await page.locator("canvas").screenshot());
-	// The panel lies over the right of the canvas and its sliders move, so only
-	// the pixels to its left are compared.
-	const edge = Math.floor(
-		(await page.locator("aside").boundingBox()).x -
-			(await page.locator("canvas").boundingBox()).x,
-	);
 	// Pixels that `lit` brightens over `dark`, and their centre.
 	const gain = (dark, lit) => {
 		let count = 0,
 			y = 0;
 		for (let i = 0; i < lit.data.length; i += 4) {
-			if ((i / 4) % lit.width >= edge) continue;
 			const more =
 				lit.data[i] +
 				lit.data[i + 1] +

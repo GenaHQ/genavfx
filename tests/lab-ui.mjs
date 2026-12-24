@@ -60,7 +60,7 @@ try {
 			el.dispatchEvent(new Event("input", { bubbles: true }));
 		});
 		await page.waitForTimeout(180);
-		await canvas.screenshot({ path: `test-results/lab/${name}.png` });
+		await page.screenshot({ path: `test-results/lab/${name}.png` });
 	}
 	await label("Primitive").selectOption("LightningBolt");
 	await label("Seed").fill("473");

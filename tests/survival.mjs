@@ -70,7 +70,7 @@ try {
 		.locator(".sv-roster")
 		.screenshot({ path: "test-results/ui/survival-buttons.png" });
 	// Reassigning either canvas dimension clears the WebGL drawing buffer.
-	const canvas = page.locator(".survival > canvas");
+	const canvas = page.locator(".survival canvas");
 	const monitor = await canvas.evaluateHandle((element) => {
 		const changes = [];
 		const observer = new MutationObserver((records) => {

@@ -1,50 +1,9 @@
-/* VFX workspace layout: a workspace rail and a docked filmstrip shell.
-   The rail runs down the left edge. Beside it, top to bottom: the effect bar,
-   the preview with the inspector next to it, the timeline bar, then the effect
-   strip that scrolls sideways.
-   Colours and shapes live in vfx-ink-and-flame-skin.css. */
+/* VFX workspace: what it adds to the shared frame.
+   The effect bar, the preview with the inspector docked beside it, the
+   timeline deck, then the effect strip as the tray that scrolls sideways.
+   The frame itself lives in workspace-frame.css. */
 main.catalog {
-	--dock: clamp(272px, 23vw, 330px);
-	--rail: 86px;
-	--control: 36px;
 	--card: 132px;
-	--gap: 8px;
-	display: flex;
-	flex-direction: row;
-	gap: var(--gap);
-	padding: var(--gap);
-	height: 100dvh;
-	overflow: hidden;
-	isolation: isolate;
-	font:
-		600 13px "Segoe UI Variable",
-		"Segoe UI",
-		sans-serif;
-}
-.catalog .catalog-body {
-	flex: 1;
-	min-width: 0;
-	min-height: 0;
-	display: grid;
-	grid-template-columns: minmax(0, 1fr);
-	grid-template-rows: auto minmax(220px, 1fr);
-	grid-auto-rows: auto;
-	gap: var(--gap);
-	overflow: hidden auto;
-}
-.catalog.tuning .catalog-body {
-	grid-template-columns: minmax(0, 1fr) var(--dock);
-}
-.catalog :is(button, select) {
-	height: var(--control);
-	gap: 6px;
-	font-size: 13px;
-	font-weight: 600;
-	white-space: nowrap;
-}
-.catalog :is(button, select, h2, h3) svg {
-	width: 16px;
-	height: 16px;
 }
 .catalog small {
 	display: block;
@@ -56,108 +15,21 @@ main.catalog {
 	text-transform: capitalize;
 }
 
-/* Workspace rail. Narrow screens keep the shared row of tabs instead. */
-.catalog > .workspace-nav {
-	flex: none;
-	padding: 2px 6px;
-}
-@media (min-width: 661px) {
-	.catalog > .workspace-nav {
-		flex-direction: column;
-		align-items: stretch;
-		gap: 4px;
-		width: var(--rail);
-		padding: 8px 6px;
-		overflow: hidden auto;
-	}
-	.catalog .workspace-nav button[title="GenaVFX"] {
-		flex-direction: column;
-		gap: 5px;
-		height: auto;
-		margin-bottom: 8px;
-		padding: 6px 0 8px;
-		font-size: 14px;
-		letter-spacing: -0.5px;
-	}
-	.catalog .workspace-nav button[title="GenaVFX"]::before {
-		height: 36px;
-	}
-	.catalog .workspace-nav a {
-		padding: 9px 0;
-		text-align: center;
-	}
-}
-
-/* Effect bar: the name, the panel and history tools, then files. */
-.catalog header {
-	display: flex;
-	min-height: 0;
-	padding: 6px 8px 6px 14px;
-}
-.catalog .catalog-bar {
-	flex: 1;
-	min-width: 0;
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	gap: 6px 14px;
-}
-.catalog .catalog-info {
-	flex: 1 1 140px;
-	min-width: 0;
-	display: flex;
-	align-items: center;
-	gap: 14px;
-}
-.catalog .catalog-info div {
-	min-width: 0;
-	font-size: 15px;
-	font-weight: 700;
-	line-height: 1.25;
-	white-space: nowrap;
-	overflow: hidden;
-	text-overflow: ellipsis;
-}
-.catalog .catalog-tools,
-.catalog .catalog-actions {
-	display: flex;
-	align-items: center;
-	gap: 4px;
-}
-.catalog .catalog-tools {
-	flex: none;
-}
-.catalog .catalog-actions {
-	flex: 1 1 0;
-	justify-content: flex-end;
-	gap: 6px;
-}
-.catalog :is(.secondary, .primary) {
-	margin-left: 0;
-	padding: 0 12px;
-}
+/* Effect bar. */
 .catalog .saved {
 	margin: 0 8px;
 }
-.catalog .catalog-tools button:where([title="Undo"], [title="Redo"]) {
+.catalog .frame-tools button:where([title="Undo"], [title="Redo"]) {
 	display: flex;
 	width: var(--control);
 	padding: 0;
 }
 
-/* Preview stage. The canvas fills it and two small bars float in its corners. */
-.catalog article {
-	position: relative;
-	display: block;
-	order: 0;
-	height: auto;
-	min-width: 0;
-	min-height: 0;
-	overflow: hidden;
-}
+/* Preview stage. */
 .catalog .viewport {
 	position: absolute;
 	inset: 0;
+	background: none;
 }
 .catalog.with-grid .viewport::before {
 	content: "";
@@ -169,50 +41,11 @@ main.catalog {
 	mask-image: linear-gradient(transparent, #000 24%, #000 75%, transparent);
 	pointer-events: none;
 }
-.catalog .viewport nav,
-.catalog .catalog-live {
-	position: absolute;
-	bottom: 10px;
-	display: flex;
-	align-items: center;
-	padding: 3px;
-}
-.catalog .viewport nav {
-	left: 10px;
-	gap: 2px;
-}
-.catalog .viewport button {
-	width: var(--control);
-	padding: 0;
-}
-.catalog .catalog-live {
-	right: 10px;
-	gap: 8px;
-	padding-right: 12px;
-}
-.catalog .catalog-live select {
+.catalog .frame-stage-live select {
 	min-width: 76px;
 }
 
-/* Inspector column beside the stage. */
-.catalog aside {
-	order: 0;
-	min-width: 0;
-	min-height: 0;
-}
-.catalog .inspector > h2 {
-	display: flex;
-	position: sticky;
-	top: 0;
-	z-index: 1;
-	padding: 8px 8px 8px 14px;
-	font-size: 14px;
-}
-.catalog button[title="Hide inspector"] {
-	margin-left: auto;
-	width: var(--control);
-	padding: 0;
-}
+/* Inspector. */
 .catalog .inspector > section {
 	display: grid;
 	gap: 12px;
@@ -237,34 +70,8 @@ main.catalog {
 	margin-top: 12px;
 }
 
-/* Timeline bar: transport, scrubber and clock on one row. */
-.catalog footer {
-	grid-column: 1 / -1;
-	display: flex;
-	align-items: center;
-	gap: 16px;
-	padding: 6px 14px 6px 6px;
-}
-.catalog .catalog-timeline nav {
-	flex: none;
-	gap: 4px;
-	padding: 0;
-}
-.catalog .catalog-timeline button {
-	width: var(--control);
-	padding: 0;
-}
-.catalog .catalog-timeline .play {
-	width: 44px;
-}
-.catalog .catalog-timeline select {
-	margin: 0;
-	padding: 0 8px;
-}
+/* Timeline deck: the bar fills up to a round handle. */
 .catalog .track {
-	flex: 1;
-	min-width: 60px;
-	margin: 0;
 	height: 4px;
 }
 /* The bar runs a handle's half width past both ends of the cursor's travel. */
@@ -287,12 +94,6 @@ main.catalog {
 	top: -14px;
 	height: 32px;
 }
-.catalog .catalog-clock {
-	flex: none;
-	display: flex;
-	gap: 6px;
-	font-variant-numeric: tabular-nums;
-}
 .catalog #time {
 	display: inline;
 	min-width: 46px;
@@ -302,7 +103,6 @@ main.catalog {
 
 /* Effect strip. */
 .catalog .catalog-library {
-	grid-column: 1 / -1;
 	gap: 6px;
 	padding: 8px 8px 4px;
 	overflow: visible;
@@ -372,6 +172,7 @@ main.catalog {
 	overflow: visible;
 	font-size: 13px;
 	text-align: left;
+	white-space: normal;
 	scroll-snap-align: start;
 }
 .catalog .library img {
@@ -411,25 +212,69 @@ main.catalog {
 	z-index: 6;
 }
 
-/* Closed panels leave the grid, so the preview takes their room. */
+/* Closed panels leave the frame, so the preview takes their room. */
 .catalog:not(.tuning) .inspector,
 .catalog:not(.browsing) .catalog-library {
 	display: none;
 }
 
-/* Fullscreen preview keeps only the stage and its camera bar. */
-main.catalog.focus {
-	display: block;
-	padding: 0;
-}
-.catalog.focus .catalog-body {
-	display: block;
-}
-.catalog.focus :is(.workspace-nav, header, aside, footer, .catalog-live) {
-	display: none;
-}
-.catalog.focus article {
-	height: 100dvh;
+/* Colours of the parts only this workspace has. */
+#root > main.catalog {
+	&.with-grid .viewport::before {
+		background-image:
+			linear-gradient(#9fb0c81f 1px, transparent 1px),
+			linear-gradient(90deg, #9fb0c81f 1px, transparent 1px);
+	}
+	& :is(#time, .stats span) {
+		color: var(--ink);
+	}
+	& .inspector > section {
+		border-top: 0;
+	}
+	& .inspector > section + section {
+		border-top: 1px solid var(--line);
+	}
+	& .inspector > section:first-of-type {
+		color: var(--muted);
+	}
+	& .readings {
+		background: var(--deep);
+		border: 1px solid var(--line);
+		border-radius: 8px;
+		color: var(--muted);
+	}
+	& .readings div + div {
+		border-left-color: var(--line);
+	}
+	& .metrics {
+		border-top-color: var(--line);
+	}
+	/* The bar fills with flame up to the cursor. */
+	& .clip {
+		background: linear-gradient(
+			90deg,
+			var(--flame) calc(6px + (100% - 12px) * var(--played, 0)),
+			var(--line-strong) 0
+		);
+		border: 0;
+		border-radius: 2px;
+	}
+	& #cursor {
+		background: var(--ink);
+		border: 0;
+		border-radius: 50%;
+		box-shadow: 0 0 0 3px var(--surface);
+	}
+	& .library button {
+		border-radius: 8px;
+	}
+	& .library button[aria-pressed="true"] {
+		box-shadow: none;
+	}
+	& .library img {
+		background: var(--deep);
+		border-radius: 5px;
+	}
 }
 
 /* Short windows give the preview more of the height. */
@@ -445,19 +290,12 @@ main.catalog.focus {
 	}
 }
 @media (max-width: 925px) {
-	.catalog .catalog-actions button {
+	.catalog .frame-actions button {
 		width: var(--control);
 		padding: 0;
 	}
 }
-/* Narrow screens stack the inspector under the preview. */
 @media (max-width: 800px) {
-	.catalog.tuning .catalog-body {
-		grid-template-columns: minmax(0, 1fr);
-	}
-	.catalog .inspector {
-		max-height: 42dvh;
-	}
 	.catalog .catalog-library-head h2 {
 		flex: 1 1 100%;
 	}
@@ -477,67 +315,23 @@ main.catalog.focus {
 		flex: 1;
 		min-width: 60px;
 	}
-	.catalog :is(input, select) {
-		font-size: 16px;
-	}
 }
 @media (max-width: 660px) {
 	main.catalog {
-		--control: 44px;
 		--card: 120px;
-		--gap: 6px;
-		flex-direction: column;
 	}
-	.catalog header {
-		padding: 6px 6px 6px 12px;
-	}
-	.catalog > .workspace-nav {
-		justify-content: space-between;
-	}
-	/* The name gives way first, so the file buttons stay on its row. */
-	.catalog .catalog-info {
-		flex-basis: 0;
-		gap: 10px;
-	}
-	.catalog .catalog-actions {
-		flex: none;
-	}
-	.catalog .catalog-tools {
-		order: 3;
-		flex: 1 0 100%;
-	}
-	.catalog .catalog-tools button[title="Undo"] {
+	.catalog .frame-tools button[title="Undo"] {
 		margin-left: auto;
-	}
-	.catalog .catalog-live {
-		top: 10px;
-		bottom: auto;
-	}
-	.catalog footer {
-		flex-wrap: wrap;
-		gap: 4px 12px;
-		padding: 6px 12px 10px 6px;
-	}
-	.catalog .catalog-timeline nav {
-		flex: 1 0 100%;
-	}
-	.catalog .catalog-timeline button {
-		flex: 1 1 0;
-		min-width: 32px;
-		width: auto;
-	}
-	.catalog .track {
-		margin-left: 12px;
 	}
 }
 @media (max-width: 400px) {
 	.catalog
-		.catalog-tools
+		.frame-tools
 		button:is([title="Effects"], [title="Tune"], [title="Grid"])
 		svg {
 		display: none;
 	}
-	.catalog .catalog-tools button {
+	.catalog .frame-tools button {
 		padding: 0 9px;
 	}
 }

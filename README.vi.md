@@ -6,7 +6,7 @@
 
 GenaVFX là runtime tạo hiệu ứng hình ảnh (VFX) theo thủ tục, chạy cục bộ, kèm Studio để duyệt và tinh chỉnh hiệu ứng. Ba mươi preset gốc cùng chạy qua một phần mô phỏng viết bằng Rust và biên dịch sang WebAssembly. Phần mô phỏng chỉ xuất ra các gói dữ liệu số (packet), nên cùng một hiệu ứng có thể phát trong Three.js, PixiJS và bản thử nghiệm wgpu native kết xuất ngoài màn hình, hoặc xuất thành sprite sheet nền trong suốt. Mọi thứ chạy trên máy của bạn, không cần dịch vụ hay tài khoản và không gửi dữ liệu sử dụng. Đây là phần mềm trước phát hành. Các package SDK đã có [trên npm](https://www.npmjs.com/~genavfx) dưới dạng bản alpha.
 
-![GenaVFX Studio với hiệu ứng lửa Ember Arc trong khung xem, danh mục hiệu ứng ở bên phải và timeline ở phía dưới](docs/media/studio.jpg)
+![GenaVFX Studio với hiệu ứng lửa Ember Arc trong khung xem, timeline ngay bên dưới và danh mục hiệu ứng ở dưới cùng](docs/media/studio.jpg)
 
 | Trình chỉnh sửa Lab | Ví dụ Character |
 |---|---|
@@ -40,7 +40,7 @@ Truy cập http://localhost:4285 và nhấn Ctrl+C để dừng.
 | [three-minimal](examples/three-minimal/src/main.ts) | Cách tích hợp Three.js ngắn gọn nhất | `bun x vite examples/three-minimal` | Không có. `bun run build-examples` tạo bản build web thông thường |
 | [pixi-minimal](examples/pixi-minimal/src/main.ts) | Cách tích hợp PixiJS ngắn gọn nhất | `bun x vite examples/pixi-minimal` | Không có. `bun run build-examples` tạo bản build web thông thường |
 
-Nhấn logo GenaVFX trong VFX (tức Studio), Scenes, Survival hoặc Lab để mở bảng chọn chế độ. Các tab chế độ liên kết Lab, VFX, Combat, Scenes và Survival. Để các liên kết hoạt động khi phát triển, chạy `bun run dev` và `bun run combat` trong hai terminal riêng. Khi dùng ngoại tuyến, mỗi tệp HTML chạy độc lập, nhưng hãy giữ nguyên cấu trúc thư mục của repository để dùng được liên kết giữa các tệp.
+Nhấn logo GenaVFX trong VFX (tức Studio), Scenes, Survival hoặc Lab để mở bảng chọn chế độ. Các tab chế độ liên kết Lab, VFX, Combat, Scenes, Survival và Character. Để các liên kết hoạt động khi phát triển, chạy `bun run dev`, `bun run combat` và `bun run character` trong ba terminal riêng. Khi dùng ngoại tuyến, mỗi tệp HTML chạy độc lập, nhưng hãy giữ nguyên cấu trúc thư mục của repository để dùng được liên kết giữa các tệp.
 
 ### Studio
 
@@ -51,7 +51,7 @@ Nhấn logo GenaVFX trong VFX (tức Studio), Scenes, Survival hoặc Lab để 
 - Xuất JSON trước khi đổi máy hoặc xóa dữ liệu trình duyệt. Trình duyệt chỉ tự lưu một bản nháp, và cách lưu trữ với tệp mở trực tiếp từ ổ đĩa khác nhau tùy trình duyệt.
 - **Grid** bật hoặc tắt lưới nền của khung xem. Lưới không xuất hiện trong ảnh PNG nền trong suốt.
 
-Để mở rộng vùng xem, thu gọn **Layers**, **Properties** hoặc dòng thời gian trong Lab. Ở VFX, dùng **Effects** và **Tune** để đóng mở từng bảng. **Detailed metrics** nằm trong Tune. Nút **Tools** ẩn bảng Combat, mũi tên cạnh tên cảnh ẩn các công cụ camera và **Loadout** thu gọn bảng chọn trong Survival. Mở lại bảng vẫn giữ lựa chọn hiện tại.
+Để mở rộng vùng xem, thu gọn **Layers**, **Properties** hoặc dòng thời gian trong Lab. Ở VFX, dùng **Effects** và **Tune** để đóng mở từng bảng. **Detailed metrics** nằm trong Tune. Nút **Tools** ẩn bảng Combat, nút hình máy ảnh phía trên cảnh ẩn các công cụ camera và **Loadout** thu gọn bảng chọn trong Survival. Mở lại bảng vẫn giữ lựa chọn hiện tại.
 
 ### Lab
 

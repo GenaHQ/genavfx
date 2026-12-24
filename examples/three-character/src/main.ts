@@ -1,9 +1,15 @@
 // Swap in a rigged character and let any catalog effect follow one of its bones.
+// The base and the shared frame load first, and the skin loads last so that
+// its colours win.
+import "../../../apps/studio/src/plain-workspace-base.css";
+import "../../../apps/studio/src/workspace-frame.css";
 import { createRuntime, presets } from "@genavfx/core";
 import * as T from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { AttachedEffect } from "./attached-effect";
 import "./character.css";
+import { linkWorkspaces } from "../../../apps/studio/src/workspace-links";
+import "../../../apps/studio/src/ink-and-flame-skin.css";
 import { stage } from "./character-stage";
 import type { Anchor } from "./humanoid-anchors";
 import {
@@ -19,6 +25,7 @@ import { WeaponPanel } from "./weapon-panel";
 
 const el = <E extends HTMLElement = HTMLInputElement>(id: string) =>
 	document.getElementById(id) as E;
+linkWorkspaces("Character");
 const canvas = document.querySelector("canvas") as HTMLCanvasElement;
 const slider = el("time");
 const play = el<HTMLButtonElement>("play");
@@ -87,8 +94,13 @@ async function start() {
 		effect.draw(seconds);
 		renderer.render(scene, camera);
 		slider.value = String(time);
+		slider.style.setProperty("--played", String(time / length));
 		el("clock").textContent = `${time.toFixed(2)} / ${length.toFixed(2)} s`;
-		play.textContent = playing ? "Pause" : "Play";
+		// The button shows a mark and keeps its name in the span beside it.
+		play.dataset.playing = String(playing);
+		(play.lastElementChild as HTMLElement).textContent = playing
+			? "Pause"
+			: "Play";
 	}
 
 	function configure() {

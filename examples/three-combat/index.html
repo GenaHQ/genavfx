@@ -2,39 +2,36 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GenaVFX · Combat showcase</title><link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAkFBMVEX///////7//v7+/v79/f38/Pv7+/v5+fnv8PDZ2tzBtp6smn2ChIz/YAH/XAD/WwD/WQGjXz/+VgH7VQLwUwPQSQasPQhYRDVvJws/GxApLDkbHiscERgSChQECBkGBhYEBhYDBhYCBhcCBRYEBREBBRcBBRYBBRQABRYBAxYAARcAABcBAxAAAA4AAAgAAASfwx3aAAADSElEQVR42u1Va5PbKBAk0VtBjxICg4SQELtrC/T4///uBtu6rVyySbbqPoYqW65y96i7ZwD09smF/hLmzxHmt+vr+VOp+beE+XpV1yd82fft9TeEedpzfCgP3w51wXhXvyaoHaNsXIxajx5nCOXHrwnqwChJuk3tEqcIJXG+gYt5/oig9kuQIHQ5tgtUz+ALCEqt2wcEvUqPw8OQ+8e6A2H1XvoPCGrPUYq3o/Pi+2NRGcLH1uXZZX2KMtM4vRNAEMq7DmchQvhlU2ufIoyhRrc/8HpanHO3kzDrlyz32lEU4mOHXDsEVMA/k9KLk4ILyPBBgIRS0B4lURgAc9og4SROIIIHfrKStRUT4/MNUDCNUBgFfkHhrDtyiBjd2/hmjLaiLVvh7ClJrxmKH/AQog1QgtMohJgmb+B2W2Rb19yN+mnaO44f8Bh04zzy+mO8+oD0IoVjZdMOxpyxqi0P4ic8wd294wnujw0EmdExIWtS0cWcfZivKgX9YfwVJd/64+oNh3GOcXbZlXGcSPo94T51SfIFRXm3C+5bGN+95y+jtbygrCKkYlb/S5j1FTJNPJwW3MoUhYAP8LZYQSvS1E1DSgaeT9NG8RFjgLOiKCRYiAOU5t2xSFbXBNCeIOxoz06rldPj2ATAC7H3YCjFnep6SUsCYFikYNZAr4flYfoy8KFTx8D54KcvCqI0/YoHWtZVBXqaumDDMrGWyftowFzkXZZk+NL3HU5gJgIf78aKllLakrqlfDSWFeIpab4OMJo9jF4UIRR+8bOBeymoGGFAX6WUxlnHC2i1ORvXZdm3ECr7Fqc57qRg7eAWwTkX0noWK+n4aPVj+Hz9xNfPoTZnbUElzGddlVXZUMYoqUt4wfuOU9uL3/gZ1Oa0hrCY5AT8ElgNOK+g0+P7LN3PPDhaLqCkLqqmbrloi4q0bV1WdxKpibDTd3t6moVXUsL/gGdFyUA9bDIKqqqypMJN/zk1LPStufeJULAgrLPLYp0RjFLGh7P++7mknWibO74pCTdWjxq22nhzQISZ0D+efKMTEElTlzWTzpwF4XDR8DE/O1tHmE1CKBPWjn92P2i7SDk6q/WfXijaWHub9GeuLK3N34v9/yD8A/zYErefi0yBAAAAAElFTkSuQmCC">
-</head><body id="combat">
-<header>
-<nav aria-label="Workspaces">
+</head><body id="combat" class="frame">
+<nav class="workspace-nav" aria-label="Workspaces">
 <strong>GenaVFX</strong>
 <a data-workspace="Lab" href="../../../apps/studio/dist/GenaVFX-Lab.html">Lab</a>
 <a data-workspace="VFX" href="../../../apps/studio/dist/GenaVFX.html">VFX</a>
 <h1 aria-current="page">Combat</h1>
 <a data-workspace="Scenes" href="../../../apps/studio/dist/GenaVFX-Scenes.html">Scenes</a>
 <a data-workspace="Survival" href="../../../apps/studio/dist/GenaVFX-Survival.html">Survival</a>
+<a data-workspace="Character" href="../../../examples/three-character/dist/GenaVFX-Character.html">Character</a>
 </nav>
-<div class="label"><b id="name"></b><span id="phase"></span></div>
-</header>
-<div class="models">
+<div class="frame-body">
+<header class="frame-bar">
+<div class="frame-title"><div class="frame-name"><b id="name"></b><small id="phase"></small></div></div>
+<div class="frame-tools">
 <button id="plans" aria-pressed="false" aria-controls="plan-editor">Fight Plans</button>
 <button id="cinema" aria-pressed="false" title="Side / Cinema">Side</button>
-<label class="file">Import GLB / glTF<input id="model" type="file" accept=".glb,.gltf"></label>
-<button id="reset" hidden>Training dummy</button>
-<button id="tools-toggle" aria-expanded="true" aria-controls="combat-tools"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="1.5" y="2" width="15" height="14" rx="2"/><path d="M10 2v14"/></svg>Tools</button>
+<button id="tools-toggle" aria-expanded="true" aria-controls="combat-tools"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="1.5" y="2" width="15" height="14" rx="2"/><path d="M10 2v14"/></svg>Tools</button>
 </div>
-<main>
-<section><div id="stage">
+<div class="frame-actions models">
+<label class="file">Import GLB / glTF<input id="model" type="file" accept=".glb,.gltf"></label>
+<button id="reset" class="secondary" hidden>Training dummy</button>
+</div>
+</header>
+<div class="frame-work">
+<div id="stage" class="frame-stage">
 <canvas aria-label="Combat arena"></canvas>
 <div id="markers"></div>
 <output id="notice" role="alert" hidden></output>
 </div>
-<footer>
-<nav aria-label="Playback"><button id="restart">↺ Replay</button><button id="play">Pause</button>
-<select aria-label="Playback speed" id="speed"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
-<output id="clock"></output></nav>
-<div id="shots" aria-label="Cinema Director" hidden></div><div id="phases"></div><input type="range" min="0" max="4" step=".001" value="0" id="time" aria-label="Timeline">
-</footer>
-</section>
-<aside id="combat-tools" aria-label="Combat tools">
+<aside id="combat-tools" class="frame-panel" aria-label="Combat tools">
 <div id="plan-editor" hidden>
 <h2>Fight Plans</h2>
 <div class="plan-row"><select id="plan-library" aria-label="Fight Plans"><option value="">Fight Plans</option></select><button id="load-plan" disabled>Load</button></div>
@@ -81,6 +78,18 @@
 <label>Camera shake<input type="checkbox" id="shake" checked></label>
 <label>Hit stop<input type="checkbox" id="stop" checked></label>
 </aside>
-</main>
+</div>
+<footer class="frame-deck">
+<nav aria-label="Playback">
+<button id="play" class="play"><svg class="mark-pause" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z"/></svg><svg class="mark-play" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4.5 2.2v11.6L13.5 8z"/></svg><span>Pause</span></button>
+<button id="restart" title="Replay" aria-label="Replay"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 8a4.8 4.8 0 1 0 1.5-3.5"/><path d="M3 2.6v3.1h3.1"/></svg></button>
+<select aria-label="Playback speed" id="speed"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
+</nav>
+<div class="frame-scrub combat-track">
+<div id="shots" aria-label="Cinema Director" hidden></div><div id="phases"></div><input type="range" min="0" max="4" step=".001" value="0" id="time" aria-label="Timeline">
+</div>
+<div class="frame-clock"><output id="clock"></output></div>
+</footer>
+</div>
 <script type="module" src="/src/main.ts"></script>
 </body></html>

@@ -26,7 +26,7 @@ export function StudioTimeline({
 	scrub: (time: number) => void;
 }) {
 	return (
-		<footer className="catalog-timeline">
+		<footer className="frame-deck catalog-timeline">
 			<nav>
 				<button
 					type="button"
@@ -90,7 +90,7 @@ export function StudioTimeline({
 					))}
 				</select>
 			</nav>
-			<div className="track">
+			<div className="frame-scrub track">
 				<div className="clip" />
 				<div id="cursor" />
 				<input
@@ -102,7 +102,7 @@ export function StudioTimeline({
 					onInput={(e) => scrub(e.currentTarget.valueAsNumber)}
 				/>
 			</div>
-			<div className="catalog-clock">
+			<div className="frame-clock">
 				<code id="time" />
 				<code>/ {effect.duration.toFixed(2)} s</code>
 			</div>

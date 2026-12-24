@@ -1,7 +1,8 @@
-/* "Ink and flame": the skin of the VFX workspace.
+/* "Ink and flame": the skin every workspace wears.
    Flat ink-navy cards with hairline borders. Flame orange is kept for the
-   primary action, the current selection and playback progress. */
-#root > main.catalog {
+   main action, the current selection and playback progress.
+   The parts it colours are laid out in workspace-frame.css. */
+:is(#root > main.frame, body:is(#combat, #character)) {
 	--deep: #050914;
 	--surface: #0c1322;
 	--raised: #121b30;
@@ -23,31 +24,35 @@
 
 	/* Cards. */
 	& > .workspace-nav,
-	& :is(header, article, aside, footer) {
+	& :is(.frame-bar, .frame-stage, .frame-panel, .frame-deck, .frame-tray) {
 		background: var(--surface);
 		border: 1px solid var(--line);
 		border-radius: 10px;
 		box-shadow: none;
 	}
-	& :is(.viewport nav, .catalog-live) {
+	& :is(.frame-stage-tools, .frame-stage-live) {
 		background: var(--surface);
 		border: 1px solid var(--line);
 		border-radius: 8px;
+		box-shadow: none;
 		color: var(--muted);
 	}
-	& .viewport {
+	& .frame-stage {
 		background:
 			radial-gradient(ellipse at 50% 24%, #111c33 0%, transparent 60%),
 			var(--deep);
 	}
-	&.with-grid .viewport::before {
-		background-image:
-			linear-gradient(#9fb0c81f 1px, transparent 1px),
-			linear-gradient(90deg, #9fb0c81f 1px, transparent 1px);
+	& .frame-panel-head {
+		background: var(--surface);
+		border-bottom: 1px solid var(--line);
+		color: var(--ink);
+	}
+	& .frame-rule {
+		background: var(--line);
 	}
 
 	/* Controls. */
-	& :is(button, select) {
+	& :is(button, select, .file) {
 		background: transparent;
 		border: 1px solid var(--line);
 		border-radius: 6px;
@@ -60,15 +65,27 @@
 			color var(--ease);
 		-webkit-tap-highlight-color: transparent;
 	}
-	& :is(button, select, h2, h3, .catalog-live, .search, .saved) svg {
+	&
+		:is(
+			button,
+			select,
+			.file,
+			h2,
+			h3,
+			.frame-stage-live,
+			.search,
+			.saved,
+			.frame-panel-head
+		)
+		svg {
 		color: var(--muted);
 	}
-	& :is(button, select):enabled:hover {
+	& :is(button:enabled, select:enabled, .file):hover {
 		background: var(--raised);
 		border-color: var(--line-strong);
 		color: var(--ink);
 	}
-	& :is(button, select):enabled:active {
+	& :is(button:enabled, select:enabled, .file):active {
 		background: var(--line);
 	}
 	& :is(.primary, .play) {
@@ -79,13 +96,17 @@
 			color: inherit;
 		}
 	}
-	& button[aria-pressed="true"] {
+	& button:is([aria-pressed="true"], [aria-selected="true"]) {
 		background: var(--raised);
 		border-color: var(--flame);
 		color: var(--ink);
 		& svg {
 			color: var(--flame);
 		}
+	}
+	/* Pointing at a pressed button does not hide that it is pressed. */
+	& button:is([aria-pressed="true"], [aria-selected="true"]):enabled:hover {
+		border-color: var(--flame);
 	}
 	& :is(.primary, .play):enabled:hover {
 		background: var(--flame-lit);
@@ -100,7 +121,7 @@
 		cursor: default;
 	}
 	& :focus-visible,
-	& :is(.search, .track):focus-within {
+	& :is(.search, .track, .file):focus-within {
 		outline: 2px solid var(--focus);
 		outline-offset: 2px;
 	}
@@ -113,7 +134,7 @@
 	}
 
 	/* Fields sit darker than their card and carry a stronger edge. */
-	& :is(.search, .swatch, input[type="number"]) {
+	& :is(.search, .swatch, input[type="number"], input[type="text"]) {
 		background: var(--deep);
 		border: 1px solid var(--field-line);
 		border-radius: 6px;
@@ -132,9 +153,15 @@
 		height: 16px;
 		background: transparent;
 	}
+	/* A scrubber fills with flame up to its thumb when its page keeps
+	   --played, from 0 to 1, in step with its value. */
 	& input[type="range"]:not(#track)::-webkit-slider-runnable-track {
 		height: 4px;
-		background: var(--line-strong);
+		background: linear-gradient(
+			90deg,
+			var(--flame) calc(100% * var(--played, 0)),
+			var(--line-strong) 0
+		);
 		border-radius: 2px;
 	}
 	& input[type="range"]:not(#track)::-webkit-slider-thumb {
@@ -164,23 +191,26 @@
 	}
 
 	/* Workspace tabs. */
-	& .workspace-nav a {
+	& .workspace-nav > :is(a, h1) {
 		background: transparent;
+		border: 0;
 		border-radius: 6px;
+		box-shadow: none;
 		color: var(--muted);
 		transition:
 			background-color var(--ease),
 			color var(--ease);
 	}
-	& .workspace-nav a:hover {
+	& .workspace-nav > a:hover {
 		background: var(--raised);
 		color: var(--ink);
 	}
-	& .workspace-nav a[aria-current] {
+	& .workspace-nav > [aria-current] {
 		background: var(--flame);
 		color: var(--on-flame);
 	}
-	& .workspace-nav button[title="GenaVFX"] {
+	& .workspace-nav > :is(button, strong) {
+		background: transparent;
 		border-color: transparent;
 		color: var(--ink);
 	}
@@ -189,33 +219,8 @@
 	& :is(h1, h2, h3, .row, label) {
 		color: var(--ink);
 	}
-	& :is(small, code, .saved, .metrics h4, section:first-of-type) {
+	& :is(small, code, output, .saved, .metrics h4) {
 		color: var(--muted);
-	}
-	& :is(#time, .stats span) {
-		color: var(--ink);
-	}
-	& .inspector > h2 {
-		background: var(--surface);
-		border-bottom: 1px solid var(--line);
-	}
-	& .inspector > section {
-		border-top: 0;
-	}
-	& .inspector > section + section {
-		border-top: 1px solid var(--line);
-	}
-	& .readings {
-		background: var(--deep);
-		border: 1px solid var(--line);
-		border-radius: 8px;
-		color: var(--muted);
-	}
-	& .readings div + div {
-		border-left-color: var(--line);
-	}
-	& .metrics {
-		border-top-color: var(--line);
 	}
 	& summary {
 		border: 1px solid var(--line);
@@ -224,45 +229,6 @@
 	}
 	& summary:hover {
 		background: var(--raised);
-	}
-
-	/* Timeline: the bar fills with flame up to the cursor. */
-	& .clip {
-		background: linear-gradient(
-			90deg,
-			var(--flame) calc(6px + (100% - 12px) * var(--played, 0)),
-			var(--line-strong) 0
-		);
-		border: 0;
-		border-radius: 2px;
-	}
-	& #cursor {
-		background: var(--ink);
-		border: 0;
-		border-radius: 50%;
-		box-shadow: 0 0 0 3px var(--surface);
-	}
-
-	/* Effect strip. */
-	& .library button {
-		background: transparent;
-		border: 1px solid var(--line);
-		border-radius: 8px;
-		box-shadow: none;
-		color: var(--ink);
-	}
-	& .library button:enabled:hover {
-		background: var(--raised);
-		border-color: var(--line-strong);
-	}
-	& .library button[aria-pressed="true"] {
-		background: var(--raised);
-		border-color: var(--flame);
-		box-shadow: none;
-	}
-	& .library img {
-		background: var(--deep);
-		border-radius: 5px;
 	}
 
 	& [role="alert"] {
@@ -278,7 +244,7 @@
 }
 
 @supports (appearance: base-select) {
-	#root > main.catalog {
+	:is(#root > main.frame, body:is(#combat, #character)) {
 		& select,
 		& select::picker(select) {
 			appearance: base-select;

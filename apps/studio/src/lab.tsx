@@ -1,4 +1,5 @@
-// VFX Laboratory workspace: owns the composition, selection and file load/save.
+// VFX Laboratory workspace in the shared frame: owns the composition, the
+// selection, which panels are open and file load/save.
 import {
 	Composition,
 	type DocumentVFX,
@@ -10,10 +11,11 @@ import { useRef, useState } from "react";
 import { Properties } from "./lab-layer-inspector";
 import { LayerSidebar } from "./lab-layer-sidebar";
 import { LabPanel } from "./lab-panel";
-import { Preview } from "./lab-preview-stage";
+import { LabDeck, LabStage } from "./lab-preview-stage";
 import type { View } from "./lab-view-helpers";
-import { ViewToolbar } from "./lab-view-toolbar";
+import { type LabPanels, ViewToolbar } from "./lab-view-toolbar";
 import { showcases } from "./showcases";
+import { useLabPreviewPlayback } from "./use-lab-preview-playback";
 import { WorkspaceNav } from "./workspace-nav";
 import "./lab.css";
 
@@ -29,6 +31,12 @@ export function Lab() {
 		background: "#111f27",
 		copies: 1,
 	});
+	const [panels, setPanels] = useState<LabPanels>({
+		layers: true,
+		properties: true,
+		tracks: true,
+	});
+	const playback = useLabPreviewPlayback({ doc, view, report, revision });
 	const file = useRef<HTMLInputElement>(null);
 	const pending = useRef(0);
 	const { layers } = doc;
@@ -86,66 +94,90 @@ export function Lab() {
 		bump((n) => n + 1);
 	}
 	return (
-		<main className="lab" style={{ backgroundColor: view.background }}>
-			<header>
-				<WorkspaceNav current="Lab" />
-				<ViewToolbar view={view} setView={setView} />
-				<input
-					ref={file}
-					hidden
-					type="file"
-					accept=".json"
-					onChange={(e) => {
-						const f = e.target.files?.[0];
-						if (f) void load(f);
-						e.target.value = "";
-					}}
-				/>
-				<div className="lab-row lab-files">
-					<button
-						type="button"
-						className="secondary"
-						onClick={() => file.current?.click()}
+		<main className="frame lab">
+			<WorkspaceNav current="Lab" />
+			<div className="frame-body">
+				<header className="frame-bar">
+					<div className="frame-title">
+						<div className="frame-name" title={doc.name}>
+							{doc.name}
+						</div>
+					</div>
+					<ViewToolbar
+						view={view}
+						setView={setView}
+						panels={panels}
+						setPanels={setPanels}
+					/>
+					<div className="frame-actions">
+						<input
+							ref={file}
+							hidden
+							type="file"
+							accept=".json"
+							onChange={(e) => {
+								const f = e.target.files?.[0];
+								if (f) void load(f);
+								e.target.value = "";
+							}}
+						/>
+						<button
+							type="button"
+							className="secondary"
+							onClick={() => file.current?.click()}
+						>
+							<Upload />
+							Load
+						</button>
+						<button type="button" className="primary" onClick={save}>
+							<Download />
+							Save
+						</button>
+					</div>
+				</header>
+				<div className="frame-work">
+					<LabPanel
+						title="Layers"
+						detail={`${layers.length} / 64`}
+						open={panels.layers}
+						close={() => setPanels({ ...panels, layers: false })}
 					>
-						<Upload />
-						Load
-					</button>
-					<button type="button" className="primary" onClick={save}>
-						<Download />
-						Save
-					</button>
+						<LayerSidebar
+							doc={doc}
+							index={index}
+							select={select}
+							open={open}
+							add={add}
+							remove={remove}
+						/>
+					</LabPanel>
+					<LabStage
+						doc={doc}
+						playback={playback}
+						background={view.background}
+					/>
+					<LabPanel
+						title="Properties"
+						detail={layers[index].kind}
+						open={panels.properties}
+						close={() => setPanels({ ...panels, properties: false })}
+					>
+						<Properties
+							key={`${revision}-${index}`}
+							layer={layers[index]}
+							edit={(changes) =>
+								setDoc({
+									...doc,
+									layers: layers.map((l, i) =>
+										i === index ? { ...l, ...changes } : l,
+									),
+								})
+							}
+						/>
+					</LabPanel>
 				</div>
-			</header>
-			<LabPanel title="Layers" detail={`${layers.length} / 64`}>
-				<LayerSidebar
-					doc={doc}
-					index={index}
-					select={select}
-					open={open}
-					add={add}
-					remove={remove}
-				/>
-			</LabPanel>
-			<div className="lab-center">
-				<Preview revision={revision} doc={doc} view={view} report={report} />
-				<div className="lab-help">
-					Drag to orbit · Right-drag to pan · Scroll to zoom
-				</div>
+				<LabDeck doc={doc} playback={playback} tracks={panels.tracks} />
 			</div>
-			<LabPanel title="Properties" detail={layers[index].kind}>
-				<Properties
-					key={`${revision}-${index}`}
-					layer={layers[index]}
-					edit={(changes) =>
-						setDoc({
-							...doc,
-							layers: layers.map((l, i) =>
-								i === index ? { ...l, ...changes } : l,
-							),
-						})
-					}
-				/>
-			</LabPanel>
 			{error && (
 				<div role="alert">
 					{error}

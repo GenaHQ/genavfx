@@ -171,7 +171,11 @@ export function SceneLibrary({
 						</div>
 						<p>{scene.themes.join(" · ")}</p>
 						<div className="scene-start">
-							<button type="button" onClick={() => play(index, 0)}>
+							<button
+								type="button"
+								className="primary"
+								onClick={() => play(index, 0)}
+							>
 								<Play fill="currentColor" />
 								Play
 							</button>

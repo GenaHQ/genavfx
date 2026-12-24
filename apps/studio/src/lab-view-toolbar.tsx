@@ -1,16 +1,53 @@
-// Lab toolbar for the grid, background, wireframe and bounds view options.
-import { Box, BoxSelect, Grid3X3 } from "lucide-react";
+// Lab tools in the bar: the panel toggles, then the grid, background,
+// wireframe and bounds view options.
+import {
+	Box,
+	BoxSelect,
+	Grid3X3,
+	Layers,
+	ListVideo,
+	SlidersHorizontal,
+} from "lucide-react";
 import type { View } from "./lab-view-helpers";
+
+export type LabPanels = {
+	layers: boolean;
+	properties: boolean;
+	tracks: boolean;
+};
+const toggles = [
+	["Layers", "layers", Layers],
+	["Properties", "properties", SlidersHorizontal],
+	["Timeline", "tracks", ListVideo],
+] as const;
 
 export function ViewToolbar({
 	view,
 	setView,
+	panels,
+	setPanels,
 }: {
 	view: View;
 	setView: (view: View) => void;
+	panels: LabPanels;
+	setPanels: (panels: LabPanels) => void;
 }) {
 	return (
-		<div className="lab-row lab-toolbar">
+		<div className="frame-tools">
+			{toggles.map(([name, key, Icon]) => (
+				<button
+					type="button"
+					key={key}
+					aria-controls={`lab-${key}`}
+					aria-expanded={panels[key]}
+					aria-pressed={panels[key]}
+					onClick={() => setPanels({ ...panels, [key]: !panels[key] })}
+				>
+					<Icon />
+					{name}
+				</button>
+			))}
+			<span className="frame-rule" />
 			<button
 				type="button"
 				title="Grid"
@@ -20,7 +57,7 @@ export function ViewToolbar({
 				<Grid3X3 />
 				Grid
 			</button>
-			<label>
+			<label className="lab-background">
 				Background
 				<input
 					aria-label="Background"

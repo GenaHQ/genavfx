@@ -169,4 +169,3 @@ Run `bun run test-character` after `bun run build`. [The test](../../tests/chara
 - A weapon is fitted by hand. The starting grip suits a weapon whose handle is at the low end of its longest side, and no rotation is guessed from the rig. The page neither saves the values nor shows them as numbers.
 - The weapon tip comes from the bounding box, not from the shape of the mesh. Animations and skeletons inside a weapon file are ignored. Only one weapon can be held.
 - One real pair was fitted by hand: the Tripo Studio character above with a Tripo Studio fan of 23,055 triangles. The values are the example under [Hold a weapon](#hold-a-weapon).
-- The workspace chooser in Studio does not link to this example.

@@ -1,43 +1,38 @@
+/* Survival hero cards: a portrait over the hero's own aura colour. A card
+   rises under the pointer and sinks when pressed. */
+.survival .sv-roster {
+	container: sv-roster / inline-size;
+}
 .sv-heroes {
-	padding-bottom: 5px;
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 8px;
+}
+/* A wider roster, as when the panels stack, fits more cards in a row. */
+@container sv-roster (min-width: 330px) {
+	.sv-heroes {
+		grid-template-columns: repeat(3, 1fr);
+	}
+}
+@container sv-roster (min-width: 640px) {
+	.sv-heroes {
+		grid-template-columns: repeat(6, 1fr);
+	}
 }
 .survival .sv-heroes button {
 	--aura: #c58030;
-	--rim: var(--steel);
-	--depth: #263545;
-	--face: linear-gradient(to bottom, #2a415d, #111e31);
-	position: relative;
-	isolation: isolate;
-	padding: 4px 1px 5px;
 	flex-direction: column;
 	gap: 0;
+	height: auto;
 	min-width: 0;
-	border: 2px solid transparent;
-	border-radius: 10px;
-	background:
-		radial-gradient(
-			ellipse 70% 83% at 50% 43%,
-			color-mix(in srgb, var(--aura) 50%, transparent),
-			transparent 80%
-		)
-		padding-box,
-		var(--face) padding-box,
-		var(--rim) border-box;
-	box-shadow:
-		inset 0 1px 2px #ffffff4a,
-		inset 0 -3px 5px #0009,
-		0 4px var(--depth),
-		0 6px 0 #040a11,
-		0 8px 9px #0006;
-	text-shadow: 0 1px 3px #000;
-	font-size: 14px;
-	line-height: 1.2;
+	padding: 6px 2px 8px;
+	font-size: 13px;
+	line-height: 1.25;
+	white-space: normal;
 	touch-action: manipulation;
-	-webkit-tap-highlight-color: transparent;
 	transition:
 		transform 0.15s,
-		box-shadow 0.15s,
-		filter 0.15s;
+		border-color var(--ease);
 }
 .sv-heroes button:nth-child(2) {
 	--aura: #1eabed;
@@ -62,82 +57,56 @@
 		url("./previews/survival-portraits.webp?inline") no-repeat 0 50% / 600% 100%;
 	mask-image: linear-gradient(#000 76%, transparent);
 }
-.sv-heroes button::before {
-	content: "";
-	position: absolute;
-	inset: 4px;
-	border: 1px solid #c7eaff29;
-	border-radius: 5px;
-	z-index: -1;
-}
-.sv-heroes button[aria-pressed="true"] {
-	--rim: var(--brass);
-	--depth: #805120;
-	--face: linear-gradient(#81552a, #422916);
-	color: #ffe4a5;
-}
-.sv-heroes button[aria-pressed="true"] small {
-	color: #ffe7c1;
-}
-.sv-heroes button[aria-pressed="true"]::before {
-	border-color: #ffd98682;
-}
-.sv-heroes button[aria-pressed="true"]::after {
-	content: "";
-	position: absolute;
-	top: 10px;
-	right: 10px;
-	width: 7px;
-	height: 7px;
-	transform: rotate(45deg);
-	background: #ffe5a0;
-	border: 1px solid #fff4cf;
-	box-shadow: 0 0 8px #ffb539;
+.survival .sv-heroes small {
+	display: block;
+	margin: 0;
+	font:
+		600 12px / 1.4 "Segoe UI Variable",
+		"Segoe UI",
+		sans-serif;
 }
 @media (hover: hover) {
 	.survival .sv-heroes button:hover {
-		transform: translateY(var(--lift, -3px));
-		filter: brightness(1.16);
-		box-shadow:
-			inset 0 1px 3px #fffa,
-			0 6px var(--depth),
-			0 8px 0 #040a11,
-			0 10px 12px #0008;
+		transform: translateY(-3px);
 	}
 }
 .survival .sv-heroes button:active {
 	transition-duration: 40ms;
-	transform: translateY(var(--press, 4px));
-	filter: brightness(0.97);
-	box-shadow:
-		inset 0 3px 7px #0009,
-		0 1px var(--depth),
-		0 2px 0 #030911;
+	transform: translateY(3px);
 }
-@media (max-width: 960px), (max-height: 700px) {
-	.survival .sv-heroes button {
-		font-size: 13px;
+
+#root > main.survival {
+	/* Every state keeps the aura, so the skin's plain fills never replace it. */
+	& .sv-heroes button:is(*, :enabled:hover, :enabled:active) {
+		--card: var(--deep);
+		background:
+			radial-gradient(
+				ellipse 70% 80% at 50% 40%,
+				color-mix(in srgb, var(--aura) 38%, transparent),
+				transparent 78%
+			),
+			var(--card);
+		border-radius: 8px;
 	}
+	& .sv-heroes button:is(:enabled:hover, [aria-pressed="true"]) {
+		--card: var(--raised);
+	}
+	& .sv-heroes button[aria-pressed="true"]:enabled {
+		border-color: var(--flame);
+	}
+}
+
+@media (max-width: 960px), (max-height: 700px) {
 	.sv-portrait {
 		width: 52px;
 	}
 }
 @media (max-width: 760px) {
 	.survival .sv-heroes button {
-		font-size: clamp(12px, 3.4vw, 14px);
-		padding: 2px 0;
+		padding: 4px 0 6px;
 	}
 	.sv-portrait {
-		width: clamp(36px, 5.4vh, 49px);
-	}
-	.sv-heroes button small {
-		font-size: 12px;
-	}
-	.sv-heroes button[aria-pressed="true"]::after {
-		top: 7px;
-		right: 7px;
-		width: 5px;
-		height: 5px;
+		width: clamp(40px, 5.4vh, 52px);
 	}
 }
 @media (prefers-reduced-motion: reduce) {

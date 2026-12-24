@@ -6,7 +6,7 @@
 
 GenaVFX 是一个在本地运行的程序化特效（VFX）运行时，附带用于浏览和调节特效的 Studio。三十个原创预设都通过同一套编译为 WebAssembly 的 Rust 模拟运行。模拟只输出纯数值数据包，因此同一个特效既可以在 Three.js、PixiJS 和离屏的原生 wgpu 原型中播放，也可以导出为透明背景的精灵图（sprite sheet）。一切都在你自己的机器上运行，不需要任何服务或账号，也不收集遥测数据。这是预发布软件。SDK 软件包已作为 alpha 版本[发布到 npm](https://www.npmjs.com/~genavfx)。
 
-![GenaVFX Studio：视口中是 Ember Arc 火焰特效，右侧是特效目录，下方是时间轴](docs/media/studio.jpg)
+![GenaVFX Studio：视口中是 Ember Arc 火焰特效，其下方是时间轴，最底部是特效目录](docs/media/studio.jpg)
 
 | Lab 编辑器 | Character 示例 |
 |---|---|
@@ -40,7 +40,7 @@ bun run dev
 | [three-minimal](examples/three-minimal/src/main.ts) | 最精简的 Three.js 集成 | `bun x vite examples/three-minimal` | 无。`bun run build-examples` 生成常规的 Web 构建 |
 | [pixi-minimal](examples/pixi-minimal/src/main.ts) | 最精简的 PixiJS 集成 | `bun x vite examples/pixi-minimal` | 无。`bun run build-examples` 生成常规的 Web 构建 |
 
-在 VFX（即 Studio）、Scenes、Survival 或 Lab 中点击 GenaVFX 徽标即可打开工作区选择器。工作区标签页链接到 Lab、VFX、Combat、Scenes 和 Survival。要在开发时使用相互链接的会话，请在两个终端中分别运行 `bun run dev` 和 `bun run combat`。离线使用时，每个 HTML 文件都可独立运行，但要让文件之间的链接生效，请保留仓库的目录结构。
+在 VFX（即 Studio）、Scenes、Survival 或 Lab 中点击 GenaVFX 徽标即可打开工作区选择器。工作区标签页链接到 Lab、VFX、Combat、Scenes、Survival 和 Character。要在开发时使用相互链接的会话，请在三个终端中分别运行 `bun run dev`、`bun run combat` 和 `bun run character`。离线使用时，每个 HTML 文件都可独立运行，但要让文件之间的链接生效，请保留仓库的目录结构。
 
 ### Studio
 
