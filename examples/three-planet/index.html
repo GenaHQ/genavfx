@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>GenaVFX Planet Playground</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <canvas></canvas>
+    <aside>
+      <h1>Planet playground</h1>
+      <p id="about"></p>
+      <div id="list"></div>
+      <label>Speed <input id="speed" type="range" min="0" max="3" step="0.05" value="1" /></label>
+      <label>Wind <input id="wind" type="range" min="0" max="3" step="0.05" value="1" /></label>
+      <label>Gravity <input id="gravity" type="range" min="-10" max="25" step="0.5" value="9.8" /></label>
+      <label>Amount <input id="amount" type="range" min="0.1" max="3" step="0.05" value="1" /></label>
+      <label>Axis <input id="axis" type="range" min="0" max="3.14" step="0.02" value="0" /></label>
+      <button id="again" type="button">Play again</button>
+      <output id="stats"></output>
+    </aside>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

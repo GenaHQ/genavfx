@@ -1,0 +1,116 @@
+{
+  "schemaVersion": "1.0",
+  "id": "wing-ribbons",
+  "name": "Wing Ribbons",
+  "category": "movement",
+  "emitters": [
+    {
+      "sprite": "streak",
+      "facing": "velocity",
+      "space": "world",
+      "volume": {
+        "kind": "sphere",
+        "radius": 0.03,
+        "inner": 0
+      },
+      "perMeter": 6,
+      "loop": true,
+      "lifetime": [
+        0.4,
+        0.65
+      ],
+      "inheritVelocity": 0.14,
+      "drag": 2,
+      "aspect": 11,
+      "size": [
+        0.6,
+        1.0
+      ],
+      "sizeCurve": [
+        [
+          0,
+          0.5
+        ],
+        [
+          0.3,
+          1
+        ],
+        [
+          1,
+          0.7
+        ]
+      ],
+      "opacityCurve": [
+        [
+          0,
+          0
+        ],
+        [
+          0.2,
+          0.9
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "colors": [
+        "#ffffff",
+        "#eaf7ff"
+      ]
+    },
+    {
+      "sprite": "puff",
+      "facing": "camera",
+      "space": "world",
+      "volume": {
+        "kind": "sphere",
+        "radius": 0.04,
+        "inner": 0
+      },
+      "perMeter": 3,
+      "loop": true,
+      "lifetime": [
+        0.35,
+        0.6
+      ],
+      "inheritVelocity": 0.05,
+      "angle": [
+        -3,
+        3
+      ],
+      "size": [
+        0.1,
+        0.18
+      ],
+      "sizeCurve": [
+        [
+          0,
+          0.6
+        ],
+        [
+          1,
+          1.5
+        ]
+      ],
+      "opacityCurve": [
+        [
+          0,
+          0
+        ],
+        [
+          0.2,
+          0.5
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "colors": [
+        "#ffffff",
+        "#e6f4ff"
+      ]
+    }
+  ]
+}

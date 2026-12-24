@@ -1,0 +1,100 @@
+{
+  "schemaVersion": "1.0",
+  "id": "spherical-emission",
+  "name": "Spherical Emission",
+  "category": "planetary",
+  "emitters": [
+    {
+      "sprite": "ring",
+      "facing": "surface",
+      "space": "local",
+      "align": "volume",
+      "volume": {
+        "kind": "sphere",
+        "radius": 1.02,
+        "inner": 1
+      },
+      "rate": 5,
+      "loop": true,
+      "lifetime": [
+        1.1,
+        1.5
+      ],
+      "lift": [
+        0.12,
+        0.2
+      ],
+      "sizeCurve": [
+        [
+          0,
+          0.1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "opacityCurve": [
+        [
+          0,
+          0.9
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "size": [
+        0.4,
+        0.7
+      ],
+      "colors": [
+        "#e8fffc",
+        "#fff7dc"
+      ]
+    },
+    {
+      "sprite": "sparkle",
+      "facing": "camera",
+      "space": "local",
+      "volume": {
+        "kind": "sphere",
+        "radius": 1.05,
+        "inner": 0.97
+      },
+      "rate": 18,
+      "loop": true,
+      "lifetime": [
+        0.7,
+        1.3
+      ],
+      "speed": [
+        0.1,
+        0.4
+      ],
+      "additive": 0.6,
+      "sizeCurve": [
+        [
+          0,
+          0
+        ],
+        [
+          0.4,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "size": [
+        0.08,
+        0.2
+      ],
+      "colors": [
+        "#fff7dc",
+        "#bfe9ff"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "schemaVersion": "1.0",
+  "id": "wind-stream",
+  "name": "Wind Stream",
+  "category": "environment",
+  "emitters": [
+    {
+      "sprite": "streak",
+      "facing": "velocity",
+      "space": "local",
+      "volume": {
+        "kind": "box",
+        "size": [
+          0.7,
+          0,
+          0.45
+        ]
+      },
+      "rate": 9,
+      "loop": true,
+      "lifetime": [
+        0.45,
+        0.8
+      ],
+      "lift": [
+        3.2,
+        5
+      ],
+      "aspect": 12,
+      "sizeCurve": [
+        [
+          0,
+          0.3
+        ],
+        [
+          0.3,
+          1
+        ],
+        [
+          1,
+          0.5
+        ]
+      ],
+      "opacityCurve": [
+        [
+          0,
+          0
+        ],
+        [
+          0.3,
+          0.75
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "size": [
+        0.3,
+        0.6
+      ],
+      "colors": [
+        "#ffffff",
+        "#dff4ff"
+      ]
+    }
+  ]
+}

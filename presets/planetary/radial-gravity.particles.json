@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "1.0",
+  "id": "radial-gravity",
+  "name": "Radial Gravity",
+  "category": "planetary",
+  "emitters": [
+    {
+      "sprite": "disc",
+      "facing": "camera",
+      "space": "world",
+      "volume": {
+        "kind": "cone",
+        "radius": 0.05,
+        "angle": 0.42
+      },
+      "rate": 34,
+      "loop": true,
+      "lifetime": [
+        3,
+        3
+      ],
+      "speed": [
+        2.6,
+        3.4
+      ],
+      "gravity": 0.5,
+      "contact": "end",
+      "sizeCurve": [
+        [
+          0,
+          0.6
+        ],
+        [
+          0.1,
+          1
+        ],
+        [
+          1,
+          0.8
+        ]
+      ],
+      "size": [
+        0.06,
+        0.13
+      ],
+      "colors": [
+        "#72e3da",
+        "#ffd35a",
+        "#ffb3c7",
+        "#ffffff"
+      ]
+    }
+  ]
+}

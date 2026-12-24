@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "1.0",
+  "id": "blowing-sand",
+  "name": "Blowing Sand",
+  "category": "environment",
+  "emitters": [
+    {
+      "sprite": "streak",
+      "facing": "velocity",
+      "space": "world",
+      "volume": {
+        "kind": "box",
+        "size": [2.5, 12, 14]
+      },
+      "rate": 26,
+      "loop": true,
+      "lifetime": [0.7, 1.2],
+      "speed": [0, 0],
+      "lift": [5, 9],
+      "turbulence": {
+        "strength": 2.5,
+        "frequency": 0.4
+      },
+      "aspect": 10,
+      "size": [0.25, 0.6],
+      "opacityCurve": [[0, 0], [0.3, 0.6], [0.7, 0.45], [1, 0]],
+      "colors": ["#f2d49b", "#e3bb78", "#fff0cc"]
+    },
+    {
+      "sprite": "puff",
+      "facing": "camera",
+      "space": "world",
+      "volume": {
+        "kind": "box",
+        "size": [2.5, 12, 14]
+      },
+      "rate": 7,
+      "loop": true,
+      "lifetime": [1.2, 2],
+      "speed": [0, 0],
+      "lift": [2.5, 4.5],
+      "turbulence": {
+        "strength": 1,
+        "frequency": 0.3
+      },
+      "angle": [-3, 3],
+      "spin": [-0.6, 0.6],
+      "size": [0.7, 1.5],
+      "sizeCurve": [[0, 0.5], [0.5, 1], [1, 1.3]],
+      "opacityCurve": [[0, 0], [0.35, 0.2], [1, 0]],
+      "colors": ["#ecca8f", "#f6dfb4"]
+    }
+  ]
+}

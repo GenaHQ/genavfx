@@ -1,0 +1,60 @@
+{
+  "schemaVersion": "1.0",
+  "id": "impact-ring",
+  "name": "Impact Ring",
+  "category": "impact",
+  "emitters": [
+    {
+      "sprite": "ring",
+      "facing": "surface",
+      "space": "local",
+      "volume": {
+        "kind": "point"
+      },
+      "burst": 1,
+      "lifetime": [
+        0.42,
+        0.42
+      ],
+      "sizeCurve": [
+        [
+          0,
+          0.25
+        ],
+        [
+          0.3,
+          0.72
+        ],
+        [
+          0.6,
+          0.92
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "opacityCurve": [
+        [
+          0,
+          0.9
+        ],
+        [
+          0.45,
+          0.6
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "size": [
+        1.9,
+        1.9
+      ],
+      "colors": [
+        "#fffdf5"
+      ]
+    }
+  ]
+}

@@ -111,11 +111,7 @@
       ],
       "properties": {
         "kind": {
-          "enum": [
-            "original",
-            "variation",
-            "user"
-          ]
+          "enum": ["original", "variation", "user"]
         },
         "tags": {
           "type": "array",
@@ -147,20 +143,13 @@
           "maxItems": 4,
           "uniqueItems": true,
           "items": {
-            "enum": [
-              "Low",
-              "Medium",
-              "High",
-              "Ultra"
-            ]
+            "enum": ["Low", "Medium", "High", "Ultra"]
           }
         },
         "performance": {
           "type": "object",
           "additionalProperties": false,
-          "required": [
-            "maxDrawCalls"
-          ],
+          "required": ["maxDrawCalls"],
           "properties": {
             "maxDrawCalls": {
               "type": "integer",
@@ -172,9 +161,7 @@
         "preview": {
           "type": "object",
           "additionalProperties": false,
-          "required": [
-            "phase"
-          ],
+          "required": ["phase"],
           "properties": {
             "phase": {
               "type": "number",

@@ -1,0 +1,215 @@
+{
+  "schemaVersion": "1.0",
+  "id": "energy-charge",
+  "name": "Energy Charge",
+  "category": "energy",
+  "emitters": [
+    {
+      "sprite": "glow",
+      "facing": "camera",
+      "space": "local",
+      "volume": {
+        "kind": "point"
+      },
+      "rate": 5,
+      "loop": true,
+      "lifetime": [
+        0.6,
+        0.6
+      ],
+      "size": [
+        1.1,
+        1.5
+      ],
+      "colors": [
+        "#4aa8ff",
+        "#6fd0ff"
+      ],
+      "intensity": 0.7,
+      "additive": 0.85,
+      "sizeCurve": [
+        [
+          0,
+          0.6
+        ],
+        [
+          0.5,
+          1
+        ],
+        [
+          1,
+          0.7
+        ]
+      ],
+      "opacityCurve": [
+        [
+          0,
+          0
+        ],
+        [
+          0.5,
+          0.6
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "sprite": "disc",
+      "facing": "camera",
+      "space": "local",
+      "volume": {
+        "kind": "point"
+      },
+      "rate": 8,
+      "loop": true,
+      "lifetime": [
+        0.4,
+        0.4
+      ],
+      "size": [
+        0.26,
+        0.36
+      ],
+      "colors": [
+        "#e8f8ff"
+      ],
+      "additive": 0.3,
+      "sizeCurve": [
+        [
+          0,
+          0.7
+        ],
+        [
+          0.5,
+          1
+        ],
+        [
+          1,
+          0.7
+        ]
+      ],
+      "opacityCurve": [
+        [
+          0,
+          0
+        ],
+        [
+          0.4,
+          0.9
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "sprite": "streak",
+      "facing": "velocity",
+      "space": "local",
+      "volume": {
+        "kind": "sphere",
+        "radius": 1.15,
+        "inner": 0.85
+      },
+      "rate": 40,
+      "loop": true,
+      "lifetime": [
+        0.4,
+        0.6
+      ],
+      "speed": [
+        -2.1,
+        -1.5
+      ],
+      "orbit": 1.4,
+      "size": [
+        0.4,
+        0.75
+      ],
+      "aspect": 7,
+      "colors": [
+        "#ffffff",
+        "#2f7bff",
+        "#5a9bff"
+      ],
+      "additive": 0.1,
+      "sizeCurve": [
+        [
+          0,
+          0.3
+        ],
+        [
+          0.4,
+          1
+        ],
+        [
+          1,
+          0.25
+        ]
+      ],
+      "opacityCurve": [
+        [
+          0,
+          0
+        ],
+        [
+          0.35,
+          1
+        ],
+        [
+          1,
+          0.5
+        ]
+      ]
+    },
+    {
+      "sprite": "ring",
+      "facing": "camera",
+      "space": "local",
+      "volume": {
+        "kind": "point"
+      },
+      "rate": 1.6,
+      "loop": true,
+      "lifetime": [
+        0.6,
+        0.6
+      ],
+      "size": [
+        2.1,
+        2.1
+      ],
+      "colors": [
+        "#3f86ff"
+      ],
+      "sizeCurve": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0.15
+        ]
+      ],
+      "opacityCurve": [
+        [
+          0,
+          0
+        ],
+        [
+          0.4,
+          0.6
+        ],
+        [
+          1,
+          0.2
+        ]
+      ]
+    }
+  ]
+}

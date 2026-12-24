@@ -1,0 +1,199 @@
+{
+  "schemaVersion": "1.0",
+  "id": "snap-sparks",
+  "name": "Snap Sparks",
+  "category": "impact",
+  "emitters": [
+    {
+      "sprite": "glow",
+      "facing": "camera",
+      "space": "world",
+      "volume": {
+        "kind": "point"
+      },
+      "burst": 1,
+      "lifetime": [
+        0.16,
+        0.16
+      ],
+      "size": [
+        0.8,
+        0.8
+      ],
+      "sizeCurve": [
+        [
+          0,
+          0.5
+        ],
+        [
+          0.3,
+          1
+        ],
+        [
+          1,
+          0.4
+        ]
+      ],
+      "opacityCurve": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "colors": [
+        "#fff6cf"
+      ],
+      "additive": 0.9
+    },
+    {
+      "sprite": "streak",
+      "facing": "velocity",
+      "space": "world",
+      "volume": {
+        "kind": "disc",
+        "radius": 0.06,
+        "inner": 0
+      },
+      "burst": 14,
+      "lifetime": [
+        0.18,
+        0.34
+      ],
+      "speed": [
+        2.0,
+        4.0
+      ],
+      "lift": [
+        0.3,
+        1.6
+      ],
+      "drag": 2.5,
+      "gravity": 0.6,
+      "aspect": 7,
+      "size": [
+        0.2,
+        0.36
+      ],
+      "sizeCurve": [
+        [
+          0,
+          0.5
+        ],
+        [
+          0.2,
+          1
+        ],
+        [
+          1,
+          0.2
+        ]
+      ],
+      "colors": [
+        "#ffffff",
+        "#fff3b0",
+        "#ffd166"
+      ],
+      "additive": 0.9
+    },
+    {
+      "sprite": "ring",
+      "facing": "surface",
+      "space": "world",
+      "volume": {
+        "kind": "point"
+      },
+      "burst": 1,
+      "lifetime": [
+        0.24,
+        0.24
+      ],
+      "size": [
+        0.7,
+        0.7
+      ],
+      "sizeCurve": [
+        [
+          0,
+          0.2
+        ],
+        [
+          0.6,
+          0.85
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "opacityCurve": [
+        [
+          0,
+          0.95
+        ],
+        [
+          0.5,
+          0.6
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "colors": [
+        "#ffe9a8"
+      ],
+      "additive": 0.6
+    },
+    {
+      "sprite": "sparkle",
+      "facing": "camera",
+      "space": "world",
+      "volume": {
+        "kind": "hemisphere",
+        "radius": 0.2,
+        "inner": 0.4
+      },
+      "burst": 5,
+      "delay": 0.05,
+      "lifetime": [
+        0.2,
+        0.36
+      ],
+      "speed": [
+        0.1,
+        0.5
+      ],
+      "size": [
+        0.09,
+        0.15
+      ],
+      "angle": [
+        -3,
+        3
+      ],
+      "opacityCurve": [
+        [
+          0,
+          0
+        ],
+        [
+          0.3,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "colors": [
+        "#ffffff",
+        "#fff3b0"
+      ],
+      "additive": 1
+    }
+  ]
+}

@@ -1,0 +1,192 @@
+{
+  "schemaVersion": "1.0",
+  "id": "portal-open",
+  "name": "Portal Open",
+  "category": "magic",
+  "emitters": [
+    {
+      "sprite": "ring",
+      "facing": "surface",
+      "space": "local",
+      "volume": {
+        "kind": "point"
+      },
+      "burst": 1,
+      "lifetime": [
+        0.55,
+        0.55
+      ],
+      "sizeCurve": [
+        [
+          0,
+          0.15
+        ],
+        [
+          0.4,
+          0.8
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "opacityCurve": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "size": [
+        2.6,
+        2.6
+      ],
+      "colors": [
+        "#79dbac"
+      ]
+    },
+    {
+      "sprite": "ring",
+      "facing": "surface",
+      "space": "local",
+      "volume": {
+        "kind": "point"
+      },
+      "burst": 1,
+      "delay": 0.14,
+      "lifetime": [
+        0.55,
+        0.55
+      ],
+      "sizeCurve": [
+        [
+          0,
+          0.15
+        ],
+        [
+          0.4,
+          0.8
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "opacityCurve": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "size": [
+        2.0,
+        2.0
+      ],
+      "colors": [
+        "#fff1b8"
+      ]
+    },
+    {
+      "sprite": "glow",
+      "facing": "surface",
+      "space": "local",
+      "volume": {
+        "kind": "point"
+      },
+      "burst": 1,
+      "lifetime": [
+        0.7,
+        0.7
+      ],
+      "additive": 1,
+      "sizeCurve": [
+        [
+          0,
+          0.3
+        ],
+        [
+          0.3,
+          1
+        ],
+        [
+          1,
+          0.8
+        ]
+      ],
+      "opacityCurve": [
+        [
+          0,
+          0.9
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "size": [
+        3.2,
+        3.2
+      ],
+      "colors": [
+        "#fff1b8"
+      ]
+    },
+    {
+      "sprite": "sparkle",
+      "facing": "camera",
+      "space": "local",
+      "volume": {
+        "kind": "disc",
+        "radius": 0.4,
+        "inner": 0.6
+      },
+      "burst": 18,
+      "lifetime": [
+        0.5,
+        1.0
+      ],
+      "speed": [
+        1,
+        2.6
+      ],
+      "drag": 2.4,
+      "orbit": 1.6,
+      "additive": 0.5,
+      "intensity": 1.2,
+      "sizeCurve": [
+        [
+          0,
+          0.2
+        ],
+        [
+          0.18,
+          1.15
+        ],
+        [
+          0.35,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "size": [
+        0.14,
+        0.34
+      ],
+      "colors": [
+        "#ffffff",
+        "#ffe9a3",
+        "#79dbac"
+      ]
+    }
+  ]
+}

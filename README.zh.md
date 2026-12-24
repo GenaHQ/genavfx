@@ -31,7 +31,7 @@ bun run dev
 
 | 名称 | 展示内容 | 开发命令 | `bun run build` 后的独立文件 |
 |---|---|---|---|
-| Studio | 浏览、调节和导出 30 个预设 | `bun run dev`，然后打开 [/](http://localhost:4285) | `apps/studio/dist/GenaVFX.html` |
+| Studio | 浏览、播放和导出 98 个效果，并调节其中 30 个分层效果 | `bun run dev`，然后打开 [/](http://localhost:4285) | `apps/studio/dist/GenaVFX.html` |
 | [Lab](docs/guides/laboratory.md) | 用 20 种基础图元组合图层，附五个展示作品 | `bun run dev`，然后打开 [/lab](http://localhost:4285/lab) | `apps/studio/dist/GenaVFX-Lab.html` |
 | Scenes | 八个带预设镜头的原创动画场景 | `bun run dev`，然后打开 [/scenes](http://localhost:4285/scenes) | `apps/studio/dist/GenaVFX-Scenes.html` |
 | Survival | 撑过六波敌人 | `bun run dev`，然后打开 [/survival](http://localhost:4285/survival) | `apps/studio/dist/GenaVFX-Survival.html` |

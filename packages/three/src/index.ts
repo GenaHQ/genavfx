@@ -1,4 +1,10 @@
-import { Matrix4, OrthographicCamera, Scene, WebGLRenderer } from "three";
+import {
+	Matrix4,
+	type Object3D,
+	OrthographicCamera,
+	Scene,
+	WebGLRenderer,
+} from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { ThreeAdapter } from "./adapter";
 import { GpuTimer } from "./gpu-timer";
@@ -37,6 +43,13 @@ export class Preview {
 			this.renderer.getContext() as WebGL2RenderingContext,
 		);
 		canvas.addEventListener("webglcontextrestored", this.resetTimer);
+	}
+
+	/**
+	 * Show another object with the effects, such as the object of a `ParticleView`. The caller disposes it.
+	 */
+	add(object: Object3D): void {
+		this.scene.add(object);
 	}
 
 	private controls?: OrbitControls;

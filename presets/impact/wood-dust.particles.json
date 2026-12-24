@@ -1,0 +1,131 @@
+{
+  "schemaVersion": "1.0",
+  "id": "wood-dust",
+  "name": "Wood Dust",
+  "category": "impact",
+  "emitters": [
+    {
+      "sprite": "puff",
+      "facing": "camera",
+      "space": "world",
+      "volume": {
+        "kind": "disc",
+        "radius": 0.12,
+        "inner": 0.4
+      },
+      "burst": 9,
+      "lifetime": [
+        0.4,
+        0.8
+      ],
+      "speed": [
+        0.5,
+        1.5
+      ],
+      "lift": [
+        0.15,
+        0.6
+      ],
+      "drag": 4.2,
+      "gravity": -0.03,
+      "angle": [
+        -3,
+        3
+      ],
+      "spin": [
+        -1.2,
+        1.2
+      ],
+      "size": [
+        0.16,
+        0.32
+      ],
+      "sizeCurve": [
+        [
+          0,
+          0.4
+        ],
+        [
+          0.3,
+          1
+        ],
+        [
+          1,
+          1.15
+        ]
+      ],
+      "opacityCurve": [
+        [
+          0,
+          0.85
+        ],
+        [
+          0.4,
+          0.6
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "colors": [
+        "#ead2ab",
+        "#d9b98a",
+        "#f3e3c6"
+      ]
+    },
+    {
+      "sprite": "square",
+      "facing": "tumble",
+      "space": "world",
+      "volume": {
+        "kind": "disc",
+        "radius": 0.08,
+        "inner": 0.2
+      },
+      "burst": 5,
+      "lifetime": [
+        0.35,
+        0.65
+      ],
+      "speed": [
+        0.5,
+        1.5
+      ],
+      "lift": [
+        0.9,
+        2
+      ],
+      "gravity": 0.8,
+      "drag": 0.8,
+      "aspect": 2.6,
+      "spin": [
+        5,
+        12
+      ],
+      "size": [
+        0.04,
+        0.085
+      ],
+      "sizeCurve": [
+        [
+          0,
+          1
+        ],
+        [
+          0.7,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "colors": [
+        "#b98350",
+        "#d6a873",
+        "#8f5f37"
+      ]
+    }
+  ]
+}

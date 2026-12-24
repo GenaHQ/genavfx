@@ -1,0 +1,105 @@
+{
+  "schemaVersion": "1.0",
+  "id": "portal",
+  "name": "Portal",
+  "category": "magic",
+  "emitters": [
+    {
+      "sprite": "glow",
+      "facing": "surface",
+      "space": "local",
+      "volume": {
+        "kind": "point"
+      },
+      "rate": 1.25,
+      "loop": true,
+      "lifetime": [
+        1.6,
+        1.6
+      ],
+      "additive": 0.75,
+      "intensity": 0.4,
+      "sizeCurve": [
+        [
+          0,
+          0.75
+        ],
+        [
+          0.5,
+          1
+        ],
+        [
+          1,
+          0.8
+        ]
+      ],
+      "opacityCurve": [
+        [
+          0,
+          0
+        ],
+        [
+          0.5,
+          0.55
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "size": [
+        2.3,
+        2.3
+      ],
+      "colors": [
+        "#fff1b8"
+      ]
+    },
+    {
+      "sprite": "sparkle",
+      "facing": "camera",
+      "space": "local",
+      "volume": {
+        "kind": "disc",
+        "radius": 0.85,
+        "inner": 0.8
+      },
+      "rate": 9,
+      "loop": true,
+      "lifetime": [
+        0.8,
+        1.3
+      ],
+      "speed": [
+        -0.65,
+        -0.4
+      ],
+      "orbit": 1.7,
+      "additive": 0.5,
+      "intensity": 1.2,
+      "sizeCurve": [
+        [
+          0,
+          0
+        ],
+        [
+          0.4,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "size": [
+        0.08,
+        0.2
+      ],
+      "colors": [
+        "#ffffff",
+        "#ffe9a3",
+        "#79dbac"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,182 @@
+{
+  "schemaVersion": "1.0",
+  "id": "bubble-wake",
+  "name": "Bubble Wake",
+  "category": "water",
+  "emitters": [
+    {
+      "sprite": "ring",
+      "facing": "camera",
+      "space": "world",
+      "volume": {
+        "kind": "sphere",
+        "radius": 0.14,
+        "inner": 0
+      },
+      "perMeter": 10,
+      "rate": 6,
+      "loop": true,
+      "lifetime": [
+        0.8,
+        1.4
+      ],
+      "speed": [
+        0.05,
+        0.3
+      ],
+      "inheritVelocity": 0.18,
+      "drag": 1.8,
+      "gravity": -0.14,
+      "turbulence": {
+        "strength": 0.7,
+        "frequency": 1.6
+      },
+      "size": [
+        0.08,
+        0.19
+      ],
+      "sizeCurve": [
+        [
+          0,
+          0.55
+        ],
+        [
+          0.3,
+          1
+        ],
+        [
+          1,
+          1.15
+        ]
+      ],
+      "opacityCurve": [
+        [
+          0,
+          0
+        ],
+        [
+          0.12,
+          0.95
+        ],
+        [
+          0.85,
+          0.8
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "colors": [
+        "#ffffff",
+        "#dff8ff",
+        "#bfefff"
+      ]
+    },
+    {
+      "sprite": "disc",
+      "facing": "camera",
+      "space": "world",
+      "volume": {
+        "kind": "sphere",
+        "radius": 0.16,
+        "inner": 0
+      },
+      "perMeter": 9,
+      "rate": 5,
+      "loop": true,
+      "lifetime": [
+        0.5,
+        0.95
+      ],
+      "speed": [
+        0.05,
+        0.25
+      ],
+      "inheritVelocity": 0.1,
+      "drag": 2.2,
+      "gravity": -0.09,
+      "turbulence": {
+        "strength": 0.5,
+        "frequency": 2
+      },
+      "size": [
+        0.035,
+        0.075
+      ],
+      "opacityCurve": [
+        [
+          0,
+          0
+        ],
+        [
+          0.15,
+          0.85
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "colors": [
+        "#ffffff",
+        "#e8fbff"
+      ]
+    },
+    {
+      "sprite": "puff",
+      "facing": "camera",
+      "space": "world",
+      "volume": {
+        "kind": "sphere",
+        "radius": 0.08,
+        "inner": 0
+      },
+      "perMeter": 2.5,
+      "loop": true,
+      "lifetime": [
+        0.5,
+        0.85
+      ],
+      "inheritVelocity": 0.08,
+      "drag": 2,
+      "gravity": -0.03,
+      "angle": [
+        -3,
+        3
+      ],
+      "size": [
+        0.24,
+        0.4
+      ],
+      "sizeCurve": [
+        [
+          0,
+          0.5
+        ],
+        [
+          1,
+          1.4
+        ]
+      ],
+      "opacityCurve": [
+        [
+          0,
+          0
+        ],
+        [
+          0.25,
+          0.34
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "colors": [
+        "#e8fbff",
+        "#ffffff"
+      ]
+    }
+  ]
+}

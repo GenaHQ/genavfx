@@ -12,6 +12,64 @@ import type { PresetMetadata, Shape } from "./catalog";
 export { type PresetMetadata, presets, type Shape } from "./catalog";
 
 import init, { World } from "./generated/genavfx_wasm.js";
+import { ParticleStage } from "./particles";
+import { Swarm, type SwarmOptions } from "./swarm";
+
+export {
+	AttachedEmitter,
+	type AttachedEmitterOptions,
+	type BodyMotion,
+	type BurstOptions,
+	type MountPose,
+	type MountSource,
+	type ParticleSource,
+	pointVelocity,
+} from "./attached-emitter";
+export { AttachedEmitterSet, type SwapOptions } from "./attached-emitter-set";
+export {
+	type ImpactMaterial,
+	type ImpactMaterialName,
+	type ImpactResponse,
+	impactMaterials,
+	impactResponse,
+} from "./impact-response";
+export { LinkEmitter, type LinkEmitterOptions } from "./link-emitter";
+export {
+	type ParticleDocument,
+	ParticleEffect,
+	type ParticleEmitter,
+	type ParticlePresetName,
+	ParticleStage,
+	ParticleTrail,
+	type ParticleVolume,
+	type PlayOptions,
+	particlePresets,
+	particleSprites,
+	type Quadruple,
+	type TrailOptions,
+	type Triple,
+} from "./particles";
+export {
+	Path,
+	PathEmitter,
+	type PathEmitterOptions,
+	type PathPlace,
+} from "./path-emitter";
+export {
+	type PresentationHost,
+	type PresentationMoment,
+	type PresentationSubmitOptions,
+	PresentationTimeline,
+	type PresentationTimelineOptions,
+} from "./presentation-timeline";
+export {
+	Swarm,
+	type SwarmOptions,
+	type SwarmStyle,
+	swarmStride,
+	swarmStyles,
+} from "./swarm";
+
 /** Studio effect document. Rust rejects unknown fields and values outside the noted ranges. */
 export interface Effect {
 	/** Format version. */
@@ -50,6 +108,32 @@ export async function createRuntime(bytes?: BufferSource): Promise<Runtime> {
 		throw Error("WebAssembly required for live effects");
 	const { memory } = await init(bytes ? { module_or_path: bytes } : undefined);
 	return new Runtime(memory);
+}
+/**
+ * Load the Wasm module and create a stage for pooled particle effects. Call `dispose` when finished.
+ * @param bytes Wasm binary to use instead of fetching the bundled file. Ignored once the module has loaded.
+ * @throws Error when WebAssembly is unavailable. Loading failures also reject.
+ */
+export async function createParticleStage(
+	bytes?: BufferSource,
+): Promise<ParticleStage> {
+	if (typeof WebAssembly === "undefined")
+		throw Error("WebAssembly required for live effects");
+	const { memory } = await init(bytes ? { module_or_path: bytes } : undefined);
+	return new ParticleStage(memory);
+}
+/**
+ * Load the Wasm module and create a flock. Invalid counts and styles reject with a string from Rust.
+ * @param bytes Wasm module to use instead of loading the file next to the package.
+ */
+export async function createSwarm(
+	options: SwarmOptions,
+	bytes?: BufferSource,
+): Promise<Swarm> {
+	if (typeof WebAssembly === "undefined")
+		throw Error("WebAssembly required for live effects");
+	const { memory } = await init(bytes ? { module_or_path: bytes } : undefined);
+	return new Swarm(memory, options);
 }
 function handle(id: number): number {
 	if (!Number.isInteger(id) || id < 1 || id > 0xffffffff)
@@ -279,3 +363,32 @@ export {
  * array with the reaction ID (0 for none) and mark expiry in milliseconds per contact.
  */
 export { floorContacts } from "./generated/genavfx_wasm.js";
+
+export {
+	AmbientEmitter,
+	type AmbientEmitterOptions,
+	type AmbientLayer,
+	type AmbientPreset,
+	type AmbientPresetName,
+	ambientPresets,
+	CameraImpulse,
+	type CameraImpulseLimits,
+	type CameraImpulseOptions,
+	type CameraOffset,
+	type FootContact,
+	FootImpacts,
+	type FootImpactsOptions,
+	type FootSurface,
+	type FootSurfaceName,
+	footSurfaces,
+	ShiftableStage,
+	type TemporalAddress,
+	type TemporalBridgeHost,
+	type TemporalBridgeOptions,
+	type TemporalClearReason,
+	type TemporalEvent,
+	TemporalEventBridge,
+	type TemporalId,
+	type TemporalMoment,
+	type TemporalQuality,
+} from "./temporal/index";

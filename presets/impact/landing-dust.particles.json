@@ -1,0 +1,125 @@
+{
+  "schemaVersion": "1.0",
+  "id": "landing-dust",
+  "name": "Landing Dust",
+  "category": "impact",
+  "emitters": [
+    {
+      "sprite": "puff",
+      "facing": "camera",
+      "space": "world",
+      "volume": {
+        "kind": "disc",
+        "radius": 0.22,
+        "inner": 0.6
+      },
+      "burst": 14,
+      "lifetime": [
+        0.35,
+        0.7
+      ],
+      "speed": [
+        1.4,
+        3.0
+      ],
+      "lift": [
+        0.15,
+        0.7
+      ],
+      "drag": 5.5,
+      "gravity": -0.05,
+      "angle": [
+        -3,
+        3
+      ],
+      "spin": [
+        -1.5,
+        1.5
+      ],
+      "sizeCurve": [
+        [
+          0,
+          0.4
+        ],
+        [
+          0.25,
+          1
+        ],
+        [
+          1,
+          0.55
+        ]
+      ],
+      "opacityCurve": [
+        [
+          0,
+          0.95
+        ],
+        [
+          0.5,
+          0.8
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "size": [
+        0.22,
+        0.42
+      ],
+      "colors": [
+        "#fff5da",
+        "#f3e2bd",
+        "#ffffff"
+      ]
+    },
+    {
+      "sprite": "disc",
+      "facing": "camera",
+      "space": "world",
+      "volume": {
+        "kind": "disc",
+        "radius": 0.2,
+        "inner": 0.5
+      },
+      "burst": 6,
+      "lifetime": [
+        0.3,
+        0.55
+      ],
+      "speed": [
+        1.2,
+        2.6
+      ],
+      "lift": [
+        1.2,
+        2.4
+      ],
+      "gravity": 0.8,
+      "drag": 1,
+      "sizeCurve": [
+        [
+          0,
+          1
+        ],
+        [
+          0.7,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "size": [
+        0.05,
+        0.1
+      ],
+      "colors": [
+        "#f3e2bd",
+        "#fffdf5"
+      ]
+    }
+  ]
+}

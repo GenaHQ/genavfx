@@ -1,0 +1,168 @@
+{
+  "schemaVersion": "1.0",
+  "id": "surface-wake",
+  "name": "Surface Wake",
+  "category": "water",
+  "emitters": [
+    {
+      "sprite": "ring",
+      "facing": "surface",
+      "space": "world",
+      "volume": {
+        "kind": "disc",
+        "radius": 0.05,
+        "inner": 0
+      },
+      "perMeter": 3,
+      "loop": true,
+      "lifetime": [
+        0.6,
+        0.9
+      ],
+      "size": [
+        0.6,
+        0.85
+      ],
+      "sizeCurve": [
+        [
+          0,
+          0.25
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "opacityCurve": [
+        [
+          0,
+          0.7
+        ],
+        [
+          0.5,
+          0.35
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "colors": [
+        "#e8fffc",
+        "#ffffff"
+      ]
+    },
+    {
+      "sprite": "puff",
+      "facing": "camera",
+      "space": "world",
+      "volume": {
+        "kind": "disc",
+        "radius": 0.14,
+        "inner": 0.6
+      },
+      "perMeter": 9,
+      "loop": true,
+      "lifetime": [
+        0.35,
+        0.7
+      ],
+      "speed": [
+        0.15,
+        0.5
+      ],
+      "lift": [
+        0.05,
+        0.35
+      ],
+      "drag": 3,
+      "angle": [
+        -3,
+        3
+      ],
+      "size": [
+        0.09,
+        0.19
+      ],
+      "sizeCurve": [
+        [
+          0,
+          0.6
+        ],
+        [
+          0.4,
+          1
+        ],
+        [
+          1,
+          0.5
+        ]
+      ],
+      "opacityCurve": [
+        [
+          0,
+          0.8
+        ],
+        [
+          0.5,
+          0.55
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "colors": [
+        "#ffffff",
+        "#dff8f5"
+      ]
+    },
+    {
+      "sprite": "disc",
+      "facing": "camera",
+      "space": "world",
+      "volume": {
+        "kind": "disc",
+        "radius": 0.12,
+        "inner": 0.5
+      },
+      "perMeter": 4,
+      "loop": true,
+      "lifetime": [
+        0.25,
+        0.45
+      ],
+      "speed": [
+        0.3,
+        0.8
+      ],
+      "lift": [
+        0.6,
+        1.4
+      ],
+      "gravity": 0.6,
+      "size": [
+        0.03,
+        0.065
+      ],
+      "sizeCurve": [
+        [
+          0,
+          1
+        ],
+        [
+          0.7,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "colors": [
+        "#bff4f0",
+        "#ffffff"
+      ]
+    }
+  ]
+}

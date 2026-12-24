@@ -73,6 +73,10 @@ Every catalog preset has its own motion `shape`, and a Rust test rejects two pre
 5. **Update the expected preset count** in the Rust test in `crates/genavfx-core/src/lib.rs` and in `tests/browser.mjs`. The catalog capture in `tests/browser.mjs` also has a fixed sheet size, which may need another row.
 6. **Regenerate and check:** run `bun run wasm`, `cargo test --workspace`, `bun run test`, `bun run build` and `bun run smoke`. Together they check that the preset passes both validators, stays inside the culling bounds and has a distinct, visible thumbnail.
 
+## Add a particle preset
+
+Particle presets need no Rust. Add `presets/<folder>/<id>.particles.json`, starting from [Landing Dust](presets/impact/landing-dust.particles.json), and register it in `packages/core/src/particle-catalog.ts`. The file name must match the `id`. `cargo test` and `bun run test` pick it up, and `bun run test-examples` checks that it is visible. List it in the [guide](docs/guides/particles.md).
+
 ## Verify your change
 
 Run these from the repository root. Browser tests of the apps and examples need `bun run build` first.
@@ -107,6 +111,11 @@ For the area you touched:
 | Studio | `bun run smoke` |
 | Combat | `bun run test-combat` |
 | Character | `bun run test-character` |
+| Gameplay particles | `bun run build-examples`, then `node tests/particles.mjs` |
+| Strokes, paths and swarms | `bun run build-examples`, then `node tests/drawing.mjs` |
+| Mechanical effects | `bun run build-examples`, then `node tests/mechanical.mjs`. Timings: `bun tools/benchmark/mechanical.ts` and `node tests/mechanical.mjs --benchmark` |
+| Temporal effects | `node tests/temporal.mjs`. Timings: `bun tools/benchmark/temporal.ts` and `node tests/temporal.mjs --benchmark` |
+| Water, plants and air | `bun run build-examples`, then `node tests/planet.mjs` |
 | Minimal examples | `bun run build-examples`, then `bun run test-examples` |
 | Lab | `bun run test-lab` |
 | Scenes and links between workspaces | `bun run test-workspaces` |

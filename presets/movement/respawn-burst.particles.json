@@ -1,0 +1,146 @@
+{
+  "schemaVersion": "1.0",
+  "id": "respawn-burst",
+  "name": "Respawn Burst",
+  "category": "movement",
+  "emitters": [
+    {
+      "sprite": "glow",
+      "facing": "camera",
+      "space": "local",
+      "volume": {
+        "kind": "point"
+      },
+      "burst": 1,
+      "lifetime": [
+        0.45,
+        0.45
+      ],
+      "additive": 1,
+      "sizeCurve": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0.35
+        ]
+      ],
+      "opacityCurve": [
+        [
+          0,
+          0.8
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "size": [
+        2.4,
+        2.4
+      ],
+      "colors": [
+        "#dff4ff"
+      ]
+    },
+    {
+      "sprite": "sparkle",
+      "facing": "camera",
+      "space": "local",
+      "volume": {
+        "kind": "sphere",
+        "radius": 0.95,
+        "inner": 0.85
+      },
+      "burst": 18,
+      "lifetime": [
+        0.35,
+        0.55
+      ],
+      "speed": [
+        -1.9,
+        -1.4
+      ],
+      "orbit": 2.4,
+      "additive": 0.5,
+      "intensity": 1.2,
+      "sizeCurve": [
+        [
+          0,
+          0.1
+        ],
+        [
+          0.5,
+          1
+        ],
+        [
+          1,
+          0.2
+        ]
+      ],
+      "size": [
+        0.14,
+        0.32
+      ],
+      "colors": [
+        "#ffffff",
+        "#8dd9ff",
+        "#ffd45c"
+      ]
+    },
+    {
+      "sprite": "puff",
+      "facing": "camera",
+      "space": "world",
+      "volume": {
+        "kind": "disc",
+        "radius": 0.25,
+        "inner": 0.5
+      },
+      "burst": 9,
+      "delay": 0.32,
+      "lifetime": [
+        0.4,
+        0.7
+      ],
+      "speed": [
+        1,
+        2.2
+      ],
+      "drag": 4.5,
+      "sizeCurve": [
+        [
+          0,
+          0.35
+        ],
+        [
+          0.35,
+          0.9
+        ],
+        [
+          1,
+          1.15
+        ]
+      ],
+      "opacityCurve": [
+        [
+          0,
+          0.9
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "size": [
+        0.2,
+        0.38
+      ],
+      "colors": [
+        "#ffffff"
+      ]
+    }
+  ]
+}

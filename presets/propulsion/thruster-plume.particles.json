@@ -1,0 +1,198 @@
+{
+  "schemaVersion": "1.0",
+  "id": "thruster-plume",
+  "name": "Thruster Plume",
+  "category": "propulsion",
+  "emitters": [
+    {
+      "sprite": "glow",
+      "facing": "camera",
+      "space": "world",
+      "volume": {
+        "kind": "cone",
+        "radius": 0.05,
+        "angle": 0.1
+      },
+      "rate": 80,
+      "loop": true,
+      "lifetime": [
+        0.16,
+        0.26
+      ],
+      "speed": [
+        4.5,
+        6.5
+      ],
+      "inheritVelocity": 1,
+      "drag": 2.2,
+      "size": [
+        0.24,
+        0.36
+      ],
+      "sizeCurve": [
+        [
+          0,
+          0.75
+        ],
+        [
+          0.25,
+          1
+        ],
+        [
+          1,
+          0.3
+        ]
+      ],
+      "opacityCurve": [
+        [
+          0,
+          0.95
+        ],
+        [
+          0.6,
+          0.7
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "colors": [
+        "#fff0b8",
+        "#ffd166",
+        "#ffb347"
+      ],
+      "endColor": "#ff5a1f",
+      "intensity": 1.15,
+      "additive": 0.6
+    },
+    {
+      "sprite": "streak",
+      "facing": "velocity",
+      "space": "world",
+      "volume": {
+        "kind": "cone",
+        "radius": 0.04,
+        "angle": 0.16
+      },
+      "rate": 26,
+      "loop": true,
+      "lifetime": [
+        0.14,
+        0.26
+      ],
+      "speed": [
+        6.5,
+        9.5
+      ],
+      "inheritVelocity": 1,
+      "drag": 1.5,
+      "aspect": 7,
+      "size": [
+        0.24,
+        0.42
+      ],
+      "sizeCurve": [
+        [
+          0,
+          0.5
+        ],
+        [
+          0.3,
+          1
+        ],
+        [
+          1,
+          0.2
+        ]
+      ],
+      "opacityCurve": [
+        [
+          0,
+          1
+        ],
+        [
+          0.7,
+          0.8
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "colors": [
+        "#ffffff",
+        "#fff2b8",
+        "#ffd27a"
+      ],
+      "additive": 1
+    },
+    {
+      "sprite": "puff",
+      "facing": "camera",
+      "space": "world",
+      "volume": {
+        "kind": "cone",
+        "radius": 0.06,
+        "angle": 0.22
+      },
+      "rate": 18,
+      "loop": true,
+      "lifetime": [
+        0.45,
+        0.8
+      ],
+      "speed": [
+        2.2,
+        3.6
+      ],
+      "inheritVelocity": 0.55,
+      "drag": 2.6,
+      "angle": [
+        -3,
+        3
+      ],
+      "spin": [
+        -1.2,
+        1.2
+      ],
+      "size": [
+        0.22,
+        0.36
+      ],
+      "sizeCurve": [
+        [
+          0,
+          0.45
+        ],
+        [
+          0.4,
+          1
+        ],
+        [
+          1,
+          1.6
+        ]
+      ],
+      "opacityCurve": [
+        [
+          0,
+          0
+        ],
+        [
+          0.2,
+          0.42
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "colors": [
+        "#f4f6fa",
+        "#dfe6ee",
+        "#ffffff"
+      ]
+    }
+  ]
+}

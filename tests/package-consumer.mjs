@@ -1,8 +1,11 @@
 // Prove that the packages built under dist/npm work in an unrelated project.
 //
 // Installs them into a throwaway folder outside the workspace, type-checks and
-// bundles the two minimal examples there and checks that both pages draw.
-// Run `bun run build-packages` first.
+// bundles the two minimal examples, two usage examples of the particle
+// playground and those of the mechanical bench and the temporal track there,
+// checks that the pages draw and that the packages hold no path of the machine
+// they were built on. Run `bun run build-packages` first.
+// THREE_VERSION=0.187.0 checks another version of the peer range.
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -17,12 +20,21 @@ import {
 	writeFile,
 } from "node:fs/promises";
 import { createRequire } from "node:module";
-import { tmpdir } from "node:os";
-import { dirname, join, relative, resolve, sep } from "node:path";
+import { homedir, tmpdir } from "node:os";
+import { basename, dirname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
 import { PNG } from "pngjs";
 import { preview } from "vite";
+import {
+	usageExample as mechanicalExample,
+	usageNames,
+} from "../examples/three-mechanical/src/usage-example.ts";
+import { usageExample } from "../examples/three-particles/src/usage-example.ts";
+import {
+	usageExample as temporalExample,
+	usageNames as temporalNames,
+} from "../examples/three-temporal/src/usage-example.ts";
 import { patient } from "./ci-timeout.mjs";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
@@ -32,6 +44,118 @@ const names = ["core", "three", "pixi", "recorder", "combat"];
 const pages = [
 	{ page: "index", example: "three-minimal" },
 	{ page: "pixi", example: "pixi-minimal" },
+];
+// The particle playground writes a program for the settings it shows. Run one
+// with a preset and one with a document of its own, where every option is set.
+const usage = {
+	strength: 2,
+	scale: 1.6,
+	loop: true,
+	budget: [1, 10000],
+	timeScale: 1,
+	background: "#101828",
+};
+const particlePages = [
+	{ page: "particles-preset" },
+	{ page: "particles-document", own: true },
+];
+// Every program of the mechanical bench is type-checked, and the one that needs both packages most is run.
+const mechanicalPages = [{ page: "mechanical-sequence" }];
+const mechanicalValues = {
+	impact: { material: "metal", impulse: 5, tilt: 20 },
+	spring: { radius: 0.5, color: "#ffd45c" },
+	bell: { intensity: 0.8, turn: 35, color: "#ffe08a" },
+	goal: { budget: 60, scale: 0.7 },
+	pulse: {
+		run: true,
+		duration: 1.6,
+		reverse: false,
+		width: 0.16,
+		color: "#ffd45c",
+	},
+	split: { duration: 0.9, color: "#8ff0c8" },
+	airflow: { on: true, length: 3, width: 0.9, angle: 8, speed: 3, strength: 1 },
+	magnet: {
+		on: true,
+		sway: true,
+		ax: -1.5,
+		ay: 1.1,
+		bx: 1.2,
+		by: 1.3,
+		color: "#8fd0ff",
+	},
+	beam: { on: false, width: 0.05, color: "#ff6b5c" },
+	splash: { speed: 5, immersion: 1, scale: 1 },
+	wake: { speed: 3, immersion: 0.5, scale: 1 },
+	trail: {
+		minSpeed: 2.5,
+		lifetime: 0.35,
+		width: 0.3,
+		speed: 6,
+		color: "#fff1b8",
+	},
+	sequence: {},
+};
+// The programs of the temporal track have no camera or loop of their own. This page draws several effects at once.
+const temporalPages = [{ page: "temporal-portal" }];
+const temporalPage = `import { CameraImpulse, createParticleStage, FootImpacts, ShiftableStage, TemporalEventBridge } from "@genavfx/core";
+import { ParticleView } from "@genavfx/three/particles";
+import { ClockFragments, LayeredPortal, TemporalGroup } from "@genavfx/three/temporal";
+import { PerspectiveCamera, Scene, WebGLRenderer } from "three";
+
+const renderer = new WebGLRenderer({ canvas: document.querySelector("canvas") as HTMLCanvasElement });
+renderer.setSize(innerWidth, innerHeight);
+const scene = new Scene();
+const camera = new PerspectiveCamera(50, innerWidth / innerHeight, 0.1, 50);
+const effects = new TemporalGroup({ quality: "medium" });
+const portal = effects.add(new LayeredPortal());
+const clock = effects.add(new ClockFragments());
+const impulse = new CameraImpulse();
+const inner = await createParticleStage();
+const stage = new ShiftableStage(inner);
+const feet = new FootImpacts(stage);
+const view = new ParticleView();
+const bridge = new TemporalEventBridge<string>({
+	clear() {
+		impulse.clear();
+		stage.clear();
+	},
+	advance(seconds) {
+		stage.update(seconds);
+	},
+	play(_event, { time, seed }) {
+		impulse.add({ time, seed });
+		feet.contact({ position: [0, -1, 0], surface: "stone", seed });
+	},
+});
+scene.add(effects.object, view.object);
+portal.place([0, 0, 0]);
+clock.place([0, 0, 1]);
+bridge.start("run");
+bridge.emit({ tick: 5, id: "open", event: "open" });
+let tick = 0;
+renderer.setAnimationLoop(() => {
+	bridge.advanceTo(++tick);
+	portal.update(tick / 60, 0.55);
+	clock.update(tick / 60, 1);
+	view.update(stage);
+	const { position } = impulse.sample(tick / 60);
+	camera.position.set(position[0], position[1], 6 + position[2]);
+	renderer.render(scene, camera);
+});
+addEventListener("pagehide", () => {
+	renderer.setAnimationLoop(null);
+	effects.dispose();
+	view.dispose();
+	inner.dispose();
+	renderer.dispose();
+});
+`;
+const allPages = [
+	...pages,
+	...particlePages,
+	...mechanicalPages,
+	...temporalPages,
 ];
 const url = "http://127.0.0.1:4290";
 const wasmName = "genavfx_wasm_bg.wasm";
@@ -64,7 +188,7 @@ async function pinnedVersions() {
 	);
 	return {
 		dependencies: {
-			three: three.devDependencies.three,
+			three: process.env.THREE_VERSION ?? three.devDependencies.three,
 			"pixi.js": pixi.devDependencies["pixi.js"],
 		},
 		devDependencies: {
@@ -72,6 +196,56 @@ async function pinnedVersions() {
 			"@types/three": types.version,
 		},
 	};
+}
+
+/** Built files must not name a folder of this machine or a source map that leads there. */
+async function verifyContents() {
+	const folders = [root, homedir()].flatMap((path) => {
+		const plain = path.replace(/[\\/]+$/, "");
+		return [plain, plain.replaceAll("\\", "/"), plain.replaceAll("\\", "\\\\")];
+	});
+	let count = 0;
+	for (const name of names)
+		for (const file of await filesIn(join(built, name))) {
+			count++;
+			const where = relative(built, file);
+			assert(
+				/\.(js|ts|json|wasm|txt|html|md)$|^(LICENSE|NOTICE)$/.test(
+					basename(file),
+				),
+				`${where} is not a file of a package`,
+			);
+			// The generated Wasm embeds paths of the machine that built it, see docs/KNOWN_ISSUES.md.
+			if (file.endsWith(".wasm")) continue;
+			const text = (await readFile(file, "utf8")).toLowerCase();
+			for (const folder of folders)
+				assert(
+					!text.includes(folder.toLowerCase()),
+					`${where} names ${folder}`,
+				);
+			assert(!text.includes("sourcemappingurl"), `${where} has a source map`);
+		}
+	const manifest = await readJson(join(built, "three/package.json"));
+	for (const name of ["./mechanical", "./temporal"]) {
+		const entry = manifest.exports[name];
+		for (const path of [entry.types, entry.default])
+			assert((await readFile(join(built, "three", path), "utf8")).length > 0);
+	}
+	console.log(`${count} built files name no folder of this machine`);
+}
+
+/** One copy of Three.js, whichever package asks for it. */
+async function verifySingleThree(dir) {
+	const from = (path) =>
+		realpath(createRequire(join(dir, path)).resolve("three"));
+	const own = await from("package.json");
+	for (const name of ["three", "recorder"])
+		assert.equal(
+			await from(`node_modules/@genavfx/${name}/package.json`),
+			own,
+			`@genavfx/${name} brings a Three.js of its own`,
+		);
+	console.log("Every package uses the same Three.js");
 }
 
 async function createProject(dir) {
@@ -117,7 +291,7 @@ async function createProject(dir) {
 	});
 	await writeFile(
 		join(dir, "vite.config.js"),
-		`export default { build: { rolldownOptions: { input: ${JSON.stringify(pages.map(({ page }) => `${page}.html`))} } } };\n`,
+		`export default { build: { rolldownOptions: { input: ${JSON.stringify(allPages.map(({ page }) => `${page}.html`))} } } };\n`,
 	);
 	await mkdir(join(dir, "src"));
 	for (const { page, example } of pages) {
@@ -130,16 +304,88 @@ async function createProject(dir) {
 			html.replace("/src/main.ts", `/src/${page}.ts`),
 		);
 	}
+	const [preset, own] = await Promise.all(
+		["magic/portal-open", "energy/energy-charge"].map((path) =>
+			readJson(join(root, `presets/${path}.particles.json`)),
+		),
+	);
+	const template = await readFile(
+		join(root, "examples/three-minimal/index.html"),
+		"utf8",
+	);
+	for (const { page, own: custom } of particlePages) {
+		const extra = custom && {
+			document: own,
+			tint: "#ffffff",
+			seed: 7,
+			timeScale: 0.5,
+			budget: [0.9, 500],
+		};
+		await writeFile(
+			join(dir, `src/${page}.ts`),
+			usageExample({
+				...usage,
+				document: preset,
+				bundled: !custom,
+				position: [0, 1, 0],
+				...extra,
+			}),
+		);
+		await writeFile(
+			join(dir, `${page}.html`),
+			template.replace("/src/main.ts", `/src/${page}.ts`),
+		);
+	}
+	assert.deepEqual(
+		Object.keys(mechanicalValues).sort(),
+		[...usageNames].sort(),
+	);
+	for (const name of usageNames)
+		await writeFile(
+			join(dir, `src/mechanical-${name}.ts`),
+			mechanicalExample(name, mechanicalValues[name], {
+				quality: name === "airflow" ? "low" : "high",
+				budget: name === "airflow" ? [0.4, 1500] : [1, 10000],
+				speed: name === "split" ? 0.5 : 1,
+				seed: 1,
+			}),
+		);
+	for (const { page } of mechanicalPages)
+		await writeFile(
+			join(dir, `${page}.html`),
+			template.replace("/src/main.ts", `/src/${page}.ts`),
+		);
+	for (const quality of ["high", "off"])
+		for (const name of temporalNames)
+			await writeFile(
+				join(dir, `src/temporal-${name}-${quality}.ts`),
+				temporalExample(name, { quality, reducedMotion: false, seed: 7 }),
+			);
+	for (const { page } of temporalPages) {
+		await writeFile(join(dir, `src/${page}.ts`), temporalPage);
+		await writeFile(
+			join(dir, `${page}.html`),
+			template.replace("/src/main.ts", `/src/${page}.ts`),
+		);
+	}
 	// Broken declarations resolve to any, which would accept these mistakes.
 	await writeFile(
 		join(dir, "src/entries.ts"),
 		`import { Combat, Combo } from "@genavfx/combat";
-import { Composition, createRuntime, floorContacts, makeLayer } from "@genavfx/core";
+import { AmbientEmitter, CameraImpulse, Composition, createParticleStage, createRuntime, floorContacts, FootImpacts, impactResponse, makeLayer, PresentationTimeline, ShiftableStage, TemporalEventBridge, type ParticleDocument, type PlayOptions, type TrailOptions } from "@genavfx/core";
 import { createPreview, PixiAdapter } from "@genavfx/pixi";
 import { exportSpriteSheet } from "@genavfx/recorder";
 import { AtlasCache, Preview, ThreeAdapter } from "@genavfx/three";
+import { AtmosphereGlow } from "@genavfx/three/atmosphere";
+import { SurfaceFlow } from "@genavfx/three/flow";
+import { Foliage } from "@genavfx/three/foliage";
 import { LabRenderer } from "@genavfx/three/lab";
+import { MechanicalEffects, type MotionTrail, type PathPulse } from "@genavfx/three/mechanical";
+import { GlowPulse, ParticleView } from "@genavfx/three/particles";
 import { createDuelStage, cue } from "@genavfx/three/scenes";
+import { surfacePresets } from "@genavfx/three/surface-presets";
+import { ClockFragments, DashBurst, FractureFront, LayeredPortal, MaterialSweep, SpeedStreaks, TemporalEcho, TemporalGroup, TravelRibbon } from "@genavfx/three/temporal";
+import { OceanMaterial } from "@genavfx/three/water";
 
 type IsAny<T> = 0 extends 1 & T ? true : false;
 type Typed<T> = IsAny<T> extends true ? never : T;
@@ -150,6 +396,31 @@ export const entries = [
 	typed<typeof Combo>(Combo),
 	typed<typeof Composition>(Composition),
 	typed<typeof createRuntime>(createRuntime),
+	typed<typeof createParticleStage>(createParticleStage),
+	typed<typeof GlowPulse>(GlowPulse),
+	typed<typeof ParticleView>(ParticleView),
+	typed<typeof MechanicalEffects>(MechanicalEffects),
+	typed<typeof impactResponse>(impactResponse),
+	typed<typeof PresentationTimeline>(PresentationTimeline),
+	typed<typeof AmbientEmitter>(AmbientEmitter),
+	typed<typeof CameraImpulse>(CameraImpulse),
+	typed<typeof FootImpacts>(FootImpacts),
+	typed<typeof ShiftableStage>(ShiftableStage),
+	typed<typeof TemporalEventBridge>(TemporalEventBridge),
+	typed<typeof ClockFragments>(ClockFragments),
+	typed<typeof DashBurst>(DashBurst),
+	typed<typeof FractureFront>(FractureFront),
+	typed<typeof LayeredPortal>(LayeredPortal),
+	typed<typeof MaterialSweep>(MaterialSweep),
+	typed<typeof SpeedStreaks>(SpeedStreaks),
+	typed<typeof TemporalEcho>(TemporalEcho),
+	typed<typeof TemporalGroup>(TemporalGroup),
+	typed<typeof TravelRibbon>(TravelRibbon),
+	typed<typeof SurfaceFlow>(SurfaceFlow),
+	typed<typeof Foliage>(Foliage),
+	typed<typeof OceanMaterial>(OceanMaterial),
+	typed<typeof AtmosphereGlow>(AtmosphereGlow),
+	typed<typeof surfacePresets>(surfacePresets),
 	typed<typeof floorContacts>(floorContacts),
 	typed<typeof makeLayer>(makeLayer),
 	typed<typeof createPreview>(createPreview),
@@ -167,6 +438,44 @@ export async function mistakes(canvas: HTMLCanvasElement) {
 	const runtime = await createRuntime();
 	// @ts-expect-error A document is not a handle.
 	runtime.spawnEffect({});
+	// @ts-expect-error The normal needs three numbers.
+	(await createParticleStage()).play("sparkle", { normal: [0, 1] });
+	const stage = await createParticleStage();
+	// Every option has a default, and an effect can come from an id or a document.
+	const options: PlayOptions = {};
+	const style: TrailOptions = {};
+	stage.play("sparkle", options).stop();
+	stage.play("my-own-id");
+	stage.trail(style).extend([0, 0, 0]);
+	const ended: Uint32Array = stage.update(0.016);
+	new ParticleView().update(stage);
+	const effects = new MechanicalEffects(stage, { quality: "low" });
+	const pulse: PathPulse = effects.pulse({ points: [[0, 0, 0], [1, 0, 0]] });
+	const trail: MotionTrail = effects.trail();
+	pulse.setProgress(0.5);
+	trail.moveTo(null);
+	effects.impact({ point: [0, 0, 0], response: impactResponse("wood", 3) });
+	// @ts-expect-error There is no such material.
+	impactResponse("jelly", 3);
+	// @ts-expect-error A pulse needs points.
+	effects.pulse({ duration: 1 });
+	// @ts-expect-error An endpoint is a point, an object or null.
+	effects.magnet({ from: "magnet" });
+	// @ts-expect-error An echo needs parts.
+	new TemporalEcho({ count: 3 });
+	// @ts-expect-error There is no such quality.
+	new LayeredPortal({ quality: "best" });
+	// @ts-expect-error A host needs clear, advance and play.
+	new TemporalEventBridge({ play() {} });
+	// @ts-expect-error There is no such air.
+	new AmbientEmitter(new ShiftableStage(stage), "lava");
+	// @ts-expect-error A document needs emitters.
+	const incomplete: ParticleDocument = { schemaVersion: "1.0", id: "a", name: "A", category: "a" };
+	stage.play(incomplete);
+	// @ts-expect-error The streams come from a stage.
+	new ParticleView().update(ended);
+	// @ts-expect-error A trail has no such option.
+	stage.trail({ color: "#ffffff", length: 3 });
 	// @ts-expect-error Packets are a Float32Array.
 	new ThreeAdapter().update("packets");
 	// @ts-expect-error The canvas is required.
@@ -334,7 +643,8 @@ async function verifyPages(dir, wasmPath) {
 			args: ["--enable-unsafe-swiftshader"],
 		});
 		try {
-			for (const { page } of pages) await verifyPage(browser, page, wasmPath);
+			for (const { page } of allPages)
+				await verifyPage(browser, page, wasmPath);
 		} finally {
 			await browser.close();
 		}
@@ -346,9 +656,11 @@ async function verifyPages(dir, wasmPath) {
 const dir = await realpath(await mkdtemp(join(tmpdir(), "genavfx-consumer-")));
 try {
 	assert(!inside(dir, root), `${dir} is inside the workspace`);
+	await verifyContents();
 	await createProject(dir);
 	install(dir);
 	await verifyInstalled(dir);
+	await verifySingleThree(dir);
 	await typecheck(dir);
 	await verifyPages(dir, await bundle(dir));
 	console.log("The built packages work outside the workspace");

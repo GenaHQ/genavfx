@@ -102,26 +102,13 @@
             "maximum": 60
           },
           "quality": {
-            "enum": [
-              "low",
-              "medium",
-              "high",
-              "ultra"
-            ]
+            "enum": ["low", "medium", "high", "ultra"]
           },
           "curve": {
-            "enum": [
-              "linear",
-              "easeIn",
-              "easeOut",
-              "smooth"
-            ]
+            "enum": ["linear", "easeIn", "easeOut", "smooth"]
           },
           "motion": {
-            "enum": [
-              "out",
-              "in"
-            ]
+            "enum": ["out", "in"]
           },
           "count": {
             "type": "integer",
@@ -148,9 +135,5 @@
       }
     }
   },
-  "required": [
-    "version",
-    "name",
-    "layers"
-  ]
+  "required": ["version", "name", "layers"]
 }

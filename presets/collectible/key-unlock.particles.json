@@ -1,0 +1,102 @@
+{
+  "schemaVersion": "1.0",
+  "id": "key-unlock",
+  "name": "Key Unlock",
+  "category": "collectible",
+  "emitters": [
+    {
+      "sprite": "sparkle",
+      "facing": "camera",
+      "space": "local",
+      "volume": {
+        "kind": "disc",
+        "radius": 0.55,
+        "inner": 0.9
+      },
+      "burst": 14,
+      "lifetime": [
+        0.5,
+        0.9
+      ],
+      "orbit": 3.2,
+      "lift": [
+        0.2,
+        0.9
+      ],
+      "additive": 0.5,
+      "intensity": 1.2,
+      "sizeCurve": [
+        [
+          0,
+          0.2
+        ],
+        [
+          0.18,
+          1.15
+        ],
+        [
+          0.35,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "size": [
+        0.14,
+        0.3
+      ],
+      "colors": [
+        "#ffd45c",
+        "#79dbac",
+        "#ffffff"
+      ]
+    },
+    {
+      "sprite": "ring",
+      "facing": "camera",
+      "space": "local",
+      "volume": {
+        "kind": "point"
+      },
+      "burst": 1,
+      "delay": 0.12,
+      "lifetime": [
+        0.5,
+        0.5
+      ],
+      "sizeCurve": [
+        [
+          0,
+          0.2
+        ],
+        [
+          0.4,
+          0.85
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "opacityCurve": [
+        [
+          0,
+          0.95
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "size": [
+        1.9,
+        1.9
+      ],
+      "colors": [
+        "#79dbac"
+      ]
+    }
+  ]
+}

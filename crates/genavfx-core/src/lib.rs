@@ -2,7 +2,8 @@
 //!
 //! [`Effect::parse`] validates a version 1.0 effect document and [`render`] samples it
 //! at a point in time into render packets. [`composition`] is a separate multi-layer
-//! document format with its own instance stream.
+//! document format with its own instance stream. [`particles`] steps pooled particle systems
+//! for gameplay effects that move, stop and react to forces.
 //!
 //! Sampling is stateless: the same document, position, seed and time produce the same
 //! output regardless of what was sampled before. Coordinates are right-handed with Y up,
@@ -28,7 +29,9 @@
 pub mod composition;
 pub mod elements;
 mod metadata;
+pub mod particles;
 pub mod survival;
+pub mod swarm;
 pub use metadata::*;
 mod simulation;
 use serde::{Deserialize, Serialize};
@@ -139,6 +142,11 @@ pub struct Effect {
         deserialize_with = "metadata::optional"
     )]
     pub metadata: Option<PresetMetadata>,
+}
+
+/// Converts a packed `0xRRGGBB` sRGB color to linear RGB. Higher bits are ignored.
+pub fn linear_rgb(color: u32) -> [f32; 3] {
+    simulation::linear(&format!("#{:06x}", color & 0xff_ffff))
 }
 
 /// Returns whether `value` is `#` followed by exactly six hexadecimal digits.

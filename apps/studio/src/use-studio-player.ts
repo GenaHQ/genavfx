@@ -1,13 +1,15 @@
 // Drives the Studio preview: player lifecycle, frame loop, shortcuts and autosave.
-import type { Effect, Runtime } from "@genavfx/core";
+import type { ParticleStage, Runtime } from "@genavfx/core";
 import { Preview } from "@genavfx/three";
 import { useEffect, useRef, useState } from "react";
+import type { LibraryEffect } from "./library-effects";
 import { dashboardSampler } from "./performance-dashboard";
 import { Player, type Profile } from "./player";
 import { storage } from "./studio-draft-storage";
 
 export function useStudioPlayer({
 	runtime,
+	stage,
 	effect,
 	profile,
 	double,
@@ -18,7 +20,8 @@ export function useStudioPlayer({
 	setLibrary,
 }: {
 	runtime: Runtime;
-	effect: Effect;
+	stage: ParticleStage;
+	effect: LibraryEffect;
 	profile: Profile;
 	double: boolean;
 	move: (direction: number) => void;
@@ -40,7 +43,12 @@ export function useStudioPlayer({
 			setError(String(e));
 			return;
 		}
-		const p = new Player(runtime, preview, dashboardSampler(runtime, preview));
+		const p: Player = new Player(
+			runtime,
+			stage,
+			preview,
+			dashboardSampler(runtime, preview, () => p.getParticleStatistics()),
+		);
 		player.current = p;
 		const get = (id: string) => document.getElementById(id) as HTMLElement;
 		const track = get("track") as HTMLInputElement;
@@ -100,11 +108,11 @@ export function useStudioPlayer({
 			resize.disconnect();
 			window.removeEventListener("keydown", shortcuts);
 			cancelAnimationFrame(raf);
-			p.clear();
+			p.dispose();
 			preview.dispose();
 			runtime.disposeRuntime();
 		};
-	}, [runtime, move, setError, setFocus, setTune, setLibrary]);
+	}, [runtime, stage, move, setError, setFocus, setTune, setLibrary]);
 	useEffect(() => {
 		player.current?.sync(effect, profile, double);
 		try {

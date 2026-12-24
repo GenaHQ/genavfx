@@ -1,0 +1,74 @@
+{
+  "schemaVersion": "1.0",
+  "id": "ink-dust",
+  "name": "Ink Dust",
+  "category": "ink",
+  "emitters": [
+    {
+      "sprite": "disc",
+      "facing": "camera",
+      "space": "world",
+      "volume": {
+        "kind": "disc",
+        "radius": 0.09,
+        "inner": 0
+      },
+      "burst": 3,
+      "lifetime": [
+        0.45,
+        0.9
+      ],
+      "speed": [
+        0.1,
+        0.5
+      ],
+      "lift": [
+        0.1,
+        0.9
+      ],
+      "gravity": -0.05,
+      "drag": 1.4,
+      "turbulence": {
+        "strength": 1.6,
+        "frequency": 1.2
+      },
+      "size": [
+        0.04,
+        0.11
+      ],
+      "sizeCurve": [
+        [
+          0,
+          1
+        ],
+        [
+          0.6,
+          0.85
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "opacityCurve": [
+        [
+          0,
+          1
+        ],
+        [
+          0.6,
+          0.9
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "colors": [
+        "#10254d",
+        "#1b3a73",
+        "#2a5298"
+      ]
+    }
+  ]
+}

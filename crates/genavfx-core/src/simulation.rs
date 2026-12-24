@@ -19,7 +19,7 @@ use particles::particles;
 
 type Point = [f32; 3];
 
-fn linear(hex: &str) -> Point {
+pub(crate) fn linear(hex: &str) -> Point {
     let packed = u32::from_str_radix(&hex[1..], 16).expect("validated effect color");
     [16, 8, 0].map(|shift| {
         let v = ((packed >> shift) & 255u32) as f32 / 255.0;
