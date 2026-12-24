@@ -27,8 +27,8 @@ This file follows the structure of [Keep a Changelog](https://keepachangelog.com
 **Studio, Lab, Scenes and Survival**
 
 - The 68 particle presets in the Effects library of the Studio, with thumbnails, search, playback, scrubbing by seed, a second instance, autosave, and JSON import and export. The view frames each effect by the room that its particles take. Their colors and emitters are not editable there.
-- `Preview.add` in `@genavfx/three` shows another object, such as a `ParticleView`, with the effects.
-- Offline Survival arena with six playable heroes, 12 auto attacks, 14 ultimates, skill evolution and six waves.
+- `Preview.add` in `@genavfx/three` shows another object, such as a `ParticleView`, with the effects. `Preview.compile` prepares the shaders of what was added.
+- Offline Survival arena with six playable heroes, 12 auto attacks, 21 ultimates, skill evolution and six waves.
 
 - Standalone VFX laboratory and /lab route with 20 composable primitives, five animated showcases, instanced rendering, shader diagnostics and local JSON round trips.
 - Workspace chooser, floating preview controls, catalog filters and a layer timeline.
@@ -36,7 +36,7 @@ This file follows the structure of [Keep a Changelog](https://keepachangelog.com
 - Lab editing: **New** starts an empty composition, the name is editable in the bar, and Undo and Redo cover every edit. Select, Move, Rotate and Scale work on the preview itself, with the keys 1 to 4.
 - Lab library with presets, blocks, parts and **My FX**, which keeps your own compositions in the browser. Click an item to add it at the playhead, or drag it to the preview or the timeline.
 - Scenes with two original 3D duels, act and shot navigation, cinematic and orbit cameras, local favorites and PNG capture.
-- Six more cinematic scenes with original procedural sets and casts.
+- Seven more cinematic scenes with original procedural sets and casts. The latest, Celestial Court, is a temple court above the clouds where two heroes trade the seven summoned ultimates.
 
 **Combat**
 
@@ -44,7 +44,8 @@ This file follows the structure of [Keep a Changelog](https://keepachangelog.com
 - Combos of two to six strikes with a sparring opponent, scripted dodge, guard and counter beats, a seekable timeline and shot tracking in Cinema.
 - Editable Fight Plans for both knights with mixed attacks, per-step movement and defense, automatic counterattacks, local saves and Cinema tracking.
 - Six more Fight Plans, per-shot Cinema controls, afterimages, parries, weapon clashes, shield fractures, aerial chains, teleport strikes and finishers for both knights.
-- Fourteen Ultimate Skills and eleven editable plans showcasing them, including six with simultaneous casts, a shared impact and Cinematic camera tracking.
+- Twenty-one Ultimate Skills and eighteen editable plans showcasing them, including thirteen with simultaneous casts, a shared impact and Cinematic camera tracking.
+- Seven of the Ultimate Skills summon a form sculpted in code: Imperial Dragon, Vermilion Phoenix, White Tiger, Black Tortoise, Dharma Colossus, Myriad Swords and Buddha Palm. They work in Training, Combo, Fight Plans, Ultimate Clash, Survival and Scenes, and the Effects library of the Studio plays them in the category `summon`. See the [guide](docs/guides/combat.md#summoned-forms).
 - Spatial elemental reactions, interactive terrain and six mixed-element Fight Plans. Training and quick combos support elemental pairs.
 
 **Examples**

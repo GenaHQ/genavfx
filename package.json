@@ -42,7 +42,7 @@
     "test-sheets": "node tests/visual/atlas.mjs",
     "export-sheet": "node tools/capture/export.mjs",
     "smoke": "node tests/browser.mjs",
-    "lint": "biome lint apps/studio/src packages/*/src/*.ts packages/*/src/temporal examples/three-minimal/src examples/three-particles/src examples/three-planet/src examples/three-drawing/src examples/three-attached/src examples/three-mechanical/src examples/three-temporal/src examples/pixi-minimal/src",
+    "lint": "biome lint apps/studio/src packages/*/src/*.ts packages/*/src/temporal packages/*/src/summon examples/three-minimal/src examples/three-particles/src examples/three-planet/src examples/three-drawing/src examples/three-attached/src examples/three-mechanical/src examples/three-temporal/src examples/pixi-minimal/src",
     "format": "biome format apps/studio/src examples/*/src packages/*/src tests tools"
   },
   "devDependencies": {

@@ -28,8 +28,8 @@ try {
 		page.screenshot({ path: `test-results/combat/combo-${name}.png` });
 	await combo(1).waitFor();
 	await page.locator("#cinema").click();
-	assert.equal(await page.locator("#attacks button").count(), 26);
-	for (let i = 0; i < 26; i++) {
+	assert.equal(await page.locator("#attacks button").count(), 33);
+	for (let i = 0; i < 33; i++) {
 		await page.locator("#attacks button").nth(i).click();
 		const length = i % 6 === 0 ? 3 : (i % 6) + 1;
 		await combo(length).click();
@@ -101,7 +101,7 @@ try {
 	assert.equal(await page.locator("#time").getAttribute("max"), "4");
 	assert.deepEqual(errors, []);
 	console.log(
-		"All 26 attacks, dodge, guard, counter, orbit, playback events and return to training passed",
+		"All 33 attacks, dodge, guard, counter, orbit, playback events and return to training passed",
 	);
 } finally {
 	await browser.close();

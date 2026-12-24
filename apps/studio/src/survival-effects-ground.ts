@@ -3,7 +3,8 @@ import * as T from "three";
 // Visual extents in rig metres, in survival/attacks.rs strike order.
 const radii = [
 	3.9, 1.5, 2.55, 1.65, 3.35, 3.1, 3.9, 4.15, 2.55, 3.9, 2.6, 1.5, 4.8, 5.4,
-	3.25, 4, 4.6, 4.2, 3.25, 3.25, 5, 3.25, 3.25, 5, 5.2, 3.25,
+	3.25, 4, 4.6, 4.2, 3.25, 3.25, 5, 3.25, 3.25, 5, 5.2, 3.25, 3.25, 5, 4.8, 5.4,
+	3.25, 3.25, 5.4,
 ];
 
 const vertexShader = `
@@ -54,25 +55,25 @@ void main(){
 			ink=line(q.y,.023)+line(branch,.086)*(1.-smoothstep(.04,.19,q.y));
 			glint=line(q.x-.74,.014)+line(q.x-.68,.01);
 		}
-	}else if(skill==4 || skill==11 || skill==2 || skill==8){
+	}else if(skill==4 || skill==11 || skill==2 || skill==8 || skill==28){
 		// Angular fractures taper toward each ray's outer end.
 		float split=abs(fract(arc*1.59155+.5)-.5);
 		float zig=.19*abs(fract(r*6.+floor(arc*1.59155+.5)*.31)-.5);
 		ink=line(split-zig,.19*(1.-r)+.024);
 		glint=line(split-zig,.034)+.49*line(split+zig-.18,.02);
-	}else if(skill==12 || skill==18 || skill==24 || skill==25){
+	}else if(skill==12 || skill==18 || skill==24 || skill==25 || skill==29 || skill==30 || skill==32){
 		// Inlaid compass points and an opposing row of hollow diamonds.
-		float n=skill==24 ? 5. : skill==25 ? 3. : skill==18 ? 16. : 8.;
+		float n=skill==24 || skill==32 ? 5. : skill==25 ? 3. : skill==18 || skill==30 ? 16. : 8.;
 		float tooth=abs(fract(arc*n/6.2831853+.5)-.5);
 		float outer=abs(fract((a+t)*n/3.141593+.5)-.5);
 		ink=line(abs(r-.58)+tooth*.72-.26,.026)+line(r-.87,.019);
 		glint=line(abs(r-.86)+outer*.27-.066,.017)+line(tooth,.048)*line(r-.6,.31);
-	}else if(skill==5 || skill==10 || skill==19 || skill==20){
+	}else if(skill==5 || skill==10 || skill==19 || skill==20 || skill==26 || skill==27){
 		float plume=sin(a*11.+r*6.-9.*t)+.45*sin(a*21.-r*7.+14.*t);
 		float d=r-.61-.13*plume;
 		ink=line(d,.21)+.4*line(d+.18,.058);
 		glint=line(d-.08,.025)*smoothstep(-.7,.8,plume);
-	}else if(skill==1 || skill==6 || skill==16){
+	}else if(skill==1 || skill==6 || skill==16 || skill==31){
 		float cut=p.y+(skill==16 ? .38*p.x-.23*p.x*p.x : 0.);
 		ink=line(cut,.17)+line(abs(cut)-.24+.13*p.x,.021);
 		glint=line(cut,.026);
@@ -155,7 +156,10 @@ export function groundEffects(rig: T.Scene) {
 			id === 19 ||
 			id === 21 ||
 			id === 22 ||
-			id === 25;
+			id === 25 ||
+			id === 26 ||
+			id === 30 ||
+			id === 31;
 		trail.visible =
 			(beam || pierce || id === 10) && phase > 0.43 && phase < 0.8;
 		if (!trail.visible) return;

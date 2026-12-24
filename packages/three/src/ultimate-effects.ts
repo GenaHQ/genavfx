@@ -1,4 +1,6 @@
 import * as T from "three";
+import { firstSummon } from "./summon/first-summon";
+import { summonUltimates } from "./summon/summon-ultimates";
 import { dragon, phoenix } from "./ultimate-creatures";
 import { illumination } from "./ultimate-illumination";
 import {
@@ -18,6 +20,7 @@ import { rangedUltimates } from "./ultimate-ranged";
 export const ultimateColors = [
 	0xffb624, 0xa264ff, 0x24bbff, 0x63ffe1, 0xff162b, 0x65dcff, 0xe542ff,
 	0xff590b, 0xff791d, 0x19e7dc, 0xb670ff, 0x61ff86, 0xff60ae, 0x78ffda,
+	0xffa52c, 0xff4a2e, 0xbfe6ff, 0x2fd8a8, 0xffd25e, 0x8fc8ff, 0xffc02e,
 ];
 
 export function ultimateEffects(scene: T.Scene) {
@@ -26,6 +29,7 @@ export function ultimateEffects(scene: T.Scene) {
 	root.visible = false;
 	const fx = palette(root);
 	const ranged = rangedUltimates(root, fx);
+	const summon = summonUltimates(root, fx);
 	const illuminate = illumination(scene, fx);
 	const { segment, glow, glyph, blood, hole } = fx;
 	const sky = new T.Mesh(
@@ -58,14 +62,14 @@ export function ultimateEffects(scene: T.Scene) {
 		segment(base, grip, 0.041 * r, color);
 		glow(tip, grip, 0.18 * r, color, 0.92);
 	}
-	return (
+	function draw(
 		id: number,
 		t: number,
 		source: T.Vector3,
 		target: T.Vector3,
 		caster: T.Vector3,
 		{ cyber = false, miss = false, contested = false } = {},
-	) => {
+	) {
 		root.visible = id >= 0 && t > 0 && t < 1;
 		if (!root.visible) {
 			illuminate(0, source, target, target, 0, true);
@@ -80,7 +84,8 @@ export function ultimateEffects(scene: T.Scene) {
 		const foot = offset(center, 0, 0.045 - center.y);
 		const dir = Math.sign(target.x - caster.x) || 1;
 		// Leave contrast for the two-tone core as the two spells overlap.
-		const mix = contested ? 1 - 0.8 * step(t, 0.46, 0.645) : 1;
+		const meet = contested ? step(t, 0.46, 0.645) : 0;
+		const mix = 1 - 0.8 * meet;
 		fx.reset(t, fade * mix, color);
 		illuminate(t, source, center, foot, color, miss);
 		if (cyber && t > 0.42 && t < 0.68) {
@@ -304,7 +309,21 @@ export function ultimateEffects(scene: T.Scene) {
 			}
 		}
 		if (id === 7) phoenix(fx, t, caster, target);
-		if (id >= 8) ranged(id, t, source, center, dir, fly);
+		if (id >= firstSummon)
+			summon.draw(id, {
+				t,
+				clock: t * 6,
+				source,
+				target: center,
+				foot,
+				caster,
+				dir,
+				// A solid body turns into a grey ghost when it fades as far as light does.
+				opacity: fade * (1 - 0.3 * meet),
+				contested,
+				miss,
+			});
+		else if (id >= 8) ranged(id, t, source, center, dir, fly);
 		if (!miss && t >= 0.68) {
 			const burst = Math.sqrt(age);
 			for (let i = 0; i < 160; i++) {
@@ -321,5 +340,8 @@ export function ultimateEffects(scene: T.Scene) {
 				);
 			}
 		}
-	};
+	}
+	return Object.assign(draw, {
+		prepare: summon.prepare,
+	});
 }

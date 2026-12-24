@@ -64,8 +64,15 @@ try {
 		"Jade Cyclone",
 		"Starfall",
 		"Aurora Prism",
+		"Imperial Dragon",
+		"Vermilion Phoenix",
+		"White Tiger",
+		"Black Tortoise",
+		"Dharma Colossus",
+		"Myriad Swords",
+		"Buddha Palm",
 	];
-	assert.equal(await buttons.count(), 26);
+	assert.equal(await buttons.count(), 33);
 	assert.equal(
 		await page.locator("#attacks h2").textContent(),
 		"Ultimate Skills",
@@ -74,7 +81,7 @@ try {
 		await page.locator("#attacks h2 ~ button").allTextContents(),
 		ultimates,
 	);
-	for (let i = 0; i < 26; i++) {
+	for (let i = 0; i < 33; i++) {
 		await buttons.nth(i).click();
 		await seek(1.25);
 		const frame = async () =>

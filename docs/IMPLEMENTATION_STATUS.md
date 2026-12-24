@@ -17,6 +17,7 @@
 | Effects on moving parts | Verified locally | [Guide with measurements and limits](guides/attached-effects.md), eleven Rust tests, 32 SDK tests, a browser test of the playground in Chrome on one Windows computer with software rendering, and nine generated usage examples that type-check against the built packages, five of which run outside the repository. Not checked on phones or other browsers |
 | Mechanical effects | Verified locally | [Guide with mapping and limits](guides/mechanical.md), [measurements](performance/mechanical.md), integration tests of every effect, seek and disposal, a browser test of the bench at desktop and phone width, and usage examples that are type-checked outside the repository |
 | Temporal effects | Verified locally | [Guide with limits](guides/temporal-effects.md), [measurements](performance/temporal.md), integration tests of the event bridge and every effect, a browser test that reads pixels back after reverse, origin shifts and disposal, and usage examples that are type-checked outside the repository |
+| Summoned ultimates | Verified locally | [Guide](guides/combat.md#summoned-forms), [checks and measurements](#summoned-ultimates), integration tests of all seven forms, and the browser tests of the Studio, Combat, Scenes and Survival |
 | P6 onward | Planned | [Roadmap](../ROADMAP.md) |
 
 Initial P0–P2 Windows verification passed Rust formatting, Clippy with warnings denied, four native tests, release Wasm, frozen Bun install, strict TypeScript declarations, Biome lint, four integration tests (195 assertions), Vite production and standalone builds. Tested both Vite development and production playback. Fixed a negative initial browser timestep and invalid numeric handle coercion.
@@ -46,7 +47,7 @@ The Wasm runtime now pools instance slots, bounds work by priority and applies v
 
 ## Library and combat
 
-Rust playback checks cover all 30 authored documents. Studio smoke compares the pixels of 98 decoded thumbnails and saves test-results/catalog.png. Chrome exercises six attacks in the standalone build, compares charge and travel frames, checks hit and block markers, verifies a three-target event sequence and loads embedded glTF and GLB. Captures are in test-results/combat. Cross-engine comparisons still cover the original three proof effects.
+Rust playback checks cover all 30 authored documents. Studio smoke compares the pixels of 105 decoded thumbnails and saves test-results/catalog.png. Chrome exercises six attacks in the standalone build, compares charge and travel frames, checks hit and block markers, verifies a three-target event sequence and loads embedded glTF and GLB. Captures are in test-results/combat. Cross-engine comparisons still cover the original three proof effects.
 
 ## Character and minimal examples
 
@@ -76,6 +77,35 @@ Lab, VFX, Combat, Scenes, Survival and Character use one layout from [workspace-
 - `node tests/survival-damage.mjs` failed again while the machine was busy, on the first hit as well as after Play again. The version before the change failed on the first hit in the same way when both ran side by side, and the new one then passed twice.
 - Leaving the Lab for another workspace still drops a composition that was not saved, without asking.
 - No other browser, no physical phone and no screen reader was tested.
+
+## Summoned ultimates
+
+Seven ultimates are sculpted in code under `packages/three/src/summon`, without imported models or textures. Combat, Survival, the ninth scene, Celestial Court, and the Effects library of the Studio share them. These checks ran on 2026-12-24 in Chrome on one Windows 11 machine with a GeForce RTX 2060.
+
+- `bun test tests/integration` passed with 215 tests. The new ones draw every form from both sides, on a miss and in a clash, and get exactly the same matrices and uniforms after a seek. They also check for finite unit normals, valid triangles and fewer than 150,000 vertices for each ultimate.
+- `node tests/combat.mjs`, `node tests/combo.mjs`, `node tests/fight-plans.mjs`, `node tests/survival.mjs`, `node tests/survival-damage.mjs`, `node tests/scenes.mjs` and `node tests/browser.mjs` passed against the built pages. The Scenes test compares pixels of the new scene after a seek. The Studio test does the same for each of the seven forms.
+- The pixel comparisons after a seek use the software rasterizer, where every form is identical. On the GeForce card two draws of the same moment with identical WebGL commands differ in up to about 1,000 pixels by at most 33 of 255 levels, because the depth pass and the color pass do not always round alike.
+- Every form was looked at in captures of Training, both clashes of its sample plan, its act in Celestial Court and a Survival cast. Evolved Survival casts were captured with the evolution forced in the test page, not reached by playing.
+- `cargo test`, `cargo clippy` and `cargo doc` passed for the workspace, and the Wasm module was rebuilt. In Survival, Imperial Dragon, Dharma Colossus and Myriad Swords hit along a line and the other four hit an area. Their damage and cooldown are those of the other ultimates.
+- `node tests/particles.mjs` and `node tests/drawing.mjs` each failed once while other programs kept the processor at 100%, because a short effect was over before it was sampled. Both passed when run again. For the same reason two tests of attached particles went past the 5 s limit of `bun test` in two runs. They pass when nothing else is running.
+
+Cost of one Combat frame at 990 × 758 pixels, from 60 frames across each clip:
+
+| Ultimate | JavaScript, median / 95th percentile | Graphics card, median / 95th percentile |
+|---|---|---|
+| Thunder Dragon (earlier) | 3.4 / 5.1 ms | 1.1 / 2.5 ms |
+| Phoenix Rebirth (earlier) | 2.7 / 5.0 ms | 1.1 / 2.0 ms |
+| Imperial Dragon | 3.1 / 4.3 ms | 0.8 / 1.2 ms |
+| Vermilion Phoenix | 3.0 / 4.5 ms | 0.9 / 1.0 ms |
+| White Tiger | 3.2 / 4.2 ms | 3.4 / 4.9 ms |
+| Black Tortoise | 3.5 / 5.4 ms | 1.9 / 2.8 ms |
+| Dharma Colossus | 3.1 / 5.4 ms | 2.0 / 3.6 ms |
+| Myriad Swords | 3.6 / 5.3 ms | 1.6 / 2.4 ms |
+| Buddha Palm | 3.0 / 4.2 ms | 1.7 / 2.3 ms |
+
+The White Tiger costs the most because its fur is drawn in 14 layers. Celestial Court played at 60 frames per second at 1328 × 766 pixels, with a median of 16.5 ms on the graphics card. The earlier scene Samurai Duel took 16.6 ms in the same run. In the Studio all seven forms played at 60 frames per second with no frame above 33 ms.
+
+Building the forms takes longer than drawing them. Loading the Dharma Colossus plan held the page for 0.4 and 1.3 s and loading the White Tiger plan for 0.5 and 1.7 s. Neither had a frame above 0.1 s during playback. In the Studio the first choice of a form took 0.3 to 2.0 s. In Survival the first cast had frames of up to 0.2 s. Other programs were using the processor during these measurements, so the times are upper estimates.
 
 ## Lab editing
 

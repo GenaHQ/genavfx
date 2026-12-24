@@ -1,4 +1,5 @@
-// The Studio library: layered effects and particle effects behind the same fields.
+// The Studio library: layered effects, particle effects and sculpted ultimates behind the same fields.
+import { ultimateSkills } from "@genavfx/combat";
 import {
 	type Effect,
 	type ParticleDocument,
@@ -7,6 +8,7 @@ import {
 	presets,
 	type Runtime,
 } from "@genavfx/core";
+import { firstSummon } from "../../../packages/three/src/summon/first-summon";
 
 /** A particle document with the fields that the panels read from every effect. */
 export interface ParticleItem {
@@ -19,10 +21,26 @@ export interface ParticleItem {
 	loop: boolean;
 	particles: ParticleDocument;
 }
-export type LibraryEffect = Effect | ParticleItem;
+/** An ultimate drawn by code. It has no document, so it cannot be exported, and its seed has no use. */
+export interface SummonItem {
+	id: string;
+	name: string;
+	category: string;
+	seed: number;
+	duration: number;
+	loop: boolean;
+	/** Its place in `ultimateSkills`. */
+	ultimate: number;
+}
+export type LibraryEffect = Effect | ParticleItem | SummonItem;
 
 export const isParticles = (effect: LibraryEffect): effect is ParticleItem =>
 	"particles" in effect;
+export const isSummon = (effect: LibraryEffect): effect is SummonItem =>
+	"ultimate" in effect;
+/** Whether the effect has the layers and parameters of an effect document. */
+export const isLayered = (effect: LibraryEffect): effect is Effect =>
+	!isParticles(effect) && !isSummon(effect);
 
 export function particleItem(
 	particles: ParticleDocument,
@@ -45,16 +63,30 @@ export function particleItem(
 	};
 }
 
+/** The ultimates that are sculpted forms. They come last in the list of skills. */
+export const summons: SummonItem[] = ultimateSkills
+	.map((name, ultimate) => ({
+		id: name.toLowerCase().replaceAll(" ", "-"),
+		name,
+		category: "summon",
+		seed: 1,
+		duration: 3,
+		loop: false,
+		ultimate,
+	}))
+	.slice(firstSummon);
+
 export const library: LibraryEffect[] = [
 	...presets,
 	...Object.values(particlePresets).map((document) => particleItem(document)),
+	...summons,
 ];
 
 export const tags = (effect: LibraryEffect): string[] =>
-	isParticles(effect) ? [] : (effect.metadata?.tags ?? []);
+	isLayered(effect) ? (effect.metadata?.tags ?? []) : [];
 
 /**
- * Read an effect document, a particle document or an autosaved draft of either.
+ * Read an effect document, a particle document or an autosaved draft of any effect.
  * @throws A string or an Error that says why the text is not valid.
  */
 export function readEffect(
@@ -63,6 +95,8 @@ export function readEffect(
 	stage: ParticleStage,
 ): LibraryEffect {
 	const data = JSON.parse(text);
+	const summon = summons.find((e) => e.ultimate === data?.ultimate);
+	if (summon) return { ...summon, loop: data.loop === true };
 	const particles = data?.particles ?? (data?.emitters ? data : undefined);
 	if (!particles) return runtime.loadEffect(text);
 	stage.define(particles);
@@ -73,7 +107,9 @@ export function readEffect(
 }
 
 /** Name and text of the exported file. */
-export function exported(effect: LibraryEffect): [name: string, json: string] {
+export function exported(
+	effect: Effect | ParticleItem,
+): [name: string, json: string] {
 	return isParticles(effect)
 		? [`${effect.id}.particles.json`, JSON.stringify(effect.particles, null, 2)]
 		: [`${effect.id}.genavfx.json`, JSON.stringify(effect, null, 2)];

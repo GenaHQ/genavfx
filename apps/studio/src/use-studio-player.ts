@@ -47,7 +47,7 @@ export function useStudioPlayer({
 			runtime,
 			stage,
 			preview,
-			dashboardSampler(runtime, preview, () => p.getParticleStatistics()),
+			dashboardSampler(runtime, preview, () => p.getExtraStatistics()),
 		);
 		player.current = p;
 		const get = (id: string) => document.getElementById(id) as HTMLElement;

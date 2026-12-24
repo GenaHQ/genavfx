@@ -35,6 +35,7 @@ try {
 		"Cyber Arena",
 		"Frozen Lake",
 		"Army Battle",
+		"Celestial Court",
 	];
 	const covers = await page
 		.locator(".scene-cover img")

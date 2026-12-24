@@ -22,7 +22,7 @@ export function comboPlayer(
 		stage ??= comboStage();
 		stage.scene.environment = environment;
 		stage.scene.environmentIntensity = 0.58;
-		stage.prepare(plan, cast);
+		if (stage.prepare(plan, cast)) renderer.compile(stage.scene, camera);
 	}
 	/** Draw the prepared plan at `t` seconds and return the beat it is in. */
 	function draw(plan: Combo, t: number, cinema: boolean, shake: boolean) {

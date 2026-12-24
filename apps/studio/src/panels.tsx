@@ -13,9 +13,10 @@ import {
 } from "lucide-react";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import {
-	isParticles,
-	type LibraryEffect,
 	library as effects,
+	isLayered,
+	isSummon,
+	type LibraryEffect,
 	tags,
 } from "./library-effects";
 import { PerformanceDashboard } from "./performance-dashboard";
@@ -144,12 +145,14 @@ export function SeedControl({ effect, edit }: Pick<Props, "effect" | "edit">) {
 				min={0}
 				max={4294967295}
 				step={1}
+				disabled={isSummon(effect)}
 				value={effect.seed}
 				change={(seed) => edit({ ...effect, seed })}
 			/>
 			<button
 				type="button"
 				title="Randomize seed"
+				disabled={isSummon(effect)}
 				onClick={() =>
 					edit({
 						...effect,
@@ -168,6 +171,7 @@ function Numeric({
 	min,
 	max,
 	step,
+	disabled,
 	change,
 }: {
 	name: string;
@@ -175,6 +179,7 @@ function Numeric({
 	min: number;
 	max: number;
 	step: number;
+	disabled?: boolean;
 	change: (n: number) => void;
 }) {
 	return (
@@ -185,6 +190,7 @@ function Numeric({
 			min={min}
 			max={max}
 			step={step}
+			disabled={disabled}
 			defaultValue={value}
 			onKeyDown={(e) => {
 				if (e.key === "Enter") e.currentTarget.blur();
@@ -225,9 +231,14 @@ export function Inspector({
 				<h1>{effect.name}</h1>
 				<span>{effect.category}</span>
 			</section>
-			{!isParticles(effect) && <Properties effect={effect} edit={edit} />}
+			{isLayered(effect) && <Properties effect={effect} edit={edit} />}
 			<PerformanceDashboard>
-				<button type="button" className="secondary" onClick={toggle}>
+				<button
+					type="button"
+					className="secondary"
+					disabled={isSummon(effect)}
+					onClick={toggle}
+				>
 					{double ? <Minus /> : <Plus />}
 					{double ? "Remove" : "Add"} instance
 				</button>

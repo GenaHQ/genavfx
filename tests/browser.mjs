@@ -6,6 +6,7 @@ import { preview } from "vite";
 import { patient } from "./ci-timeout.mjs";
 import { verifyOrbit } from "./orbit.mjs";
 import { verifyParticleEffects } from "./studio-particles.mjs";
+import { verifySummons } from "./studio-summons.mjs";
 
 const server = await preview({
 	root: "apps/studio",
@@ -71,8 +72,8 @@ try {
 		"test-results/catalog.png",
 		Buffer.from(catalog.png, "base64"),
 	);
-	assert.equal(catalog.count, 98);
-	assert.equal(catalog.distinct, 98);
+	assert.equal(catalog.count, 105);
+	assert.equal(catalog.distinct, 105);
 	const canvas = page.locator("canvas").first();
 	for (const name of [
 		"Ember Arc",
@@ -170,6 +171,7 @@ try {
 	await click("Hide inspector");
 	// Their shader stays loaded, so they come after the counters above.
 	await verifyParticleEffects(page);
+	await verifySummons(page);
 	await page.goto(
 		new URL("../apps/studio/dist/GenaVFX.html", import.meta.url).href,
 	);

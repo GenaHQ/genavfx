@@ -3,7 +3,7 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { type Action, action } from "./duel-action";
 import { director } from "./duel-camera";
 import type { DuelCostumeFactory } from "./duel-costume";
-import { sceneSkill } from "./duel-script";
+import { duels, sceneSkill } from "./duel-script";
 import { createDuelSet } from "./duel-sets";
 import { createSpell } from "./duel-spell";
 import { createCast } from "./ultimate-cast";
@@ -44,6 +44,10 @@ export function createDuelStage(
 	const colors = [0x56dfff, 0xff681d];
 	const cast = createCast(index, scene, costume);
 	const ultimate = extended ? ultimateEffects(scene) : undefined;
+	// Sculpted ultimates of this scene that are still to be built.
+	const upcoming = extended
+		? duels[index].acts.map((_, act) => sceneSkill(index, act))
+		: [];
 	const spells = extended ? [] : colors.map(createSpell);
 	const shadows = cast.map(() => {
 		const shadow = new T.Mesh(
@@ -122,6 +126,10 @@ export function createDuelStage(
 	reset();
 	fit();
 	function render(time: number, cinema: boolean, mist: boolean, zoom: number) {
+		// Build one a frame, so later acts start without a stall.
+		const next = upcoming.shift();
+		if (next !== undefined && ultimate?.prepare(next))
+			renderer.compile(scene, camera);
 		if (
 			!dirty &&
 			time === previousTime &&

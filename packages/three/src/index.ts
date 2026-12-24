@@ -129,6 +129,11 @@ export class Preview {
 		}
 	}
 
+	/** Compile the materials of everything added so far. Otherwise each compiles when it is first seen. */
+	compile(): void {
+		this.renderer.compile(this.scene, this.camera);
+	}
+
 	/** Release idle geometry buffers. Call it after rendering an empty packet buffer. */
 	trim(): void {
 		this.adapter.trim();

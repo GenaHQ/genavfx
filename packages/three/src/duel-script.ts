@@ -28,16 +28,24 @@ const meadow = [
 	"Convergence",
 	"Last light",
 ];
-const skillNames = [
-	"Heaven's Judgment",
-	"Black Hole",
-	"Thunder Dragon",
-	"Time Fracture",
-	"Crimson Moon",
-	"Ice Prison",
-	"Dimensional Rift",
-	"Phoenix Rebirth",
-];
+// The scenes use the first eight ultimates and the seven sculpted ones.
+const skillNames: Record<number, string> = {
+	0: "Heaven's Judgment",
+	1: "Black Hole",
+	2: "Thunder Dragon",
+	3: "Time Fracture",
+	4: "Crimson Moon",
+	5: "Ice Prison",
+	6: "Dimensional Rift",
+	7: "Phoenix Rebirth",
+	14: "Imperial Dragon",
+	15: "Vermilion Phoenix",
+	16: "White Tiger",
+	17: "Black Tortoise",
+	18: "Dharma Colossus",
+	19: "Myriad Swords",
+	20: "Buddha Palm",
+};
 function scene(
 	name: string,
 	setting: string,
@@ -81,6 +89,12 @@ const showcases = [
 		[3, 7, 2, 5],
 	),
 	scene("Army Battle", "Banner field", ["Siege", "Fire"], [0, 4, 1, 7]),
+	scene(
+		"Celestial Court",
+		"Cloud temple",
+		["Spell duels", "Divine beasts"],
+		[14, 15, 16, 17, 19, 20, 18],
+	),
 ];
 
 /** Skill ID for an act, or -1 for a classic duel. */

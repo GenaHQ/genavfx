@@ -37,7 +37,7 @@ try {
 	);
 	assert.equal(
 		await page.getByLabel("Ultimate · Q").locator("option").count(),
-		14,
+		21,
 	);
 	await page.waitForTimeout(800);
 	await snap("roster");

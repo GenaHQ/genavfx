@@ -63,6 +63,34 @@ const keys: Record<Skill, [Pose, Pose]> = {
 		[0.79, 0.09, 0.47, 0.39, 1.58, -0.19, 0.62, 1.53],
 		[0.92, -0.09, -0.24, 0.58, 1.69, 0.39, -0.45, 0.58],
 	],
+	"Imperial Dragon": [
+		[0.7, 0.24, -1.14, -0.21, 1.72, 0.49, -1.93, 0.88],
+		[0.66, 0.62, 0.81, 0.73, 1.21, -0.18, 0.66, -0.12],
+	],
+	"Vermilion Phoenix": [
+		[0.98, -0.24, -0.37, 0.09, 2.08, 0.35, -0.41, 1.71],
+		[0.74, 0.44, 0.56, 0.71, 1.42, -0.09, 0.38, 0.27],
+	],
+	"White Tiger": [
+		[0.6, 0.58, -0.88, -0.07, 0.86, 0.56, -1.52, -0.31],
+		[0.84, 0.31, 1.04, 0.61, 1.38, -0.38, 1.44, 0.34],
+	],
+	"Black Tortoise": [
+		[0.92, -0.14, 0.18, 0.42, 1.93, 0.17, 0.11, 1.32],
+		[0.58, 0.71, 0.05, 0.74, 0.6, 0.21, -0.08, -0.56],
+	],
+	"Dharma Colossus": [
+		[0.86, -0.08, -0.79, 0.04, 1.49, 0.47, -0.92, 1.08],
+		[0.72, 0.42, 0.62, 0.88, 1.46, 0.03, 0.09, 0.04],
+	],
+	"Myriad Swords": [
+		[0.96, -0.17, 0.21, 0.21, 2.11, 0.19, 0.18, 1.55],
+		[0.76, 0.39, -0.34, 0.84, 1.52, 0.27, -0.27, 0.06],
+	],
+	"Buddha Palm": [
+		[0.94, -0.21, -0.12, 0.24, 2.12, 0.29, -0.24, 1.44],
+		[0.61, 0.66, 0.33, 0.77, 0.71, 0.16, 0.12, -0.49],
+	],
 };
 
 function stance(m: Motion, hand: Group, key: Pose, weight: number) {
@@ -121,10 +149,15 @@ export function ultimateDefense(beat: Beat, p: number, m: Motion, hand: Group) {
 	const recovery =
 		M.smoothstep(p, 0.777, 0.87) * (1 - M.smoothstep(p, 0.87, 1));
 	const crush =
-		beat.attack === "Heaven's Judgment" || beat.attack === "Ice Prison";
+		beat.attack === "Heaven's Judgment" ||
+		beat.attack === "Ice Prison" ||
+		beat.attack === "Black Tortoise" ||
+		beat.attack === "Buddha Palm";
 	const pull = beat.attack === "Black Hole";
 	const slash =
-		beat.attack === "Crimson Moon" || beat.attack === "Dimensional Rift";
+		beat.attack === "Crimson Moon" ||
+		beat.attack === "Dimensional Rift" ||
+		beat.attack === "White Tiger";
 	m.height -= 0.14 * brace + (crush ? 0.13 : 0) * stagger + 0.11 * recovery;
 	m.lean +=
 		(pull ? -0.2 : 0.23) * brace +

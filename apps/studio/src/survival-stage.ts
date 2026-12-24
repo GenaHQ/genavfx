@@ -84,7 +84,8 @@ export function survivalStage(
 		forward = 1,
 		lateral = 0;
 	let prevPhase = 0,
-		prevAttack = -1;
+		prevAttack = -1,
+		prepared = -1;
 	const fit = () => {
 		const w = canvas.clientWidth,
 			h = canvas.clientHeight;
@@ -109,6 +110,11 @@ export function survivalStage(
 				model.root.visible = true;
 				model.root.add(shadow);
 				active = model;
+			}
+			if (prepared !== f.ultimate) {
+				// Sculpt and compile in the lobby, so the first cast does not stall the run.
+				prepared = f.ultimate;
+				if (fx.prepare(prepared)) renderer.compile(scene, camera);
 			}
 			const t = menu ? time : f.time;
 			world(t, f.enemies, f.x, f.z);

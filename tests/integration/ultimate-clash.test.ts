@@ -8,10 +8,11 @@ import {
 } from "../../packages/combat/src";
 import { comboStage } from "./armored-stage";
 
-test("Every ultimate pairing shares one centered blocked event and both recoil", () => {
-	const stage = comboStage();
-	try {
-		for (const attacker of [0, 1] as const)
+test.each([0, 1] as const)(
+	"Every ultimate pairing led by fighter %i shares one centered blocked event and both recoil",
+	(attacker) => {
+		const stage = comboStage();
+		try {
 			for (const attack of ultimateSkills)
 				for (const opposingUltimate of ultimateSkills) {
 					const plan = new Combo([
@@ -49,10 +50,12 @@ test("Every ultimate pairing shares one centered blocked event and both recoil",
 					expect(recoil[1]).toBeGreaterThan(lock[1]);
 					expect(sample(0.61)).toEqual(lock);
 				}
-	} finally {
-		stage.dispose();
-	}
-});
+		} finally {
+			stage.dispose();
+		}
+	},
+	20_000,
+);
 test("Pairing rejects ordinary techniques and incompatible responses, preserving weapon clash", () => {
 	const step = {
 		attacker: 0,
@@ -73,7 +76,7 @@ test("Pairing rejects ordinary techniques and incompatible responses, preserving
 	const samples = Object.values(samplePlans).filter((steps) =>
 		steps.some((s) => "opposingUltimate" in s && s.opposingUltimate),
 	);
-	expect(samples.length).toBe(6);
+	expect(samples.length).toBe(13);
 	for (const steps of samples)
 		expect(
 			new Combo(steps).beats.filter((b) => b.opposingUltimate),

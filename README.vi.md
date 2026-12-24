@@ -31,9 +31,9 @@ Truy cập http://localhost:4285 và nhấn Ctrl+C để dừng.
 
 | Tên | Nội dung | Lệnh khi phát triển | Tệp độc lập sau `bun run build` |
 |---|---|---|---|
-| Studio | Duyệt, phát và xuất 98 hiệu ứng, tinh chỉnh 30 hiệu ứng nhiều lớp | `bun run dev`, rồi mở [/](http://localhost:4285) | `apps/studio/dist/GenaVFX.html` |
+| Studio | Duyệt và phát 105 hiệu ứng, xuất 98 hiệu ứng trong số đó, tinh chỉnh 30 hiệu ứng nhiều lớp | `bun run dev`, rồi mở [/](http://localhost:4285) | `apps/studio/dist/GenaVFX.html` |
 | [Lab](docs/guides/laboratory.md) | Ghép layer từ 20 primitive, có năm showcase | `bun run dev`, rồi mở [/lab](http://localhost:4285/lab) | `apps/studio/dist/GenaVFX-Lab.html` |
-| Scenes | Tám cảnh hoạt hình nguyên bản với góc máy dựng sẵn | `bun run dev`, rồi mở [/scenes](http://localhost:4285/scenes) | `apps/studio/dist/GenaVFX-Scenes.html` |
+| Scenes | Chín cảnh hoạt hình nguyên bản với góc máy dựng sẵn | `bun run dev`, rồi mở [/scenes](http://localhost:4285/scenes) | `apps/studio/dist/GenaVFX-Scenes.html` |
 | Survival | Sinh tồn qua sáu đợt quái | `bun run dev`, rồi mở [/survival](http://localhost:4285/survival) | `apps/studio/dist/GenaVFX-Survival.html` |
 | [Combat](docs/guides/combat.md) | Đòn đánh, combo và Fight Plans chỉnh sửa được | `bun run dev`, rồi mở [/combat](http://localhost:4285/combat) | `apps/studio/dist/GenaVFX-Combat.html` |
 | [Character](docs/guides/character.md) | Gắn hiệu ứng vào xương của mô hình GLB hoặc glTF có rig của bạn, hoặc vào vũ khí trên tay nó | `bun run dev`, rồi mở [/character](http://localhost:4285/character) | `apps/studio/dist/GenaVFX-Character.html` |
@@ -63,7 +63,7 @@ Bấm **New** để bắt đầu một bản phối trống, rồi bấm các m�
 
 ### Survival
 
-Chọn một trong sáu nhân vật, một trong 12 đòn tự động và một trong 14 tuyệt kỹ. Nhấn **Begin run**. Di chuyển bằng **WASD**, né bằng **Space**, tung tuyệt kỹ bằng **Q**, tạm dừng bằng **Esc**. Khi lên cấp, chọn một trong ba nâng cấp bằng **1–3** hoặc nhấn vào thẻ. Chiêu tiến hóa ở bậc III. Dọn sạch đợt thứ sáu để thắng. Số nổi màu vàng là sát thương đòn thường, tím là tuyệt kỹ và đỏ là sát thương nhận vào. **Damage dealt** trong trận và trên bảng kết quả chỉ cộng lượng HP thực tế quái mất, không tính phần sát thương vượt quá HP còn lại.
+Chọn một trong sáu nhân vật, một trong 12 đòn tự động và một trong 21 tuyệt kỹ. Nhấn **Begin run**. Di chuyển bằng **WASD**, né bằng **Space**, tung tuyệt kỹ bằng **Q**, tạm dừng bằng **Esc**. Khi lên cấp, chọn một trong ba nâng cấp bằng **1–3** hoặc nhấn vào thẻ. Chiêu tiến hóa ở bậc III. Dọn sạch đợt thứ sáu để thắng. Số nổi màu vàng là sát thương đòn thường, tím là tuyệt kỹ và đỏ là sát thương nhận vào. **Damage dealt** trong trận và trên bảng kết quả chỉ cộng lượng HP thực tế quái mất, không tính phần sát thương vượt quá HP còn lại.
 
 Bản offline nhúng bộ giáp 3D có khớp chuyển động trong `apps/studio/src/astral-guard.glb`. Khi sửa mã tạo model, chạy `node apps/studio/tools/survival-models/bake.mjs` từ thư mục gốc trước khi build lại.
 
@@ -71,14 +71,14 @@ Bản offline nhúng bộ giáp 3D có khớp chuyển động trong `apps/studi
 
 ### Scenes
 
-Thư viện có hai trận đấu phép thuật Vault of Embers và Afterglow, cùng Samurai Duel, Dragon Boss, Floating Islands, Cyber Arena, Frozen Lake và Army Battle. Chọn Play hoặc bắt đầu từ một hồi. Chuyển từ Cinematic sang Side view để xoay camera tự do. Dùng các mũi tên để chuyển cảnh quay. Export lưu khung hình hiện tại dưới dạng PNG. Các mục được gắn sao lưu cục bộ khi trình duyệt cho phép lưu trữ.
+Thư viện có hai trận đấu phép thuật Vault of Embers và Afterglow, cùng Samurai Duel, Dragon Boss, Floating Islands, Cyber Arena, Frozen Lake, Army Battle và Celestial Court. Cảnh Celestial Court diễn ra trên sân đền giữa mây, dùng cả bảy tuyệt kỹ triệu hồi. Chọn Play hoặc bắt đầu từ một hồi. Chuyển từ Cinematic sang Side view để xoay camera tự do. Dùng các mũi tên để chuyển cảnh quay. Export lưu khung hình hiện tại dưới dạng PNG. Các mục được gắn sao lưu cục bộ khi trình duyệt cho phép lưu trữ.
 
 ### Combat
 
-- **Tập luyện:** thử 26 đòn đánh với hình nhân, gồm 14 tuyệt kỹ trong **Ultimate Skills**. Hãy thử Frost Needle khi bật Shield, rồi Solar Furnace với ba mục tiêu không có khiên. Để xem một trận đấu, mở Fight Plans, tải Crimson Moon rồi chuyển sang Cinema để xem Time Fracture. Cả hai đấu sĩ đều dùng được cả 14 tuyệt kỹ. Nhấn **Side** để chuyển sang **Cinema**, camera sẽ bám theo từng đòn. Nhấn **Cinema** để trở về góc nhìn ban đầu.
+- **Tập luyện:** thử 33 đòn đánh với hình nhân, gồm 21 tuyệt kỹ trong **Ultimate Skills**. Hãy thử Frost Needle khi bật Shield, rồi Solar Furnace với ba mục tiêu không có khiên. Để xem một trận đấu, mở Fight Plans, tải Crimson Moon rồi chuyển sang Cinema để xem Time Fracture. Cả hai đấu sĩ đều dùng được cả 21 tuyệt kỹ. Bảy tuyệt kỹ triệu hồi một hình khối 3D: Imperial Dragon (rồng), Vermilion Phoenix (phượng), White Tiger (bạch hổ), Black Tortoise (huyền vũ), Dharma Colossus (pháp tướng), Myriad Swords (vạn kiếm) và Buddha Palm (Phật chưởng). Nhấn **Side** để chuyển sang **Cinema**, camera sẽ bám theo từng đòn. Nhấn **Cinema** để trở về góc nhìn ban đầu.
 - **Combo:** chọn 2–6 để đấu với đối thủ đỏ. Hiệp sĩ xanh tự né, đỡ và phản công. Chọn 1 để trở lại chế độ tập luyện.
 - **Elements:** chọn một cặp nguyên tố. Khi đó hai lượt đánh tập luyện kéo dài tổng cộng 8 giây. Đòn trúng để lại một vùng có màu trong 4,5 giây. Nếu một đòn tương thích của bất kỳ bên nào đánh trúng trong vùng đó, phản ứng sẽ được kích hoạt. Chọn **None** để trở lại lượt đánh ban đầu.
-- **Fight Plans:** chọn một trong 29 mẫu rồi nhấn **Load**. Thử Solar Nova để xem hai tuyệt kỹ đối đầu. Chọn một tuyệt kỹ trong **Attack**, đặt phản ứng thành **Ultimate Clash** rồi chọn tuyệt kỹ của đối thủ. Crimson Moon có màn phản công bằng Time Fracture. Phoenix Rebirth có phượng hoàng xuất hiện từ người thi triển. Chain Lightning đánh sét vào vùng nước do hiệp sĩ kia tạo ra. Finisher có giao kiếm, dịch chuyển, phá khiên và liên hoàn trên không.
+- **Fight Plans:** chọn một trong 36 mẫu rồi nhấn **Load**. Thử Solar Nova để xem hai tuyệt kỹ đối đầu. Chọn một tuyệt kỹ trong **Attack**, đặt phản ứng thành **Ultimate Clash** rồi chọn tuyệt kỹ của đối thủ. Crimson Moon có màn phản công bằng Time Fracture. Phoenix Rebirth có phượng hoàng xuất hiện từ người thi triển. Chain Lightning đánh sét vào vùng nước do hiệp sĩ kia tạo ra. Finisher có giao kiếm, dịch chuyển, phá khiên và liên hoàn trên không.
 - **Chỉnh sửa kế hoạch:** đặt bên tấn công, đòn đánh, cách di chuyển, nguyên tố và phản ứng của đối thủ cho từng bước. **Add attack** thêm một bước, kéo thả hoặc dùng mũi tên để đổi thứ tự. Đòn đánh ngay sau khi né hoặc đỡ thành công là phản công. Perfect Parry gạt đòn, Block tích thêm vết nứt trên khiên và Shield Break phá khiên. **Cinema Director** chỉnh góc máy, tốc độ, độ rung và độ sâu trường ảnh của từng bước. **Replay** phát lại từ đầu. Các bản lưu có tên nằm trong trình duyệt.
 
 Xem [hướng dẫn Combat](docs/guides/combat.md) để biết các nút điều khiển còn lại và API gắn hiệu ứng.

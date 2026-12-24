@@ -1,7 +1,15 @@
 import type { ParticleStage, Runtime } from "@genavfx/core";
 import { Preview } from "@genavfx/three";
-import { isParticles, type LibraryEffect, library } from "./library-effects";
+import {
+	isLayered,
+	isParticles,
+	isSummon,
+	type LibraryEffect,
+	library,
+} from "./library-effects";
 import { ParticlePlayer } from "./particle-player";
+import { summonPictures } from "./summon-pictures";
+import { SummonPlayer } from "./summon-player";
 
 export const quality = ["Low", "Medium", "High", "Ultra", "Auto"] as const;
 export type Profile = (typeof quality)[number];
@@ -26,6 +34,8 @@ export function thumbnails(runtime: Runtime, stage: ParticleStage) {
 	try {
 		return Object.fromEntries(
 			library.map((effect) => {
+				// Their forms take too long to build for a picture of each.
+				if (isSummon(effect)) return [effect.id, summonPictures[effect.id]];
 				if (isParticles(effect)) {
 					particles.select(effect);
 					particles.seekStill();
@@ -64,6 +74,7 @@ export class Player {
 	private instances: number[] = [];
 	private effect?: LibraryEffect;
 	private readonly particles: ParticlePlayer;
+	private readonly summons = new SummonPlayer();
 	private double = false;
 	private stopped = false;
 	private profile?: Profile;
@@ -78,6 +89,7 @@ export class Player {
 	) {
 		this.particles = new ParticlePlayer(stage);
 		preview.add(this.particles.object);
+		preview.add(this.summons.object);
 		preview.warmUp();
 		runtime.setView(preview.getView());
 	}
@@ -88,14 +100,17 @@ export class Player {
 			this.runtime.releaseEffect(this.definition);
 		this.definition = undefined;
 		this.particles.select();
+		this.summons.select();
 	}
 	dispose() {
 		this.clear();
 		this.particles.dispose();
+		this.summons.dispose();
 	}
 	/** Whether two effects need different playback instead of new parameters. */
 	private differs(old: LibraryEffect, effect: LibraryEffect) {
-		if (isParticles(old) || isParticles(effect)) return old !== effect;
+		if (isSummon(old) && isSummon(effect)) return old.id !== effect.id;
+		if (!isLayered(old) || !isLayered(effect)) return old !== effect;
 		return old.id !== effect.id || old.shape !== effect.shape;
 	}
 	sync(effect: LibraryEffect, profile: Profile, double: boolean) {
@@ -117,7 +132,9 @@ export class Player {
 			this.clear();
 			this.double = double;
 			if (isParticles(effect)) this.particles.select(effect, double);
-			else {
+			else if (isSummon(effect)) {
+				if (this.summons.select(effect)) this.preview.compile();
+			} else {
 				this.definition = this.runtime.compileEffect(effect);
 				this.instances.push(
 					this.runtime.spawnEffect(
@@ -144,7 +161,7 @@ export class Player {
 						: 0,
 			);
 		} else {
-			if (!isParticles(old) && !isParticles(effect))
+			if (isLayered(old) && isLayered(effect))
 				for (const id of this.instances) {
 					for (const key of ["intensity", "color", "emission"] as const) {
 						if (old[key] !== effect[key])
@@ -154,9 +171,10 @@ export class Player {
 			this.draw(0);
 		}
 	}
-	/** Playing particle effects and their living particles, which the runtime does not count. */
-	getParticleStatistics() {
-		return this.particles.getStatistics();
+	/** Playing effects that the runtime does not count, and their living particles. */
+	getExtraStatistics() {
+		const { effects, particles } = this.particles.getStatistics();
+		return { effects: effects + Number(this.summons.playing), particles };
 	}
 	draw(dt: number, frameMs = 0) {
 		const start = performance.now();
@@ -164,6 +182,7 @@ export class Player {
 		if (dt) this.particles.advance(dt);
 		const cpuMs = performance.now() - start;
 		this.particles.draw();
+		this.summons.draw(this.time, this.stopped);
 		this.preview.render(this.runtime.getRenderPackets());
 		this.sample(frameMs, cpuMs);
 	}

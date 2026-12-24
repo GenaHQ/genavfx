@@ -19,7 +19,7 @@ import {
 	type WebGLRenderer,
 } from "three";
 import { ultimateEffects } from "../../../../packages/three/src/ultimate-effects";
-import { Arena, release } from "./arena";
+import { Arena } from "./arena";
 import { attackCamera } from "./attack-camera";
 import { type CombatSetup, firstSetup } from "./combat-setup";
 import { pairTrack, phaseTrack, type Segment } from "./combat-track";
@@ -27,6 +27,7 @@ import { Effects, type Sample } from "./effects";
 import { type Pair, pairs } from "./element-pairs";
 import { elementPlayback, trainingHits } from "./element-playback";
 import { defaultHeroes } from "./fight-plan-storage";
+import { release } from "./release";
 
 export class TrainingStage {
 	/** Seconds in the prepared attack or pair. */
@@ -49,7 +50,7 @@ export class TrainingStage {
 	private poses: Sample[] = [];
 
 	constructor(
-		camera: PerspectiveCamera,
+		private readonly camera: PerspectiveCamera,
 		center: Vector3,
 		private readonly renderer: WebGLRenderer,
 		environment: Texture,
@@ -104,6 +105,9 @@ export class TrainingStage {
 			}
 		}
 		this.track = pair ? pairTrack(pair) : phaseTrack(impacts[0].time);
+		// Sculpt an ultimate before its clip starts, not in the middle of it.
+		if (this.ultimate.prepare(ultimateId(attack)))
+			this.renderer.compile(this.scene, this.camera);
 	}
 
 	/** Draw at `time` seconds. Returns the phase and its place on the track. */

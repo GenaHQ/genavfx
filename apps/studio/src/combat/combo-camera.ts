@@ -52,7 +52,7 @@ export function comboCamera(orbit: PerspectiveCamera, center: Vector3) {
 				const lock = M.smoothstep(p, 0.52, 0.68);
 				const burst = M.smoothstep(p, 0.68, 0.78);
 				const high = [id, ultimateId(beat.opposingUltimate)].some(
-					(k) => k === 0 || k === 12,
+					(k) => k === 0 || k === 12 || k === 20,
 				);
 				aim.lerpVectors(actor, defender, 0.37 + 0.13 * release);
 				aim.y += 1.61 + (high ? 1.37 : 0.29) * release;

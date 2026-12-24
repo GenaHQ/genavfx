@@ -36,14 +36,14 @@ export function survivalEffects(scene: T.Scene) {
 		source = new T.Vector3();
 	const inverse = new T.Quaternion();
 	rig.visible = false;
-	return (
+	function draw(
 		attack: number,
 		phase: number,
 		from: T.Vector3,
 		to: T.Vector3,
 		tip: T.Vector3,
 		evolved: boolean,
-	) => {
+	) {
 		rig.visible = attack >= 0 && phase > 0 && phase < 1;
 		if (!rig.visible) return;
 		// Combat effects face +X. Invert the rig transform for both attachment points.
@@ -103,5 +103,9 @@ export function survivalEffects(scene: T.Scene) {
 				fx.glow(floor, edge, 0.082, color, 0.91);
 			}
 		}
-	};
+	}
+	return Object.assign(draw, {
+		/** Build the attack ahead of its first use. */
+		prepare: (attack: number) => ultimate.prepare(attack - colors.length),
+	});
 }

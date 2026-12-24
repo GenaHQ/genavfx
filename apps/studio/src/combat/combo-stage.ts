@@ -7,12 +7,12 @@ import {
 import * as T from "three";
 import { ultimateClash } from "../../../../packages/three/src/ultimate-clash";
 import { ultimateEffects } from "../../../../packages/three/src/ultimate-effects";
-import { release } from "./arena";
 import { comboEffects } from "./combo-effects";
 import { comboFighter } from "./combo-fighter";
 import { duelAccents } from "./duel-accents";
 import { movement } from "./duel-motion";
 import { duelHits, elementPlayback } from "./element-playback";
+import { release } from "./release";
 import { stage } from "./stage";
 
 const ease = T.MathUtils.smoothstep;
@@ -217,6 +217,14 @@ export function comboStage() {
 			);
 			elemental.prepare(duelHits(sequence));
 			cache = configure(plan);
+			// Sculpt every ultimate of the plan now, so no exchange stalls. True when one is new.
+			let fresh = false;
+			for (const { attack, opposingUltimate } of sequence) {
+				if (ultimate.prepare(ultimateId(attack))) fresh = true;
+				if (opposingUltimate && opposing.prepare(ultimateId(opposingUltimate)))
+					fresh = true;
+			}
+			return fresh;
 		},
 		dispose() {
 			key.shadow.dispose();

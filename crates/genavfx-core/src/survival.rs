@@ -117,7 +117,7 @@ impl Run {
             attack: -1,
             phase: 0.,
             normal: normal.min(11),
-            ultimate: 12 + ultimate.min(13),
+            ultimate: 12 + ultimate.min(20),
             origin: [0.; 2],
             target: [0.; 2],
             enemies: Vec::with_capacity(48),

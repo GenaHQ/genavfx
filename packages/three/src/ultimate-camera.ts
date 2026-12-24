@@ -18,6 +18,13 @@ const lenses = [
 	[-0.61, -0.37, 0.76, 1.9, 2.82], // jade cyclone
 	[0.75, 0.17, -0.58, 2.86, 3.5], // starfall
 	[-0.72, 0.27, 0.68, 1.62, 2.39], // aurora prism
+	[0.62, 0.21, -0.46, 2.36, 3.3], // imperial dragon
+	[-0.58, -0.22, 0.49, 2.5, 3.35], // vermilion phoenix
+	[0.66, 0.3, -0.52, 1.72, 2.75], // white tiger
+	[-0.6, -0.31, 0.44, 1.78, 2.95], // black tortoise
+	[0.52, 0.16, -0.42, 2.72, 3.7], // dharma colossus
+	[-0.64, -0.36, 0.52, 2.35, 3.25], // myriad swords
+	[0.55, 0.12, -0.4, 2.85, 3.65], // buddha palm
 ];
 const { smoothstep: ease, lerp } = M;
 export function ultimateShot(
@@ -33,7 +40,9 @@ export function ultimateShot(
 ) {
 	const [opening, release, end, lift, extent] = lenses[id];
 	const creature = id === 2 || id === 7 || id === 9;
-	const sky = id === 0 || id === 12;
+	const sky = id === 0 || id === 12 || id === 20;
+	// Sculpted forms tower over the fighters from the first beat to the last.
+	const giant = id >= 14;
 	const reveal = ease(p, 0.18, 0.43);
 	const travel = ease(p, 0.4, 0.685);
 	const punch = ease(p, 0.565, 0.68) * (1 - ease(p, 0.698, 0.84));
@@ -42,10 +51,12 @@ export function ultimateShot(
 	const boss = scene === 3 ? 1 : 0;
 	const height = 1.21 + boss * 0.43;
 	const gap = actor.distanceTo(target);
-	const follow = creature
-		? 0.22 * reveal + 0.61 * travel
-		: 0.54 * reveal + 0.31 * travel;
-	const weight = dodge ? 0.5 : 0.1 + 0.83 * follow;
+	const follow = giant
+		? 0.24 * reveal + 0.66 * travel
+		: creature
+			? 0.22 * reveal + 0.61 * travel
+			: 0.54 * reveal + 0.31 * travel;
+	const weight = dodge ? 0.5 : (giant ? 0 : 0.1) + 0.83 * follow;
 	aim.lerpVectors(actor, target, weight);
 	// Target already includes chest height. Caster is at the feet.
 	aim.y +=
@@ -61,11 +72,22 @@ export function ultimateShot(
 		lerp(lerp(0.32 + rise * 1.9, sweep, reveal), 0.62 + rise * 1.2, travel) +
 		recover * 1.6;
 	const load =
-		(creature || id === 6 || sky ? 2.04 : 1.62) + boss * 0.84 + rise * 0.36;
+		(giant ? 0.82 * extent : creature || id === 6 || sky ? 2.04 : 1.62) +
+		boss * 0.84 +
+		rise * 0.36;
 	const span = Math.max(extent, gap * 0.315 + 0.64, boss * 2.75);
 	// Ice peaks after contact. Keep the crown and the ground seal together.
 	const impact =
-		(sky ? 3.6 : id === 5 ? 2.74 : creature ? 2.22 : 1.88) + 0.41 * boss;
+		(giant
+			? 0.84 * extent
+			: sky
+				? 3.6
+				: id === 5
+					? 2.74
+					: creature
+						? 2.22
+						: 1.88) +
+		0.41 * boss;
 	if (id === 5) aim.y += 0.45 * travel;
 	if (creature || id === 6 || id === 0) aim.y += 0.31 * (1 - reveal);
 

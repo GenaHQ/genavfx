@@ -8,7 +8,7 @@ fn place_enemy(run: &mut Run, distance: f32) {
 
 #[test]
 fn all_attacks_damage_the_target_on_contact() {
-    for id in 0..26 {
+    for id in 0..33 {
         let ultimate = id >= 12;
         let mut run = Run::new(0, id, if ultimate { id - 12 } else { 0 });
         place_enemy(&mut run, 2.);

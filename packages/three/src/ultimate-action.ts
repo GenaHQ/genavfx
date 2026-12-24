@@ -47,6 +47,16 @@ const marks: Mark[][] = [
 		[2.78, -0.08, 0, 0],
 		[3.2, 0, 0, 0],
 	],
+	[
+		[3.2, 0, 0, 0],
+		[3.45, 0.18, 0, 0],
+		[2.95, -0.2, 0, 0],
+		[3.3, -0.12, 0, 0],
+		[3.05, 0.24, 0, 0],
+		[3.4, 0.1, 0, 0],
+		[3.15, -0.22, 0, 0],
+		[3.2, 0, 0, 0],
+	],
 ];
 const attackers = [
 	[1, 0, 1, 0],
@@ -55,6 +65,7 @@ const attackers = [
 	[0, 1, 1, 0],
 	[1, 0, 1, 0],
 	[0, 1, 0, 0],
+	[0, 1, 0, 1, 0, 1, 0],
 ];
 
 export function ultimateAction(index: number, shot: ReturnType<typeof cue>) {
@@ -70,9 +81,9 @@ export function ultimateAction(index: number, shot: ReturnType<typeof cue>) {
 	const smooth = M.smoothstep;
 	const pulse = (a: number, b: number, c: number, d: number) =>
 		smooth(t, a, b) * (1 - smooth(t, c, d));
-	const crush = skill === 0 || skill === 5,
+	const crush = skill === 0 || skill === 5 || skill === 17 || skill === 20,
 		pull = skill === 1;
-	const rising = skill === 2 || skill === 7;
+	const rising = skill === 2 || skill === 7 || skill === 14 || skill === 15;
 	const cast = pulse(
 		rising ? 0.26 : 0.33,
 		0.42,
