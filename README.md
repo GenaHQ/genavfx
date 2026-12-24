@@ -10,7 +10,7 @@ GenaVFX is a local procedural VFX runtime with a Studio for browsing and tuning 
 
 | Lab editor | Character example |
 |---|---|
-| ![Lab editing the Celestial Rebirth showcase: layer list on the left, layered magic circles and a glowing dome in the center, layer properties on the right](docs/media/lab-editor.jpg) | ![Character example: a simple blocky human raises its right arm while the Ember Arc effect follows the hand](docs/media/character.jpg) |
+| ![Lab editing the Celestial Rebirth showcase: layer list on the left, layered magic circles and a glowing dome in the center, layer properties on the right](docs/media/lab-editor.jpg) | ![Character example: a 3D character in a wide hat and layered clothes thrusts its right hand forward while the Ember Arc effect follows the hand](docs/media/character.jpg) |
 
 ![Contact sheet of the five Lab showcases, one per row, each sampled at 10, 30, 50, 70 and 90 percent of its timeline: Solar Rupture, Glacial Judgment, Tempest Fang, Astral Singularity and Celestial Rebirth](docs/media/lab-showcases.jpg)
 
@@ -55,7 +55,7 @@ To make room for the preview, collapse **Layers**, **Properties** or the timelin
 
 ### Lab
 
-Choose a showcase or test one primitive alone, then edit its layers. Use Save and Load to keep compositions as JSON. Save before you leave, because Lab has no autosave. Its grid is a camera-aware ground guide. See the [showcase comparisons and timings](docs/performance/visual-quality.md).
+Start an empty composition with **New**, choose a showcase or test one primitive alone, then edit its layers. Select, move, rotate and scale layers on the preview with the tools in its corner or the keys 1 to 4. Use Save and Load to keep compositions as JSON. Save before you leave, because Lab has no autosave. Its grid is a camera-aware ground guide. See the [showcase comparisons and timings](docs/performance/visual-quality.md).
 
 ### Survival
 
@@ -240,5 +240,5 @@ See [Contributing](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT.md
 ## License
 
 - **Source code**, including shaders, is under [Apache-2.0](LICENSE). See [NOTICE](NOTICE).
-- **Original presets** under `presets/` are under CC BY 4.0. See the [asset terms](ASSETS-LICENSE.md) for attribution. Using Studio does not change ownership of the effects you create.
+- **Original presets** under `presets/` and the bundled character model are under CC BY 4.0. See the [asset terms](ASSETS-LICENSE.md) for attribution. Using Studio does not change ownership of the effects you create.
 - **Third-party code** is covered in the [third-party notices](THIRD_PARTY.md). [Names](TRADEMARKS.md) covers the project name and third-party brands.

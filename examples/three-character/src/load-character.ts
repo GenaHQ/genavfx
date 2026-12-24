@@ -1,4 +1,4 @@
-// Turn a parsed glTF (or the built-in sample) into a fitted, animatable character
+// Turn a parsed glTF into a fitted, animatable character
 // whose recognised bones can host effects.
 import * as T from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
@@ -21,7 +21,7 @@ const selfContained =
 	"Use a self-contained GLB or glTF with embedded resources.";
 
 /** Parse a file without fetching anything it references. */
-export async function parse(file: File): Promise<Source> {
+export async function parse(file: ArrayBuffer): Promise<Source> {
 	const manager = new T.LoadingManager();
 	let blocked = false;
 	manager.setURLModifier((url) => {
@@ -32,7 +32,7 @@ export async function parse(file: File): Promise<Source> {
 		return url;
 	});
 	const { scene, animations } = await new GLTFLoader(manager).parseAsync(
-		await file.arrayBuffer(),
+		file,
 		"",
 	);
 	// Some texture errors are recoverable to the loader. Reject incomplete models.

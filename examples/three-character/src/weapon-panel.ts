@@ -34,7 +34,7 @@ export class WeaponPanel {
 			if (!file) return;
 			const ticket = ++this.revision;
 			try {
-				const source = await parse(file);
+				const source = await parse(await file.arrayBuffer());
 				if (ticket !== this.revision) return release(source.scene);
 				let next: HeldWeapon;
 				try {

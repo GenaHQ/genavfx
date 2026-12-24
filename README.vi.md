@@ -10,7 +10,7 @@ GenaVFX là runtime tạo hiệu ứng hình ảnh (VFX) theo thủ tục, chạ
 
 | Trình chỉnh sửa Lab | Ví dụ Character |
 |---|---|
-| ![Lab đang chỉnh showcase Celestial Rebirth: danh sách layer ở bên trái, các vòng phép nhiều lớp và mái vòm phát sáng ở giữa, thuộc tính của layer ở bên phải](docs/media/lab-editor.jpg) | ![Ví dụ Character: một hình người dạng khối đơn giản giơ tay phải, hiệu ứng Ember Arc đi theo bàn tay](docs/media/character.jpg) |
+| ![Lab đang chỉnh showcase Celestial Rebirth: danh sách layer ở bên trái, các vòng phép nhiều lớp và mái vòm phát sáng ở giữa, thuộc tính của layer ở bên phải](docs/media/lab-editor.jpg) | ![Ví dụ Character: một nhân vật 3D đội nón rộng, mặc trang phục nhiều lớp, đẩy tay phải ra trước, hiệu ứng Ember Arc đi theo bàn tay](docs/media/character.jpg) |
 
 ![Bảng ảnh năm showcase của Lab, mỗi hàng một showcase, chụp tại 10, 30, 50, 70 và 90 phần trăm timeline: Solar Rupture, Glacial Judgment, Tempest Fang, Astral Singularity và Celestial Rebirth](docs/media/lab-showcases.jpg)
 
@@ -55,7 +55,7 @@ Nhấn logo GenaVFX trong VFX (tức Studio), Scenes, Survival hoặc Lab để 
 
 ### Lab
 
-Chọn một showcase hoặc thử riêng một primitive, rồi chỉnh các layer. Dùng Save và Load để lưu và mở lại bản phối dưới dạng JSON. Hãy lưu trước khi rời đi, vì Lab không tự lưu. Lưới trong Lab là lưới mặt đất, thay đổi theo camera. Xem [so sánh các showcase và số đo thời gian](docs/performance/visual-quality.md).
+Bấm **New** để bắt đầu một bản phối trống, chọn một showcase hoặc thử riêng một primitive, rồi chỉnh các layer. Chọn, di chuyển, xoay và phóng to layer ngay trên vùng xem bằng các công cụ ở góc hoặc phím 1 đến 4. Dùng Save và Load để lưu và mở lại bản phối dưới dạng JSON. Hãy lưu trước khi rời đi, vì Lab không tự lưu. Lưới trong Lab là lưới mặt đất, thay đổi theo camera. Xem [so sánh các showcase và số đo thời gian](docs/performance/visual-quality.md).
 
 ### Survival
 
@@ -240,5 +240,5 @@ Xem [hướng dẫn đóng góp](CONTRIBUTING.md) và [quy tắc ứng xử](COD
 ## Giấy phép
 
 - **Mã nguồn**, bao gồm shader, theo giấy phép [Apache-2.0](LICENSE). Xem [NOTICE](NOTICE).
-- **Các preset gốc** trong `presets/` theo giấy phép CC BY 4.0. Xem [điều khoản về tài nguyên](ASSETS-LICENSE.md) để biết cách ghi công. Việc dùng Studio không làm thay đổi quyền sở hữu đối với hiệu ứng bạn tạo.
+- **Các preset gốc** trong `presets/` và mô hình nhân vật đi kèm theo giấy phép CC BY 4.0. Xem [điều khoản về tài nguyên](ASSETS-LICENSE.md) để biết cách ghi công. Việc dùng Studio không làm thay đổi quyền sở hữu đối với hiệu ứng bạn tạo.
 - **Mã của bên thứ ba** được trình bày trong [thông tin về bên thứ ba](THIRD_PARTY.md). [Tên gọi](TRADEMARKS.md) nói về tên dự án và các thương hiệu của bên thứ ba.

@@ -10,7 +10,7 @@ GenaVFX 是一个在本地运行的程序化特效（VFX）运行时，附带用
 
 | Lab 编辑器 | Character 示例 |
 |---|---|
-| ![Lab 正在编辑 Celestial Rebirth 展示作品：左侧是图层列表，中央是多层魔法阵和发光穹顶，右侧是图层属性](docs/media/lab-editor.jpg) | ![Character 示例：一个简单的方块人形抬起右臂，Ember Arc 特效跟随手部移动](docs/media/character.jpg) |
+| ![Lab 正在编辑 Celestial Rebirth 展示作品：左侧是图层列表，中央是多层魔法阵和发光穹顶，右侧是图层属性](docs/media/lab-editor.jpg) | ![Character 示例：一个头戴宽檐斗笠、身着多层服装的 3D 角色向前推出右手，Ember Arc 特效跟随手部移动](docs/media/character.jpg) |
 
 ![五个 Lab 展示作品的缩略图总览，每行一个，分别在时间轴的 10%、30%、50%、70% 和 90% 处采样：Solar Rupture、Glacial Judgment、Tempest Fang、Astral Singularity 和 Celestial Rebirth](docs/media/lab-showcases.jpg)
 
@@ -53,7 +53,7 @@ bun run dev
 
 ### Lab
 
-选择一个展示作品，或单独测试一种基础图元，然后编辑其图层。使用 Save 和 Load 以 JSON 格式保存组合。离开前请先保存，因为 Lab 没有自动保存。其网格是随相机变化的地面参考线。参见[展示作品对比与耗时数据](docs/performance/visual-quality.md)。
+点击 **New** 新建空白组合，也可以选择一个展示作品，或单独测试一种基础图元，然后编辑其图层。使用预览角落的工具或按键 1 到 4，可直接在预览中选择、移动、旋转和缩放图层。使用 Save 和 Load 以 JSON 格式保存组合。离开前请先保存，因为 Lab 没有自动保存。其网格是随相机变化的地面参考线。参见[展示作品对比与耗时数据](docs/performance/visual-quality.md)。
 
 ### Survival
 
@@ -238,5 +238,5 @@ bun run benchmark-lab
 ## 许可证
 
 - **源代码**（包括着色器）采用 [Apache-2.0](LICENSE) 许可。参见 [NOTICE](NOTICE)。
-- `presets/` 下的**原创预设**采用 CC BY 4.0 许可。署名要求参见[素材条款](ASSETS-LICENSE.md)。使用 Studio 不会改变你所创作特效的所有权。
+- `presets/` 下的**原创预设**和随附的角色模型采用 CC BY 4.0 许可。署名要求参见[素材条款](ASSETS-LICENSE.md)。使用 Studio 不会改变你所创作特效的所有权。
 - **第三方代码**见[第三方声明](THIRD_PARTY.md)。[名称说明](TRADEMARKS.md)涵盖项目名称和第三方品牌。

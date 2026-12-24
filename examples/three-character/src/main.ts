@@ -19,7 +19,7 @@ import {
 	release,
 	type Source,
 } from "./load-character";
-import { sampleHuman } from "./sample-human";
+import { sampleCharacter } from "./sample-character";
 import { SwingTrigger } from "./swing-trigger";
 import { WeaponPanel } from "./weapon-panel";
 
@@ -175,24 +175,25 @@ async function start() {
 		configure();
 	}
 
-	el("model").onchange = async () => {
-		const input = el("model");
-		const file = input.files?.[0];
-		input.value = "";
-		if (!file) return;
+	/** Show a character once it is parsed, unless a later choice overtook it. */
+	async function load(reading: Promise<Source>, imported: boolean) {
 		const ticket = ++revision;
 		try {
-			const source = await parse(file);
-			if (ticket === revision) show(source, true);
+			const source = await reading;
+			if (ticket === revision) show(source, imported);
 			else release(source.scene);
 		} catch (error) {
 			if (ticket === revision) report(error);
 		}
+	}
+
+	el("model").onchange = () => {
+		const input = el("model");
+		const file = input.files?.[0];
+		input.value = "";
+		if (file) load(file.arrayBuffer().then(parse), true);
 	};
-	el("reset").onclick = () => {
-		revision++;
-		show(sampleHuman(), false);
-	};
+	el("reset").onclick = () => load(sampleCharacter(), false);
 	for (const list of [anchorList, clipList, effectList])
 		list.onchange = configure;
 	slider.oninput = () => {
@@ -217,7 +218,7 @@ async function start() {
 	});
 	resize.observe(canvas);
 
-	show(sampleHuman(), false);
+	load(sampleCharacter(), false);
 	let last = performance.now();
 	let raf = requestAnimationFrame(function frame(now) {
 		const dt = Math.min(0.1, Math.max(0, (now - last) / 1000));
