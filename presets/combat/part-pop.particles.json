@@ -1,0 +1,216 @@
+{
+  "schemaVersion": "1.0",
+  "id": "part-pop",
+  "name": "Part Pop",
+  "category": "combat",
+  "emitters": [
+    {
+      "sprite": "chunk",
+      "facing": "tumble",
+      "space": "world",
+      "volume": {
+        "kind": "sphere",
+        "radius": 0.15,
+        "inner": 0
+      },
+      "burst": 8,
+      "lifetime": [
+        0.5,
+        0.85
+      ],
+      "speed": [
+        1.6,
+        3
+      ],
+      "lift": [
+        1.6,
+        3
+      ],
+      "gravity": 0.9,
+      "drag": 0.6,
+      "spin": [
+        -9,
+        9
+      ],
+      "size": [
+        0.12,
+        0.22
+      ],
+      "sizeCurve": [
+        [
+          0,
+          1
+        ],
+        [
+          0.7,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "colors": [
+        "#ff8a5c",
+        "#ffd23f",
+        "#6fd3ff"
+      ]
+    },
+    {
+      "sprite": "puff",
+      "facing": "camera",
+      "space": "world",
+      "volume": {
+        "kind": "sphere",
+        "radius": 0.2,
+        "inner": 0.4
+      },
+      "burst": 11,
+      "lifetime": [
+        0.32,
+        0.55
+      ],
+      "speed": [
+        1.2,
+        2.3
+      ],
+      "drag": 4.5,
+      "angle": [
+        -3,
+        3
+      ],
+      "spin": [
+        -1.5,
+        1.5
+      ],
+      "size": [
+        0.34,
+        0.56
+      ],
+      "sizeCurve": [
+        [
+          0,
+          0.4
+        ],
+        [
+          0.3,
+          1
+        ],
+        [
+          1,
+          0.5
+        ]
+      ],
+      "opacityCurve": [
+        [
+          0,
+          1
+        ],
+        [
+          0.5,
+          0.9
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "colors": [
+        "#ffffff",
+        "#fff0d8",
+        "#ffe1bd"
+      ]
+    },
+    {
+      "sprite": "ring",
+      "facing": "camera",
+      "space": "world",
+      "volume": {
+        "kind": "point"
+      },
+      "burst": 1,
+      "lifetime": [
+        0.3,
+        0.3
+      ],
+      "size": [
+        1.9,
+        1.9
+      ],
+      "sizeCurve": [
+        [
+          0,
+          0.2
+        ],
+        [
+          0.5,
+          0.85
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "opacityCurve": [
+        [
+          0,
+          1
+        ],
+        [
+          0.5,
+          0.8
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "colors": [
+        "#ffffff"
+      ]
+    },
+    {
+      "sprite": "streak",
+      "facing": "velocity",
+      "space": "world",
+      "volume": {
+        "kind": "sphere",
+        "radius": 0.3,
+        "inner": 0.8
+      },
+      "burst": 9,
+      "lifetime": [
+        0.16,
+        0.28
+      ],
+      "speed": [
+        3.5,
+        5.5
+      ],
+      "drag": 6,
+      "aspect": 5,
+      "size": [
+        0.25,
+        0.45
+      ],
+      "sizeCurve": [
+        [
+          0,
+          0.5
+        ],
+        [
+          0.3,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "colors": [
+        "#ffd23f",
+        "#ffffff"
+      ]
+    }
+  ]
+}

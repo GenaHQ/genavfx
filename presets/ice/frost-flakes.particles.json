@@ -1,0 +1,182 @@
+{
+  "schemaVersion": "1.0",
+  "id": "frost-flakes",
+  "name": "Frost Flakes",
+  "category": "ice",
+  "emitters": [
+    {
+      "sprite": "sparkle",
+      "facing": "camera",
+      "space": "world",
+      "volume": {
+        "kind": "sphere",
+        "radius": 0.8,
+        "inner": 0.4
+      },
+      "rate": 15,
+      "loop": true,
+      "lifetime": [
+        0.7,
+        1.2
+      ],
+      "speed": [
+        0.05,
+        0.3
+      ],
+      "gravity": 0.07,
+      "drag": 1.2,
+      "turbulence": {
+        "strength": 0.9,
+        "frequency": 1.1
+      },
+      "angle": [
+        -3,
+        3
+      ],
+      "spin": [
+        -2,
+        2
+      ],
+      "size": [
+        0.24,
+        0.4
+      ],
+      "sizeCurve": [
+        [
+          0,
+          0
+        ],
+        [
+          0.2,
+          1
+        ],
+        [
+          0.75,
+          0.9
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "colors": [
+        "#ffffff",
+        "#d9f4ff",
+        "#a5e1ff"
+      ],
+      "additive": 0.25,
+      "intensity": 1.2
+    },
+    {
+      "sprite": "square",
+      "facing": "tumble",
+      "space": "world",
+      "volume": {
+        "kind": "sphere",
+        "radius": 0.7,
+        "inner": 0.4
+      },
+      "rate": 12,
+      "loop": true,
+      "lifetime": [
+        0.6,
+        1
+      ],
+      "speed": [
+        0.1,
+        0.4
+      ],
+      "gravity": 0.12,
+      "drag": 1.4,
+      "spin": [
+        -5,
+        5
+      ],
+      "size": [
+        0.1,
+        0.18
+      ],
+      "sizeCurve": [
+        [
+          0,
+          0
+        ],
+        [
+          0.15,
+          1
+        ],
+        [
+          0.8,
+          0.9
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "colors": [
+        "#5cc8ff",
+        "#9fe0ff",
+        "#ffffff"
+      ]
+    },
+    {
+      "sprite": "puff",
+      "facing": "camera",
+      "space": "world",
+      "volume": {
+        "kind": "sphere",
+        "radius": 0.4,
+        "inner": 0
+      },
+      "rate": 2.5,
+      "loop": true,
+      "lifetime": [
+        0.7,
+        1.1
+      ],
+      "speed": [
+        0.1,
+        0.25
+      ],
+      "gravity": 0.03,
+      "drag": 1.5,
+      "angle": [
+        -3,
+        3
+      ],
+      "size": [
+        0.35,
+        0.55
+      ],
+      "sizeCurve": [
+        [
+          0,
+          0.5
+        ],
+        [
+          1,
+          1.2
+        ]
+      ],
+      "opacityCurve": [
+        [
+          0,
+          0
+        ],
+        [
+          0.3,
+          0.4
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "colors": [
+        "#e6f8ff",
+        "#bfeaff"
+      ]
+    }
+  ]
+}

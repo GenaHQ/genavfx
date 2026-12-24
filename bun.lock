@@ -101,6 +101,14 @@
         "three": "0.188.0",
       },
     },
+    "examples/three-skills": {
+      "name": "@genavfx/three-skills",
+      "version": "0.1.0-alpha.1",
+      "dependencies": {
+        "@genavfx/three": "workspace:*",
+        "three": "0.188.0",
+      },
+    },
     "examples/three-temporal": {
       "name": "@genavfx/three-temporal",
       "version": "0.1.0-alpha.1",
@@ -206,6 +214,8 @@
     "@genavfx/three-particles": ["@genavfx/three-particles@workspace:examples/three-particles"],
 
     "@genavfx/three-planet": ["@genavfx/three-planet@workspace:examples/three-planet"],
+
+    "@genavfx/three-skills": ["@genavfx/three-skills@workspace:examples/three-skills"],
 
     "@genavfx/three-temporal": ["@genavfx/three-temporal@workspace:examples/three-temporal"],
 

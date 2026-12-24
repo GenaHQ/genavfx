@@ -31,13 +31,13 @@ Truy cập http://localhost:4285 và nhấn Ctrl+C để dừng.
 
 | Tên | Nội dung | Lệnh khi phát triển | Tệp độc lập sau `bun run build` |
 |---|---|---|---|
-| Studio | Duyệt, phát và xuất 103 hiệu ứng, tinh chỉnh 30 hiệu ứng nhiều lớp | `bun run dev`, rồi mở [/](http://localhost:4285) | `apps/studio/dist/GenaVFX.html` |
+| Studio | Duyệt, phát và xuất 110 hiệu ứng, tinh chỉnh 30 hiệu ứng nhiều lớp | `bun run dev`, rồi mở [/](http://localhost:4285) | `apps/studio/dist/GenaVFX.html` |
 | [Lab](docs/guides/laboratory.md) | Ghép layer từ 20 primitive, có năm showcase | `bun run dev`, rồi mở [/lab](http://localhost:4285/lab) | `apps/studio/dist/GenaVFX-Lab.html` |
 | Scenes | Tám cảnh hoạt hình nguyên bản với góc máy dựng sẵn | `bun run dev`, rồi mở [/scenes](http://localhost:4285/scenes) | `apps/studio/dist/GenaVFX-Scenes.html` |
 | Survival | Sinh tồn qua sáu đợt quái | `bun run dev`, rồi mở [/survival](http://localhost:4285/survival) | `apps/studio/dist/GenaVFX-Survival.html` |
 | [Combat](docs/guides/combat.md) | Đòn đánh, combo và Fight Plans chỉnh sửa được | `bun run dev`, rồi mở [/combat](http://localhost:4285/combat) | `apps/studio/dist/GenaVFX-Combat.html` |
 | [Character](docs/guides/character.md) | Gắn hiệu ứng vào xương của mô hình GLB hoặc glTF có rig của bạn, hoặc vào vũ khí trên tay nó | `bun run dev`, rồi mở [/character](http://localhost:4285/character) | `apps/studio/dist/GenaVFX-Character.html` |
-| [Particles](docs/guides/particles.md) | Hiệu ứng cho gameplay: phát, tinh chỉnh và sửa 73 preset hạt, rồi xem chúng trong một căn phòng xoay được | `bun run particles` (cổng 4291) | Không có. `bun run build-examples` tạo bản build web thông thường |
+| [Particles](docs/guides/particles.md) | Hiệu ứng cho gameplay: phát, tinh chỉnh và sửa 80 preset hạt, rồi xem chúng trong một căn phòng xoay được | `bun run particles` (cổng 4291) | Không có. `bun run build-examples` tạo bản build web thông thường |
 | [Planet](docs/guides/planets.md) | Đại dương, sông, thác nước, cây đung đưa và mọc lên, mây, quầng sáng, chùm sáng và hạt trên một hành tinh nhỏ, có thanh trượt | `bun run planet` (cổng 4292) | Không có. `bun run build-examples` tạo bản build web thông thường |
 | [Drawing](docs/guides/strokes.md) | Nét mực vẽ trực tiếp, đầu nét, nét đứt, hiện dần, tan biến, rune, laser, hiệu ứng dọc theo đường vẽ, và [bầy đàn](docs/guides/swarms.md) bướm, cá, đom đóm | `bun run drawing` (cổng 4293) | Không có. `bun run build-examples` tạo bản build web thông thường |
 | [Attached effects](docs/guides/attached-effects.md) | Hiệu ứng trên bộ phận chuyển động: luồng phụt từ vòi đang xoay, điểm gắn thay được, bụi khi va chạm, vệt bọt khí và tia điện giữa hai điểm di chuyển | `bun run attached` (cổng 4297) | Không có. `bun run build-examples` tạo bản build web thông thường |

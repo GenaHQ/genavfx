@@ -25,6 +25,7 @@
     "examples/three-attached/src",
     "examples/three-mechanical/src",
     "examples/three-temporal/src",
+    "examples/three-skills/src",
     "examples/three-parcel/src",
     "examples/pixi-minimal/src",
     "tests/visual/render.ts",
