@@ -2,7 +2,7 @@
 
 Three.js WebGL2 adapter for [GenaVFX](https://github.com/GenaHQ/genavfx) render packets, with a standalone preview, a composition renderer and a showcase duel stage. The effects come from [@genavfx/core](https://www.npmjs.com/package/@genavfx/core).
 
-This is alpha software. See the [live demo](https://genahq.github.io/genavfx/) and the [known limitations](https://github.com/GenaHQ/genavfx/blob/main/docs/KNOWN_ISSUES.md).
+This is alpha software. See the [live demo](https://vfx.quickplaynow.com/) and the [known limitations](https://github.com/GenaHQ/genavfx/blob/main/docs/KNOWN_ISSUES.md).
 
 ## Install
 

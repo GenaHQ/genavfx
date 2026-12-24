@@ -2,7 +2,7 @@
 
 Exports [GenaVFX](https://github.com/GenaHQ/genavfx) effects as transparent PNG sprite sheets with frame metadata, in the browser. Sheets support 1, 4, 8 or 16 directions.
 
-This is alpha software. See the [live demo](https://genahq.github.io/genavfx/) and the [known limitations](https://github.com/GenaHQ/genavfx/blob/main/docs/KNOWN_ISSUES.md).
+This is alpha software. See the [live demo](https://vfx.quickplaynow.com/) and the [known limitations](https://github.com/GenaHQ/genavfx/blob/main/docs/KNOWN_ISSUES.md).
 
 ## Install
 
