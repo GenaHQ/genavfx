@@ -1,8 +1,5 @@
 import { expect, test } from "bun:test";
-import {
-	farEnd,
-	restGrip,
-} from "../../examples/three-character/src/weapon-grip";
+import { farEnd, restGrip } from "../../apps/studio/src/character/weapon-grip";
 
 test("a weapon starts held near the low end of its longest side", () => {
 	expect(restGrip([0.05, 0.5, 0.05])).toEqual([0, -0.8, 0]);

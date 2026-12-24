@@ -78,7 +78,7 @@ export async function verifyWeapon(
 	const slide = (id, value) =>
 		page.locator(`#${id}`).evaluate((el, value) => {
 			el.value = value;
-			el.dispatchEvent(new Event("input"));
+			el.dispatchEvent(new Event("input", { bubbles: true }));
 		}, value);
 	const equip = async () => {
 		await page.locator("#weapon").setInputFiles(bladeFile());
@@ -128,9 +128,10 @@ export async function verifyWeapon(
 	// The tip is the end of the weapon that is farthest from the held point.
 	const rest = await reach("Right hand");
 	assert(length(rest) > 120, "The tip is away from the hand");
-	await slide("weapon-size", 1.8);
-	const doubled = length(await reach("Right hand")) / length(rest);
-	assert(doubled > 1.7 && doubled < 2.3, `Size doubles the reach (${doubled})`);
+	// The weapon hangs down, so a longer one would reach below the ground.
+	await slide("weapon-size", 0.45);
+	const halved = length(await reach("Right hand")) / length(rest);
+	assert(halved > 0.4 && halved < 0.6, `Size halves the reach (${halved})`);
 	await slide("weapon-size", 0.9);
 	await slide("turn-z", 90);
 	const swing = degreesBetween(rest, await reach("Right hand"));
@@ -141,11 +142,15 @@ export async function verifyWeapon(
 	assert(flip > 135, `Holding the other end flips the tip (${flip})`);
 	await slide("grip-y", -0.8);
 
-	// The hands hang on either side of the body and the weapon points outward.
+	// The hands hang on either side of the body and the weapon points down.
 	await page.locator("#hand").selectOption("Left hand");
 	const left = await reach("Left hand");
-	assert(left.tip.x > rest.tip.x + 200, "The left hand holds it on the right");
+	assert(left.tip.x > rest.tip.x + 40, "The left hand holds it on the right");
 	await page.screenshot({ path: "test-results/character/weapon.png" });
+	// The clothes hide part of the weapon in this hand.
+	const held = await glow();
+	assert(held > 300, `The weapon is drawn in the left hand (${held} pixels)`);
+	await page.locator("#anchor").selectOption("Weapon tip");
 
 	// Rejected files leave the held weapon in place.
 	const external = bladeModel();
@@ -159,7 +164,7 @@ export async function verifyWeapon(
 	await rejected("weapon", external, /self-contained/);
 	await rejected("weapon", empty, /no measurable size/);
 	assert.equal(await page.locator("#bone").innerText(), "blade.gltf");
-	assert((await glow()) > 1000, "The weapon is still drawn");
+	assert.equal(await glow(), held, "The weapon is still drawn as before");
 
 	await page.locator("#unequip").click();
 	await noError();
@@ -198,6 +203,7 @@ export async function verifyWeapon(
 	assert.equal(await grip.isVisible(), false);
 
 	await page.locator("#reset").click();
+	await page.locator("#reset").waitFor({ state: "hidden" });
 	await noError();
 	assert.deepEqual(await list("anchor"), sampleAnchors);
 }

@@ -31,16 +31,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ inputs.tag }}
-        # The pages link to each other by their paths in the repository, so
-        # the archive keeps that layout.
+        # The pages link to each other by file name, so they stay in one folder.
         run: |
           archive="GenaVFX-${TAG//\//-}.zip"
           zip "$archive" \
-            apps/studio/dist/GenaVFX.html \
-            apps/studio/dist/GenaVFX-Lab.html \
-            apps/studio/dist/GenaVFX-Scenes.html \
+            apps/studio/dist/GenaVFX*.html \
             apps/studio/dist/THIRD-PARTY-NOTICES.txt \
-            examples/three-combat/dist/GenaVFX-Combat.html \
-            examples/three-character/dist/GenaVFX-Character.html \
             LICENSE NOTICE ASSETS-LICENSE.md
           gh release create "$TAG" --draft --verify-tag --generate-notes --title "$TAG" "$archive"

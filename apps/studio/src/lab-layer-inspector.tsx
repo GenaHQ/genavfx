@@ -1,5 +1,50 @@
 // Inspector form for editing the properties of the selected Lab layer.
 import type { Layer } from "@genavfx/core";
+import { useEffect, useRef } from "react";
+
+/** Number field that keeps what is typed until it is valid, and follows the
+ * layer when a handle or an undo changes it. */
+function NumberField({
+	name,
+	value,
+	change,
+	min,
+	max,
+	step = "any",
+}: {
+	name: string;
+	value: number;
+	change: (n: number) => void;
+	min: number;
+	max: number;
+	step?: number | "any";
+}) {
+	const field = useRef<HTMLInputElement>(null);
+	useEffect(() => {
+		const input = field.current;
+		if (input && input !== document.activeElement) input.value = String(value);
+	}, [value]);
+	return (
+		<input
+			ref={field}
+			type="number"
+			id={`lab-${name.replace(" ", "-")}`}
+			aria-label={name}
+			required
+			defaultValue={value}
+			{...{ min, max, step }}
+			onChange={(e) => {
+				if (e.target.validity.valid) change(e.target.valueAsNumber);
+			}}
+			onBlur={(e) => {
+				e.target.value = String(value);
+			}}
+			onKeyDown={(e) => {
+				if (e.key === "Enter") e.currentTarget.blur();
+			}}
+		/>
+	);
+}
 
 export function Properties({
 	layer,
@@ -17,23 +62,7 @@ export function Properties({
 		step: number | "any" = "any",
 	) {
 		return (
-			<input
-				type="number"
-				id={`lab-${name.replace(" ", "-")}`}
-				aria-label={name}
-				required
-				defaultValue={value}
-				{...{ min, max, step }}
-				onChange={(e) => {
-					if (e.target.validity.valid) change(e.target.valueAsNumber);
-				}}
-				onBlur={(e) => {
-					e.target.value = String(value);
-				}}
-				onKeyDown={(e) => {
-					if (e.key === "Enter") e.currentTarget.blur();
-				}}
-			/>
+			<NumberField key={name} {...{ name, value, change, min, max, step }} />
 		);
 	}
 	function choice(key: "motion" | "quality" | "curve", options: string[]) {

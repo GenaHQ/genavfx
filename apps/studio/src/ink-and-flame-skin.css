@@ -2,7 +2,7 @@
    Flat ink-navy cards with hairline borders. Flame orange is kept for the
    main action, the current selection and playback progress.
    The parts it colours are laid out in workspace-frame.css. */
-:is(#root > main.frame, body:is(#combat, #character)) {
+#root > main.frame {
 	--deep: #050914;
 	--surface: #0c1322;
 	--raised: #121b30;
@@ -201,7 +201,7 @@
 			background-color var(--ease),
 			color var(--ease);
 	}
-	& .workspace-nav > a:hover {
+	& .workspace-nav > a:hover:not([aria-current]) {
 		background: var(--raised);
 		color: var(--ink);
 	}
@@ -244,7 +244,7 @@
 }
 
 @supports (appearance: base-select) {
-	:is(#root > main.frame, body:is(#combat, #character)) {
+	#root > main.frame {
 		& select,
 		& select::picker(select) {
 			appearance: base-select;

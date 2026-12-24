@@ -1,6 +1,6 @@
 import * as T from "three";
-import type { Motion } from "../../../examples/three-combat/src/knight-motion";
-import { group } from "../../../examples/three-combat/src/stage";
+import type { Motion } from "./combat/knight-motion";
+import { group } from "./combat/stage";
 import type { armor } from "./survival-hero-armor";
 
 const up = new T.Vector3(0, 1, 0);

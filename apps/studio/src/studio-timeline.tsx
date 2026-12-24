@@ -1,8 +1,6 @@
 // Studio timeline bar: transport controls, the scrubber and the clock on one row.
 import type { Effect } from "@genavfx/core";
 import {
-	Pause,
-	Play,
 	Repeat2,
 	RotateCcw,
 	Square,
@@ -10,6 +8,7 @@ import {
 	StepForward,
 } from "lucide-react";
 import type { RefObject } from "react";
+import { PlayButton } from "./playback-controls";
 import type { Player } from "./player";
 
 export function StudioTimeline({
@@ -28,18 +27,7 @@ export function StudioTimeline({
 	return (
 		<footer className="frame-deck catalog-timeline">
 			<nav>
-				<button
-					type="button"
-					className="play"
-					title={playing ? "Pause" : "Play"}
-					onClick={() => player.current?.toggle()}
-				>
-					{playing ? (
-						<Pause fill="currentColor" />
-					) : (
-						<Play fill="currentColor" />
-					)}
-				</button>
+				<PlayButton playing={playing} toggle={() => player.current?.toggle()} />
 				<button
 					type="button"
 					title="Restart"

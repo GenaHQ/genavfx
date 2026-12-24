@@ -1,22 +1,23 @@
 // Lab tools in the bar: the panel toggles, then the grid, background,
-// wireframe and bounds view options.
+// wireframe and bounds view options. What it is given follows them.
 import {
 	Box,
 	BoxSelect,
 	Grid3X3,
-	Layers,
+	LibraryBig,
 	ListVideo,
 	SlidersHorizontal,
 } from "lucide-react";
+import type { ReactNode } from "react";
 import type { View } from "./lab-view-helpers";
 
 export type LabPanels = {
-	layers: boolean;
+	library: boolean;
 	properties: boolean;
 	tracks: boolean;
 };
 const toggles = [
-	["Layers", "layers", Layers],
+	["Library", "library", LibraryBig],
 	["Properties", "properties", SlidersHorizontal],
 	["Timeline", "tracks", ListVideo],
 ] as const;
@@ -26,11 +27,13 @@ export function ViewToolbar({
 	setView,
 	panels,
 	setPanels,
+	children,
 }: {
 	view: View;
 	setView: (view: View) => void;
 	panels: LabPanels;
 	setPanels: (panels: LabPanels) => void;
+	children: ReactNode;
 }) {
 	return (
 		<div className="frame-tools">
@@ -57,8 +60,8 @@ export function ViewToolbar({
 				<Grid3X3 />
 				Grid
 			</button>
-			<label className="lab-background">
-				Background
+			<label className="lab-background" title="Background">
+				<span>Background</span>
 				<input
 					aria-label="Background"
 					type="color"
@@ -80,6 +83,7 @@ export function ViewToolbar({
 			>
 				<BoxSelect /> Bounds
 			</button>
+			{children}
 		</div>
 	);
 }

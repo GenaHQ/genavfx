@@ -18,8 +18,6 @@
   "include": [
     "packages/*/src",
     "apps/studio/src",
-    "examples/three-combat/src",
-    "examples/three-character/src",
     "examples/three-minimal/src",
     "examples/pixi-minimal/src",
     "tests/visual/render.ts",

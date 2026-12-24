@@ -1,10 +1,10 @@
 import { expect, test } from "bun:test";
-import { comboCamera } from "../../examples/three-combat/src/combo-camera";
+import { comboCamera } from "../../apps/studio/src/combat/combo-camera";
 import { type Beat, Combo, contactPhase } from "../../packages/combat/src";
 import { comboStage } from "./armored-stage";
 
 const { PerspectiveCamera, Vector3 } = await import(
-	Bun.resolveSync("three", `${import.meta.dir}/../../examples/three-combat`)
+	Bun.resolveSync("three", `${import.meta.dir}/../../apps/studio`)
 );
 
 test("Cinema joins exchanges and loops continuously after arbitrary seeks and orbit changes", () => {

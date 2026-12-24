@@ -27,15 +27,12 @@ try {
 	});
 	await mkdir("test-results/combat", { recursive: true });
 	await page.goto(
-		new URL(
-			"../examples/three-combat/dist/GenaVFX-Combat.html",
-			import.meta.url,
-		).href,
+		new URL("../apps/studio/dist/GenaVFX-Combat.html", import.meta.url).href,
 	);
 	await page.waitForFunction(
 		() =>
-			document.querySelector("#phase").textContent ||
-			!document.querySelector("#notice").hidden,
+			document.querySelector("#phase")?.textContent ||
+			document.querySelector("#notice")?.hidden === false,
 	);
 	const noError = async () =>
 		assert.equal(
@@ -47,7 +44,7 @@ try {
 	const seek = async (t) =>
 		page.locator("#time").evaluate((el, t) => {
 			el.value = t;
-			el.dispatchEvent(new Event("input"));
+			el.dispatchEvent(new Event("input", { bubbles: true }));
 		}, t);
 	const mode = page.locator("#cinema");
 	assert.equal(await mode.innerText(), "Side");

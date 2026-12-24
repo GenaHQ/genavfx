@@ -1,12 +1,12 @@
 import { expect, test } from "bun:test";
-import { comboCamera } from "../../examples/three-combat/src/combo-camera";
+import { comboCamera } from "../../apps/studio/src/combat/combo-camera";
 import { Combo, ultimateSkills } from "../../packages/combat/src";
 import { action } from "../../packages/three/src/duel-action";
 import { director } from "../../packages/three/src/duel-camera";
 import { duels } from "../../packages/three/src/duel-script";
 
 const { PerspectiveCamera, Vector3 } = await import(
-	Bun.resolveSync("three", `${import.meta.dir}/../../examples/three-combat`)
+	Bun.resolveSync("three", `${import.meta.dir}/../../apps/studio`)
 );
 
 test("Directed shots follow contact and return to shared marks in every ultimate scene", () => {

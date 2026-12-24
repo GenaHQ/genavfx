@@ -1,6 +1,6 @@
 # Combat showcase
 
-Build from the [workspace](../../README.md) and open `examples/three-combat/dist/GenaVFX-Combat.html` in Chrome. For development, run `bun run combat` on port 4287.
+Build from the [workspace](../../README.md) and open `apps/studio/dist/GenaVFX-Combat.html` in Chrome. For development, run `bun run dev` and open http://localhost:4285/combat.
 
 Training, automatic combos and Fight Plans share the same 26 techniques. Choose an attack from the two-column list to test it against a dummy. Low Sweep hits at a height of 0.54 and rises to 1.2 against a shield. Ember Volley converges on the first contact, including a shield interception.
 

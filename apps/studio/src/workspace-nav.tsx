@@ -13,7 +13,7 @@ import {
 	workspaceHref,
 	workspaces,
 } from "./workspace-links";
-import "./workspace-nav.css";
+import { follow, useWorkspace } from "./workspace-router";
 
 const previews: Record<Workspace, string> = {
 	Lab: lab,
@@ -23,11 +23,8 @@ const previews: Record<Workspace, string> = {
 	Survival: survival,
 	Character: character,
 };
-export function WorkspaceNav({
-	current,
-}: {
-	current: Exclude<Workspace, "Combat" | "Character">;
-}) {
+export function WorkspaceNav() {
+	const current = useWorkspace();
 	const modal = useRef<HTMLDialogElement>(null);
 	useEffect(() => {
 		revealCurrentTab();
@@ -36,14 +33,14 @@ export function WorkspaceNav({
 	const links = (cards = false) =>
 		workspaces.map((name) => (
 			<a
-				href={workspaceHref(name, "Studio")}
+				href={workspaceHref(name)}
 				key={name}
 				aria-current={current === name ? "page" : undefined}
 				onClick={(event) => {
 					if (current === name) {
 						event.preventDefault();
 						modal.current?.close();
-					}
+					} else follow(event, name);
 				}}
 			>
 				{cards && <img src={previews[name]} alt="" />}

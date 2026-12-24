@@ -2,7 +2,7 @@ import { expect, test } from "bun:test";
 import {
 	sinceSwing,
 	swingStarts,
-} from "../../examples/three-character/src/swing-detection";
+} from "../../apps/studio/src/character/swing-detection";
 
 type Point = [number, number, number];
 const rate = 10;

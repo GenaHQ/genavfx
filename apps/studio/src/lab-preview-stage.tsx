@@ -1,27 +1,42 @@
 // The two Lab parts that follow the playback clock: the stage with its canvas
 // and readings, and the deck with the transport and the layer tracks.
 import type { DocumentVFX } from "@genavfx/core";
-import { Pause, Play, RotateCcw } from "lucide-react";
+import { RotateCcw } from "lucide-react";
+import type { ReactNode } from "react";
 import { bandStyle, layerKey } from "./lab-view-helpers";
+import { PlayButton } from "./playback-controls";
+import type { useLabDrop } from "./use-lab-drop";
 import type { useLabPreviewPlayback } from "./use-lab-preview-playback";
 
 type Playback = ReturnType<typeof useLabPreviewPlayback>;
+type Drop = ReturnType<typeof useLabDrop>;
 
 export function LabStage({
 	doc,
 	playback,
+	drop,
 	background,
+	children,
 }: {
 	doc: DocumentVFX;
 	playback: Playback;
+	drop: Drop;
 	background: string;
+	children: ReactNode;
 }) {
 	return (
 		<div
 			className="frame-stage lab-frame"
 			style={{ backgroundColor: background }}
+			{...drop.stage}
 		>
 			<canvas ref={playback.canvas} aria-label={doc.name} />
+			{children}
+			{!doc.layers.length && (
+				<p className="lab-empty">
+					No layers yet. Click an item in the Library or drag it here.
+				</p>
+			)}
 			<div className="lab-help">
 				Drag to orbit · Right-drag to pan · Scroll to zoom
 			</div>
@@ -37,10 +52,12 @@ export function LabStage({
 export function LabDeck({
 	doc,
 	playback,
+	drop,
 	tracks,
 }: {
 	doc: DocumentVFX;
 	playback: Playback;
+	drop: Drop;
 	tracks: boolean;
 }) {
 	const { timeline, cursor, readout, clock, playing, setPlaying, end } =
@@ -48,22 +65,16 @@ export function LabDeck({
 	return (
 		<footer className="frame-deck lab-timeline">
 			<nav>
-				<button
-					type="button"
-					className="play"
-					aria-label={playing ? "Pause" : "Play"}
-					onClick={() => setPlaying(!playing)}
-				>
-					{playing ? (
-						<Pause fill="currentColor" />
-					) : (
-						<Play fill="currentColor" />
-					)}
-				</button>
+				<PlayButton
+					playing={playing}
+					disabled={!end}
+					toggle={() => setPlaying(!playing)}
+				/>
 				<button
 					type="button"
 					title="Restart"
 					aria-label="Restart"
+					disabled={!end}
 					onClick={() => {
 						clock.current.time = 0;
 						setPlaying(true);
@@ -76,7 +87,12 @@ export function LabDeck({
 				<code className="lab-time" ref={readout} />
 				<code>/ {end.toFixed(2)} s</code>
 			</div>
-			<div id="lab-tracks" className="lab-track-scroll" hidden={!tracks}>
+			<div
+				id="lab-tracks"
+				className="lab-track-scroll"
+				hidden={!tracks || !end}
+				{...drop.tracks}
+			>
 				<div className="lab-tracks">
 					<div className="lab-scale">
 						{[0, 1, 2, 3, 4, 5, 6, 7, 8].map((tick) => (
@@ -91,6 +107,7 @@ export function LabDeck({
 					))}
 					<div className="lab-scrub">
 						<div ref={cursor} className="lab-cursor" />
+						<div ref={drop.line} className="lab-drop-line" hidden />
 						<input
 							type="range"
 							ref={timeline}

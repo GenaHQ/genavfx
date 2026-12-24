@@ -20,6 +20,7 @@
       "name": "@genavfx/studio",
       "version": "0.1.0-alpha.1",
       "dependencies": {
+        "@genavfx/combat": "workspace:*",
         "@genavfx/core": "workspace:*",
         "@genavfx/three": "workspace:*",
         "lucide-react": "^1.95.0",
@@ -35,26 +36,6 @@
         "@genavfx/core": "workspace:*",
         "@genavfx/pixi": "workspace:*",
         "pixi.js": "8.24.0",
-      },
-    },
-    "examples/three-character": {
-      "name": "@genavfx/three-character",
-      "version": "0.1.0-alpha.1",
-      "dependencies": {
-        "@genavfx/combat": "workspace:*",
-        "@genavfx/core": "workspace:*",
-        "@genavfx/three": "workspace:*",
-        "three": "0.188.0",
-      },
-    },
-    "examples/three-combat": {
-      "name": "@genavfx/three-combat",
-      "version": "0.1.0-alpha.1",
-      "dependencies": {
-        "@genavfx/combat": "workspace:*",
-        "@genavfx/core": "workspace:*",
-        "@genavfx/three": "workspace:*",
-        "three": "0.188.0",
       },
     },
     "examples/three-minimal": {
@@ -148,10 +129,6 @@
     "@genavfx/studio": ["@genavfx/studio@workspace:apps/studio"],
 
     "@genavfx/three": ["@genavfx/three@workspace:packages/three"],
-
-    "@genavfx/three-character": ["@genavfx/three-character@workspace:examples/three-character"],
-
-    "@genavfx/three-combat": ["@genavfx/three-combat@workspace:examples/three-combat"],
 
     "@genavfx/three-minimal": ["@genavfx/three-minimal@workspace:examples/three-minimal"],
 

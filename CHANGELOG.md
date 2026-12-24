@@ -10,6 +10,7 @@ This file follows the structure of [Keep a Changelog](https://keepachangelog.com
 
 - Initial Rust/Wasm simulation, TypeScript workspace SDK, Three.js adapter, ten procedural presets and local Studio with JSON and PNG export.
 - PixiJS WebGL, native wgpu frame capture, directional PNG sheets with JSON metadata, and cross-renderer comparison tests.
+- `LabRenderer` in `@genavfx/three/lab` can show drag handles for a layer, find the layer or the ground under a point and outline a snapshot.
 - Pooled playback, adaptive quality, visibility and priority budgets, native GPU instancing, shader warm-up, atlas caching, Studio performance metrics and repeatable browser stress tests.
 
 **Studio, Lab, Scenes and Survival**
@@ -18,6 +19,9 @@ This file follows the structure of [Keep a Changelog](https://keepachangelog.com
 
 - Standalone VFX laboratory and /lab route with 20 composable primitives, five animated showcases, instanced rendering, shader diagnostics and local JSON round trips.
 - Workspace chooser, floating preview controls, catalog filters and a layer timeline.
+- Studio changes workspaces inside the open page, so code, models and Wasm load once per visit. The other workspaces load in the background, unless the browser asks to save data.
+- Lab editing: **New** starts an empty composition, the name is editable in the bar, and Undo and Redo cover every edit. Select, Move, Rotate and Scale work on the preview itself, with the keys 1 to 4.
+- Lab library with presets, blocks, parts and **My FX**, which keeps your own compositions in the browser. Click an item to add it at the playhead, or drag it to the preview or the timeline.
 - Scenes with two original 3D duels, act and shot navigation, cinematic and orbit cameras, local favorites and PNG capture.
 - Six more cinematic scenes with original procedural sets and casts.
 
@@ -32,7 +36,7 @@ This file follows the structure of [Keep a Changelog](https://keepachangelog.com
 
 **Examples**
 
-- [Character example](docs/guides/character.md) that attaches any catalog effect to a bone of an imported GLB or glTF character and plays the clips in the file. A weapon model can be imported into either hand and fitted with size, grip and turn controls, and the effect can follow the end of the weapon. The effect loops all the time or, with the trigger On swing, plays one pass each time the followed point moves faster than a chosen speed. It starts with a sample human built in code and also builds as a standalone HTML file.
+- [Character example](docs/guides/character.md) that attaches any catalog effect to a bone of an imported GLB or glTF character and plays the clips in the file. A weapon model can be imported into either hand and fitted with size, grip and turn controls, and the effect can follow the end of the weapon. The effect loops all the time or, with the trigger On swing, plays one pass each time the followed point moves faster than a chosen speed. It starts with a bundled 3D character that has the clips Idle, Cast, Slash and Walk, and also builds as a standalone HTML file.
 - Minimal Three.js and PixiJS integrations in `examples/three-minimal` and `examples/pixi-minimal`, with a browser test that checks both draw an effect.
 
 **Project**
@@ -40,6 +44,7 @@ This file follows the structure of [Keep a Changelog](https://keepachangelog.com
 - Fingerprint of the Rust sources behind the generated Wasm glue. `node tools/wasm-stamp.mjs --check` fails when the glue is older than its sources.
 - `bun run build-packages` builds each SDK package into an installable folder under `dist/npm` with ES modules, type declarations and, for core, the Wasm binary. `bun run test-packages` installs them in a project outside the repository, type-checks, bundles with Vite and renders with Three.js and PixiJS. Each package has its own README, and all five are on npm under the `alpha` tag.
 - Manually started workflows for a GitHub Pages deployment of the standalone pages and for a draft release archive. The Pages workflow has run and published the pages at https://genahq.github.io/genavfx/. The release workflow has not run yet.
+- `node tools/site.mjs` collects the Studio build and its notices in `dist/site`, and `wrangler.jsonc` describes the Cloudflare site that serves it.
 - Third-party notices embedded in every standalone HTML file and written beside it as `THIRD-PARTY-NOTICES.txt`.
 - Notices for the Rust crates and the Rust standard library beside the committed Wasm module and in the built core package.
 - API documentation for all public Rust items and for the exported symbols of the core, three, pixi and recorder packages.
@@ -49,6 +54,7 @@ This file follows the structure of [Keep a Changelog](https://keepachangelog.com
 
 ### Changed
 
+- Combat and Character are pages of the same React app as Lab, VFX, Scenes and Survival, and share its menu, buttons and timeline controls. They open at `/combat` and `/character` on the Studio dev server, and `bun run build` writes all six standalone files to `apps/studio/dist`. Each file now contains only the code of its own workspace. The `combat` and `character` scripts and the packages `examples/three-combat` and `examples/three-character` are gone.
 - Expanded the catalog to 30 original compositions with metadata, tag search and authored preview times.
 - Updated the five Lab compositions with timed lighting, material detail and secondary motion.
 - Reworked the two duels with articulated casting, aerial footwork, layered magic and shot-specific camera paths.
@@ -61,6 +67,8 @@ This file follows the structure of [Keep a Changelog](https://keepachangelog.com
 - Split the effect simulation and the Studio and Lab interfaces into smaller modules.
 - Lab, VFX, Combat, Scenes, Survival and Character share one page frame and one color scheme: workspace tabs on the left, a name and tool bar on top, panels docked beside the preview instead of over it, and playback at the bottom. On narrow screens the panels stack under the preview.
 - Character is part of the workspace tabs and the workspace chooser.
+- The Lab library takes the place of the lists Showcase and Test alone. A showcase is now added to the open composition instead of replacing it.
+- Lab asks before New or Load replaces unsaved changes. The last layer can be removed.
 - Replaced `latest` in the root development dependencies with version ranges.
 
 ### Fixed

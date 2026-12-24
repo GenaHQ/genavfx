@@ -6,8 +6,6 @@ import {
 	Download,
 	Library,
 	Minus,
-	Pause,
-	Play,
 	Plus,
 	Repeat2,
 	RotateCcw,
@@ -15,10 +13,10 @@ import {
 	StepForward,
 } from "lucide-react";
 import { type CSSProperties, useEffect, useRef, useState } from "react";
+import { PlayButton } from "./playback-controls";
 import { sceneArmor } from "./scene-armor";
 import { SceneLibrary } from "./scene-library";
 import { WorkspaceNav } from "./workspace-nav";
-import "./scenes.css";
 
 // Survival roster indices for the two human roles, in duel script order.
 const cast: number[][] = [
@@ -140,7 +138,7 @@ export function Scenes() {
 	}
 	return (
 		<main className="frame scenes">
-			<WorkspaceNav current="Scenes" />
+			<WorkspaceNav />
 			<div className="frame-body">
 				<header className="frame-bar">
 					<div className="frame-title">
@@ -254,21 +252,13 @@ export function Scenes() {
 				</div>
 				<footer className="frame-deck scene-deck">
 					<nav>
-						<button
-							type="button"
-							className="play"
-							title={playing ? "Pause" : "Play"}
-							onClick={() => {
+						<PlayButton
+							playing={playing}
+							toggle={() => {
 								if (!playing && time >= film.duration) seek(0);
 								setPlaying(!playing);
 							}}
-						>
-							{playing ? (
-								<Pause fill="currentColor" />
-							) : (
-								<Play fill="currentColor" />
-							)}
-						</button>
+						/>
 						<button type="button" title="Restart" onClick={() => seek(0)}>
 							<RotateCcw />
 						</button>

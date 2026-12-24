@@ -1,0 +1,89 @@
+/* What Combat and Character share on top of the frame: buttons with room for
+   words, file buttons, and a tool panel of titled sections whose rows put a
+   label on the left and its control on the right. */
+:where(#combat, #character) {
+	& button,
+	& .file {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		padding: 0 12px;
+	}
+	& select {
+		padding: 0 8px;
+	}
+	& label {
+		justify-content: space-between;
+		gap: 8px;
+	}
+	& input[type="checkbox"] {
+		width: 17px;
+		height: 17px;
+		margin: 0;
+	}
+}
+/* A file button is a label over an invisible file input. */
+.file {
+	position: relative;
+}
+.file input {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	margin: 0;
+	opacity: 0;
+}
+
+:is(#combat, #character) {
+	& .frame-panel {
+		padding: 0 14px 14px;
+	}
+	& .frame-panel :is(h2, h3) {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		margin: 12px 0 0;
+		padding: 12px 0 6px;
+		border-top: 1px solid var(--line);
+		font-size: 13px;
+		font-weight: 700;
+		letter-spacing: 0;
+	}
+	& .frame-panel > :is(h2, h3):first-child,
+	& .frame-panel > div:first-child > :is(h2, h3):first-child,
+	& .frame-panel > [hidden]:first-child + div > :is(h2, h3):first-child {
+		margin-top: 0;
+		border-top: 0;
+	}
+	& .frame-panel label {
+		min-height: 40px;
+	}
+	& .frame-panel label :is(select, input[type="range"]) {
+		flex: none;
+		width: 56%;
+		min-width: 0;
+	}
+	& .frame-panel input[type="range"] {
+		margin: 0;
+	}
+	& .frame-scrub input[type="range"] {
+		display: block;
+		width: 100%;
+		margin: 0;
+	}
+	& #notice {
+		position: absolute;
+		left: 10px;
+		bottom: 10px;
+		z-index: 2;
+		max-width: min(480px, calc(100% - 20px));
+		padding: 9px 12px;
+		overflow-wrap: anywhere;
+	}
+}
+
+@media (max-width: 800px) {
+	:is(#combat, #character) .frame-panel label {
+		min-height: 44px;
+	}
+}

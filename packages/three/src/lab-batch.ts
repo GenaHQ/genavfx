@@ -45,12 +45,26 @@ export function strongestFlash(frame: Float32Array) {
 	return flash;
 }
 
+/** Conservative radius of one instance, which holds camera-facing sprites at any angle. */
+export function instanceRadius(data: Float32Array, i: number) {
+	const s = data[i],
+		x = data[i + 9],
+		y = data[i + 10],
+		z = data[i + 11];
+	return s === 0 || s === 5
+		? Math.hypot(x, y) * 0.5
+		: s === 1
+			? Math.hypot(x, y * 1.38, z) * 0.5
+			: s === 4 || s === 7
+				? Math.hypot(Math.max(x, z), y * 0.5)
+				: Math.max(x, y, z) * (s === 6 ? 1.035 : 1);
+}
+
 /** Instanced mesh for one geometry and primitive pair, with an optional bounds outline. */
 export class LabBatch {
 	private readonly mesh: Mesh<InstancedBufferGeometry, ShaderMaterial>;
 	private readonly helper = new Box3Helper(new Box3(), 0x76dfce);
 	private readonly point = new Vector3();
-	private readonly extent = new Vector3();
 	private readonly buffer: InstancedInterleavedBuffer;
 	/** Bytes in the instance buffer and shared template geometry. */
 	bytes: number;
@@ -62,7 +76,7 @@ export class LabBatch {
 	 * @param overlay Receives the bounds outline.
 	 */
 	constructor(
-		private shape: number,
+		shape: number,
 		kind: number,
 		capacity: number,
 		material: ShaderMaterial,
@@ -151,17 +165,7 @@ export class LabBatch {
 		array[j + 2] += x;
 		array[j + 3] += y;
 		if (!this.helper.visible) return;
-		// Conservative world-space extents include camera-facing sprites at any angle.
-		const s = this.shape;
-		const scale = this.extent.fromArray(data, i + 9);
-		const radius =
-			s === 0 || s === 5
-				? Math.hypot(scale.x, scale.y) * 0.5
-				: s === 1
-					? Math.hypot(scale.x, scale.y * 1.38, scale.z) * 0.5
-					: s === 4 || s === 7
-						? Math.hypot(Math.max(scale.x, scale.z), scale.y * 0.5)
-						: Math.max(scale.x, scale.y, scale.z) * (s === 6 ? 1.035 : 1);
+		const radius = instanceRadius(data, i);
 		this.helper.box.expandByPoint(
 			this.point.fromArray(array, j + 2).addScalar(radius),
 		);

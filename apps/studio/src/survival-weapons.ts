@@ -1,6 +1,6 @@
 import * as T from "three";
-import type { Weapon } from "../../../examples/three-combat/src/armory";
-import { box, mesh, tube } from "../../../examples/three-combat/src/stage";
+import type { Weapon } from "./combat/armory";
+import { box, mesh, tube } from "./combat/stage";
 
 type Finish = Record<"plate" | "trim" | "glow" | "dark", T.Material>;
 

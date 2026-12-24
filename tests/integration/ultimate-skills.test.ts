@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test";
-import { playbackRate } from "../../examples/three-combat/src/cinema-director";
-import { samplePlans } from "../../examples/three-combat/src/sample-plans";
+import { playbackRate } from "../../apps/studio/src/combat/cinema-director";
+import { samplePlans } from "../../apps/studio/src/combat/sample-plans";
 import { Combo, isFightStep, ultimateSkills } from "../../packages/combat/src";
 import { duels, sceneSkill } from "../../packages/three/src/duel-script";
 import { comboStage } from "./armored-stage";
