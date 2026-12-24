@@ -100,7 +100,7 @@ export function LayerSidebar({
 						<Plus />
 						Add layer
 					</button>
-					<button type="button" disabled={layers.length === 1} onClick={remove}>
+					<button type="button" disabled={!layers.length} onClick={remove}>
 						<Trash2 />
 						Remove
 					</button>

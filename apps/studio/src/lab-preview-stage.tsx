@@ -2,6 +2,7 @@
 // and readings, and the deck with the transport and the layer tracks.
 import type { DocumentVFX } from "@genavfx/core";
 import { Pause, Play, RotateCcw } from "lucide-react";
+import type { ReactNode } from "react";
 import { bandStyle, layerKey } from "./lab-view-helpers";
 import type { useLabPreviewPlayback } from "./use-lab-preview-playback";
 
@@ -11,10 +12,12 @@ export function LabStage({
 	doc,
 	playback,
 	background,
+	children,
 }: {
 	doc: DocumentVFX;
 	playback: Playback;
 	background: string;
+	children: ReactNode;
 }) {
 	return (
 		<div
@@ -22,6 +25,12 @@ export function LabStage({
 			style={{ backgroundColor: background }}
 		>
 			<canvas ref={playback.canvas} aria-label={doc.name} />
+			{children}
+			{!doc.layers.length && (
+				<p className="lab-empty">
+					No layers yet. Choose a type in the Layers panel, then Add layer.
+				</p>
+			)}
 			<div className="lab-help">
 				Drag to orbit · Right-drag to pan · Scroll to zoom
 			</div>
@@ -51,6 +60,7 @@ export function LabDeck({
 				<button
 					type="button"
 					className="play"
+					disabled={!end}
 					aria-label={playing ? "Pause" : "Play"}
 					onClick={() => setPlaying(!playing)}
 				>
@@ -64,6 +74,7 @@ export function LabDeck({
 					type="button"
 					title="Restart"
 					aria-label="Restart"
+					disabled={!end}
 					onClick={() => {
 						clock.current.time = 0;
 						setPlaying(true);
@@ -76,7 +87,11 @@ export function LabDeck({
 				<code className="lab-time" ref={readout} />
 				<code>/ {end.toFixed(2)} s</code>
 			</div>
-			<div id="lab-tracks" className="lab-track-scroll" hidden={!tracks}>
+			<div
+				id="lab-tracks"
+				className="lab-track-scroll"
+				hidden={!tracks || !end}
+			>
 				<div className="lab-tracks">
 					<div className="lab-scale">
 						{[0, 1, 2, 3, 4, 5, 6, 7, 8].map((tick) => (

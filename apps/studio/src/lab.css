@@ -11,7 +11,19 @@
 	align-items: center;
 }
 
-/* Bar. */
+/* Bar. The name is a field, so a composition can be renamed in place. */
+.lab .lab-name {
+	flex: 0 1 220px;
+	width: 0;
+	min-width: 84px;
+	height: var(--control);
+	margin: 0;
+	padding: 0 10px;
+	font: inherit;
+	font-size: 15px;
+	font-weight: 700;
+	text-overflow: ellipsis;
+}
 .lab .lab-background {
 	gap: 8px;
 	height: var(--control);
@@ -20,7 +32,36 @@
 	white-space: nowrap;
 }
 
-/* Stage: the hint sits in the bottom left corner, the readings in the right. */
+/* Stage: the layer tools sit in the top left corner, the hint in the bottom
+   left and the readings in the bottom right. */
+.lab .lab-stage-tools {
+	top: 10px;
+	bottom: auto;
+}
+.lab-stage-tools button {
+	position: relative;
+}
+.lab-stage-tools kbd {
+	position: absolute;
+	right: 4px;
+	bottom: 2px;
+	font:
+		600 10px / 1 "Segoe UI Variable",
+		"Segoe UI",
+		sans-serif;
+}
+.lab-empty {
+	position: absolute;
+	inset: 0;
+	display: grid;
+	place-content: center;
+	margin: 0;
+	padding: 60px 24px;
+	font-size: 14px;
+	text-align: center;
+	text-wrap: balance;
+	pointer-events: none;
+}
 .lab-frame canvas {
 	touch-action: none;
 	cursor: grab;
@@ -209,6 +250,35 @@
 .lab [role="alert"] {
 	z-index: 3;
 }
+.lab-discard {
+	width: min(400px, calc(100vw - 24px));
+	padding: 20px;
+}
+.lab-discard h2 {
+	margin: 0;
+	padding: 0;
+	font-size: 17px;
+	font-weight: 700;
+}
+.lab-discard p {
+	margin: 8px 0 20px;
+	font-size: 14px;
+	line-height: 1.45;
+	overflow-wrap: anywhere;
+}
+.lab-discard > div {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: flex-end;
+	gap: 8px;
+}
+
+/* The base sheet hides these two on phones. */
+.lab .frame-tools button:where([title="Undo"], [title="Redo"]) {
+	display: flex;
+	width: var(--control);
+	padding: 0;
+}
 
 /* Colours of the parts only this workspace has. The layer swatches keep the
    colours of the effect itself. */
@@ -218,6 +288,19 @@
 		border: 1px solid var(--line);
 		border-radius: 8px;
 		color: var(--muted);
+	}
+	& :is(.lab-stage-tools kbd, .lab-empty, .lab-discard p) {
+		color: var(--muted);
+	}
+	& .lab-discard {
+		background: var(--surface);
+		border: 1px solid var(--line-strong);
+		border-radius: 10px;
+		box-shadow: 0 24px 64px #000a;
+		color: var(--ink);
+		&::backdrop {
+			background: #050914c7;
+		}
 	}
 	& .lab-fields {
 		border-top: 1px solid var(--line);
@@ -306,7 +389,25 @@
 		text-align: center;
 	}
 }
+/* Fingers have no number keys. */
+@media (pointer: coarse) {
+	.lab-stage-tools kbd {
+		display: none;
+	}
+}
 @media (max-width: 540px) {
+	/* Without its name the swatch needs an edge to be seen as a control. */
+	.lab .lab-background {
+		border: 1px solid var(--line-strong);
+		border-radius: 6px;
+	}
+	.lab .frame-actions .secondary {
+		width: var(--control);
+		padding: 0;
+	}
+	.lab :is(.frame-actions .secondary span, .lab-background span, .frame-rule) {
+		display: none;
+	}
 	.lab-tracks {
 		--gutter: 112px;
 	}

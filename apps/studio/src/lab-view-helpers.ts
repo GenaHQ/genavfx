@@ -8,8 +8,9 @@ export type View = {
 	background: string;
 	copies: number;
 };
+/** End of the last layer in seconds. Zero for a composition without layers. */
 export function duration(doc: DocumentVFX) {
-	return Math.max(...doc.layers.map((l) => l.delay + l.duration));
+	return Math.max(0, ...doc.layers.map((l) => l.delay + l.duration));
 }
 
 export function layerKey(layers: Layer[], i: number) {
