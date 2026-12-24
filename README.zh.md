@@ -2,7 +2,7 @@
 
 # GenaVFX
 
-**Create Once. Render Anywhere.** · 0.1.0-alpha.1 · [English](README.md) · [Tiếng Việt](README.vi.md) · [在线演示](https://genahq.github.io/genavfx/)
+**Create Once. Render Anywhere.** · 0.1.0-alpha.1 · [English](README.md) · [Tiếng Việt](README.vi.md) · [在线演示](https://vfx.quickplaynow.com/)
 
 GenaVFX 是一个在本地运行的程序化特效（VFX）运行时，附带用于浏览和调节特效的 Studio。三十个原创预设都通过同一套编译为 WebAssembly 的 Rust 模拟运行。模拟只输出纯数值数据包，因此同一个特效既可以在 Three.js、PixiJS 和离屏的原生 wgpu 原型中播放，也可以导出为透明背景的精灵图（sprite sheet）。一切都在你自己的机器上运行，不需要任何服务或账号，也不收集遥测数据。这是预发布软件。SDK 软件包已作为 alpha 版本[发布到 npm](https://www.npmjs.com/~genavfx)。
 

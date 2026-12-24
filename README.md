@@ -2,7 +2,7 @@
 
 # GenaVFX
 
-**Create Once. Render Anywhere.** · 0.1.0-alpha.1 · [Tiếng Việt](README.vi.md) · [简体中文](README.zh.md) · [Live demo](https://genahq.github.io/genavfx/)
+**Create Once. Render Anywhere.** · 0.1.0-alpha.1 · [Tiếng Việt](README.vi.md) · [简体中文](README.zh.md) · [Live demo](https://vfx.quickplaynow.com/)
 
 GenaVFX is a local procedural VFX runtime with a Studio for browsing and tuning effects. Thirty original presets run through one Rust simulation compiled to WebAssembly. The simulation outputs plain numeric packets, so the same effect plays in Three.js, in PixiJS and in an offscreen native wgpu prototype, or exports as a transparent sprite sheet. Everything runs on your machine, without a service, an account or telemetry. This is pre-release software. The SDK packages are [on npm](https://www.npmjs.com/~genavfx) as an alpha.
 
