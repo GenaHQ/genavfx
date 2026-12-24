@@ -24,6 +24,7 @@
     "./lab": "./src/lab.ts",
     "./mechanical": "./src/mechanical.ts",
     "./mount": "./src/mount.ts",
+    "./parcel": "./src/parcel.ts",
     "./particles": "./src/particles.ts",
     "./scenes": "./src/scenes.ts",
     "./stroke": "./src/stroke.ts",

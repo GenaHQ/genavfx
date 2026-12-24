@@ -264,7 +264,7 @@ async function verifyContents() {
 			assert(!text.includes("sourcemappingurl"), `${where} has a source map`);
 		}
 	const manifest = await readJson(join(built, "three/package.json"));
-	for (const name of ["./mechanical", "./temporal"]) {
+	for (const name of ["./mechanical", "./parcel", "./temporal"]) {
 		const entry = manifest.exports[name];
 		for (const path of [entry.types, entry.default])
 			assert((await readFile(join(built, "three", path), "utf8")).length > 0);
@@ -455,6 +455,7 @@ import { Foliage } from "@genavfx/three/foliage";
 import { LabRenderer } from "@genavfx/three/lab";
 import { MechanicalEffects, type MotionTrail, type PathPulse } from "@genavfx/three/mechanical";
 import { objectMount } from "@genavfx/three/mount";
+import { type ParcelPoint, PanelBurst, StackRipple, XrayReveal } from "@genavfx/three/parcel";
 import { GlowPulse, ParticleView } from "@genavfx/three/particles";
 import { createDuelStage, cue } from "@genavfx/three/scenes";
 import { surfacePresets } from "@genavfx/three/surface-presets";
@@ -481,6 +482,9 @@ export const entries = [
 	typed<typeof FootImpacts>(FootImpacts),
 	typed<typeof ShiftableStage>(ShiftableStage),
 	typed<typeof TemporalEventBridge>(TemporalEventBridge),
+	typed<typeof PanelBurst>(PanelBurst),
+	typed<typeof StackRipple>(StackRipple),
+	typed<typeof XrayReveal>(XrayReveal),
 	typed<typeof ClockFragments>(ClockFragments),
 	typed<typeof DashBurst>(DashBurst),
 	typed<typeof FractureFront>(FractureFront),
@@ -540,6 +544,21 @@ export async function mistakes(canvas: HTMLCanvasElement) {
 	effects.pulse({ duration: 1 });
 	// @ts-expect-error An endpoint is a point, an object or null.
 	effects.magnet({ from: "magnet" });
+	const point: ParcelPoint = { x: 0, y: 1, z: 0 };
+	const xray = new XrayReveal({ printOpacity: 0.16 });
+	xray.open(point, 3);
+	const progress: number = xray.progress;
+	const ripple = new StackRipple({ waves: 2 });
+	ripple.hit([0, progress, 0], { direction: point });
+	const burst = new PanelBurst({ size: [1, 1, 2] });
+	burst.play({ position: point, mode: "fold" });
+	for (const one of [xray, ripple, burst]) one.setReducedMotion(true);
+	// @ts-expect-error A reveal needs a radius.
+	xray.open(point);
+	// @ts-expect-error A box needs a position.
+	burst.play({ seed: 1 });
+	// @ts-expect-error A direction needs three numbers.
+	ripple.hit(point, { direction: [0, 1] });
 	// @ts-expect-error An echo needs parts.
 	new TemporalEcho({ count: 3 });
 	// @ts-expect-error There is no such quality.

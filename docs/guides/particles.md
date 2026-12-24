@@ -142,7 +142,7 @@ stage.setGround([0, 0, 0], 5)           // land on a ball of radius 5
 | impact | `landing-dust`, `settling-dust`, `impact-ring`, `debris-burst`, `impact-burst`, `cartoon-star`, `wood-debris`, `wood-dust`, `rubber-puff`, `snap-sparks` |
 | collectible | `sparkle` (loop), `collect-burst`, `key-unlock`, `fruit-bits` |
 | celebration | `confetti` |
-| movement | `foot-strike`, `rotation-wind`, `speed-lines` (loop, needs movement), `respawn-burst`, `spring-pop`, `motion-streaks` (loop, needs movement), `skid-dust` (loop), `foot-puff`, `spring-ring` (stays with its emitter), `wing-ribbons` (loop, needs movement) |
+| movement | `foot-strike`, `rotation-wind`, `speed-lines` (loop, needs movement), `respawn-burst`, `spring-pop`, `motion-streaks` (loop, needs movement), `skid-dust` (loop), `foot-puff`, `spring-ring` (stays with its emitter), `wing-ribbons` (loop, needs movement), `paw-steps` (loop, needs movement, see [below](#paw-prints)) |
 | propulsion | `thruster-plume` (loop), `nozzle-glow` (loop, stays with its emitter) |
 | magic | `portal` (loop), `portal-open` |
 | environment | `floating-dust` (loop), `floating-pollen` (loop, fills a shell of about 6 meters around its origin), `fireflies` (loop), `wind-stream` (loop), `chimney-smoke` (loop), `steam-train` (loop, denser while it moves), `blowing-sand` (loop), `autumn-leaves` (loop), `wind-streak` (loop, blows along the emitter normal) |
@@ -154,12 +154,25 @@ stage.setGround([0, 0, 0], 5)           // land on a ball of radius 5
 | status | `dizzy-stars`, `sweat-drop`, `surprise-lines` |
 | ink | `ink-drop`, `ink-splash`, `ink-trail` (loop, needs movement), `ink-dust` |
 | honey | `honey-splash`, `honey-drip` (loop) |
+| packaging | `cardboard-scraps`, `tape-snap` (under 0.4 seconds), `packing-peanuts` |
+| emotion | `heart-puff` |
 
 A motion trail is not a preset but [`stage.trail`](#trails), and a glow pulse is [`GlowPulse`](#highlight-a-mesh), because they follow a path and a mesh. The presets for thrusters, wheels, feet, springs, wings, wakes, magnets and sockets are described with their signals under [effects on moving parts](attached-effects.md#presets).
 
-For runs with speed, portals or a rewind, see [temporal effects](temporal-effects.md). For machines, [mechanical effects](mechanical.md) choose among these presets and add lines such as pulses, beams and airflow.
+For runs with speed, portals or a rewind, see [temporal effects](temporal-effects.md). For machines, [mechanical effects](mechanical.md) choose among these presets and add lines such as pulses, beams and airflow. For piles of boxes, see [parcel effects](parcel.md).
 
 The presets are sized for objects of about one meter. Use `scale` for others, and `colors` for surfaces: green for grass, white for snow.
+
+### Paw prints
+
+`paw-steps` leaves prints at equal distances, flat on the plane of the emitter. The toes point along its +Z, which is the front of a glTF model, so pass the rotation of the walking character:
+
+```ts
+const steps = stage.play("paw-steps", { position: cat.position.toArray() })
+steps.place(cat.position.toArray(), cat.quaternion.toArray()) // every frame
+```
+
+Without a rotation all prints point the same way, because no field of a document turns flat particles along the movement. The prints wander a little to both sides at random and do not alternate between left and right.
 
 ## Your own effects
 

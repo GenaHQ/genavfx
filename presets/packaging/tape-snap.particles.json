@@ -1,0 +1,196 @@
+{
+  "schemaVersion": "1.0",
+  "id": "tape-snap",
+  "name": "Tape Snap",
+  "category": "packaging",
+  "emitters": [
+    {
+      "sprite": "arc",
+      "facing": "tumble",
+      "space": "world",
+      "volume": {
+        "kind": "cone",
+        "radius": 0.1,
+        "angle": 0.95
+      },
+      "burst": 5,
+      "lifetime": [
+        0.26,
+        0.38
+      ],
+      "speed": [
+        1.2,
+        2.6
+      ],
+      "lift": [
+        0.2,
+        0.8
+      ],
+      "drag": 4.5,
+      "gravity": 0.5,
+      "spin": [
+        10,
+        20
+      ],
+      "size": [
+        0.26,
+        0.42
+      ],
+      "sizeCurve": [
+        [
+          0,
+          0.5
+        ],
+        [
+          0.2,
+          1
+        ],
+        [
+          0.75,
+          0.85
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "colors": [
+        "#f4e6c4",
+        "#e6cf9c",
+        "#fff8e6"
+      ]
+    },
+    {
+      "sprite": "square",
+      "facing": "tumble",
+      "space": "world",
+      "volume": {
+        "kind": "cone",
+        "radius": 0.06,
+        "angle": 0.8
+      },
+      "burst": 5,
+      "lifetime": [
+        0.22,
+        0.38
+      ],
+      "speed": [
+        1.8,
+        3.6
+      ],
+      "drag": 4,
+      "gravity": 0.5,
+      "aspect": 3.6,
+      "spin": [
+        9,
+        18
+      ],
+      "size": [
+        0.18,
+        0.32
+      ],
+      "sizeCurve": [
+        [
+          0,
+          0.6
+        ],
+        [
+          0.15,
+          1
+        ],
+        [
+          0.7,
+          0.9
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "colors": [
+        "#fff3d6",
+        "#f3e0b4"
+      ]
+    },
+    {
+      "sprite": "sparkle",
+      "facing": "camera",
+      "space": "world",
+      "volume": {
+        "kind": "point"
+      },
+      "burst": 1,
+      "lifetime": [
+        0.16,
+        0.16
+      ],
+      "angle": [
+        0.3,
+        0.5
+      ],
+      "size": [
+        0.6,
+        0.6
+      ],
+      "sizeCurve": [
+        [
+          0,
+          0.35
+        ],
+        [
+          0.3,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "colors": [
+        "#ffffff"
+      ]
+    },
+    {
+      "sprite": "streak",
+      "facing": "velocity",
+      "space": "world",
+      "volume": {
+        "kind": "disc",
+        "radius": 0.08,
+        "inner": 1
+      },
+      "burst": 5,
+      "lifetime": [
+        0.12,
+        0.18
+      ],
+      "speed": [
+        2.2,
+        3.6
+      ],
+      "drag": 6,
+      "aspect": 7,
+      "size": [
+        0.16,
+        0.28
+      ],
+      "sizeCurve": [
+        [
+          0,
+          0.5
+        ],
+        [
+          0.3,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "colors": [
+        "#ffffff"
+      ]
+    }
+  ]
+}

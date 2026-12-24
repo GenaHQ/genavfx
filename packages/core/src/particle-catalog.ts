@@ -3,6 +3,7 @@ import collectBurst from "../../../presets/collectible/collect-burst.particles.j
 import fruitBits from "../../../presets/collectible/fruit-bits.particles.json";
 import keyUnlock from "../../../presets/collectible/key-unlock.particles.json";
 import sparkle from "../../../presets/collectible/sparkle.particles.json";
+import heartPuff from "../../../presets/emotion/heart-puff.particles.json";
 import beamSpark from "../../../presets/energy/beam-spark.particles.json";
 import bellResonance from "../../../presets/energy/bell-resonance.particles.json";
 import energyBurst from "../../../presets/energy/energy-burst.particles.json";
@@ -38,6 +39,7 @@ import portalOpen from "../../../presets/magic/portal-open.particles.json";
 import footPuff from "../../../presets/movement/foot-puff.particles.json";
 import footStrike from "../../../presets/movement/foot-strike.particles.json";
 import motionStreaks from "../../../presets/movement/motion-streaks.particles.json";
+import pawSteps from "../../../presets/movement/paw-steps.particles.json";
 import respawnBurst from "../../../presets/movement/respawn-burst.particles.json";
 import rotationWind from "../../../presets/movement/rotation-wind.particles.json";
 import skidDust from "../../../presets/movement/skid-dust.particles.json";
@@ -45,6 +47,9 @@ import speedLines from "../../../presets/movement/speed-lines.particles.json";
 import springPop from "../../../presets/movement/spring-pop.particles.json";
 import springRing from "../../../presets/movement/spring-ring.particles.json";
 import wingRibbons from "../../../presets/movement/wing-ribbons.particles.json";
+import cardboardScraps from "../../../presets/packaging/cardboard-scraps.particles.json";
+import packingPeanuts from "../../../presets/packaging/packing-peanuts.particles.json";
+import tapeSnap from "../../../presets/packaging/tape-snap.particles.json";
 import orbitalParticles from "../../../presets/planetary/orbital-particles.particles.json";
 import radialGravity from "../../../presets/planetary/radial-gravity.particles.json";
 import sphericalEmission from "../../../presets/planetary/spherical-emission.particles.json";
@@ -138,6 +143,11 @@ export const particlePresets = {
 	"foot-strike": footStrike,
 	"blowing-sand": blowingSand,
 	"autumn-leaves": autumnLeaves,
+	"cardboard-scraps": cardboardScraps,
+	"tape-snap": tapeSnap,
+	"packing-peanuts": packingPeanuts,
+	"heart-puff": heartPuff,
+	"paw-steps": pawSteps,
 } as unknown as Record<ParticlePresetName, ParticleDocument>;
 
 /** Identifier of a bundled particle document. */
@@ -209,4 +219,9 @@ export type ParticlePresetName =
 	| "surface-wake"
 	| "foot-strike"
 	| "blowing-sand"
-	| "autumn-leaves";
+	| "autumn-leaves"
+	| "cardboard-scraps"
+	| "tape-snap"
+	| "packing-peanuts"
+	| "heart-puff"
+	| "paw-steps";
