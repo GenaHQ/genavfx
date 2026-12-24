@@ -44,6 +44,7 @@ export interface MechanicalStage {
 	trail(options?: {
 		width?: number;
 		lifetime?: number;
+		spacing?: number;
 		color?: string;
 		endColor?: string;
 		opacity?: number;

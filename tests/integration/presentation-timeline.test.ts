@@ -30,6 +30,32 @@ function recorder(options?: PresentationTimelineOptions) {
 	return { timeline, plays, steps, host };
 }
 
+test("the host learns the time of every step, also during a seek", () => {
+	const times: number[] = [];
+	let elapsed = 0;
+	const timeline = new PresentationTimeline<string>(
+		{
+			clear: () => {},
+			advance: (seconds, time) => {
+				elapsed += seconds;
+				times.push(time);
+			},
+		},
+		() => {},
+		{ window: 1, step: 0.25 },
+	);
+	timeline.submit("late", "hit", { time: 2.6 });
+	timeline.advance(0.1);
+	expect(times).toEqual([0.1]);
+	times.length = elapsed = 0;
+	timeline.seek(3);
+	expect(times).toEqual([2.25, 2.5, 2.6, 2.85, 3]);
+	expect(elapsed).toBeCloseTo(1, 9);
+	times.length = 0;
+	timeline.advance(1);
+	expect(times).toEqual([3.75, 4]);
+});
+
 test("a key plays exactly once in ordinary playback", () => {
 	const { timeline, plays } = recorder();
 	expect(timeline.begin("a")).toBe(true);

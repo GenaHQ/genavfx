@@ -1,0 +1,163 @@
+{
+  "schemaVersion": "1.0",
+  "id": "goo-bubbles",
+  "name": "Goo Bubbles",
+  "category": "combat",
+  "emitters": [
+    {
+      "sprite": "disc",
+      "facing": "camera",
+      "space": "world",
+      "volume": {
+        "kind": "disc",
+        "radius": 0.8,
+        "inner": 0
+      },
+      "rate": 15,
+      "loop": true,
+      "lifetime": [
+        0.5,
+        0.9
+      ],
+      "lift": [
+        0.02,
+        0.12
+      ],
+      "size": [
+        0.16,
+        0.32
+      ],
+      "sizeCurve": [
+        [
+          0,
+          0
+        ],
+        [
+          0.35,
+          0.7
+        ],
+        [
+          0.93,
+          1.1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "colors": [
+        "#d63fcb",
+        "#b52bab",
+        "#ef6be4"
+      ]
+    },
+    {
+      "sprite": "ring",
+      "facing": "camera",
+      "space": "world",
+      "volume": {
+        "kind": "disc",
+        "radius": 0.8,
+        "inner": 0
+      },
+      "rate": 7,
+      "loop": true,
+      "lifetime": [
+        0.35,
+        0.5
+      ],
+      "lift": [
+        0.05,
+        0.15
+      ],
+      "size": [
+        0.24,
+        0.4
+      ],
+      "sizeCurve": [
+        [
+          0,
+          0.3
+        ],
+        [
+          0.6,
+          0.9
+        ],
+        [
+          1,
+          1.2
+        ]
+      ],
+      "opacityCurve": [
+        [
+          0,
+          1
+        ],
+        [
+          0.6,
+          0.8
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "colors": [
+        "#ffc4f8",
+        "#ef6be4"
+      ]
+    },
+    {
+      "sprite": "streak",
+      "facing": "velocity",
+      "space": "world",
+      "volume": {
+        "kind": "disc",
+        "radius": 0.7,
+        "inner": 0
+      },
+      "rate": 13,
+      "loop": true,
+      "lifetime": [
+        0.4,
+        0.6
+      ],
+      "speed": [
+        0.1,
+        0.6
+      ],
+      "lift": [
+        1.2,
+        2.1
+      ],
+      "gravity": 0.6,
+      "aspect": 1.5,
+      "size": [
+        0.11,
+        0.19
+      ],
+      "sizeCurve": [
+        [
+          0,
+          0.4
+        ],
+        [
+          0.2,
+          1
+        ],
+        [
+          0.8,
+          0.9
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "colors": [
+        "#d63fcb",
+        "#ffc4f8"
+      ]
+    }
+  ]
+}

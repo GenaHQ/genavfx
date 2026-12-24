@@ -3,11 +3,18 @@ import collectBurst from "../../../presets/collectible/collect-burst.particles.j
 import fruitBits from "../../../presets/collectible/fruit-bits.particles.json";
 import keyUnlock from "../../../presets/collectible/key-unlock.particles.json";
 import sparkle from "../../../presets/collectible/sparkle.particles.json";
+import gooBubbles from "../../../presets/combat/goo-bubbles.particles.json";
+import leechDrops from "../../../presets/combat/leech-drops.particles.json";
+import partPop from "../../../presets/combat/part-pop.particles.json";
+import stinkBubbles from "../../../presets/combat/stink-bubbles.particles.json";
+import webThreads from "../../../presets/combat/web-threads.particles.json";
+import heartPuff from "../../../presets/emotion/heart-puff.particles.json";
 import beamSpark from "../../../presets/energy/beam-spark.particles.json";
 import bellResonance from "../../../presets/energy/bell-resonance.particles.json";
 import energyBurst from "../../../presets/energy/energy-burst.particles.json";
 import energyCharge from "../../../presets/energy/energy-charge.particles.json";
 import magnetArcs from "../../../presets/energy/magnet-arcs.particles.json";
+import mergeFlare from "../../../presets/energy/merge-flare.particles.json";
 import autumnLeaves from "../../../presets/environment/autumn-leaves.particles.json";
 import blowingSand from "../../../presets/environment/blowing-sand.particles.json";
 import chimneySmoke from "../../../presets/environment/chimney-smoke.particles.json";
@@ -19,6 +26,7 @@ import windStreak from "../../../presets/environment/wind-streak.particles.json"
 import windStream from "../../../presets/environment/wind-stream.particles.json";
 import honeyDrip from "../../../presets/honey/honey-drip.particles.json";
 import honeySplash from "../../../presets/honey/honey-splash.particles.json";
+import frostFlakes from "../../../presets/ice/frost-flakes.particles.json";
 import cartoonStar from "../../../presets/impact/cartoon-star.particles.json";
 import debrisBurst from "../../../presets/impact/debris-burst.particles.json";
 import impactBurst from "../../../presets/impact/impact-burst.particles.json";
@@ -38,6 +46,7 @@ import portalOpen from "../../../presets/magic/portal-open.particles.json";
 import footPuff from "../../../presets/movement/foot-puff.particles.json";
 import footStrike from "../../../presets/movement/foot-strike.particles.json";
 import motionStreaks from "../../../presets/movement/motion-streaks.particles.json";
+import pawSteps from "../../../presets/movement/paw-steps.particles.json";
 import respawnBurst from "../../../presets/movement/respawn-burst.particles.json";
 import rotationWind from "../../../presets/movement/rotation-wind.particles.json";
 import skidDust from "../../../presets/movement/skid-dust.particles.json";
@@ -45,6 +54,9 @@ import speedLines from "../../../presets/movement/speed-lines.particles.json";
 import springPop from "../../../presets/movement/spring-pop.particles.json";
 import springRing from "../../../presets/movement/spring-ring.particles.json";
 import wingRibbons from "../../../presets/movement/wing-ribbons.particles.json";
+import cardboardScraps from "../../../presets/packaging/cardboard-scraps.particles.json";
+import packingPeanuts from "../../../presets/packaging/packing-peanuts.particles.json";
+import tapeSnap from "../../../presets/packaging/tape-snap.particles.json";
 import orbitalParticles from "../../../presets/planetary/orbital-particles.particles.json";
 import radialGravity from "../../../presets/planetary/radial-gravity.particles.json";
 import sphericalEmission from "../../../presets/planetary/spherical-emission.particles.json";
@@ -138,6 +150,18 @@ export const particlePresets = {
 	"foot-strike": footStrike,
 	"blowing-sand": blowingSand,
 	"autumn-leaves": autumnLeaves,
+	"leech-drops": leechDrops,
+	"frost-flakes": frostFlakes,
+	"web-threads": webThreads,
+	"stink-bubbles": stinkBubbles,
+	"merge-flare": mergeFlare,
+	"part-pop": partPop,
+	"goo-bubbles": gooBubbles,
+	"cardboard-scraps": cardboardScraps,
+	"tape-snap": tapeSnap,
+	"packing-peanuts": packingPeanuts,
+	"heart-puff": heartPuff,
+	"paw-steps": pawSteps,
 } as unknown as Record<ParticlePresetName, ParticleDocument>;
 
 /** Identifier of a bundled particle document. */
@@ -209,4 +233,16 @@ export type ParticlePresetName =
 	| "surface-wake"
 	| "foot-strike"
 	| "blowing-sand"
-	| "autumn-leaves";
+	| "autumn-leaves"
+	| "leech-drops"
+	| "frost-flakes"
+	| "web-threads"
+	| "stink-bubbles"
+	| "merge-flare"
+	| "part-pop"
+	| "goo-bubbles"
+	| "cardboard-scraps"
+	| "tape-snap"
+	| "packing-peanuts"
+	| "heart-puff"
+	| "paw-steps";

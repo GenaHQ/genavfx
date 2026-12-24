@@ -71,7 +71,7 @@ try {
 	await photo("Tune");
 	await page.getByTitle("Tune", { exact: true }).click();
 	await page.getByLabel("Category").selectOption("ice");
-	assert.equal(await page.locator(".library button").count(), 3);
+	assert.equal(await page.locator(".library button").count(), 4);
 	for (const name of ["Zoom in", "Zoom out", "Reset camera", "Grid", "Grid"])
 		await page.getByTitle(name, { exact: true }).click();
 	await page.getByTitle("Effects", { exact: true }).click();

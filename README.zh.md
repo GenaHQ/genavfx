@@ -31,13 +31,13 @@ bun run dev
 
 | 名称 | 展示内容 | 开发命令 | `bun run build` 后的独立文件 |
 |---|---|---|---|
-| Studio | 浏览和播放 105 个效果，导出其中 98 个，并调节 30 个分层效果 | `bun run dev`，然后打开 [/](http://localhost:4285) | `apps/studio/dist/GenaVFX.html` |
+| Studio | 浏览和播放 117 个效果，导出其中 110 个，并调节 30 个分层效果 | `bun run dev`，然后打开 [/](http://localhost:4285) | `apps/studio/dist/GenaVFX.html` |
 | [Lab](docs/guides/laboratory.md) | 用 20 种基础图元组合图层，附五个展示作品 | `bun run dev`，然后打开 [/lab](http://localhost:4285/lab) | `apps/studio/dist/GenaVFX-Lab.html` |
 | Scenes | 九个带预设镜头的原创动画场景 | `bun run dev`，然后打开 [/scenes](http://localhost:4285/scenes) | `apps/studio/dist/GenaVFX-Scenes.html` |
 | Survival | 撑过六波敌人 | `bun run dev`，然后打开 [/survival](http://localhost:4285/survival) | `apps/studio/dist/GenaVFX-Survival.html` |
 | [Combat](docs/guides/combat.md) | 攻击、连招和可编辑的 Fight Plans | `bun run dev`，然后打开 [/combat](http://localhost:4285/combat) | `apps/studio/dist/GenaVFX-Combat.html` |
 | [Character](docs/guides/character.md) | 将特效绑定到你自己的带骨骼绑定的 GLB 或 glTF 模型的某根骨骼上，或绑定到其手中的武器上 | `bun run dev`，然后打开 [/character](http://localhost:4285/character) | `apps/studio/dist/GenaVFX-Character.html` |
-| [Particles](docs/guides/particles.md) | 游戏玩法特效：播放、调节和编辑 68 个粒子预设，并在可旋转的房间中查看 | `bun run particles`（端口 4291） | 无。`bun run build-examples` 生成常规的 Web 构建 |
+| [Particles](docs/guides/particles.md) | 游戏玩法特效：播放、调节和编辑 80 个粒子预设，并在可旋转的房间中查看 | `bun run particles`（端口 4291） | 无。`bun run build-examples` 生成常规的 Web 构建 |
 | [Planet](docs/guides/planets.md) | 小行星上的海洋、河流、瀑布、摇曳和生长的植物、云、光晕、光束和粒子，带滑块 | `bun run planet`（端口 4292） | 无。`bun run build-examples` 生成常规的 Web 构建 |
 | [Drawing](docs/guides/strokes.md) | 实时墨迹、线帽、虚线、显现、溶解、符文、激光、沿路径的特效，以及蝴蝶、鱼和萤火虫的[群体](docs/guides/swarms.md) | `bun run drawing`（端口 4293） | 无。`bun run build-examples` 生成常规的 Web 构建 |
 | [Attached effects](docs/guides/attached-effects.md) | 运动部件上的特效：旋转喷嘴的尾焰、可更换的挂点、接触尘雾、气泡尾迹，以及两个移动点之间的电弧 | `bun run attached`（端口 4297） | 无。`bun run build-examples` 生成常规的 Web 构建 |

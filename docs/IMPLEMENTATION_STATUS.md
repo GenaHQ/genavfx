@@ -17,6 +17,8 @@
 | Effects on moving parts | Verified locally | [Guide with measurements and limits](guides/attached-effects.md), eleven Rust tests, 32 SDK tests, a browser test of the playground in Chrome on one Windows computer with software rendering, and nine generated usage examples that type-check against the built packages, five of which run outside the repository. Not checked on phones or other browsers |
 | Mechanical effects | Verified locally | [Guide with mapping and limits](guides/mechanical.md), [measurements](performance/mechanical.md), integration tests of every effect, seek and disposal, a browser test of the bench at desktop and phone width, and usage examples that are type-checked outside the repository |
 | Temporal effects | Verified locally | [Guide with limits](guides/temporal-effects.md), [measurements](performance/temporal.md), integration tests of the event bridge and every effect, a browser test that reads pixels back after reverse, origin shifts and disposal, and usage examples that are type-checked outside the repository |
+| Skill effects | Verified locally | [Guide with limits](guides/skill-effects.md), [measurements](performance/skills.md), integration tests of pools, handles and seeds, a browser test that reads pixels back for every effect and quality, and usage examples that are type-checked outside the repository |
+| Parcel effects | Verified locally | [Guide with measurements and limits](guides/parcel.md), integration tests that apply both patches in every order to the installed Three.js shaders, and a browser test that reads pixels back for closed, open, shaking and opening boxes and for disposal |
 | Summoned ultimates | Verified locally | [Guide](guides/combat.md#summoned-forms), [checks and measurements](#summoned-ultimates), integration tests of all seven forms, and the browser tests of the Studio, Combat, Scenes and Survival |
 | P6 onward | Planned | [Roadmap](../ROADMAP.md) |
 
@@ -47,7 +49,7 @@ The Wasm runtime now pools instance slots, bounds work by priority and applies v
 
 ## Library and combat
 
-Rust playback checks cover all 30 authored documents. Studio smoke compares the pixels of 105 decoded thumbnails and saves test-results/catalog.png. Chrome exercises six attacks in the standalone build, compares charge and travel frames, checks hit and block markers, verifies a three-target event sequence and loads embedded glTF and GLB. Captures are in test-results/combat. Cross-engine comparisons still cover the original three proof effects.
+Rust playback checks cover all 30 authored documents. Studio smoke compares the pixels of 117 decoded thumbnails and saves test-results/catalog.png. Chrome exercises six attacks in the standalone build, compares charge and travel frames, checks hit and block markers, verifies a three-target event sequence and loads embedded glTF and GLB. Captures are in test-results/combat. Cross-engine comparisons still cover the original three proof effects.
 
 ## Character and minimal examples
 
@@ -88,6 +90,7 @@ Seven ultimates are sculpted in code under `packages/three/src/summon`, without 
 - Every form was looked at in captures of Training, both clashes of its sample plan, its act in Celestial Court and a Survival cast. Evolved Survival casts were captured with the evolution forced in the test page, not reached by playing.
 - `cargo test`, `cargo clippy` and `cargo doc` passed for the workspace, and the Wasm module was rebuilt. In Survival, Imperial Dragon, Dharma Colossus and Myriad Swords hit along a line and the other four hit an area. Their damage and cooldown are those of the other ultimates.
 - `node tests/particles.mjs` and `node tests/drawing.mjs` each failed once while other programs kept the processor at 100%, because a short effect was over before it was sampled. Both passed when run again. For the same reason two tests of attached particles went past the 5 s limit of `bun test` in two runs. They pass when nothing else is running.
+- After `main` with the skill and parcel effects was merged in, the Wasm module was rebuilt from both sets of Rust sources. `bun test tests/integration` then passed with 244 tests, `cargo test` and `cargo clippy` passed, and so did every browser test. `node tests/survival-damage.mjs` failed once and passed when run again: it counts the damage numbers right after **Play again**, and they are hidden one frame later.
 
 Cost of one Combat frame at 990 × 758 pixels, from 60 frames across each clip:
 

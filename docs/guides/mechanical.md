@@ -50,10 +50,10 @@ Lasting effects return a handle with `start`, `stop`, `dispose`, `active`, `runn
 | `pulse({ points, duration, reverse, color, width, length })` | `setProgress(0–1)`, `setPoints`, `progress`, `position`. With `duration` it runs and ends by itself. Without it, the host moves it |
 | `spring({ position, normal, radius, stroke, color })` | `setTravel(travel)`, `release(travel, seed)`, `compression`. `stroke` is the full travel in the unit of `setTravel`: 1 for shares, or meters |
 | `airflow({ origin, direction, length, width, angle, speed, strength })` | `set(fields)`. No ribbon passes `length` |
-| `magnet({ from, to, arcs, bulge, strength })` | `setEndpoints(from, to)`, `setStrength`. An end is a point, an `Object3D` or `null` |
-| `beam({ points, width, color, hit })` | `setPoints`, `hit`. It draws the given segments and calculates no reflection |
+| `magnet({ from, to, arcs, bulge, strength, speed })` | `setEndpoints(from, to)`, `setStrength`, `setSpeed`. 0 holds the arcs still, for reduced motion. An end is a point, an `Object3D` or `null` |
+| `beam({ points, width, color, hit, core, flow, hitScale, hitOffset })` | `setPoints`, `hit`. It draws the given segments and calculates no reflection. `core: 0` leaves the bright line out and keeps the soft light, which only adds: for a host that draws the ray itself. `flow` is the speed in m/s of light that runs along the ray. `hitScale` is the size of the sparkle at the end, 20 widths if left out. `hitOffset` moves the sparkle from the end of the ray, for example toward the camera when the ray ends inside the outline of what it lands on |
 | `wake({ normal, fullSpeed, scale })` | `set(point, immersion, speed)`. Nothing shows for a body that is fully in or out |
-| `trail({ minSpeed, width, lifetime })` | `moveTo(point, speed)`. Without a speed it is measured from the distance |
+| `trail({ minSpeed, width, lifetime, spacing })` | `moveTo(point, speed)`. Without a speed it is measured from the distance. Lower `spacing` (0.08 m) for small bodies |
 
 A path may contain repeated points. Fewer than two different points, a missing endpoint or a value that is not finite show nothing and do not throw.
 
@@ -75,6 +75,15 @@ effects.impact({ point, normal, response: impactResponse(ice, impulse) })
 ```
 
 Below the first impulse nothing plays. The answer grows with the square root of the impulse and stops at the second one.
+
+### Small worlds
+
+`scale` multiplies sizes and starting speeds, but gravity, wind, turbulence and particles per meter belong to the world. For a machine measured in centimeters, fit the presets once:
+
+```ts
+for (const id of ["confetti", "water-splash", "surface-wake"] as const)
+  stage.define(fitScale(particlePresets[id], 0.1)) // then play them with a scale near 0.1
+```
 
 ### Moving and removed objects
 
@@ -113,13 +122,14 @@ timeline.seek(3.2)
 - `seek` clears the host and plays the last `window` seconds (2) again in steps of at most `step` (1/30 s). The seed follows from the key unless one is given, so the same seek gives the same particles.
 - An event that is more than `maxLatency` (0.25 s) late is recorded but not played. After a tab was in the background, old bursts do not all fire at once.
 - `begin` with a new id and `reset` forget everything. `maxEvents` (5000) bounds what a seek can replay.
-- The timeline does not know lasting handles. After a seek the host sets them from its own state, as it does every frame.
+- The timeline does not know lasting handles. After a seek the host sets them from its own state, as it does every frame. `advance(seconds, time)` tells the host the time after each step, so a host with a recording can also set them during the rebuild. A trail and a wake then come back as they were.
+- Air, magnetic arcs and the light that runs along a beam loop, and by default they count the seconds they were given. A seek passes up to `window` seconds through them, so the same moment would show them in another phase each time. Pass the time on, `effects.update(seconds, time)`, and their phase follows from that time alone: two jumps to one moment draw the same lines, and scrubbing moves them back and forth with the recording.
 
 ## Lifecycle
 
 | Call | Effect |
 |---|---|
-| `update(seconds)` | The only source of time. 0 shows changed positions without advancing |
+| `update(seconds, time?)` | The only source of time. 0 shows changed positions without advancing. With `time`, the time of the host after the step, looping lines take their phase from it |
 | `pause`, `resume` | Hold the handles and their emission. Particles that fly follow the stage, so stop calling `stage.update` to freeze them too |
 | `stop` | Fade out all handles. Each can `start` again |
 | `clear` | Remove one-shot effects and timed pulses. Other handles stay |

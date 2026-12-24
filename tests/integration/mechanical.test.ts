@@ -218,6 +218,16 @@ test("a timed pulse ends after its duration at every quality", () => {
 	}
 });
 
+test("a pulse draws while its tail is shorter than a rounding step", () => {
+	for (let step = 1; step <= 16; step++) {
+		const pulse = effects.pulse({ points: line, duration: 0.5 });
+		effects.update(0.62 - step * 2 ** -53);
+		expect(pulse.active).toBe(true);
+		expect(lines().every(({ at }) => at.every(Number.isFinite))).toBe(true);
+		pulse.dispose();
+	}
+});
+
 test("paths without length and missing endpoints draw nothing", () => {
 	const paths: MechanicalPoint[][] = [
 		[],
@@ -527,6 +537,143 @@ test("a trail starts above its speed, pauses and gives its slot back", () => {
 	trail.dispose();
 	run(0.6);
 	expect(stage.getStatistics().trails).toBe(0);
+});
+
+test("a small body gets a trail with points of its own size", () => {
+	const points = (spacing?: number) => {
+		const trail = effects.trail({ minSpeed: 0.1, lifetime: 1, spacing });
+		let x = 0;
+		run(0.25, () => {
+			x += 0.01;
+			trail.moveTo([x, 0, 0]);
+		});
+		const count = stage.strips()[0];
+		trail.dispose();
+		stage.clear();
+		return count;
+	};
+	expect(points(0.01)).toBeGreaterThan(points() * 2);
+});
+
+test("magnetic arcs hold still at speed 0", () => {
+	const field = effects.magnet({ from: [0, 0, 0], to: [1, 0, 0], speed: 0 });
+	run(0.5);
+	const still = written().slice();
+	expect(still.length).toBeGreaterThan(0);
+	run(0.5);
+	expect(written()).toEqual(still);
+	field.setSpeed(1);
+	run(0.5);
+	expect(written()).not.toEqual(still);
+	expect(() => field.setSpeed(-1)).toThrow(RangeError);
+});
+
+test("a beam without a core only adds soft light around the ray", () => {
+	effects.beam({ points: line, fade: 0, core: 0, hit: false });
+	run(frame);
+	// One strip for each of the three segments, four widths of the core wide, and nothing that covers.
+	expect(lines().map(({ at }) => at)).toEqual([
+		line[0],
+		line[1],
+		line[1],
+		line[2],
+		line[2],
+		line[3],
+	] as Triple[]);
+	expect(lines().every(({ width }) => width === Math.fround(0.2))).toBe(true);
+	const drawn = written();
+	for (let i = 12; i < drawn.length; i += 13) expect(drawn[i]).toBe(1);
+	// The soft light is left out at low quality, and no line is left then.
+	effects.setQuality("low");
+	run(frame);
+	expect(effects.getStatistics().vertices).toBe(0);
+	expect(() => effects.beam({ core: 2 })).toThrow(RangeError);
+	expect(() => effects.beam({ flow: -1 })).toThrow(RangeError);
+});
+
+test("the sparkle of a beam can stand off its end, at a size of its own", () => {
+	const ray: MechanicalPoint[] = [
+		[0, 0, 0],
+		[2, 0, 0],
+	];
+	/** Size and depth of the glow, which stays where the sparkle stands. */
+	const glow = (options: Parameters<typeof effects.beam>[0]) => {
+		const beam = effects.beam({ points: ray, fade: 0, ...options });
+		run(0.2);
+		const packets = stage.packets();
+		const found: { size: number; z: number }[] = [];
+		for (let i = 0; i < packets.length; i += 16)
+			if (packets[i] === 2 && packets[i + 1] === 0)
+				found.push({ size: packets[i + 3], z: packets[i + 2] });
+		beam.dispose();
+		stage.clear();
+		stage.update(0);
+		return found;
+	};
+	const usual = glow({});
+	expect(usual.length).toBeGreaterThan(0);
+	expect(usual.every(({ z }) => z === 0)).toBe(true);
+	const moved = glow({ hitScale: 3, hitOffset: [0, 0, 1.5] });
+	expect(moved.length).toBe(usual.length);
+	for (const [i, { size, z }] of moved.entries()) {
+		expect(z).toBe(1.5);
+		expect(size).toBeCloseTo(usual[i].size * 3, 4);
+	}
+	// The ray itself stays where its points are.
+	effects.beam({ points: ray, fade: 0, hitOffset: [0, 0, 1.5] });
+	run(frame);
+	expect(lines().every(({ at }) => at[2] === 0)).toBe(true);
+	expect(() => effects.beam({ hitScale: 0 })).toThrow(RangeError);
+	expect(() => effects.beam({ hitOffset: [0, Number.NaN, 0] })).toThrow(
+		RangeError,
+	);
+});
+
+test("light runs along a beam at the speed of its flow", () => {
+	// A ray as long as the distance between two bright stretches, which is 36 widths.
+	const ray: MechanicalPoint[] = [
+		[0, 0, 0],
+		[1.8, 0, 0],
+	];
+	effects.beam({ points: ray, fade: 0, core: 0, hit: false, flow: 2 });
+	const brightest = () =>
+		lines().reduce((best, next) => (next.alpha > best.alpha ? next : best))
+			.at[0];
+	effects.update(0, 0);
+	expect(lines().every(({ at }) => at[0] >= 0 && at[0] <= 1.8)).toBe(true);
+	const start = brightest();
+	// 0.45 m further after 0.225 s, within the distance between two cross-sections.
+	effects.update(0, 0.225);
+	expect(Math.abs(brightest() - start - 0.45)).toBeLessThan(0.12);
+	// One whole distance later the picture is the same again.
+	effects.update(0, 0.9);
+	expect(brightest()).toBeCloseTo(start, 5);
+	// Without a time of the host the seconds count.
+	effects.update(0.225);
+	expect(Math.abs(brightest() - start - 0.45)).toBeLessThan(0.12);
+});
+
+test("looping lines take their phase from the time of the host", () => {
+	effects.airflow();
+	effects.magnet({ from: [0, 0, 0], to: [1, 0, 0] });
+	effects.beam({ points: line, flow: 1, hit: false });
+	const at = (time: number) => {
+		effects.update(frame, time);
+		return [...written()];
+	};
+	run(1);
+	const first = at(2.5);
+	expect(first.length).toBeGreaterThan(0);
+	expect(at(7)).not.toEqual(first);
+	// The seconds that passed in between do not show.
+	run(0.4);
+	expect(at(2.5)).toEqual(first);
+	// Paused lines hold still, whatever the time is.
+	effects.pause();
+	expect(at(9)).toEqual(first);
+	effects.resume();
+	expect(at(9)).not.toEqual(first);
+	expect(() => effects.update(0, Number.NaN)).toThrow(RangeError);
 });
 
 test("pause holds the handles and resume continues without catching up", () => {

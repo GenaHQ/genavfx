@@ -1,0 +1,199 @@
+{
+  "schemaVersion": "1.0",
+  "id": "stink-bubbles",
+  "name": "Stink Bubbles",
+  "category": "combat",
+  "emitters": [
+    {
+      "sprite": "puff",
+      "facing": "camera",
+      "space": "world",
+      "volume": {
+        "kind": "disc",
+        "radius": 0.7,
+        "inner": 0
+      },
+      "rate": 7,
+      "loop": true,
+      "lifetime": [
+        0.9,
+        1.5
+      ],
+      "lift": [
+        0.25,
+        0.6
+      ],
+      "drag": 0.8,
+      "turbulence": {
+        "strength": 0.6,
+        "frequency": 0.9
+      },
+      "angle": [
+        -3,
+        3
+      ],
+      "spin": [
+        -0.8,
+        0.8
+      ],
+      "size": [
+        0.36,
+        0.6
+      ],
+      "sizeCurve": [
+        [
+          0,
+          0.3
+        ],
+        [
+          0.4,
+          1
+        ],
+        [
+          1,
+          0.7
+        ]
+      ],
+      "opacityCurve": [
+        [
+          0,
+          0
+        ],
+        [
+          0.2,
+          0.85
+        ],
+        [
+          0.7,
+          0.7
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "colors": [
+        "#a4d818",
+        "#c5e84a",
+        "#86b512"
+      ]
+    },
+    {
+      "sprite": "disc",
+      "facing": "camera",
+      "space": "world",
+      "volume": {
+        "kind": "disc",
+        "radius": 0.75,
+        "inner": 0
+      },
+      "rate": 9,
+      "loop": true,
+      "lifetime": [
+        0.7,
+        1.2
+      ],
+      "lift": [
+        0.4,
+        0.9
+      ],
+      "drag": 0.6,
+      "turbulence": {
+        "strength": 0.8,
+        "frequency": 1.3
+      },
+      "size": [
+        0.1,
+        0.2
+      ],
+      "sizeCurve": [
+        [
+          0,
+          0
+        ],
+        [
+          0.3,
+          0.8
+        ],
+        [
+          0.92,
+          1.1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "colors": [
+        "#7a3f98",
+        "#93cf12",
+        "#5d2d78"
+      ]
+    },
+    {
+      "sprite": "ring",
+      "facing": "camera",
+      "space": "world",
+      "volume": {
+        "kind": "disc",
+        "radius": 0.75,
+        "inner": 0
+      },
+      "rate": 7,
+      "loop": true,
+      "lifetime": [
+        0.8,
+        1.2
+      ],
+      "lift": [
+        0.4,
+        0.8
+      ],
+      "drag": 0.6,
+      "turbulence": {
+        "strength": 0.8,
+        "frequency": 1.3
+      },
+      "size": [
+        0.14,
+        0.26
+      ],
+      "sizeCurve": [
+        [
+          0,
+          0
+        ],
+        [
+          0.4,
+          0.8
+        ],
+        [
+          0.88,
+          1
+        ],
+        [
+          1,
+          1.5
+        ]
+      ],
+      "opacityCurve": [
+        [
+          0,
+          1
+        ],
+        [
+          0.88,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "colors": [
+        "#e6ff8a",
+        "#c5e84a"
+      ]
+    }
+  ]
+}

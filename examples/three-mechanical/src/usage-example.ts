@@ -118,7 +118,8 @@ ${v.on ? "// field.stop() fades it out." : "field.stop(); // field.start() fades
   field.setEndpoints([${v.ax}, ${v.ay}, 0], [${v.bx}, ${v.by}${v.sway ? " + Math.sin(time * 2.6) * 0.25" : ""}, 0]);`,
 	}),
 	beam: (v) => ({
-		setup: `const beam = effects.beam({ width: ${v.width}, color: "${v.color}" });
+		setup: `// core: 0 leaves the bright line to a host that draws the ray itself. flow is light that runs along it, in m/s.
+const beam = effects.beam({ width: ${v.width}, color: "${v.color}", core: ${v.core}, flow: ${v.flow} });
 // The source, every bounce and the end, from the ray cast of the simulation.
 beam.setPoints([[-1.9, 2.1, 0], [0, 0.6, 0], [2.2, 1.5, 0]]);
 beam.hit = true; // sparks at the last point

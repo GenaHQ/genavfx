@@ -28,6 +28,10 @@ pub enum Sprite {
     Glow,
     /// Solid rounded box lit by the host scene.
     Chunk,
+    /// Rounded heart.
+    Heart,
+    /// Print of a cat's paw: a pad and four toes.
+    Paw,
 }
 
 /// How a particle is oriented.

@@ -227,6 +227,8 @@ export interface MotionTrailOptions extends MechanicalHandleOptions {
 	width?: number;
 	/** Seconds a point stays visible. Defaults to 0.35. */
 	lifetime?: number;
+	/** Smallest distance between two points of the ribbon in meters. Defaults to 0.08. Use less for small bodies. */
+	spacing?: number;
 	/** `#RRGGBB` at the body. */
 	color?: string;
 	/** `#RRGGBB` at the end. */
@@ -302,12 +304,13 @@ export class MotionTrail extends MechanicalHandle {
 			this.rest(seconds);
 			return;
 		}
-		const { width, lifetime, color, endColor, opacity, additive } =
+		const { width, lifetime, spacing, color, endColor, opacity, additive } =
 			this.options;
 		this.ribbon ??= this.context.attempt(() =>
 			this.context.stage.trail({
 				width,
 				lifetime: lifetime ?? this.lifetime,
+				spacing,
 				color,
 				endColor,
 				opacity,

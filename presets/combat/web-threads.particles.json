@@ -1,0 +1,166 @@
+{
+  "schemaVersion": "1.0",
+  "id": "web-threads",
+  "name": "Web Threads",
+  "category": "combat",
+  "emitters": [
+    {
+      "sprite": "streak",
+      "facing": "velocity",
+      "space": "world",
+      "volume": {
+        "kind": "sphere",
+        "radius": 0.1,
+        "inner": 0
+      },
+      "burst": 16,
+      "lifetime": [
+        0.4,
+        0.7
+      ],
+      "speed": [
+        3.5,
+        6
+      ],
+      "lift": [
+        0.2,
+        1.2
+      ],
+      "drag": 7,
+      "gravity": 0.15,
+      "aspect": 13,
+      "size": [
+        0.6,
+        1
+      ],
+      "sizeCurve": [
+        [
+          0,
+          0.2
+        ],
+        [
+          0.25,
+          1
+        ],
+        [
+          1,
+          0.85
+        ]
+      ],
+      "opacityCurve": [
+        [
+          0,
+          1
+        ],
+        [
+          0.6,
+          0.95
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "colors": [
+        "#ffffff",
+        "#e9f3ff",
+        "#cfe0f2"
+      ]
+    },
+    {
+      "sprite": "disc",
+      "facing": "camera",
+      "space": "world",
+      "volume": {
+        "kind": "sphere",
+        "radius": 0.12,
+        "inner": 0
+      },
+      "burst": 10,
+      "lifetime": [
+        0.4,
+        0.75
+      ],
+      "speed": [
+        1.8,
+        3.6
+      ],
+      "lift": [
+        0.4,
+        1.6
+      ],
+      "drag": 5,
+      "gravity": 0.5,
+      "size": [
+        0.05,
+        0.1
+      ],
+      "sizeCurve": [
+        [
+          0,
+          1
+        ],
+        [
+          0.7,
+          0.9
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "colors": [
+        "#ffffff",
+        "#dbe9f7"
+      ]
+    },
+    {
+      "sprite": "ring",
+      "facing": "camera",
+      "space": "world",
+      "volume": {
+        "kind": "point"
+      },
+      "burst": 2,
+      "lifetime": [
+        0.3,
+        0.45
+      ],
+      "size": [
+        0.9,
+        1.5
+      ],
+      "sizeCurve": [
+        [
+          0,
+          0.2
+        ],
+        [
+          0.5,
+          0.9
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "opacityCurve": [
+        [
+          0,
+          0.95
+        ],
+        [
+          0.6,
+          0.6
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "colors": [
+        "#e9f3ff"
+      ]
+    }
+  ]
+}

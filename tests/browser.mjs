@@ -72,8 +72,8 @@ try {
 		"test-results/catalog.png",
 		Buffer.from(catalog.png, "base64"),
 	);
-	assert.equal(catalog.count, 105);
-	assert.equal(catalog.distinct, 105);
+	assert.equal(catalog.count, 117);
+	assert.equal(catalog.distinct, 117);
 	const canvas = page.locator("canvas").first();
 	for (const name of [
 		"Ember Arc",

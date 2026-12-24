@@ -94,6 +94,29 @@ export function spriteMaterial(): ShaderMaterial {
         vec2 away = q - tip - side * clamp(dot(q - tip, side) / dot(side, side), 0., 1.);
         return length(away) * sign(side.x * (q.y - tip.y) - side.y * (q.x - tip.x)) - .13;
       }
+      /** Two round lobes, whose tangents meet in a rounded tip below. */
+      float heartDistance(vec2 p) {
+        const vec2 lobe = vec2(.4, .3), tip = vec2(0., -.8), along = vec2(.6631, .7485);
+        vec2 q = vec2(abs(p.x), p.y), from = q - tip;
+        float straight = dot(from, along) > 0. ? dot(from, vec2(along.y, -along.x)) : length(from);
+        // The straight side ends where it touches the round lobe.
+        float body = max(straight, max(q.y - lobe.y, dot(q - lobe, along)));
+        return min(length(q - lobe) - .43, body) - .08;
+      }
+      float ovalDistance(vec2 p, vec2 radius) {
+        return (length(p / radius) - 1.) * min(radius.x, radius.y);
+      }
+      /** The pad is one large and two small circles that melt together. The toes point outward. */
+      float pawDistance(vec2 p) {
+        vec2 q = vec2(abs(p.x), p.y);
+        float pad = length(q - vec2(0., -.28)) - .3;
+        float heel = length(q - vec2(.25, -.5)) - .2;
+        float melt = max(.16 - abs(pad - heel), 0.) / .16;
+        float toes = min(
+          ovalDistance(mat2(.978, .208, -.208, .978) * (q - vec2(.23, .5)), vec2(.17, .25)),
+          ovalDistance(mat2(.819, .574, -.574, .819) * (q - vec2(.64, .1)), vec2(.155, .225)));
+        return min(min(pad, heel) - melt * melt * .04, toes);
+      }
       void main() {
         int sprite = int(vLook.x + .5);
         vec2 p = vCoord;
@@ -128,6 +151,14 @@ export function spriteMaterial(): ShaderMaterial {
           float angle = atan(p.y, p.x) / 1.15;
           float width = .045 * max(0., 1. - angle * angle);
           shape = edge(abs(r - .93) - width) * step(1e-4, width);
+        } else if (sprite == 10) {
+          float d = heartDistance(p);
+          shape = edge(d);
+          // A soft shine on one lobe and a darker tip make it look like candy.
+          color *= mix(.86, 1.08, smoothstep(-.9, .5, p.y));
+          color = mix(color, max(color, vec3(1.)), .55 * smoothstep(.24, .1, length((p - vec2(-.42, .42)) * vec2(1., 1.35))));
+        } else if (sprite == 11) {
+          shape = edge(pawDistance(p));
         } else {
           shape = exp(-4.5 * r * r) - .011;
         }
