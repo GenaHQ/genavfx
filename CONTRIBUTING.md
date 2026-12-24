@@ -113,6 +113,7 @@ For the area you touched:
 | Character | `bun run test-character` |
 | Gameplay particles | `bun run build-examples`, then `node tests/particles.mjs` |
 | Strokes, paths and swarms | `bun run build-examples`, then `node tests/drawing.mjs` |
+| Effects on moving parts | `bun run build-examples`, then `node tests/attached.mjs`. For timings `bun tools/benchmark/attached.ts` |
 | Mechanical effects | `bun run build-examples`, then `node tests/mechanical.mjs`. Timings: `bun tools/benchmark/mechanical.ts` and `node tests/mechanical.mjs --benchmark` |
 | Temporal effects | `node tests/temporal.mjs`. Timings: `bun tools/benchmark/temporal.ts` and `node tests/temporal.mjs --benchmark` |
 | Water, plants and air | `bun run build-examples`, then `node tests/planet.mjs` |

@@ -22,6 +22,7 @@
     "examples/three-particles/src",
     "examples/three-drawing/src",
     "examples/three-planet/src",
+    "examples/three-attached/src",
     "examples/three-mechanical/src",
     "examples/three-temporal/src",
     "examples/pixi-minimal/src",

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>GenaVFX Attached Effects</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <canvas aria-label="Attached effects. Drag to orbit, scroll to zoom."></canvas>
+    <aside>
+      <h1>Attached effects</h1>
+      <div id="list" role="group" aria-label="Demo"></div>
+      <p id="about"></p>
+      <div id="actions" class="row" role="group" aria-label="Demo actions"></div>
+      <label>Direction <input id="direction" type="range" min="-180" max="180" step="5" value="0" /><output></output></label>
+      <label>Speed <input id="speed" type="range" min="0" max="3" step="0.05" value="1" /><output></output></label>
+      <label>Inheritance <input id="inherit" type="range" min="0" max="1" step="0.05" value="1" /><output></output></label>
+      <label>Intensity <input id="intensity" type="range" min="0" max="3" step="0.05" value="1" /><output></output></label>
+      <label>Time scale <input id="time" type="range" min="0" max="2" step="0.05" value="1" /><output></output></label>
+      <label>Velocity
+        <select id="velocity">
+          <option value="body">Given by the host</option>
+          <option value="derived">Derived by the stage</option>
+          <option value="none">None</option>
+        </select>
+      </label>
+      <label>Quality
+        <select id="quality">
+          <option value="low">Low</option>
+          <option value="medium">Medium</option>
+          <option value="high" selected>High</option>
+        </select>
+      </label>
+      <label>Seed <input id="seed" type="number" min="0" max="4294967295" step="1" value="1" /></label>
+      <div class="row">
+        <button id="reset" type="button">Reset</button>
+        <button id="pause" type="button" aria-pressed="false">Pause</button>
+        <button id="dispose" type="button" aria-pressed="false">Dispose</button>
+      </div>
+      <dl id="stats" aria-label="Counts"></dl>
+      <details id="usage">
+        <summary>Usage</summary>
+        <div class="row"><button id="copy" type="button">Copy usage example</button><span id="copied" role="status"></span></div>
+        <textarea id="example" readonly spellcheck="false" aria-label="Usage example in TypeScript"></textarea>
+      </details>
+    </aside>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
