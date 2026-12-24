@@ -45,7 +45,7 @@ The Wasm runtime now pools instance slots, bounds work by priority and applies v
 
 ## Library and combat
 
-Rust playback checks cover all 30 authored documents. Studio smoke compares the pixels of 30 decoded thumbnails and saves test-results/catalog.png. Chrome exercises six attacks in the standalone build, compares charge and travel frames, checks hit and block markers, verifies a three-target event sequence and loads embedded glTF and GLB. Captures are in test-results/combat. Cross-engine comparisons still cover the original three proof effects.
+Rust playback checks cover all 30 authored documents. Studio smoke compares the pixels of 98 decoded thumbnails and saves test-results/catalog.png. Chrome exercises six attacks in the standalone build, compares charge and travel frames, checks hit and block markers, verifies a three-target event sequence and loads embedded glTF and GLB. Captures are in test-results/combat. Cross-engine comparisons still cover the original three proof effects.
 
 ## Character and minimal examples
 

@@ -2,13 +2,13 @@
 
 `ParticleStage` in `@genavfx/core` plays pooled particle effects and trails. Use it for things that happen in a game: a landing, a pickup, a gust of wind. `ParticleView` in `@genavfx/three/particles` draws them in a Three.js scene.
 
-It is separate from the Studio effects. Those sample a closed-form shape and can be scrubbed. The stage steps its particles, so an emitter can move, turn, stop early and react to gravity that changes while particles fly. See [decision 0002](../decisions/0002-stateful-particles.md).
+It is separate from the layered effects of the Studio. Those sample a closed-form shape and can jump to any time. The stage steps its particles, so an emitter can move, turn, stop early and react to gravity that changes while particles fly. See [decision 0002](../decisions/0002-stateful-particles.md).
 
-For effects along a line see [strokes and paths](strokes.md). Try every preset with `bun run particles` at http://localhost:4291. See [Playground](#playground).
+For effects along a line see [strokes and paths](strokes.md). All presets are in the Effects library of the Studio, which plays, scrubs, imports and exports them. To change their emitters use `bun run particles` at http://localhost:4291. See [Playground](#playground).
 
 ## Install
 
-The packages are not on npm. Inside this workspace, depend on `"@genavfx/core": "workspace:*"` and `"@genavfx/three": "workspace:*"`. For another project, pack tarballs and commit them there:
+The packages on npm do not have these effects yet. Inside this workspace, depend on `"@genavfx/core": "workspace:*"` and `"@genavfx/three": "workspace:*"`. For another project, pack tarballs and commit them there:
 
 ```sh
 bun run build-packages

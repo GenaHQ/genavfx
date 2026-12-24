@@ -24,6 +24,8 @@ This file follows the structure of [Keep a Changelog](https://keepachangelog.com
 
 **Studio, Lab, Scenes and Survival**
 
+- The 68 particle presets in the Effects library of the Studio, with thumbnails, search, playback, scrubbing by seed, a second instance, autosave, and JSON import and export. The view frames each effect by the room that its particles take. Their colors and emitters are not editable there.
+- `Preview.add` in `@genavfx/three` shows another object, such as a `ParticleView`, with the effects.
 - Offline Survival arena with six playable heroes, 12 auto attacks, 14 ultimates, skill evolution and six waves.
 
 - Standalone VFX laboratory and /lab route with 20 composable primitives, five animated showcases, instanced rendering, shader diagnostics and local JSON round trips.

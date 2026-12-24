@@ -1,6 +1,5 @@
 // Effect bar of the VFX workspace: the effect's name, the panel and history
 // tools, JSON import and export.
-import { type Effect, presets } from "@genavfx/core";
 import {
 	Check,
 	Dices,
@@ -14,6 +13,11 @@ import {
 } from "lucide-react";
 import { useRef } from "react";
 import { download } from "./download-file";
+import {
+	exported,
+	type LibraryEffect,
+	library as effects,
+} from "./library-effects";
 
 export function StudioHeader({
 	effect,
@@ -30,11 +34,11 @@ export function StudioHeader({
 	library,
 	setLibrary,
 }: {
-	effect: Effect;
-	list: Effect[];
+	effect: LibraryEffect;
+	list: LibraryEffect[];
 	index: number;
 	move: (direction: number) => void;
-	select: (next: Effect) => void;
+	select: (next: LibraryEffect) => void;
 	load: (input: File) => Promise<void>;
 	saved: boolean;
 	tune: boolean;
@@ -45,6 +49,7 @@ export function StudioHeader({
 	setLibrary: (library: boolean) => void;
 }) {
 	const file = useRef<HTMLInputElement>(null);
+	const [fileName, json] = exported(effect);
 	return (
 		<header>
 			{/* One bar: what is playing, the panel and history tools, then files. */}
@@ -60,11 +65,11 @@ export function StudioHeader({
 						type="button"
 						onClick={() =>
 							select(
-								presets[
-									(presets.findIndex((p) => p.id === effect.id) +
+								effects[
+									(effects.findIndex((e) => e.id === effect.id) +
 										1 +
-										Math.floor(Math.random() * (presets.length - 1))) %
-										presets.length
+										Math.floor(Math.random() * (effects.length - 1))) %
+										effects.length
 								],
 							)
 						}
@@ -161,9 +166,8 @@ export function StudioHeader({
 						className="primary"
 						onClick={() =>
 							download(
-								`${effect.id}.genavfx.json`,
-								"data:application/json;charset=utf-8," +
-									encodeURIComponent(JSON.stringify(effect, null, 2)),
+								fileName,
+								`data:application/json;charset=utf-8,${encodeURIComponent(json)}`,
 							)
 						}
 					>

@@ -1,9 +1,10 @@
 // VFX Studio workspace: the workspace rail on the left; beside it the effect
 // bar, the preview with its inspector, the timeline bar and the effect
 // filmstrip along the bottom.
-import type { Effect, Runtime } from "@genavfx/core";
+import type { ParticleStage, Runtime } from "@genavfx/core";
 import { Activity, X } from "lucide-react";
 import { useState } from "react";
+import { type LibraryEffect, readEffect } from "./library-effects";
 import { Inspector, LibraryPanel, SeedControl } from "./panels";
 import { type Profile, quality } from "./player";
 import { StudioHeader } from "./studio-header";
@@ -15,12 +16,14 @@ import { WorkspaceNav } from "./workspace-nav";
 
 export function Studio({
 	runtime,
+	stage,
 	images,
 }: {
 	runtime: Runtime;
+	stage: ParticleStage;
 	images: Record<string, string>;
 }) {
-	const { list, index, effect, edit, move } = useEffectHistory(runtime);
+	const { list, index, effect, edit, move } = useEffectHistory(runtime, stage);
 	const [profile, setProfile] = useState<Profile>("Ultra");
 	const [double, setDouble] = useState(false);
 	const [tune, setTune] = useState(false);
@@ -30,6 +33,7 @@ export function Studio({
 	const [error, setError] = useState("");
 	const { canvas, player, playing, saved, scrub } = useStudioPlayer({
 		runtime,
+		stage,
 		effect,
 		profile,
 		double,
@@ -41,13 +45,13 @@ export function Studio({
 	});
 	async function load(input: File) {
 		try {
-			edit(runtime.loadEffect(await input.text()));
+			edit(readEffect(await input.text(), runtime, stage));
 			setError("");
 		} catch (e) {
 			setError(String(e));
 		}
 	}
-	function select(next: Effect) {
+	function select(next: LibraryEffect) {
 		if (innerWidth <= 800) setLibrary(false);
 		edit(next);
 		player.current?.restart();

@@ -1,20 +1,44 @@
-import { type Effect, presets, type Runtime } from "@genavfx/core";
+import type { ParticleStage, Runtime } from "@genavfx/core";
 import { Preview } from "@genavfx/three";
+import { isParticles, type LibraryEffect, library } from "./library-effects";
+import { ParticlePlayer } from "./particle-player";
 
 export const quality = ["Low", "Medium", "High", "Ultra", "Auto"] as const;
 export type Profile = (typeof quality)[number];
 
 // One reusable drawing buffer for all thumbnails. Capture before browser compositing.
-export function thumbnails(runtime: Runtime) {
+export function thumbnails(runtime: Runtime, stage: ParticleStage) {
 	const canvas = document.createElement("canvas");
 	canvas.width = 320;
 	canvas.height = 200;
 	canvas.style.cssText = "position:fixed;top:-220px;width:320px;height:200px";
 	document.body.append(canvas);
 	const preview = new Preview(canvas);
+	const particles = new ParticlePlayer(stage);
+	preview.add(particles.object);
+	// A transparent picture cannot hold light that only adds to what is behind it, so particles get the
+	// background of the library.
+	const still = document.createElement("canvas");
+	still.width = 320;
+	still.height = 200;
+	const flat = still.getContext("2d") as CanvasRenderingContext2D;
+	flat.fillStyle = "#050914";
 	try {
 		return Object.fromEntries(
-			presets.map((effect) => {
+			library.map((effect) => {
+				if (isParticles(effect)) {
+					particles.select(effect);
+					particles.seekStill();
+					particles.draw();
+					// The runtime still holds the packets of the last layered effect.
+					preview.render(new Float32Array(0));
+					flat.fillRect(0, 0, still.width, still.height);
+					flat.drawImage(canvas, 0, 0, still.width, still.height);
+					const url = still.toDataURL();
+					particles.select();
+					particles.draw();
+					return [effect.id, url];
+				}
 				const def = runtime.compileEffect(effect);
 				const instance = runtime.spawnEffect(def);
 				runtime.seek(
@@ -29,6 +53,7 @@ export function thumbnails(runtime: Runtime) {
 			}),
 		);
 	} finally {
+		particles.dispose();
 		preview.dispose();
 		canvas.remove();
 	}
@@ -37,7 +62,8 @@ export function thumbnails(runtime: Runtime) {
 export class Player {
 	private definition?: number;
 	private instances: number[] = [];
-	private effect?: Effect;
+	private effect?: LibraryEffect;
+	private readonly particles: ParticlePlayer;
 	private double = false;
 	private stopped = false;
 	private profile?: Profile;
@@ -46,9 +72,12 @@ export class Player {
 	speed = 1;
 	constructor(
 		readonly runtime: Runtime,
+		stage: ParticleStage,
 		readonly preview: Preview,
 		readonly sample: (frameMs: number, cpuMs: number) => void,
 	) {
+		this.particles = new ParticlePlayer(stage);
+		preview.add(this.particles.object);
 		preview.warmUp();
 		runtime.setView(preview.getView());
 	}
@@ -58,18 +87,28 @@ export class Player {
 		if (this.definition !== undefined)
 			this.runtime.releaseEffect(this.definition);
 		this.definition = undefined;
+		this.particles.select();
 	}
-	sync(effect: Effect, profile: Profile, double: boolean) {
+	dispose() {
+		this.clear();
+		this.particles.dispose();
+	}
+	/** Whether two effects need different playback instead of new parameters. */
+	private differs(old: LibraryEffect, effect: LibraryEffect) {
+		if (isParticles(old) || isParticles(effect)) return old !== effect;
+		return old.id !== effect.id || old.shape !== effect.shape;
+	}
+	sync(effect: LibraryEffect, profile: Profile, double: boolean) {
 		if (this.profile !== profile) {
 			this.runtime.configure({ quality: profile });
+			this.particles.setQuality(profile);
 			this.profile = profile;
 		}
 		const old = this.effect;
 		this.effect = effect;
 		if (
 			!old ||
-			old.id !== effect.id ||
-			old.shape !== effect.shape ||
+			this.differs(old, effect) ||
 			old.loop !== effect.loop ||
 			old.seed !== effect.seed ||
 			old.duration !== effect.duration ||
@@ -77,22 +116,25 @@ export class Player {
 		) {
 			this.clear();
 			this.double = double;
-			this.definition = this.runtime.compileEffect(effect);
-			this.instances.push(
-				this.runtime.spawnEffect(
-					this.definition,
-					[double ? -1.35 : 0, 0, 0],
-					effect.seed,
-				),
-			);
-			if (double)
+			if (isParticles(effect)) this.particles.select(effect, double);
+			else {
+				this.definition = this.runtime.compileEffect(effect);
 				this.instances.push(
 					this.runtime.spawnEffect(
 						this.definition,
-						[1.35, 0, 0],
-						(effect.seed + 1) >>> 0,
+						[double ? -1.35 : 0, 0, 0],
+						effect.seed,
 					),
 				);
+				if (double)
+					this.instances.push(
+						this.runtime.spawnEffect(
+							this.definition,
+							[1.35, 0, 0],
+							(effect.seed + 1) >>> 0,
+						),
+					);
+			}
 			this.stopped = false;
 			this.seek(
 				!old && !this.playing
@@ -102,24 +144,32 @@ export class Player {
 						: 0,
 			);
 		} else {
-			for (const id of this.instances) {
-				for (const key of ["intensity", "color", "emission"] as const) {
-					if (old[key] !== effect[key])
-						this.runtime.setParameter(id, key, effect[key]);
+			if (!isParticles(old) && !isParticles(effect))
+				for (const id of this.instances) {
+					for (const key of ["intensity", "color", "emission"] as const) {
+						if (old[key] !== effect[key])
+							this.runtime.setParameter(id, key, effect[key]);
+					}
 				}
-			}
 			this.draw(0);
 		}
+	}
+	/** Playing particle effects and their living particles, which the runtime does not count. */
+	getParticleStatistics() {
+		return this.particles.getStatistics();
 	}
 	draw(dt: number, frameMs = 0) {
 		const start = performance.now();
 		this.runtime.updateRuntime(dt);
+		if (dt) this.particles.advance(dt);
 		const cpuMs = performance.now() - start;
+		this.particles.draw();
 		this.preview.render(this.runtime.getRenderPackets());
 		this.sample(frameMs, cpuMs);
 	}
 	restart() {
 		for (const id of this.instances) this.runtime.restartEffect(id);
+		this.particles.seek(0);
 		this.stopped = false;
 		this.time = 0;
 		this.playing = true;
@@ -131,6 +181,7 @@ export class Player {
 	}
 	stop() {
 		for (const id of this.instances) this.runtime.stopEffect(id);
+		this.particles.clear();
 		this.time = 0;
 		this.stopped = true;
 		this.playing = false;
@@ -140,6 +191,7 @@ export class Player {
 		if (this.stopped) this.restart();
 		this.time = Math.max(0, Math.min(time, this.effect?.duration ?? 0));
 		this.runtime.seek(this.time);
+		this.particles.seek(this.time);
 		this.draw(0);
 	}
 	frame(dt: number) {

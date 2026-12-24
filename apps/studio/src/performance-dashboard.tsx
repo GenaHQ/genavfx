@@ -82,7 +82,11 @@ function memory(bytes: number) {
 
 // Only playback samples enter the rolling window. Pausing keeps the last
 // timings available for inspection while edits still refresh resource counts.
-export function dashboardSampler(runtime: Runtime, preview: Preview) {
+export function dashboardSampler(
+	runtime: Runtime,
+	preview: Preview,
+	particleStatistics: () => { effects: number; particles: number },
+) {
 	const liveFps = document.getElementById("live-fps");
 	const outputs = document.querySelectorAll<HTMLElement>(".stats span[id]");
 	const frames = new Float64Array(120);
@@ -102,6 +106,7 @@ export function dashboardSampler(runtime: Runtime, preview: Preview) {
 		const percentile = (p: number) =>
 			n ? `${sorted[Math.ceil(n * p) - 1].toFixed(2)} ms` : "—";
 		const stats = runtime.getPerformance();
+		const extra = particleStatistics();
 		const gpu = preview.getPerformance();
 		const heap = (
 			performance as Performance & {
@@ -111,6 +116,9 @@ export function dashboardSampler(runtime: Runtime, preview: Preview) {
 		const values: Record<string, string | number> = {
 			...stats,
 			...gpu,
+			active: stats.active + extra.effects,
+			instances: stats.instances + extra.effects,
+			particles: stats.particles + extra.particles,
 			fps: n ? Math.round((1000 * n) / sorted.reduce((a, b) => a + b)) : "—",
 			median: n
 				? `${((sorted[(n - 1) >> 1] + sorted[n >> 1]) / 2).toFixed(2)} ms`

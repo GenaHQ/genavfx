@@ -31,7 +31,7 @@ To get standalone HTML files, run `bun run build`. Each file contains its script
 
 | Name | What it shows | Development command | Standalone file after `bun run build` |
 |---|---|---|---|
-| Studio | Browse, tune and export the 30 presets | `bun run dev`, then [/](http://localhost:4285) | `apps/studio/dist/GenaVFX.html` |
+| Studio | Browse, play and export 98 effects and tune the 30 layered ones | `bun run dev`, then [/](http://localhost:4285) | `apps/studio/dist/GenaVFX.html` |
 | [Lab](docs/guides/laboratory.md) | Compose layers from 20 primitives, with five showcases | `bun run dev`, then [/lab](http://localhost:4285/lab) | `apps/studio/dist/GenaVFX-Lab.html` |
 | Scenes | Eight original animated scenes with authored cameras | `bun run dev`, then [/scenes](http://localhost:4285/scenes) | `apps/studio/dist/GenaVFX-Scenes.html` |
 | Survival | Survive six waves | `bun run dev`, then [/survival](http://localhost:4285/survival) | `apps/studio/dist/GenaVFX-Survival.html` |

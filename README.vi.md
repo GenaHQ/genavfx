@@ -31,7 +31,7 @@ Truy cập http://localhost:4285 và nhấn Ctrl+C để dừng.
 
 | Tên | Nội dung | Lệnh khi phát triển | Tệp độc lập sau `bun run build` |
 |---|---|---|---|
-| Studio | Duyệt, tinh chỉnh và xuất 30 preset | `bun run dev`, rồi mở [/](http://localhost:4285) | `apps/studio/dist/GenaVFX.html` |
+| Studio | Duyệt, phát và xuất 98 hiệu ứng, tinh chỉnh 30 hiệu ứng nhiều lớp | `bun run dev`, rồi mở [/](http://localhost:4285) | `apps/studio/dist/GenaVFX.html` |
 | [Lab](docs/guides/laboratory.md) | Ghép layer từ 20 primitive, có năm showcase | `bun run dev`, rồi mở [/lab](http://localhost:4285/lab) | `apps/studio/dist/GenaVFX-Lab.html` |
 | Scenes | Tám cảnh hoạt hình nguyên bản với góc máy dựng sẵn | `bun run dev`, rồi mở [/scenes](http://localhost:4285/scenes) | `apps/studio/dist/GenaVFX-Scenes.html` |
 | Survival | Sinh tồn qua sáu đợt quái | `bun run dev`, rồi mở [/survival](http://localhost:4285/survival) | `apps/studio/dist/GenaVFX-Survival.html` |

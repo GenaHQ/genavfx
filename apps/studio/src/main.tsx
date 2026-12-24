@@ -1,5 +1,5 @@
 // Vite entry: loads the runtime and mounts the workspace for the current URL.
-import { createRuntime } from "@genavfx/core";
+import { createParticleStage, createRuntime } from "@genavfx/core";
 import { createRoot } from "react-dom/client";
 import armorModel from "./astral-guard.glb?inline&url";
 import { thumbnails } from "./player";
@@ -37,7 +37,15 @@ createRuntime()
 			runtime.disposeRuntime();
 			document.title = "GenaVFX · VFX Laboratory";
 			root.render(<Lab />);
-		} else
-			root.render(<Studio runtime={runtime} images={thumbnails(runtime)} />);
+		} else {
+			const stage = await createParticleStage();
+			root.render(
+				<Studio
+					runtime={runtime}
+					stage={stage}
+					images={thumbnails(runtime, stage)}
+				/>,
+			);
+		}
 	})
 	.catch((error) => root.render(<div role="alert">{String(error)}</div>));

@@ -1,5 +1,4 @@
 // Studio timeline bar: transport controls, the scrubber and the clock on one row.
-import type { Effect } from "@genavfx/core";
 import {
 	Pause,
 	Play,
@@ -10,6 +9,7 @@ import {
 	StepForward,
 } from "lucide-react";
 import type { RefObject } from "react";
+import { isParticles, type LibraryEffect } from "./library-effects";
 import type { Player } from "./player";
 
 export function StudioTimeline({
@@ -19,8 +19,8 @@ export function StudioTimeline({
 	playing,
 	scrub,
 }: {
-	effect: Effect;
-	edit: (next: Effect) => void;
+	effect: LibraryEffect;
+	edit: (next: LibraryEffect) => void;
 	player: RefObject<Player | null>;
 	playing: boolean;
 	scrub: (time: number) => void;
@@ -71,6 +71,8 @@ export function StudioTimeline({
 				<button
 					type="button"
 					title="Loop"
+					// Each emitter of a particle effect says itself whether it repeats.
+					disabled={isParticles(effect)}
 					aria-pressed={effect.loop}
 					onClick={() => edit({ ...effect, loop: !effect.loop })}
 				>

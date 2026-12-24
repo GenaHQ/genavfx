@@ -1,5 +1,4 @@
 // Studio preview canvas with drag-and-drop import and camera controls.
-import type { Effect } from "@genavfx/core";
 import {
 	Camera,
 	Crosshair,
@@ -10,6 +9,7 @@ import {
 } from "lucide-react";
 import type { RefObject } from "react";
 import { download } from "./download-file";
+import type { LibraryEffect } from "./library-effects";
 import type { Player } from "./player";
 
 export function StudioViewport({
@@ -20,7 +20,7 @@ export function StudioViewport({
 	focus,
 	setFocus,
 }: {
-	effect: Effect;
+	effect: LibraryEffect;
 	canvas: RefObject<HTMLCanvasElement | null>;
 	player: RefObject<Player | null>;
 	load: (input: File) => Promise<void>;

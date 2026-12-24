@@ -12,6 +12,12 @@ import {
 	SlidersHorizontal,
 } from "lucide-react";
 import { type ReactNode, useEffect, useRef, useState } from "react";
+import {
+	isParticles,
+	type LibraryEffect,
+	library as effects,
+	tags,
+} from "./library-effects";
 import { PerformanceDashboard } from "./performance-dashboard";
 
 // The effect filmstrip: one header row of filters, then a row of thumbnails
@@ -23,19 +29,19 @@ export function LibraryPanel({
 	select,
 	children,
 }: {
-	current: Effect;
+	current: LibraryEffect;
 	close: () => void;
 	images: Record<string, string>;
-	select: (e: Effect) => void;
+	select: (e: LibraryEffect) => void;
 	children?: ReactNode;
 }) {
 	const [filter, setFilter] = useState("");
 	const [category, setCategory] = useState("");
 	const strip = useRef<HTMLDivElement>(null);
-	const matches = presets
+	const matches = effects
 		.filter((e) => !category || e.category === category)
 		.filter((e) =>
-			`${e.name} ${e.category} ${e.metadata?.tags.join(" ") ?? ""}`
+			`${e.name} ${e.category} ${tags(e).join(" ")}`
 				.toLowerCase()
 				.includes(filter.toLowerCase()),
 		);
@@ -53,7 +59,7 @@ export function LibraryPanel({
 					<Library />
 					Effects
 					<small>
-						{matches.length} / {presets.length}
+						{matches.length} / {effects.length}
 					</small>
 				</h2>
 				<label className="search">
@@ -72,7 +78,7 @@ export function LibraryPanel({
 					onChange={(e) => setCategory(e.target.value)}
 				>
 					<option value="">All categories</option>
-					{[...new Set(presets.map((p) => p.category))].map((c) => (
+					{[...new Set(effects.map((e) => e.category))].map((c) => (
 						<option value={c} key={c}>
 							{c}
 						</option>
@@ -118,7 +124,7 @@ export function LibraryPanel({
 						<span>
 							{effect.name}
 							<small>
-								{effect.category} · {effect.duration}s
+								{effect.category} · {Number(effect.duration.toFixed(2))}s
 							</small>
 						</span>
 						<Play fill="currentColor" />
@@ -194,8 +200,8 @@ function Numeric({
 }
 
 type Props = {
-	effect: Effect;
-	edit: (effect: Effect) => void;
+	effect: LibraryEffect;
+	edit: (effect: LibraryEffect) => void;
 	double: boolean;
 	toggle: () => void;
 };
@@ -206,7 +212,6 @@ export function Inspector({
 	toggle,
 	close,
 }: Props & { close: () => void }) {
-	const base = presets.find((p) => p.id === effect.id);
 	return (
 		<aside id="tuning-panel" className="inspector">
 			<h2>
@@ -220,57 +225,7 @@ export function Inspector({
 				<h1>{effect.name}</h1>
 				<span>{effect.category}</span>
 			</section>
-			<section>
-				<h3>
-					Properties
-					{base && (
-						<button
-							type="button"
-							title="Reset properties"
-							onClick={() => edit(base)}
-						>
-							<RotateCcw />
-						</button>
-					)}
-				</h3>
-				<label>
-					Color{" "}
-					<span className="swatch">
-						<input
-							type="color"
-							aria-label="Color"
-							value={effect.color}
-							onChange={(e) => edit({ ...effect, color: e.target.value })}
-						/>
-						{effect.color.toUpperCase()}
-					</span>
-				</label>
-				{(["Intensity", "Emission"] as const).map((name) => {
-					const intensity = name === "Intensity";
-					const key = intensity ? "intensity" : "emission";
-					const min = intensity ? 0 : 1,
-						max = intensity ? 3 : 2000,
-						step = intensity ? 0.01 : 1,
-						value = effect[key];
-					const change = (n: number) => edit({ ...effect, [key]: n });
-					return (
-						<div key={key}>
-							<div className="row">
-								{name}
-								<Numeric
-									{...{ name: `${name} value`, value, min, max, step, change }}
-								/>
-							</div>
-							<input
-								aria-label={name}
-								type="range"
-								{...{ min, max, step, value }}
-								onChange={(e) => change(e.target.valueAsNumber)}
-							/>
-						</div>
-					);
-				})}
-			</section>
+			{!isParticles(effect) && <Properties effect={effect} edit={edit} />}
 			<PerformanceDashboard>
 				<button type="button" className="secondary" onClick={toggle}>
 					{double ? <Minus /> : <Plus />}
@@ -278,5 +233,69 @@ export function Inspector({
 				</button>
 			</PerformanceDashboard>
 		</aside>
+	);
+}
+
+/** Parameters of a layered effect. A particle effect has them per emitter, in its document. */
+function Properties({
+	effect,
+	edit,
+}: {
+	effect: Effect;
+	edit: (effect: Effect) => void;
+}) {
+	const base = presets.find((p) => p.id === effect.id);
+	return (
+		<section>
+			<h3>
+				Properties
+				{base && (
+					<button
+						type="button"
+						title="Reset properties"
+						onClick={() => edit(base)}
+					>
+						<RotateCcw />
+					</button>
+				)}
+			</h3>
+			<label>
+				Color{" "}
+				<span className="swatch">
+					<input
+						type="color"
+						aria-label="Color"
+						value={effect.color}
+						onChange={(e) => edit({ ...effect, color: e.target.value })}
+					/>
+					{effect.color.toUpperCase()}
+				</span>
+			</label>
+			{(["Intensity", "Emission"] as const).map((name) => {
+				const intensity = name === "Intensity";
+				const key = intensity ? "intensity" : "emission";
+				const min = intensity ? 0 : 1,
+					max = intensity ? 3 : 2000,
+					step = intensity ? 0.01 : 1,
+					value = effect[key];
+				const change = (n: number) => edit({ ...effect, [key]: n });
+				return (
+					<div key={key}>
+						<div className="row">
+							{name}
+							<Numeric
+								{...{ name: `${name} value`, value, min, max, step, change }}
+							/>
+						</div>
+						<input
+							aria-label={name}
+							type="range"
+							{...{ min, max, step, value }}
+							onChange={(e) => change(e.target.valueAsNumber)}
+						/>
+					</div>
+				);
+			})}
+		</section>
 	);
 }

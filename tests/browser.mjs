@@ -5,6 +5,7 @@ import { PNG } from "pngjs";
 import { preview } from "vite";
 import { patient } from "./ci-timeout.mjs";
 import { verifyOrbit } from "./orbit.mjs";
+import { verifyParticleEffects } from "./studio-particles.mjs";
 
 const server = await preview({
 	root: "apps/studio",
@@ -36,7 +37,7 @@ try {
 		.evaluateAll(async (images) => {
 			const sheet = document.createElement("canvas");
 			sheet.width = 1100;
-			sheet.height = 972;
+			sheet.height = Math.ceil(images.length / 5) * 162;
 			const ctx = sheet.getContext("2d", { willReadFrequently: true });
 			ctx.fillStyle = "#090c12";
 			ctx.fillRect(0, 0, sheet.width, sheet.height);
@@ -50,10 +51,12 @@ try {
 					y = Math.floor(i / 5) * 162;
 				ctx.drawImage(im, x, y, 220, 138);
 				const rgb = ctx.getImageData(x, y, 220, 138).data;
+				// The layered effects come first. Particle effects may be a few small specks.
+				const [bright, least] = i < 30 ? [100, 20] : [45, 8];
 				let lit = 0;
 				for (let j = 0; j < rgb.length; j += 4)
-					if (Math.max(rgb[j], rgb[j + 1], rgb[j + 2]) > 100) lit++;
-				if (lit < 20)
+					if (Math.max(rgb[j], rgb[j + 1], rgb[j + 2]) > bright) lit++;
+				if (lit < least)
 					throw Error(`${im.parentElement.textContent} preview too dark`);
 				pixels.add(rgb.join(","));
 				ctx.fillText(im.parentElement.textContent, x + 110, y + 154);
@@ -68,8 +71,8 @@ try {
 		"test-results/catalog.png",
 		Buffer.from(catalog.png, "base64"),
 	);
-	assert.equal(catalog.count, 30);
-	assert.equal(catalog.distinct, 30);
+	assert.equal(catalog.count, 98);
+	assert.equal(catalog.distinct, 98);
 	const canvas = page.locator("canvas").first();
 	for (const name of [
 		"Ember Arc",
@@ -105,6 +108,11 @@ try {
 		console.log(name, lit);
 		assert(lit > 3000, name);
 	}
+	await verifyParticleEffects(page);
+	// The shader of the particles stays loaded, and the counters below are those of layered effects alone.
+	await page.evaluate(() => localStorage.clear());
+	await page.reload();
+	await page.locator('.library [data-effect="mana-convergence"]').click();
 	await click("Pause");
 	await verifyOrbit(page, "browser");
 	await click("Tune");
