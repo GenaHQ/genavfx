@@ -114,6 +114,48 @@ export const samplePlans = {
 		shot(1, "Crimson Moon", "clash", "dynamic"),
 		shot(0, "Ice Prison", "hit", "dynamic", "finisher"),
 	],
+	"Imperial Dragon": [
+		duel(0, "Imperial Dragon", "Vermilion Phoenix"),
+		move(1, "Rising Slash", "parry"),
+		move(0, "Buddha Palm", "hit"),
+		duel(1, "Imperial Dragon", "White Tiger"),
+	],
+	"Vermilion Phoenix": [
+		duel(1, "Vermilion Phoenix", "Tidal Serpent"),
+		move(0, "Low Sweep", "guard"),
+		move(1, "Imperial Dragon", "hit"),
+		duel(0, "Vermilion Phoenix", "Dharma Colossus"),
+	],
+	"White Tiger": [
+		duel(0, "White Tiger", "Black Tortoise"),
+		move(1, "Whirlwind", "dodge"),
+		move(0, "Vermilion Phoenix", "hit"),
+		duel(1, "White Tiger", "Thunder Dragon"),
+	],
+	"Black Tortoise": [
+		duel(1, "Black Tortoise", "Imperial Dragon"),
+		move(0, "Piercing Thrust", "guard"),
+		move(1, "White Tiger", "hit"),
+		duel(0, "Black Tortoise", "Gravity Lance"),
+	],
+	"Dharma Colossus": [
+		duel(0, "Dharma Colossus", "Myriad Swords"),
+		move(1, "Vault Breaker", "dodge"),
+		move(0, "Black Tortoise", "hit"),
+		duel(1, "Dharma Colossus", "Heaven's Judgment"),
+	],
+	"Myriad Swords": [
+		duel(1, "Myriad Swords", "White Tiger"),
+		move(0, "Crescent Cleave", "parry"),
+		move(1, "Dharma Colossus", "hit"),
+		duel(0, "Myriad Swords", "Buddha Palm"),
+	],
+	"Buddha Palm": [
+		duel(0, "Buddha Palm", "Dharma Colossus"),
+		move(1, "Frost Needle", "dodge"),
+		move(0, "Myriad Swords", "hit"),
+		duel(1, "Buddha Palm", "Phoenix Rebirth"),
+	],
 	Steam: [
 		cast(0, "Frost Needle", "ice", "projectile"),
 		cast(0, "Ember Volley", "fire", "bullet"),

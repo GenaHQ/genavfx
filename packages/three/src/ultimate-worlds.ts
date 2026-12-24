@@ -1,5 +1,7 @@
 import * as T from "three";
 import { Masonry } from "./duel-set-geometry";
+import { celestialCourt } from "./ultimate-world-celestial-court";
+import { weathered } from "./ultimate-world-celestial-details";
 import { orchard } from "./ultimate-world-orchard";
 import { ground, sky } from "./ultimate-world-surfaces";
 
@@ -11,6 +13,7 @@ const palettes: Record<number, number[]> = {
 	5: [0x281748, 0x070922, 0x310542, 0x57ceff, 0xd7c1ff, 0.042],
 	6: [0x74b8dc, 0x132654, 0xc2faff, 0x88eaff, 0xc5edff, 0.033],
 	7: [0xd38b55, 0x43324a, 0xffb434, 0xffbd68, 0xffe2cc, 0.028],
+	8: [0xc27256, 0x181a4b, 0xffbe72, 0xffc68c, 0xbcbcff, 0.021],
 };
 
 export function worldFog(index: number) {
@@ -227,7 +230,7 @@ export function createWorld(index: number, scene: T.Scene) {
 	const [horizon, zenith, sun, key, ambient] = palettes[index];
 	const clock = { value: 0 };
 	scene.background = new T.Color(horizon);
-	sky(scene, horizon, zenith, sun, clock);
+	sky(scene, horizon, zenith, sun, clock, index === 8);
 	const light = new T.DirectionalLight(key, 2.6);
 	light.position.set(-5, 8, -6);
 	scene.add(light, new T.HemisphereLight(ambient, 0x7c6381, 1.64));
@@ -237,9 +240,13 @@ export function createWorld(index: number, scene: T.Scene) {
 	if (index === 2) orchard(scene, stone, glow, clock);
 	if (index === 3 || index === 5) towers(stone, glow, index === 5);
 	if (index === 4) islands(stone);
-	if (index >= 6) frontier(stone, index === 6);
-	scene.add(stone.mesh(false));
-	if (index === 2 || index === 3 || index === 5) scene.add(glow.mesh(true));
+	if (index === 6 || index === 7) frontier(stone, index === 6);
+	if (index === 8) celestialCourt(scene, stone, glow, clock);
+	const masonry = stone.mesh(false);
+	if (index === 8) weathered(masonry.material as T.MeshPhongMaterial);
+	scene.add(masonry);
+	if (index === 2 || index === 3 || index === 5 || index === 8)
+		scene.add(glow.mesh(true));
 	return (time: number, phase: number, target: T.Vector3) => {
 		clock.value = time;
 		update?.(phase, target);

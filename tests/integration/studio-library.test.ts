@@ -5,8 +5,10 @@ import {
 	library,
 	type ParticleItem,
 	readEffect,
+	summons,
 } from "../../apps/studio/src/library-effects";
 import { ParticlePlayer } from "../../apps/studio/src/particle-player";
+import { ultimateSkills } from "../../packages/combat/src/combo";
 import {
 	createParticleStage,
 	createRuntime,
@@ -35,10 +37,34 @@ const find = (id: string) => particles.find((e) => e.id === id) as ParticleItem;
 
 test("the library holds every bundled effect once", () => {
 	expect(library.length).toBe(
-		presets.length + Object.keys(particlePresets).length,
+		presets.length + Object.keys(particlePresets).length + summons.length,
 	);
 	expect(new Set(library.map((e) => e.id)).size).toBe(library.length);
 	expect(new Set(library.map((e) => e.name)).size).toBe(library.length);
+});
+
+test("the sculpted ultimates point at their skills", () => {
+	expect(summons.map((e) => e.name)).toEqual([
+		"Imperial Dragon",
+		"Vermilion Phoenix",
+		"White Tiger",
+		"Black Tortoise",
+		"Dharma Colossus",
+		"Myriad Swords",
+		"Buddha Palm",
+	]);
+	for (const { name, ultimate } of summons)
+		expect(ultimateSkills[ultimate] as string).toBe(name);
+});
+
+test("a draft of a sculpted ultimate keeps its loop and nothing else", () => {
+	const draft = { ...summons[2], loop: true };
+	expect(readEffect(JSON.stringify(draft), runtime, stage)).toEqual(draft);
+	const edited = JSON.stringify({ ...draft, name: "Other", duration: 99 });
+	expect(readEffect(edited, runtime, stage)).toEqual(draft);
+	expect(() =>
+		readEffect(JSON.stringify({ ultimate: 3 }), runtime, stage),
+	).toThrow();
 });
 
 test("every one-shot particle effect is over at the end of its timeline", () => {
@@ -82,7 +108,7 @@ test("a second instance doubles the effects and clearing removes them", () => {
 });
 
 test("exports of both kinds can be read again", () => {
-	for (const effect of [library[0], find("ink-splash")]) {
+	for (const effect of [presets[0], find("ink-splash")]) {
 		const [name, json] = exported(effect);
 		expect(name).toBe(
 			`${effect.id}.${isParticles(effect) ? "particles" : "genavfx"}.json`,

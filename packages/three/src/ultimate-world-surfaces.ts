@@ -23,6 +23,8 @@ export function sky(
 	zenith: number,
 	sun: number,
 	clock: T.IUniform<number>,
+	/** Rays and towers of cloud round the setting sun. */
+	grand = false,
 ) {
 	const dome = new T.Mesh(
 		new T.SphereGeometry(90, 36, 20),
@@ -48,6 +50,24 @@ export function sky(
  vec2 p=d.xz/(.13+abs(d.y));
  float c=clouds(p*1.9+vec2(clock*.027,0.));
  color=mix(color,horizon*1.3,smoothstep(.47,.77,c)*.7);
+ ${
+		grand
+			? `
+ // Banks of cloud in three depths. Their edges catch the sun.
+ for(int i=0;i<3;i++){
+  float k=float(i),turn=atan(d.x,-d.z)*(3.4-.7*k);
+  vec2 q=vec2(turn+clock*(.004+.004*k),d.y*(7.-k)+k*3.7);
+  float puff=clouds(q+.55*clouds(q*2.3));
+  float bank=smoothstep(.46,.6,puff+.32*(.16+.1*k-d.y)-.1*k)*smoothstep(.6,.2,d.y);
+  float lift=clamp((puff-clouds(q+vec2(.06,.13)+.55*clouds((q+vec2(.06,.13))*2.3)))*5.,-1.,1.);
+  vec3 tone=mix(vec3(.23,.11,.23),vec3(.86,.38,.27),.5+.5*lift)+sun*.16*exp(-r*2.2)*(1.+lift);
+  color=mix(color,tone,bank*(.78-.16*k));
+ }
+ vec2 e=d.xy-vec2(-.206,.173);
+ float ray=grain(vec2(atan(e.y,e.x)*7.,clock*.07))*.6+grain(vec2(atan(e.y,e.x)*17.,3.-clock*.05))*.4;
+ color+=sun*.34*smoothstep(.42,.85,ray)*exp(-r*2.6)*smoothstep(.03,.16,r);`
+			: ""
+ }
  color+=sun*(.035/(r+.022)+.9*(1.-smoothstep(.05,.052,r)))*(1.-.7*smoothstep(.45,.8,c));
  gl_FragColor=vec4(color,1.);
  #include <colorspace_fragment>
@@ -94,6 +114,70 @@ const surfaces: Record<number, string> = {
  `,
 	7: `
  col=mix(vec3(.041,.026,.023),vec3(.42,.26,.11),n*n)*(.64+.54*grain(p*31.));
+ `,
+	8: `
+ float r=length(p),a=atan(p.y,p.x);
+ vec3 eye=vec3(p.x,0.,p.y)-cameraPosition;
+ float far=length(eye),fine=1.-smoothstep(9.,26.,far);
+ // Rings of slabs.
+ float ring=floor(r/1.15),count=6.+5.*ring,slab=a*count/6.2831853+.5*ring;
+ float own=hash(vec2(ring,floor(slab)));
+ float joint=abs(fract(slab)-.5)*r*6.2831853/count;
+ joint=min(joint,abs(fract(r/1.15+.5)-.5)*1.15);
+ // Gilded lines, lotus petals and a band of trigrams.
+ float petal=abs(r-2.55-.62*abs(cos(a*8.)));
+ float leaf=abs(r-6.35-.5*abs(cos(a*20.)));
+ float line=min(min(petal,leaf),min(min(abs(r-2.3),abs(r-3.42)),min(abs(r-6.1),abs(r-7.1))));
+ float turn=a*8./6.2831853,seat=fract(turn)-.5,bar=(r-7.38)/.17;
+ float broken=mod(floor(floor(turn)/exp2(clamp(floor(bar),0.,2.))),2.);
+ float gram=step(0.,bar)*step(bar,3.)*step(abs(fract(bar)-.45),.27)*step(abs(seat*r*.785),.5)*step(.055*broken,abs(seat*r*.785));
+ // Yin and yang in the middle.
+ float whirl=step(0.,p.y);vec2 up=p-vec2(1.05,0.),down=p+vec2(1.05,0.);
+ if(length(up)<1.05)whirl=1.;if(length(down)<1.05)whirl=0.;
+ if(length(up)<.3)whirl=0.;if(length(down)<.3)whirl=1.;
+ float eyes=min(abs(length(up)-.3),abs(length(down)-.3));
+ // Clouds carved in low relief on every other ring.
+ float wide=mix(3.2,1.,step(5.,r)),cells=floor(6.2831853*mix(4.75,8.8,step(5.,r))/1.3);
+ vec2 q=vec2(fract(a*cells/6.2831853)-.5,(r-mix(4.76,8.75,step(5.8,r)))/1.3);
+ vec2 m=vec2(abs(q.x),q.y);
+ float puff=min(min(length(q-vec2(0.,.12))-.2,length(m-vec2(.2,-.05))-.15),length(m-vec2(.36,-.13))-.07);
+ float curl=min(abs(length(q-vec2(0.,.12))-.1),abs(length(m-vec2(.2,-.05))-.075));
+ float carved=(smoothstep(.035,.0,abs(puff))+.7*smoothstep(.025,.0,curl))*step(abs(q.y),.42);
+ carved*=max(step(3.6,r)*step(r,5.95),step(8.1,r)*step(r,9.4))*fine;
+ float gild=max(1.-smoothstep(.018,.045,line),gram*.9);
+ gild=max(gild,(1.-smoothstep(.015,.035,eyes))*step(r,2.2));
+ float vein=abs(clouds(p*.8+3.)-.5),thread=abs(clouds(p*2.6+9.)-.5);
+ vec3 stone=mix(vec3(.07,.056,.088),vec3(.2,.165,.2),n)*(.7+.55*own);
+ stone=mix(stone,mix(vec3(.022,.018,.032),vec3(.36,.32,.34),whirl)*(.6+.7*n),step(r,2.26));
+ stone+=vec3(.085,.07,.078)*(1.-smoothstep(0.,.03,vein))+vec3(.05,.04,.045)*(1.-smoothstep(0.,.02,thread))*fine;
+ stone*=.8+.28*grain(p*23.)*fine;
+ float height=.012*smoothstep(0.,.05,joint)-.014*carved+.008*gild;
+ // Slope of the relief, from how fast it changes across the screen.
+ vec2 dx=dFdx(p),dy=dFdy(p);float det=dx.x*dy.y-dx.y*dy.x;
+ vec2 slope=vec2(dy.y*dFdx(height)-dx.y*dFdy(height),dx.x*dFdy(height)-dy.x*dFdx(height))/(abs(det)<1e-7?1e-7:det);
+ slope=clamp(slope,-.55,.55)*fine*(1.-smoothstep(5.,16.,far)*.7)+(vec2(grain(p*3.1),grain(p*3.1+7.))-.5)*.035;
+ vec3 normal=normalize(vec3(-slope.x,1.,-slope.y)),look=eye/far;
+ vec3 lamp=normalize(vec3(-.45,.6,-.66)),sunset=normalize(vec3(-.21,.177,-1.));
+ float lit=max(0.,dot(normal,lamp))/.6;
+ vec3 metal=vec3(.95,.5,.12);
+ col=mix(stone,metal*.42*(.6+.8*n),gild)*(.3+.95*lit);
+ col*=.25+.75*smoothstep(.004,.03,joint);col*=1.-.45*carved;
+ // Polished stone mirrors the evening sky.
+ vec3 back=reflect(look,normal);back.y=abs(back.y);
+ float worn=.45+.55*grain(p*1.3+11.),fresnel=.05+.95*pow(1.-max(0.,dot(-look,normal)),4.);
+ vec3 air=mix(vec3(.92,.33,.17),vec3(.05,.055,.2),smoothstep(.02,.62,back.y));
+ air+=vec3(1.4,.62,.24)*pow(max(0.,dot(back,sunset)),26.)+vec3(3.,1.7,.8)*pow(max(0.,dot(back,sunset)),380.);
+ col+=air*mix(vec3(fresnel*.62),metal*.55,gild)*worn*smoothstep(.0,.03,joint);
+ // Light from the lamps along both sides.
+ for(int i=0;i<3;i++){
+  vec2 k=vec2(8.35-.62*float(i),float(i)*-3.1-1.4);
+  float glowing=exp(-.5*dot(vec2(abs(p.x),p.y)-k,vec2(abs(p.x),p.y)-k));
+  col+=vec3(.5,.17,.04)*glowing*(.75+.12*sin(clock*7.+float(i)*2.))*(.3+stone*4.);
+ }
+ vec2 drift=p*.15+vec2(clock*.02,0.);
+ float bank=clouds(drift+.7*clouds(drift*1.8-clock*.01));
+ vec3 mist=mix(vec3(.17,.07,.15),vec3(.95,.5,.3),smoothstep(.3,.74,bank));
+ col=mix(col,mist,smoothstep(9.95,10.05,r));
  `,
 };
 

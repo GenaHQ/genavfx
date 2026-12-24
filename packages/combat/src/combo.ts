@@ -15,6 +15,13 @@ const ultimates = {
 	"Jade Cyclone": "Static Fang",
 	Starfall: "Static Fang",
 	"Aurora Prism": "Static Fang",
+	"Imperial Dragon": "Static Fang",
+	"Vermilion Phoenix": "Static Fang",
+	"White Tiger": "Static Fang",
+	"Black Tortoise": "Static Fang",
+	"Dharma Colossus": "Static Fang",
+	"Myriad Swords": "Static Fang",
+	"Buddha Palm": "Static Fang",
 } as const satisfies Record<string, Attack>;
 export const ultimateSkills = Object.keys(
 	ultimates,

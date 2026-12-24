@@ -31,9 +31,9 @@ bun run dev
 
 | 名称 | 展示内容 | 开发命令 | `bun run build` 后的独立文件 |
 |---|---|---|---|
-| Studio | 浏览、播放和导出 110 个效果，并调节其中 30 个分层效果 | `bun run dev`，然后打开 [/](http://localhost:4285) | `apps/studio/dist/GenaVFX.html` |
+| Studio | 浏览和播放 117 个效果，导出其中 110 个，并调节 30 个分层效果 | `bun run dev`，然后打开 [/](http://localhost:4285) | `apps/studio/dist/GenaVFX.html` |
 | [Lab](docs/guides/laboratory.md) | 用 20 种基础图元组合图层，附五个展示作品 | `bun run dev`，然后打开 [/lab](http://localhost:4285/lab) | `apps/studio/dist/GenaVFX-Lab.html` |
-| Scenes | 八个带预设镜头的原创动画场景 | `bun run dev`，然后打开 [/scenes](http://localhost:4285/scenes) | `apps/studio/dist/GenaVFX-Scenes.html` |
+| Scenes | 九个带预设镜头的原创动画场景 | `bun run dev`，然后打开 [/scenes](http://localhost:4285/scenes) | `apps/studio/dist/GenaVFX-Scenes.html` |
 | Survival | 撑过六波敌人 | `bun run dev`，然后打开 [/survival](http://localhost:4285/survival) | `apps/studio/dist/GenaVFX-Survival.html` |
 | [Combat](docs/guides/combat.md) | 攻击、连招和可编辑的 Fight Plans | `bun run dev`，然后打开 [/combat](http://localhost:4285/combat) | `apps/studio/dist/GenaVFX-Combat.html` |
 | [Character](docs/guides/character.md) | 将特效绑定到你自己的带骨骼绑定的 GLB 或 glTF 模型的某根骨骼上，或绑定到其手中的武器上 | `bun run dev`，然后打开 [/character](http://localhost:4285/character) | `apps/studio/dist/GenaVFX-Character.html` |
@@ -61,7 +61,7 @@ bun run dev
 
 ### Survival
 
-从六位英雄、12 种自动攻击和 14 种终极技能中各选一个。点击 **Begin run**。用 **WASD** 移动，**Space** 闪避，**Q** 施放技能，**Esc** 暂停。升级时按 **1–3** 或点选三个强化项之一。技能在等级 III 时进化。清完第六波即获胜。
+从六位英雄、12 种自动攻击和 21 种终极技能中各选一个。点击 **Begin run**。用 **WASD** 移动，**Space** 闪避，**Q** 施放技能，**Esc** 暂停。升级时按 **1–3** 或点选三个强化项之一。技能在等级 III 时进化。清完第六波即获胜。
 
 离线构建版本内嵌了 `apps/studio/src/astral-guard.glb` 中原创的关节式盔甲模型库。修改模型源码后，请先在仓库根目录运行 `node apps/studio/tools/survival-models/bake.mjs`，再重新构建。
 
@@ -69,14 +69,14 @@ bun run dev
 
 ### Scenes
 
-场景库包含法师对决 Vault of Embers 和 Afterglow，以及 Samurai Duel、Dragon Boss、Floating Islands、Cyber Arena、Frozen Lake 和 Army Battle。选择 Play，或从某一幕开始播放。从 Cinematic 切换到 Side view 即可自由环绕观察。箭头按钮可逐个切换镜头。Export 将当前帧保存为 PNG。当浏览器存储可用时，星标保存在本地。
+场景库包含法师对决 Vault of Embers 和 Afterglow，以及 Samurai Duel、Dragon Boss、Floating Islands、Cyber Arena、Frozen Lake、Army Battle 和 Celestial Court。Celestial Court 发生在云上的殿前广场，会用到全部七种召唤技能。选择 Play，或从某一幕开始播放。从 Cinematic 切换到 Side view 即可自由环绕观察。箭头按钮可逐个切换镜头。Export 将当前帧保存为 PNG。当浏览器存储可用时，星标保存在本地。
 
 ### Combat
 
-- **训练**：对着假人测试 26 种招式，其中包括十四种 **Ultimate Skills**。先开启 Shield 试试 Frost Needle，再用 Solar Furnace 攻击三个无护盾目标。要观看对决，请打开 Fight Plans，加载 Crimson Moon，然后切换到 Cinema 查看 Time Fracture。双方角色都可以使用全部十四种 Ultimate Skills。点击 **Side** 可切换到 **Cinema**，相机会跟随每次攻击；点击 **Cinema** 返回。
+- **训练**：对着假人测试 33 种招式，其中包括二十一种 **Ultimate Skills**。先开启 Shield 试试 Frost Needle，再用 Solar Furnace 攻击三个无护盾目标。要观看对决，请打开 Fight Plans，加载 Crimson Moon，然后切换到 Cinema 查看 Time Fracture。双方角色都可以使用全部二十一种 Ultimate Skills。其中七种会召唤三维雕塑形体：Imperial Dragon（龙）、Vermilion Phoenix（朱雀）、White Tiger（白虎）、Black Tortoise（玄武）、Dharma Colossus（法相）、Myriad Swords（万剑）和 Buddha Palm（佛掌）。点击 **Side** 可切换到 **Cinema**，相机会跟随每次攻击；点击 **Cinema** 返回。
 - **Combo**：选择 2–6 与红色对手交战。蓝色骑士会自动闪避、格挡和反击。选择 1 返回训练模式。
 - **Elements**：选择一对元素。此时两次训练攻击共持续八秒。命中后会留下一个持续 4.5 秒的彩色区域，在该区域内，任意一方的相容攻击命中都会触发元素反应。选择 **None** 恢复原始片段。
-- **Fight Plans**：从 29 个示例中选择一个，然后点击 **Load**。试试 Solar Nova，观看两个同时施放的技能。将对终极技能的应对设为 **Ultimate Clash**，即可指定对方使用的技能。Crimson Moon 展示 Time Fracture 反制，Phoenix Rebirth 展示从施法者身上腾起的凤凰，Chain Lightning 展示劈向另一名骑士留下的水域的闪电，Finisher 则包含对撞、瞬移、破盾和空中连击。
+- **Fight Plans**：从 36 个示例中选择一个，然后点击 **Load**。试试 Solar Nova，观看两个同时施放的技能。将对终极技能的应对设为 **Ultimate Clash**，即可指定对方使用的技能。Crimson Moon 展示 Time Fracture 反制，Phoenix Rebirth 展示从施法者身上腾起的凤凰，Chain Lightning 展示劈向另一名骑士留下的水域的闪电，Finisher 则包含对撞、瞬移、破盾和空中连击。
 - **编辑方案**：为每一步设置攻击方、招式、移动方式、元素和应对方式。**Add attack** 添加一步，拖动或使用箭头可调整顺序。紧接在成功闪避或格挡之后的攻击视为反击。Perfect Parry 弹开攻击，Block 使护盾增加裂纹，Shield Break 将护盾击碎。**Cinema Director** 可为每一步设置相机、速度、震动和景深。**Replay** 从头播放。命名存档保留在浏览器中。
 
 其余操作和绑定 API 参见 [Combat 指南](docs/guides/combat.md)。

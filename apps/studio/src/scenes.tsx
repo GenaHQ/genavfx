@@ -28,6 +28,7 @@ const cast: number[][] = [
 	[1, 4], // Cyber Arena
 	[3, 2], // Frozen Lake
 	[0, 2], // Army Battle
+	[3, 5], // Celestial Court
 ];
 const styles = ["Cinema", "Natural", "Stylized", "Ink", "Cartoon", "Stepped"];
 export function Scenes() {

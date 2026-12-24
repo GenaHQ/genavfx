@@ -2,6 +2,7 @@ import { duels } from "@genavfx/three/scenes";
 import { Dice5, Layers, Play, Search, Star, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import army from "./previews/ArmyBattle.jpg?inline";
+import celestial from "./previews/CelestialCourt.jpg?inline";
 import cyber from "./previews/CyberArena.jpg?inline";
 import dragon from "./previews/DragonBoss.jpg?inline";
 import islands from "./previews/FloatingIslands.jpg?inline";
@@ -10,7 +11,17 @@ import hall from "./previews/Hall.jpg?inline";
 import meadow from "./previews/Meadow.jpg?inline";
 import samurai from "./previews/SamuraiDuel.jpg?inline";
 
-const previews = [hall, meadow, samurai, dragon, islands, cyber, lake, army];
+const previews = [
+	hall,
+	meadow,
+	samurai,
+	dragon,
+	islands,
+	cyber,
+	lake,
+	army,
+	celestial,
+];
 const category = "Anime Duels";
 const themes = [...new Set(duels.flatMap((scene) => scene.themes))];
 const storageKey = "genavfx.scene-favorites";

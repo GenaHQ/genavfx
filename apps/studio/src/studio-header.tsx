@@ -14,9 +14,10 @@ import {
 import { useRef } from "react";
 import { download } from "./download-file";
 import {
-	exported,
-	type LibraryEffect,
 	library as effects,
+	exported,
+	isSummon,
+	type LibraryEffect,
 } from "./library-effects";
 
 export function StudioHeader({
@@ -49,7 +50,7 @@ export function StudioHeader({
 	setLibrary: (library: boolean) => void;
 }) {
 	const file = useRef<HTMLInputElement>(null);
-	const [fileName, json] = exported(effect);
+
 	return (
 		<header className="frame-bar">
 			{/* One bar: what is playing, the panel and history tools, then files. */}
@@ -163,12 +164,15 @@ export function StudioHeader({
 					type="button"
 					title="Export JSON"
 					className="primary"
-					onClick={() =>
+					disabled={isSummon(effect)}
+					onClick={() => {
+						if (isSummon(effect)) return;
+						const [fileName, json] = exported(effect);
 						download(
 							fileName,
 							`data:application/json;charset=utf-8,${encodeURIComponent(json)}`,
-						)
-					}
+						);
+					}}
 				>
 					<Download />
 					<span>Export JSON</span>

@@ -6,10 +6,10 @@ import {
 } from "@genavfx/combat";
 import { floorContacts } from "@genavfx/core";
 import * as T from "three";
-import { release } from "./arena";
 import { elementBursts } from "./element-bursts";
 import { elementTerrain } from "./element-terrain";
 import { type ElementHit, type Reaction, reactionNames } from "./element-types";
+import { release } from "./release";
 
 const reactions: Reaction[] = [
 	"steam",

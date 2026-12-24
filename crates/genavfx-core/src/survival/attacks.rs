@@ -86,12 +86,20 @@ impl Run {
                 4 => near < 3.35 * growth,
                 7 => d < 4.15 * growth,
                 10 => near < 2.6 * growth || (along > 0. && along < 9. && side < 1.1),
-                14 | 18 | 19 | 21 | 22 | 25 => {
+                14 | 18 | 19 | 21 | 22 | 25 | 26 | 30 | 31 => {
                     near < 3.25 * growth || (along >= 0. && side < 2. * growth && along < 16.)
                 }
                 _ => {
-                    near < [4.8, 5.4, 4., 4., 4.6, 4.2, 4., 4., 5., 4., 4., 5., 5.2, 4.][id - 12]
-                        * growth
+                    let radius = match id {
+                        12 | 28 => 4.8,
+                        13 | 29 | 32 => 5.4,
+                        16 => 4.6,
+                        17 => 4.2,
+                        20 | 23 | 27 => 5.,
+                        24 => 5.2,
+                        _ => 4.,
+                    };
+                    near < radius * growth
                 }
             };
             if !hit {

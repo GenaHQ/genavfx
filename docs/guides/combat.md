@@ -2,7 +2,7 @@
 
 Build from the [workspace](../../README.md) and open `apps/studio/dist/GenaVFX-Combat.html` in Chrome. For development, run `bun run dev` and open http://localhost:4285/combat.
 
-Training, automatic combos and Fight Plans share the same 26 techniques. Choose an attack from the two-column list to test it against a dummy. Low Sweep hits at a height of 0.54 and rises to 1.2 against a shield. Ember Volley converges on the first contact, including a shield interception.
+Training, automatic combos and Fight Plans share the same 33 techniques. Choose an attack from the two-column list to test it against a dummy. Low Sweep hits at a height of 0.54 and rises to 1.2 against a shield. Ember Volley converges on the first contact, including a shield interception.
 
 Select **Side** in the top bar to switch to **Cinema**. Each attack has a windup, a moving shot and a contact view that follows shield timing. Select **Cinema** to return to Side. Both views retain manual camera adjustments.
 
@@ -29,11 +29,29 @@ In Cinema, Dynamic follows the caster through the windup, opens out for the effe
 
 Time Fracture slows playback and holds the defender before the slashes land. Phoenix Rebirth rises from the caster and flies to the contact point. Each ultimate uses the existing single contact or shield interception. Dodges avoid contact. The effects do not change health or revive a defeated character.
 
+### Summoned forms
+
+Seven ultimates call a form that is sculpted in code, with its own bones and surface shaders. All of them release at 42% of the clip and land at 68%, like the other ultimates.
+
+| Ultimate | What happens |
+|---|---|
+| Imperial Dragon | A horned dragon coils up behind the caster, then flies along a curve and dives at the contact point |
+| Vermilion Phoenix | A phoenix with separate flight feathers and long tail plumes rises in a pillar of fire and swoops |
+| White Tiger | A striped tiger with a full coat of fur roars, leaps over the caster and leaves glowing claw marks |
+| Black Tortoise | A tortoise with a snake on its shell rises from the ground, walks forward, rears up and stomps out a shockwave |
+| Dharma Colossus | A many-armed deity on a lotus stands behind the caster and pushes out a palm of light |
+| Myriad Swords | 360 swords form four rings behind the caster, then pour onto the target behind one great sword |
+| Buddha Palm | A golden hand comes out of the clouds, presses down and leaves its print in the ground |
+
+A form is built when you choose its technique or load a plan that uses it, which can hold the page for a moment the first time, up to about 2 seconds.
+
+The Effects library of the Studio plays the same seven forms without fighters. Choose the category **summon** there.
+
 ### Ultimate Clash
 
-Choose an Ultimate Skill in **Attack**, set the other knight’s response to **Ultimate Clash** and select their ultimate in the field below. Change the response before switching back to ordinary attacks. Both sides can choose any of the fourteen ultimates, including the same one. The two streams meet in the middle and push against each other. One blocked contact triggers the burst and both fighters recoil. Time Fracture joins the exchange without freezing the opposing cast. Dynamic Cinema follows both fighters and slows at contact. Other camera choices remain available.
+Choose an Ultimate Skill in **Attack**, set the other knight’s response to **Ultimate Clash** and select their ultimate in the field below. Change the response before switching back to ordinary attacks. Both sides can choose any of the twenty-one ultimates, including the same one. The two streams meet in the middle and push against each other. One blocked contact triggers the burst and both fighters recoil. Time Fracture joins the exchange without freezing the opposing cast. Dynamic Cinema follows both fighters and slows at contact. Other camera choices remain available.
 
-Load Solar Nova, Tidal Serpent, Gravity Lance, Jade Cyclone, Starfall or Aurora Prism for two different clashes separated by an exchange of attacks.
+Load Solar Nova, Tidal Serpent, Gravity Lance, Jade Cyclone, Starfall, Aurora Prism or any of the seven summoned forms for two different clashes separated by an exchange of attacks.
 
 ## Fight Plans
 
@@ -41,7 +59,7 @@ Choose a Survival hero for **Blue** and **Red** independently. Both sides can us
 
 Open **Fight Plans** to edit the selected attack or automatic combo. Use **Add attack** to copy the selected step, then choose Blue or Red, a technique, Dash or Step and the other knight's response. A successful dodge, block or perfect parry followed immediately by the defender's own attack creates a counter. Change the order by dragging rows or using the arrows. Select a row to preview it. Edits pause playback.
 
-The plan library includes 29 examples. Choose one and select **Load** to replace the current draft. Save any pending edits first. Each example opens as a copy with a blank name. Try **Vault Breaker** to see all six additional techniques in one exchange. The original twelve techniques include Rising Slash (upward sword cut), Whirlwind (spinning cut), Low Sweep (spear), Vault Breaker (jumping hammer strike), Ember Volley (three converging flames) and Storm Lance (electric thrust). Each volley has a single contact event unless dodged.
+The plan library includes 36 examples. Choose one and select **Load** to replace the current draft. Save any pending edits first. Each example opens as a copy with a blank name. Try **Vault Breaker** to see all six additional techniques in one exchange. The original twelve techniques include Rising Slash (upward sword cut), Whirlwind (spinning cut), Low Sweep (spear), Vault Breaker (jumping hammer strike), Ember Volley (three converging flames) and Storm Lance (electric thrust). Each volley has a single contact event unless dodged.
 
 Try **Perfect Parry**, **Weapon Clash**, **Shield Break**, **Air Combo**, **Teleport Strike** or **Finisher**. Each can be edited for either knight. A parry deflects the incoming strike in slow motion. Assign the next attack to the defender for a counter. A clash locks both blades and recoils both fighters. Blocks accumulate cracks independently on each shield. Only **Shield Break** shatters it and resets its cracks.
 

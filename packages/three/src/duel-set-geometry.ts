@@ -15,6 +15,7 @@ export class Masonry {
 
 	/**
 	 * Append a translated copy of a geometry, then dispose the source.
+	 * Colours of its own multiply the tint.
 	 * @param brightness Multiplier on the linear tint.
 	 */
 	add(
@@ -28,9 +29,14 @@ export class Masonry {
 		const base = this.positions.length / 3;
 		const color = new THREE.Color(tint).multiplyScalar(brightness);
 		const p = shape.getAttribute("position");
+		const own = shape.getAttribute("color");
 		for (let i = 0; i < p.count; i++) {
 			this.positions.push(x + p.getX(i), y + p.getY(i), z + p.getZ(i));
-			this.colors.push(color.r, color.g, color.b);
+			this.colors.push(
+				color.r * (own?.getX(i) ?? 1),
+				color.g * (own?.getY(i) ?? 1),
+				color.b * (own?.getZ(i) ?? 1),
+			);
 		}
 		const faces = shape.index;
 		for (let i = 0; i < (faces?.count ?? p.count); i++)

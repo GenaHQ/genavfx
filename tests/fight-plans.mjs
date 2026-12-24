@@ -126,8 +126,8 @@ try {
 		[0, false],
 	]);
 	const options = p.locator("#plan-library optgroup:first-of-type option");
-	assert.equal(await options.count(), 29);
-	assert.equal(await p.locator("#technique option").count(), 26);
+	assert.equal(await options.count(), 36);
+	assert.equal(await p.locator("#technique option").count(), 33);
 	const ultimateNames = await p
 		.locator('#technique optgroup[label="Ultimate Skills"] option')
 		.allTextContents();
@@ -135,7 +135,7 @@ try {
 		ultimateNames,
 		await p.locator("#attacks h2 ~ button").allTextContents(),
 	);
-	assert.equal(ultimateNames.length, 14);
+	assert.equal(ultimateNames.length, 21);
 	const loadSample = async (key) => {
 		await p.locator("#plan-library").selectOption(`sample:${key}`);
 		await click("load-plan");
@@ -157,6 +157,13 @@ try {
 		"Crimson Moon",
 		"Phoenix Rebirth",
 		"Black Hole",
+		"Imperial Dragon",
+		"Vermilion Phoenix",
+		"White Tiger",
+		"Black Tortoise",
+		"Dharma Colossus",
+		"Myriad Swords",
+		"Buddha Palm",
 	]);
 	const played = new Set();
 	for (const script of scripts) {
