@@ -1,5 +1,6 @@
 import * as T from "three";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
+import type { DuelCostumeFactory } from "./duel-costume";
 import { createDuelMage } from "./duel-mage";
 import { dragon } from "./ultimate-cast-dragon";
 import { fighter } from "./ultimate-cast-fighter";
@@ -76,12 +77,19 @@ function troops(scene: T.Scene) {
 
 type Actor = ReturnType<typeof createDuelMage>;
 
-export function createCast(index: number, scene: T.Scene): [Actor, Actor] {
+export function createCast(
+	index: number,
+	scene: T.Scene,
+	costume?: DuelCostumeFactory,
+): [Actor, Actor] {
 	if (index === 4 || index < 2)
-		return [createDuelMage(0x56dfff, -1), createDuelMage(0xff681d, 1)];
-	const hero = fighter(index, -1);
+		return [
+			createDuelMage(0x56dfff, -1, costume?.(index, -1)),
+			createDuelMage(0xff681d, 1, costume?.(index, 1)),
+		];
+	const hero = fighter(index, -1, costume?.(index, -1));
 	if (index === 3) return [hero, dragon()];
-	const rival = fighter(index, 1);
+	const rival = fighter(index, 1, costume?.(index, 1));
 	if (index === 7) {
 		const react = troops(scene);
 		const pose = rival.pose;

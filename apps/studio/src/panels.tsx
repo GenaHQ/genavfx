@@ -3,26 +3,35 @@ import {
 	Dices,
 	Library,
 	Minus,
+	PanelBottomClose,
+	PanelRightClose,
 	Play,
 	Plus,
 	RotateCcw,
 	Search,
 	SlidersHorizontal,
 } from "lucide-react";
-import { useState } from "react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 import { PerformanceDashboard } from "./performance-dashboard";
 
+// The effect filmstrip: one header row of filters, then a row of thumbnails
+// that scrolls sideways. `children` joins the header row.
 export function LibraryPanel({
 	current,
+	close,
 	images,
 	select,
+	children,
 }: {
 	current: Effect;
+	close: () => void;
 	images: Record<string, string>;
 	select: (e: Effect) => void;
+	children?: ReactNode;
 }) {
 	const [filter, setFilter] = useState("");
 	const [category, setCategory] = useState("");
+	const strip = useRef<HTMLDivElement>(null);
 	const matches = presets
 		.filter((e) => !category || e.category === category)
 		.filter((e) =>
@@ -30,42 +39,78 @@ export function LibraryPanel({
 				.toLowerCase()
 				.includes(filter.toLowerCase()),
 		);
+	// Random and undo can pick an effect that is scrolled out of the strip.
+	const selected = current.id;
+	useEffect(() => {
+		strip.current
+			?.querySelector(`[data-effect="${CSS.escape(selected)}"]`)
+			?.scrollIntoView({ block: "nearest", inline: "nearest" });
+	}, [selected]);
 	return (
-		<aside className="catalog-library">
-			<h2>
-				<Library />
-				Effects
-				<small>
-					{matches.length} / {presets.length}
-				</small>
-			</h2>
-			<label className="search">
-				<Search />
-				<input
-					type="search"
-					placeholder="Search effects"
-					aria-label="Search effects"
-					value={filter}
-					onChange={(e) => setFilter(e.target.value)}
-				/>
-			</label>
-			<select
-				aria-label="Category"
-				value={category}
-				onChange={(e) => setCategory(e.target.value)}
+		<aside id="effects-panel" className="catalog-library">
+			<div className="catalog-library-head">
+				<h2>
+					<Library />
+					Effects
+					<small>
+						{matches.length} / {presets.length}
+					</small>
+				</h2>
+				<label className="search">
+					<Search />
+					<input
+						type="search"
+						placeholder="Search effects"
+						aria-label="Search effects"
+						value={filter}
+						onChange={(e) => setFilter(e.target.value)}
+					/>
+				</label>
+				<select
+					aria-label="Category"
+					value={category}
+					onChange={(e) => setCategory(e.target.value)}
+				>
+					<option value="">All categories</option>
+					{[...new Set(presets.map((p) => p.category))].map((c) => (
+						<option value={c} key={c}>
+							{c}
+						</option>
+					))}
+				</select>
+				{children}
+				<button type="button" title="Hide effects" onClick={close}>
+					<PanelBottomClose />
+				</button>
+			</div>
+			{!matches.length && (
+				<div className="catalog-empty">
+					No matching effects
+					<button
+						type="button"
+						onClick={() => {
+							setFilter("");
+							setCategory("");
+						}}
+					>
+						Show all effects
+					</button>
+				</div>
+			)}
+			<div
+				className="library"
+				ref={strip}
+				// A mouse wheel turns vertically, the strip runs sideways.
+				onWheel={(e) => {
+					if (!e.shiftKey && Math.abs(e.deltaY) > Math.abs(e.deltaX))
+						e.currentTarget.scrollLeft += e.deltaY;
+				}}
 			>
-				<option value="">All</option>
-				{[...new Set(presets.map((p) => p.category))].map((c) => (
-					<option value={c} key={c}>
-						{c}
-					</option>
-				))}
-			</select>
-			<div className="library">
 				{matches.map((effect) => (
 					<button
 						type="button"
 						key={effect.id}
+						data-effect={effect.id}
 						aria-pressed={effect.id === current.id}
 						onClick={() => select(effect)}
 					>
@@ -154,13 +199,22 @@ type Props = {
 	double: boolean;
 	toggle: () => void;
 };
-export function Inspector({ effect, edit, double, toggle }: Props) {
+export function Inspector({
+	effect,
+	edit,
+	double,
+	toggle,
+	close,
+}: Props & { close: () => void }) {
 	const base = presets.find((p) => p.id === effect.id);
 	return (
-		<aside className="inspector">
+		<aside id="tuning-panel" className="inspector">
 			<h2>
 				<SlidersHorizontal />
 				Inspector
+				<button type="button" title="Hide inspector" onClick={close}>
+					<PanelRightClose />
+				</button>
 			</h2>
 			<section>
 				<h1>{effect.name}</h1>

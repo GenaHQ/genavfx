@@ -14,7 +14,8 @@
 }
 body,
 h1,
-h2 {
+h2,
+h3 {
 	margin: 0;
 }
 nav,
@@ -54,6 +55,15 @@ strong {
 	font-size: 16px;
 	letter-spacing: -0.5px;
 }
+header strong::before {
+	content: "";
+	flex: none;
+	height: 22px;
+	aspect-ratio: 174 / 128;
+	background:
+		url("../../../apps/studio/src/brand-fox-mark.webp?inline") center / contain
+		no-repeat;
+}
 a,
 h1 {
 	font: inherit;
@@ -69,8 +79,9 @@ h1 {
 	padding: 6px 8px 3px;
 }
 #phase,
-h2 {
-	font-size: 11px;
+h2,
+h3 {
+	font-size: 12px;
 	font-weight: 800;
 	color: var(--accent);
 	text-transform: uppercase;
@@ -107,21 +118,28 @@ canvas {
 	text-shadow: 0 1px 4px black;
 }
 aside {
-	width: 302px;
-	top: 64px;
-	right: 12px;
-	max-height: calc(100dvh - 200px);
+	width: clamp(330px, 25vw, 378px);
 	overflow: auto;
 	scrollbar-color: #746a57 transparent;
 	scrollbar-width: thin;
 	padding: 0 12px 10px;
 }
-h2 {
+h2,
+h3 {
+	display: flex;
+	align-items: center;
+	gap: 10px;
 	padding: 11px 0 7px;
+}
+h2::after,
+h3::after {
+	content: "";
+	flex: 1;
+	height: 1px;
+	background: linear-gradient(to right, var(--edge), transparent);
 }
 h2:not(:first-child) {
 	margin-top: 10px;
-	border-top: 1px solid var(--edge);
 }
 button,
 select,
@@ -133,7 +151,7 @@ input[type="number"] {
 	padding: 5px 9px;
 	font: inherit;
 	border-radius: 5px;
-	min-height: 30px;
+	min-height: 40px;
 }
 button,
 select,
@@ -168,7 +186,7 @@ select:hover,
 }
 label {
 	justify-content: space-between;
-	min-height: 36px;
+	min-height: 46px;
 }
 input[type="checkbox"] {
 	width: 17px;
@@ -181,12 +199,12 @@ input[type="checkbox"] {
 }
 #attacks button {
 	padding-inline: 6px;
-	font-size: 12px;
+	font-size: 13px;
 	text-align: left;
 	display: flex;
 	align-items: center;
 	gap: 6px;
-	min-height: 35px;
+	line-height: 1.2;
 }
 #attacks button::before {
 	content: "";
@@ -265,7 +283,38 @@ footer nav {
 	width: 100%;
 	margin: 7px 0 0;
 }
-@media (max-width: 860px), (max-height: 360px) {
+/* Keep the timeline below the tool panel even when director shots appear. */
+@media (min-width: 1081px) and (min-height: 501px) {
+	main {
+		display: flex;
+		flex-direction: column;
+		height: 100dvh;
+		padding: 74px 12px 12px;
+		gap: 12px;
+	}
+	section {
+		display: contents;
+	}
+	#stage {
+		position: absolute;
+		inset: 0;
+	}
+	aside,
+	footer {
+		position: relative;
+		inset: auto;
+	}
+	aside {
+		margin-left: auto;
+		min-height: 0;
+	}
+	footer {
+		order: 1;
+		flex: none;
+		margin-top: auto;
+	}
+}
+@media (max-width: 1080px), (max-height: 500px) {
 	body {
 		padding: 8px;
 	}
@@ -281,6 +330,7 @@ footer nav {
 	header nav {
 		justify-content: space-between;
 		gap: 0;
+		flex-wrap: wrap;
 	}
 	strong {
 		padding: 0 4px;
@@ -292,7 +342,11 @@ footer nav {
 	}
 	.models {
 		margin-top: 8px;
-		justify-content: space-between;
+		flex-wrap: wrap;
+	}
+	.models > * {
+		flex: 1 0 auto;
+		justify-content: center;
 	}
 	#stage {
 		height: clamp(250px, 46dvh, 500px);
@@ -305,7 +359,7 @@ footer nav {
 		margin-top: 8px;
 	}
 	#attacks {
-		grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+		grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
 	}
 	button,
 	#attacks button,
@@ -349,15 +403,24 @@ footer nav {
 	background: var(--accent);
 	color: #211b11;
 }
-@media (max-width: 860px) {
-	.models {
-		flex-wrap: wrap;
+#tools-toggle {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+}
+#tools-toggle[aria-expanded="true"] svg {
+	background: linear-gradient(to right, transparent 55%, var(--edge) 55%);
+}
+@media (max-width: 550px) {
+	.models .file,
+	.models #reset {
+		order: 1;
 	}
 }
 
 #combo {
 	display: grid;
-	grid-template-columns: repeat(6, 1fr);
+	grid-template-columns: repeat(6, minmax(0, 1fr));
 	gap: 4px;
 }
 #combo button[aria-pressed="true"] {
@@ -376,7 +439,7 @@ footer nav {
 	display: none;
 }
 
-#attacks h2 {
+#attacks :is(h2, h3) {
 	grid-column: 1 / -1;
 	margin: 6px 0 2px;
 }

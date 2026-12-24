@@ -37,6 +37,8 @@ Load Solar Nova, Tidal Serpent, Gravity Lance, Jade Cyclone, Starfall or Aurora 
 
 ## Fight Plans
 
+Choose a Survival hero for **Blue** and **Red** independently. Both sides can use the same model. Each saved plan remembers its pair. Examples and older plans open with Dawn Knight and Ember Titan. Weapons follow the selected technique. Training uses Dawn Knight and keeps the target import controls.
+
 Open **Fight Plans** to edit the selected attack or automatic combo. Use **Add attack** to copy the selected step, then choose Blue or Red, a technique, Dash or Step and the other knight's response. A successful dodge, block or perfect parry followed immediately by the defender's own attack creates a counter. Change the order by dragging rows or using the arrows. Select a row to preview it. Edits pause playback.
 
 The plan library includes 29 examples. Choose one and select **Load** to replace the current draft. Save any pending edits first. Each example opens as a copy with a blank name. Try **Vault Breaker** to see all six additional techniques in one exchange. The original twelve techniques include Rising Slash (upward sword cut), Whirlwind (spinning cut), Low Sweep (spear), Vault Breaker (jumping hammer strike), Ember Volley (three converging flames) and Storm Lance (electric thrust). Each volley has a single contact event unless dodged.

@@ -172,7 +172,6 @@ function manifest(pkg, entries, files) {
 	return {
 		name: pkg.name,
 		version: pkg.version,
-		private: pkg.private,
 		type: "module",
 		license: pkg.license,
 		description: pkg.description,
@@ -210,7 +209,14 @@ async function build(name) {
 			throw Error(`${pkg.name} no longer loads ${basename(path)} by URL`);
 		files.set(basename(path), bytes);
 	}
-	for (const path of ["LICENSE", "NOTICE", ...(extras[name]?.documents ?? [])])
+	const documents = [
+		// The registry shows this file as the package's page.
+		`packages/${name}/README.md`,
+		"LICENSE",
+		"NOTICE",
+		...(extras[name]?.documents ?? []),
+	];
+	for (const path of documents)
 		files.set(
 			basename(path),
 			await required(path, "It must ship with the package."),

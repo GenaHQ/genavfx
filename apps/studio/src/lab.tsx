@@ -9,6 +9,7 @@ import { Download, Upload, X } from "lucide-react";
 import { useRef, useState } from "react";
 import { Properties } from "./lab-layer-inspector";
 import { LayerSidebar } from "./lab-layer-sidebar";
+import { LabPanel } from "./lab-panel";
 import { Preview } from "./lab-preview-stage";
 import type { View } from "./lab-view-helpers";
 import { ViewToolbar } from "./lab-view-toolbar";
@@ -85,10 +86,10 @@ export function Lab() {
 		bump((n) => n + 1);
 	}
 	return (
-		<main className="lab">
+		<main className="lab" style={{ backgroundColor: view.background }}>
 			<header>
 				<WorkspaceNav current="Lab" />
-				<div className="grow" />
+				<ViewToolbar view={view} setView={setView} />
 				<input
 					ref={file}
 					hidden
@@ -115,22 +116,23 @@ export function Lab() {
 					</button>
 				</div>
 			</header>
-			<LayerSidebar
-				doc={doc}
-				index={index}
-				select={select}
-				open={open}
-				add={add}
-				remove={remove}
-			/>
+			<LabPanel title="Layers" detail={`${layers.length} / 64`}>
+				<LayerSidebar
+					doc={doc}
+					index={index}
+					select={select}
+					open={open}
+					add={add}
+					remove={remove}
+				/>
+			</LabPanel>
 			<div className="lab-center">
-				<ViewToolbar view={view} setView={setView} />
 				<Preview revision={revision} doc={doc} view={view} report={report} />
 				<div className="lab-help">
 					Drag to orbit · Right-drag to pan · Scroll to zoom
 				</div>
 			</div>
-			<aside className="lab-inspector">
+			<LabPanel title="Properties" detail={layers[index].kind}>
 				<Properties
 					key={`${revision}-${index}`}
 					layer={layers[index]}
@@ -143,7 +145,7 @@ export function Lab() {
 						})
 					}
 				/>
-			</aside>
+			</LabPanel>
 			{error && (
 				<div role="alert">
 					{error}

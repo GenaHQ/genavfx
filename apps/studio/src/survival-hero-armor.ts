@@ -1,7 +1,6 @@
 import * as T from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { group } from "../../../examples/three-combat/src/stage";
-import model from "./astral-guard.glb?inline&url";
 
 // Plate, fabric, edging and light. Use the same colors on both sides of the mantle.
 const colors = [
@@ -14,8 +13,13 @@ const colors = [
 ];
 
 let library: T.Group;
-export async function loadArmor() {
-	library = (await new GLTFLoader().loadAsync(model)).scene;
+export async function loadArmor(model: string | ArrayBuffer) {
+	const loader = new GLTFLoader();
+	const asset =
+		typeof model === "string"
+			? await loader.loadAsync(model)
+			: await loader.parseAsync(model, "");
+	library = asset.scene;
 }
 function metal(color: number, metalness = 0.58, roughness = 0.31) {
 	return new T.MeshStandardMaterial({

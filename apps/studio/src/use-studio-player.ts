@@ -62,7 +62,10 @@ export function useStudioPlayer({
 				setPlaying(active);
 			}
 			track.value = String(p.time);
-			get("cursor").style.left = `${(100 * p.time) / Number(track.max)}%`;
+			const played = p.time / Number(track.max);
+			get("cursor").style.left = `${100 * played}%`;
+			// The stylesheet fills the bar up to the cursor from this fraction.
+			track.parentElement?.style.setProperty("--played", String(played));
 			get("time").textContent = `${p.time.toFixed(2)} s`;
 			raf = requestAnimationFrame(frame);
 		}

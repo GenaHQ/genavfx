@@ -56,17 +56,20 @@ export function PerformanceDashboard({ children }: { children: ReactNode }) {
 				</div>
 			</div>
 			{children}
-			{Object.entries(groups).map(([heading, metrics]) => (
-				<div className="metrics" key={heading}>
-					<h4>{heading}</h4>
-					{Object.entries(metrics).map(([id, label]) => (
-						<div className="row" key={id}>
-							{label}
-							<span id={id} />
-						</div>
-					))}
-				</div>
-			))}
+			<details>
+				<summary>Detailed metrics</summary>
+				{Object.entries(groups).map(([heading, metrics]) => (
+					<div className="metrics" key={heading}>
+						<h4>{heading}</h4>
+						{Object.entries(metrics).map(([id, label]) => (
+							<div className="row" key={id}>
+								{label}
+								<span id={id} />
+							</div>
+						))}
+					</div>
+				))}
+			</details>
 		</section>
 	);
 }

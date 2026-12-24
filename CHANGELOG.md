@@ -1,6 +1,6 @@
 # Changelog
 
-This file follows the structure of [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Nothing has been released yet. The workspace version is 0.1.0-alpha.1.
+This file follows the structure of [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The five SDK packages were first published on npm as 0.1.0-alpha.1 on 2026-12-23. There is no GitHub release yet.
 
 ## Unreleased
 
@@ -49,7 +49,7 @@ This file follows the structure of [Keep a Changelog](https://keepachangelog.com
 
 - `tools/pack-local.mjs` packs the built packages into tarballs for another repository. `@genavfx/three` accepts Three.js 0.187 as well as 0.188.
 - Fingerprint of the Rust sources behind the generated Wasm glue. `node tools/wasm-stamp.mjs --check` fails when the glue is older than its sources.
-- `bun run build-packages` builds each SDK package into an installable folder under `dist/npm` with ES modules, type declarations and, for core, the Wasm binary. `bun run test-packages` installs them in a project outside the repository, type-checks, bundles with Vite and renders with Three.js and PixiJS. The packages stay private and unpublished.
+- `bun run build-packages` builds each SDK package into an installable folder under `dist/npm` with ES modules, type declarations and, for core, the Wasm binary. `bun run test-packages` installs them in a project outside the repository, type-checks, bundles with Vite and renders with Three.js and PixiJS. Each package has its own README, and all five are on npm under the `alpha` tag.
 - Manually started workflows for a GitHub Pages deployment of the standalone pages and for a draft release archive. The Pages workflow has run and published the pages at https://genahq.github.io/genavfx/. The release workflow has not run yet.
 - Third-party notices embedded in every standalone HTML file and written beside it as `THIRD-PARTY-NOTICES.txt`.
 - Notices for the Rust crates and the Rust standard library beside the committed Wasm module and in the built core package.

@@ -1,8 +1,10 @@
+<p align="center"><img src="docs/media/logo.webp" alt="GenaVFX" width="220"></p>
+
 # GenaVFX
 
 **Create Once. Render Anywhere.** · 0.1.0-alpha.1 · [English](README.md) · [简体中文](README.zh.md) · [Demo trực tuyến](https://genahq.github.io/genavfx/)
 
-GenaVFX là runtime tạo hiệu ứng hình ảnh (VFX) theo thủ tục, chạy cục bộ, kèm Studio để duyệt và tinh chỉnh hiệu ứng. Ba mươi preset gốc cùng chạy qua một phần mô phỏng viết bằng Rust và biên dịch sang WebAssembly. Phần mô phỏng chỉ xuất ra các gói dữ liệu số (packet), nên cùng một hiệu ứng có thể phát trong Three.js, PixiJS và bản thử nghiệm wgpu native kết xuất ngoài màn hình, hoặc xuất thành sprite sheet nền trong suốt. Mọi thứ chạy trên máy của bạn, không cần dịch vụ hay tài khoản và không gửi dữ liệu sử dụng. Đây là phần mềm trước phát hành và chưa có gì được đưa lên kho package.
+GenaVFX là runtime tạo hiệu ứng hình ảnh (VFX) theo thủ tục, chạy cục bộ, kèm Studio để duyệt và tinh chỉnh hiệu ứng. Ba mươi preset gốc cùng chạy qua một phần mô phỏng viết bằng Rust và biên dịch sang WebAssembly. Phần mô phỏng chỉ xuất ra các gói dữ liệu số (packet), nên cùng một hiệu ứng có thể phát trong Three.js, PixiJS và bản thử nghiệm wgpu native kết xuất ngoài màn hình, hoặc xuất thành sprite sheet nền trong suốt. Mọi thứ chạy trên máy của bạn, không cần dịch vụ hay tài khoản và không gửi dữ liệu sử dụng. Đây là phần mềm trước phát hành. Các package SDK đã có [trên npm](https://www.npmjs.com/~genavfx) dưới dạng bản alpha.
 
 ![GenaVFX Studio với hiệu ứng lửa Ember Arc trong khung xem, danh mục hiệu ứng ở bên phải và timeline ở phía dưới](docs/media/studio.jpg)
 
@@ -38,7 +40,7 @@ Truy cập http://localhost:4285 và nhấn Ctrl+C để dừng.
 | [three-minimal](examples/three-minimal/src/main.ts) | Cách tích hợp Three.js ngắn gọn nhất | `bun x vite examples/three-minimal` | Không có. `bun run build-examples` tạo bản build web thông thường |
 | [pixi-minimal](examples/pixi-minimal/src/main.ts) | Cách tích hợp PixiJS ngắn gọn nhất | `bun x vite examples/pixi-minimal` | Không có. `bun run build-examples` tạo bản build web thông thường |
 
-Nhấn logo GenaVFX trong VFX (tức Studio), Scenes, Survival hoặc Lab để mở bảng chọn chế độ. Các tab phía trên liên kết Lab, VFX, Combat, Scenes và Survival. Để các liên kết hoạt động khi phát triển, chạy `bun run dev` và `bun run combat` trong hai terminal riêng. Khi dùng ngoại tuyến, mỗi tệp HTML chạy độc lập, nhưng hãy giữ nguyên cấu trúc thư mục của repository để dùng được liên kết giữa các tệp.
+Nhấn logo GenaVFX trong VFX (tức Studio), Scenes, Survival hoặc Lab để mở bảng chọn chế độ. Các tab chế độ liên kết Lab, VFX, Combat, Scenes và Survival. Để các liên kết hoạt động khi phát triển, chạy `bun run dev` và `bun run combat` trong hai terminal riêng. Khi dùng ngoại tuyến, mỗi tệp HTML chạy độc lập, nhưng hãy giữ nguyên cấu trúc thư mục của repository để dùng được liên kết giữa các tệp.
 
 ### Studio
 
@@ -49,15 +51,19 @@ Nhấn logo GenaVFX trong VFX (tức Studio), Scenes, Survival hoặc Lab để 
 - Xuất JSON trước khi đổi máy hoặc xóa dữ liệu trình duyệt. Trình duyệt chỉ tự lưu một bản nháp, và cách lưu trữ với tệp mở trực tiếp từ ổ đĩa khác nhau tùy trình duyệt.
 - **Grid** bật hoặc tắt lưới nền của khung xem. Lưới không xuất hiện trong ảnh PNG nền trong suốt.
 
+Để mở rộng vùng xem, thu gọn **Layers**, **Properties** hoặc dòng thời gian trong Lab. Ở VFX, dùng **Effects** và **Tune** để đóng mở từng bảng. **Detailed metrics** nằm trong Tune. Nút **Tools** ẩn bảng Combat, mũi tên cạnh tên cảnh ẩn các công cụ camera và **Loadout** thu gọn bảng chọn trong Survival. Mở lại bảng vẫn giữ lựa chọn hiện tại.
+
 ### Lab
 
 Chọn một showcase hoặc thử riêng một primitive, rồi chỉnh các layer. Dùng Save và Load để lưu và mở lại bản phối dưới dạng JSON. Hãy lưu trước khi rời đi, vì Lab không tự lưu. Lưới trong Lab là lưới mặt đất, thay đổi theo camera. Xem [so sánh các showcase và số đo thời gian](docs/performance/visual-quality.md).
 
 ### Survival
 
-Chọn một trong sáu nhân vật, một trong 12 đòn tự động và một trong 14 tuyệt kỹ. Nhấn **Begin run**. Di chuyển bằng **WASD**, né bằng **Space**, tung tuyệt kỹ bằng **Q**, tạm dừng bằng **Esc**. Khi lên cấp, chọn một trong ba nâng cấp bằng **1–3** hoặc nhấn vào thẻ. Chiêu tiến hóa ở bậc III. Dọn sạch đợt thứ sáu để thắng.
+Chọn một trong sáu nhân vật, một trong 12 đòn tự động và một trong 14 tuyệt kỹ. Nhấn **Begin run**. Di chuyển bằng **WASD**, né bằng **Space**, tung tuyệt kỹ bằng **Q**, tạm dừng bằng **Esc**. Khi lên cấp, chọn một trong ba nâng cấp bằng **1–3** hoặc nhấn vào thẻ. Chiêu tiến hóa ở bậc III. Dọn sạch đợt thứ sáu để thắng. Số nổi màu vàng là sát thương đòn thường, tím là tuyệt kỹ và đỏ là sát thương nhận vào. **Damage dealt** trong trận và trên bảng kết quả chỉ cộng lượng HP thực tế quái mất, không tính phần sát thương vượt quá HP còn lại.
 
 Bản offline nhúng bộ giáp 3D có khớp chuyển động trong `apps/studio/src/astral-guard.glb`. Khi sửa mã tạo model, chạy `node apps/studio/tools/survival-models/bake.mjs` từ thư mục gốc trước khi build lại.
+
+Để cập nhật sáu chân dung nhúng sẵn sau khi thay giáp, chạy `node apps/studio/tools/survival-models/capture-portraits.mjs`.
 
 ### Scenes
 
@@ -75,10 +81,17 @@ Xem [hướng dẫn Combat](docs/guides/combat.md) để biết các nút điề
 
 ## Dùng trong dự án của bạn
 
-SDK chưa có trên npm. Hiện có hai cách dùng, cả hai đều qua một bundler xử lý được tệp Wasm. Các ví dụ dùng Vite.
+Các package SDK đã có [trên npm](https://www.npmjs.com/~genavfx) với tag `alpha`. Bạn cần một bundler xử lý được tệp Wasm. Các ví dụ dùng Vite. Với Three.js:
+
+```sh
+npm install @genavfx/core@alpha @genavfx/three@alpha three@^0.188.0
+npm install --save-dev @types/three
+```
+
+Với PixiJS, cài `@genavfx/core@alpha`, `@genavfx/pixi@alpha` và `pixi.js@^8.24.0`. Nếu muốn dùng mã nguồn của repo này thì có hai cách:
 
 - **Ngay trong workspace này**, các package được resolve dưới dạng mã nguồn TypeScript. Cách bắt đầu nhanh nhất là sửa [three-minimal](examples/three-minimal/src/main.ts) hoặc [pixi-minimal](examples/pixi-minimal/src/main.ts). Để tạo ứng dụng mới, thêm một thư mục trong `apps/` có `package.json` khai báo dependency `"@genavfx/core": "workspace:*"` cùng một adapter, rồi chạy `bun install`.
-- **Trong một dự án khác**, chạy `bun run build-packages` tại đây. Lệnh này ghi mỗi package thành một thư mục cài đặt được ở `dist/npm/<name>`, gồm ES module, khai báo kiểu và, với core, tệp Wasm. Khai báo dependency theo đường dẫn, ví dụ `"@genavfx/core": "file:../genavfx/dist/npm/core"`, và tự cài peer dependency của adapter (`three` kèm `@types/three`, hoặc `pixi.js`). `@genavfx/recorder` phụ thuộc core và three theo số phiên bản, nên cần thêm mục `overrides` trỏ cả hai về thư mục của chúng. `bun run test-packages` kiểm tra đúng cách dùng này: cài các thư mục đã build vào một dự án nằm ngoài repo, kiểm tra kiểu với các khai báo đi kèm, bundle bằng Vite và render bằng Three.js lẫn PixiJS. Các entry point recorder, combat, Lab và Scenes được kiểm tra kiểu ở đó nhưng chưa chạy trong trình duyệt.
+- **Trong một dự án khác, từ mã nguồn**, chạy `bun run build-packages` tại đây. Lệnh này ghi mỗi package thành một thư mục cài đặt được ở `dist/npm/<name>`, gồm ES module, khai báo kiểu và, với core, tệp Wasm. Khai báo dependency theo đường dẫn, ví dụ `"@genavfx/core": "file:../genavfx/dist/npm/core"`, và tự cài peer dependency của adapter (`three` kèm `@types/three`, hoặc `pixi.js`). `@genavfx/recorder` phụ thuộc core và three theo số phiên bản, nên cần thêm mục `overrides` trỏ cả hai về thư mục của chúng. `bun run test-packages` kiểm tra đúng cách dùng này: cài các thư mục đã build vào một dự án nằm ngoài repo, kiểm tra kiểu với các khai báo đi kèm, bundle bằng Vite và render bằng Three.js lẫn PixiJS. Các entry point recorder, combat, Lab và Scenes được kiểm tra kiểu ở đó nhưng chưa chạy trong trình duyệt.
 
 Đây là phần cốt lõi của three-minimal, viết cho scene, camera và renderer bạn đã có sẵn:
 
@@ -216,7 +229,7 @@ Bài smoke test tự mở và đóng một preview server tại 127.0.0.1 cổng
 - Studio cần WebAssembly và WebGL2. Không có phương án mô phỏng dự phòng bằng JavaScript.
 - Adapter PixiJS chỉ hỗ trợ WebGL và vẽ góc nhìn trực giao trên mặt phẳng XY. wgpu native là bản thử nghiệm kết xuất ngoài màn hình, mới được kiểm tra trên Windows với Vulkan.
 - Chưa kiểm chứng trên GPU di động, các trình duyệt khác và phiên chạy dài nhiều giờ.
-- Tên các package mới là đề xuất. Chưa quyết định có phát hành lên npm hoặc crates.io hay không.
+- Các package trên npm là bản alpha, được publish thủ công và không có npm provenance. Chưa quyết định có phát hành lên crates.io hay không.
 
 Đọc thêm: [trạng thái triển khai và bằng chứng](docs/IMPLEMENTATION_STATUS.md) · [giới hạn hiện tại](docs/KNOWN_ISSUES.md) · [lộ trình](ROADMAP.md) · [nhật ký thay đổi](CHANGELOG.md) · [kiến trúc](docs/architecture/overview.md)
 

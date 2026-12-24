@@ -200,7 +200,9 @@ export function comboStage() {
 	return {
 		scene,
 		draw,
-		prepare(plan: Combo) {
+		prepare(plan: Combo, heroes: readonly [number, number]) {
+			for (const [i, fighter] of fighters.entries())
+				fighter.selectHero(heroes[i]);
 			sequence = plan.beats;
 			mirrored = sequence.map((beat): Beat | undefined =>
 				beat.opposingUltimate

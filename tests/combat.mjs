@@ -81,7 +81,9 @@ try {
 		await buttons.nth(i).click();
 		await seek(1.25);
 		const frame = async () =>
-			PNG.sync.read(await page.locator("canvas").screenshot()).data;
+			PNG.sync.read(
+				await page.locator("canvas").screenshot({ animations: "disabled" }),
+			).data;
 		const charging = await frame();
 		await seek(1.84);
 		const travel = await frame();

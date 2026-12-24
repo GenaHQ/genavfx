@@ -20,7 +20,10 @@
 	font: inherit;
 }
 .plan-row button {
-	min-width: 34px;
+	min-width: 44px;
+}
+.plan-row :is(#up-step, #down-step, #remove-step) {
+	font-size: 18px;
 }
 :where(#plan-editor) button:disabled {
 	opacity: 0.42;
@@ -32,6 +35,27 @@
 }
 #step-fields {
 	margin-bottom: 8px;
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 10px;
+}
+#step-fields > label {
+	display: grid;
+	grid-template-rows: auto 1fr;
+	justify-content: stretch;
+	color: var(--muted);
+}
+#step-fields > label select {
+	width: 100%;
+	min-width: 0;
+}
+#director {
+	grid-column: 1 / -1;
+}
+@media (max-width: 420px) {
+	#step-fields {
+		grid-template-columns: 1fr;
+	}
 }
 #plan-status {
 	color: var(--accent);
@@ -140,11 +164,6 @@
 	color: white;
 	background: #245664;
 }
-@media (min-width: 861px) and (min-height: 361px) {
-	body:has(#shots:not([hidden])) aside {
-		max-height: calc(100dvh - 227px);
-	}
-}
 @media (max-width: 860px) {
 	#shots button {
 		min-height: 26px;
@@ -161,4 +180,31 @@
 #sequence button div {
 	white-space: normal;
 	overflow-wrap: anywhere;
+}
+
+#plan-editor .hero-field {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	color: #76e0ff;
+	margin-bottom: 6px;
+}
+#plan-editor .hero-field + .hero-field {
+	color: #ff9179;
+}
+#plan-editor .hero-field select {
+	margin-left: auto;
+}
+#plan-editor .hero-field span {
+	flex: 0 0 34px;
+	height: 34px;
+	border-radius: 6px;
+	border: 1px solid currentColor;
+	background:
+		url("../../../apps/studio/src/previews/survival-portraits.webp?inline")
+		no-repeat 0 50% / 600% 100%,
+		radial-gradient(#405467, #101923);
+	box-shadow:
+		inset 0 1px 3px #0009,
+		0 2px 2px #0008;
 }

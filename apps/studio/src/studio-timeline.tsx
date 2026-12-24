@@ -1,7 +1,6 @@
-// Studio timeline footer: transport controls, playback speed and scrubber.
+// Studio timeline bar: transport controls, the scrubber and the clock on one row.
 import type { Effect } from "@genavfx/core";
 import {
-	Film,
 	Pause,
 	Play,
 	Repeat2,
@@ -27,13 +26,20 @@ export function StudioTimeline({
 	scrub: (time: number) => void;
 }) {
 	return (
-		<footer>
+		<footer className="catalog-timeline">
 			<nav>
-				<b>
-					<Film />
-					Timeline
-				</b>
-				<div className="grow" />
+				<button
+					type="button"
+					className="play"
+					title={playing ? "Pause" : "Play"}
+					onClick={() => player.current?.toggle()}
+				>
+					{playing ? (
+						<Pause fill="currentColor" />
+					) : (
+						<Play fill="currentColor" />
+					)}
+				</button>
 				<button
 					type="button"
 					title="Restart"
@@ -47,18 +53,6 @@ export function StudioTimeline({
 					onClick={() => scrub((player.current?.time ?? 0) - 1 / 60)}
 				>
 					<StepBack />
-				</button>
-				<button
-					type="button"
-					className="play"
-					title={playing ? "Pause" : "Play"}
-					onClick={() => player.current?.toggle()}
-				>
-					{playing ? (
-						<Pause fill="currentColor" />
-					) : (
-						<Play fill="currentColor" />
-					)}
 				</button>
 				<button
 					type="button"
@@ -95,17 +89,9 @@ export function StudioTimeline({
 						</option>
 					))}
 				</select>
-				<div className="grow" />
-				<code id="time" />
-				<code>/ {effect.duration.toFixed(2)} s</code>
 			</nav>
 			<div className="track">
-				<div className="ruler">
-					{[0, 1, 2, 3, 4].map((i) => (
-						<code key={i}>{((effect.duration * i) / 4).toFixed(2)}s</code>
-					))}
-				</div>
-				<div className="clip">{effect.name}</div>
+				<div className="clip" />
 				<div id="cursor" />
 				<input
 					type="range"
@@ -115,6 +101,10 @@ export function StudioTimeline({
 					step=".001"
 					onInput={(e) => scrub(e.currentTarget.valueAsNumber)}
 				/>
+			</div>
+			<div className="catalog-clock">
+				<code id="time" />
+				<code>/ {effect.duration.toFixed(2)} s</code>
 			</div>
 		</footer>
 	);

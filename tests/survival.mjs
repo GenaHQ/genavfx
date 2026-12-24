@@ -41,10 +41,74 @@ try {
 	);
 	await page.waitForTimeout(800);
 	await snap("roster");
-	await button("Storm Sage").click();
+	const portraits = page.locator(".sv-portrait");
+	assert.equal(await portraits.count(), 6);
+	const offsets = await portraits.evaluateAll((nodes) =>
+		nodes.map((node) => getComputedStyle(node).backgroundPositionX),
+	);
+	assert.equal(new Set(offsets).size, 6);
+	await portraits.first().evaluate(async (node) => {
+		const image = new Image();
+		image.src = getComputedStyle(node).backgroundImage.slice(5, -2);
+		await image.decode();
+		if (image.naturalWidth !== image.naturalHeight * 6)
+			throw Error("Invalid portrait strip");
+	});
+	const titan = button("Ember Titan");
+	const top = () => titan.evaluate((el) => el.getBoundingClientRect().top);
+	const resting = await top();
+	await titan.hover();
+	await page.waitForTimeout(230);
+	assert.ok((await top()) < resting, "Card should rise on hover");
+	await page.mouse.down();
+	await page.waitForTimeout(100);
+	assert.ok((await top()) > resting, "Card should sink on press");
+	await page.mouse.up();
+	await page.mouse.move(0, 0);
+	await page.waitForTimeout(250);
+	await page
+		.locator(".sv-roster")
+		.screenshot({ path: "test-results/ui/survival-buttons.png" });
+	// Reassigning either canvas dimension clears the WebGL drawing buffer.
+	const canvas = page.locator(".survival > canvas");
+	const monitor = await canvas.evaluateHandle((element) => {
+		const changes = [];
+		const observer = new MutationObserver((records) => {
+			for (const record of records) changes.push(record.attributeName);
+		});
+		observer.observe(element, { attributeFilter: ["width", "height"] });
+		return { element, changes, observer };
+	});
+	for (const index of [2, 1, 3, 5, 4, 0, 2, 4]) {
+		const card = page.locator(".sv-heroes button").nth(index);
+		await card.click();
+		await page.evaluate(
+			() =>
+				new Promise((resolve) =>
+					requestAnimationFrame(() => requestAnimationFrame(resolve)),
+				),
+		);
+		assert.equal(await card.getAttribute("aria-pressed"), "true");
+	}
+	const resets = await monitor.evaluate(({ observer, changes, element }) => {
+		observer.disconnect();
+		return element.isConnected ? changes : ["canvas replaced"];
+	});
+	await monitor.dispose();
+	assert.deepEqual(resets, [], "Hero swaps must preserve the WebGL canvas");
 	await page.getByLabel("Auto attack").selectOption("11");
 	await page.getByLabel("Ultimate · Q").selectOption("13");
+	const skillIcons = await page
+		.locator(".sv-picker .sv-badge")
+		.evaluateAll((nodes) => nodes.map((node) => node.style.color));
+	assert.equal(skillIcons.length, 2);
 	await button("Begin run").click();
+	await page.locator(".sv-bar").waitFor();
+	const barIcons = await page
+		.locator(".sv-bar .sv-badge")
+		.evaluateAll((nodes) => nodes.map((node) => node.style.color));
+	assert.deepEqual([barIcons[0], barIcons[2]], skillIcons);
+	await snap("ready");
 	await page.keyboard.down("KeyD");
 	await page.keyboard.press("Space");
 	await page.keyboard.press("KeyQ");
@@ -53,6 +117,8 @@ try {
 	await page.waitForTimeout(800);
 	await snap("play");
 	await page.keyboard.press("Escape");
+	await button("Resume").waitFor();
+	await snap("paused");
 	await button("Resume").click();
 	await button("Pause").click();
 	await button("Choose hero").click();
@@ -65,6 +131,7 @@ try {
 	const upgrade = page.locator(".sv-modal button");
 	await upgrade.first().waitFor({ timeout: 60000 });
 	assert.equal(await upgrade.count(), 3);
+	assert.equal(await page.locator(".sv-choice .sv-badge").count(), 3);
 	await snap("upgrade");
 	await page.keyboard.press("1");
 	await page

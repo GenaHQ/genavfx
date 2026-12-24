@@ -1,7 +1,7 @@
 import { expect, test } from "bun:test";
 import { comboCamera } from "../../examples/three-combat/src/combo-camera";
-import { comboStage } from "../../examples/three-combat/src/combo-stage";
 import { type Beat, Combo, contactPhase } from "../../packages/combat/src";
+import { comboStage } from "./armored-stage";
 
 const { PerspectiveCamera, Vector3 } = await import(
 	Bun.resolveSync("three", `${import.meta.dir}/../../examples/three-combat`)
@@ -75,7 +75,7 @@ test("Cinema joins exchanges and loops continuously after arbitrary seeks and or
 		return direct(beat, p, actor, defender, source, target, true, true).clone();
 	}
 	try {
-		stage.prepare(plan);
+		stage.prepare(plan, [0, 2]);
 		for (const pan of [0, 0.8]) {
 			center.x += pan;
 			orbit.position.x += pan;

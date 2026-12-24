@@ -1,6 +1,7 @@
 import * as T from "three";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { survivalArena } from "./survival-arena";
+import { damageLabels, type Hit } from "./survival-damage";
 import { survivalEffects } from "./survival-effects";
 import { createHero } from "./survival-hero";
 
@@ -15,6 +16,8 @@ export interface Frame {
 	maxHp: number;
 	speed: number;
 	damage: number;
+	totalDamage: number;
+	hits: Hit[];
 	interval: number;
 	wave: number;
 	kills: number;
@@ -38,7 +41,11 @@ export interface Frame {
 	state: "playing" | "upgrade" | "defeat" | "victory";
 }
 
-export function survivalStage(canvas: HTMLCanvasElement, hero: number) {
+export function survivalStage(
+	canvas: HTMLCanvasElement,
+	layer: HTMLDivElement,
+) {
+	const labels = damageLabels(layer);
 	const renderer = new T.WebGLRenderer({
 		canvas,
 		antialias: true,
@@ -47,7 +54,6 @@ export function survivalStage(canvas: HTMLCanvasElement, hero: number) {
 	const scene = new T.Scene(),
 		camera = new T.PerspectiveCamera(43, 1, 0.1, 150);
 	const world = survivalArena(scene),
-		model = createHero(scene, hero),
 		fx = survivalEffects(scene);
 	const room = new RoomEnvironment();
 	const pmrem = new T.PMREMGenerator(renderer);
@@ -68,7 +74,8 @@ export function survivalStage(canvas: HTMLCanvasElement, hero: number) {
 		}),
 	);
 	shadow.position.set(-0.12, 0.014, 0);
-	model.root.add(shadow);
+	const roster = new Map<number, ReturnType<typeof createHero>>();
+	let active: ReturnType<typeof createHero> | undefined;
 	const from = new T.Vector3(),
 		to = new T.Vector3(),
 		tip = new T.Vector3();
@@ -90,7 +97,19 @@ export function survivalStage(canvas: HTMLCanvasElement, hero: number) {
 	observer.observe(canvas);
 	fit();
 	return {
-		draw(f: Frame, menu: boolean, time: number) {
+		draw(f: Frame, menu: boolean, time: number, hero: number) {
+			// Switch meshes in the same frame, without resetting the drawing buffer.
+			let model = roster.get(hero);
+			if (!model) {
+				model = createHero(scene, hero);
+				roster.set(hero, model);
+			}
+			if (active !== model) {
+				if (active) active.root.visible = false;
+				model.root.visible = true;
+				model.root.add(shadow);
+				active = model;
+			}
 			const t = menu ? time : f.time;
 			world(t, f.enemies, f.x, f.z);
 			model.root.position.set(f.x, 0, f.z);
@@ -151,9 +170,11 @@ export function survivalStage(canvas: HTMLCanvasElement, hero: number) {
 				camera.lookAt(f.x, 0.6, f.z);
 			}
 			renderer.render(scene, camera);
+			labels(f.hits, f.time, camera);
 		},
 		dispose() {
 			observer.disconnect();
+			layer.replaceChildren();
 			env.dispose();
 			const materials = new Set<T.Material>();
 			scene.traverse((obj) => {

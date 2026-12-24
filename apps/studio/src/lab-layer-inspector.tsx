@@ -1,6 +1,5 @@
 // Inspector form for editing the properties of the selected Lab layer.
 import type { Layer } from "@genavfx/core";
-import { SlidersHorizontal } from "lucide-react";
 
 export function Properties({
 	layer,
@@ -55,10 +54,6 @@ export function Properties({
 	}
 	return (
 		<div className="lab-properties">
-			<h2>
-				<SlidersHorizontal />
-				{layer.kind}
-			</h2>
 			<div className="lab-fields">
 				<div
 					className="lab-gradient"

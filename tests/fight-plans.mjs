@@ -36,6 +36,20 @@ try {
 	];
 	const click = (id) => p.locator(`#${id}`).click();
 	await click("plans");
+	const blue = p.locator("#blue-hero"),
+		red = p.locator("#red-hero");
+	assert.equal(await blue.locator("option").count(), 6);
+	assert.deepEqual(
+		await blue.locator("option").allTextContents(),
+		await red.locator("option").allTextContents(),
+	);
+	for (let i = 0; i < 6; ++i) {
+		await blue.selectOption(String(i));
+		await red.selectOption(String(i));
+		assert.equal(await blue.inputValue(), String(i));
+		assert.equal(await red.inputValue(), String(i));
+	}
+	await blue.selectOption("1");
 	await click("cinema");
 	for (const [i, [actor, index, response]] of steps.entries()) {
 		if (i) await click("add-step");
@@ -56,13 +70,23 @@ try {
 	await p.locator("#approach").selectOption("Step");
 	await p.locator("#plan-name").fill("Blue vs Red");
 	await click("save-plan");
+	await blue.selectOption("3");
+	await red.selectOption("3");
+	await p.locator("#plan-name").fill("Mirror");
+	await click("save-plan");
 	await click("remove-step");
 	assert.equal(await rows.count(), 5);
 	await p.reload();
 	await ready();
 	await click("plans");
+	await p.locator("#plan-library").selectOption("Mirror");
+	await click("load-plan");
+	assert.equal(await blue.inputValue(), "3");
+	assert.equal(await red.inputValue(), "3");
 	await p.locator("#plan-library").selectOption("Blue vs Red");
 	await click("load-plan");
+	assert.equal(await blue.inputValue(), "1");
+	assert.equal(await red.inputValue(), "5");
 	await click("cinema");
 	assert.equal(await rows.count(), 6);
 	await rows.nth(1).click();
@@ -109,6 +133,8 @@ try {
 	const loadSample = async (key) => {
 		await p.locator("#plan-library").selectOption(`sample:${key}`);
 		await click("load-plan");
+		assert.equal(await blue.inputValue(), "0");
+		assert.equal(await red.inputValue(), "2");
 		assert.equal(await p.locator("#plan-name").inputValue(), "");
 	};
 	const samples = await options.allTextContents();

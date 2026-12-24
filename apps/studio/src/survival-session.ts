@@ -3,6 +3,7 @@ import { SurvivalRun } from "../../../packages/core/src/generated/genavfx_wasm.j
 import { type Frame, survivalStage } from "./survival-stage";
 
 export function useSurvival(hero: number, normal: number, ultimate: number) {
+	const hitLayer = useRef<HTMLDivElement>(null);
 	const canvas = useRef<HTMLCanvasElement>(null);
 	const [frame, setFrame] = useState<Frame>();
 	const [menu, setMenu] = useState(true),
@@ -16,11 +17,11 @@ export function useSurvival(hero: number, normal: number, ultimate: number) {
 	});
 	const stage = useRef<ReturnType<typeof survivalStage> | null>(null);
 	useEffect(() => {
-		if (!canvas.current) return;
-		const view = survivalStage(canvas.current, hero);
+		if (!canvas.current || !hitLayer.current) return;
+		const view = survivalStage(canvas.current, hitLayer.current);
 		stage.current = view;
 		return () => view.dispose();
-	}, [hero]);
+	}, []);
 	useEffect(() => {
 		const view = stage.current;
 		if (!view) return;
@@ -57,6 +58,7 @@ export function useSurvival(hero: number, normal: number, ultimate: number) {
 		function pause() {
 			if (lobby || data.state !== "playing") return;
 			hold = !hold;
+			if (hold) setFrame(data);
 			setPaused(hold);
 			clear();
 			last = performance.now();
@@ -129,13 +131,18 @@ export function useSurvival(hero: number, normal: number, ultimate: number) {
 				);
 				dash = false;
 				cast = false;
+				const previousTotal = data.totalDamage;
 				data = JSON.parse(run.frame());
-				if (now - updated > 50 || data.state !== "playing") {
+				if (
+					data.totalDamage !== previousTotal ||
+					now - updated > 50 ||
+					data.state !== "playing"
+				) {
 					updated = now;
 					setFrame(data);
 				}
 			}
-			view.draw(data, lobby, now / 1000);
+			view.draw(data, lobby, now / 1000, hero);
 			raf = requestAnimationFrame(tick);
 		};
 		setFrame(data);
@@ -151,5 +158,5 @@ export function useSurvival(hero: number, normal: number, ultimate: number) {
 			run.free();
 		};
 	}, [hero, normal, ultimate]);
-	return { canvas, frame, menu, paused, actions };
+	return { canvas, hitLayer, frame, menu, paused, actions };
 }

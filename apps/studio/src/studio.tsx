@@ -1,4 +1,6 @@
-// VFX Studio workspace: composes the library, preview, timeline and inspector.
+// VFX Studio workspace: the workspace rail on the left; beside it the effect
+// bar, the preview with its inspector, the timeline bar and the effect
+// filmstrip along the bottom.
 import type { Effect, Runtime } from "@genavfx/core";
 import { Activity, X } from "lucide-react";
 import { useState } from "react";
@@ -9,6 +11,7 @@ import { StudioTimeline } from "./studio-timeline";
 import { StudioViewport } from "./studio-viewport";
 import { useEffectHistory } from "./use-effect-history";
 import { useStudioPlayer } from "./use-studio-player";
+import { WorkspaceNav } from "./workspace-nav";
 
 export function Studio({
 	runtime,
@@ -59,48 +62,54 @@ export function Studio({
 				grid ? "with-grid" : "",
 			].join(" ")}
 		>
-			<StudioHeader
-				effect={effect}
-				list={list}
-				index={index}
-				move={move}
-				select={select}
-				load={load}
-				saved={saved}
-				tune={tune}
-				setTune={setTune}
-				grid={grid}
-				setGrid={setGrid}
-				library={library}
-				setLibrary={setLibrary}
-			/>
-			<LibraryPanel current={effect} images={images} select={select} />
-			<article>
-				<StudioViewport
+			<WorkspaceNav current="VFX" />
+			<div className="catalog-body">
+				<StudioHeader
 					effect={effect}
-					canvas={canvas}
-					player={player}
+					list={list}
+					index={index}
+					move={move}
+					select={select}
 					load={load}
-					focus={focus}
-					setFocus={setFocus}
+					saved={saved}
+					tune={tune}
+					setTune={setTune}
+					grid={grid}
+					setGrid={setGrid}
+					library={library}
+					setLibrary={setLibrary}
 				/>
-				<div className="catalog-seed">
-					<SeedControl effect={effect} edit={edit} />
-				</div>
-				<div className="catalog-live">
-					<select
-						aria-label="Quality"
-						title="Quality"
-						value={profile}
-						onChange={(e) => setProfile(e.target.value as Profile)}
-					>
-						{quality.map((q) => (
-							<option key={q}>{q}</option>
-						))}
-					</select>
-					<Activity />
-					<span id="live-fps" /> FPS
-				</div>
+				<article>
+					<StudioViewport
+						effect={effect}
+						canvas={canvas}
+						player={player}
+						load={load}
+						focus={focus}
+						setFocus={setFocus}
+					/>
+					<div className="catalog-live">
+						<select
+							aria-label="Quality"
+							title="Quality"
+							value={profile}
+							onChange={(e) => setProfile(e.target.value as Profile)}
+						>
+							{quality.map((q) => (
+								<option key={q}>{q}</option>
+							))}
+						</select>
+						<Activity />
+						<span id="live-fps" /> FPS
+					</div>
+				</article>
+				<Inspector
+					close={() => setTune(false)}
+					effect={effect}
+					edit={edit}
+					double={double}
+					toggle={() => setDouble(!double)}
+				/>
 				<StudioTimeline
 					effect={effect}
 					edit={edit}
@@ -108,13 +117,17 @@ export function Studio({
 					playing={playing}
 					scrub={scrub}
 				/>
-			</article>
-			<Inspector
-				effect={effect}
-				edit={edit}
-				double={double}
-				toggle={() => setDouble(!double)}
-			/>
+				<LibraryPanel
+					close={() => setLibrary(false)}
+					current={effect}
+					images={images}
+					select={select}
+				>
+					<div className="catalog-seed">
+						<SeedControl effect={effect} edit={edit} />
+					</div>
+				</LibraryPanel>
+			</div>
 			{error && (
 				<div role="alert">
 					{error}

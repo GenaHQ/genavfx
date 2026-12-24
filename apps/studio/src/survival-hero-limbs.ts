@@ -4,7 +4,11 @@ import { group } from "../../../examples/three-combat/src/stage";
 import type { armor } from "./survival-hero-armor";
 
 const up = new T.Vector3(0, 1, 0);
-export function limbs(root: T.Group, body: ReturnType<typeof armor>) {
+export function limbs(
+	root: T.Group,
+	body: ReturnType<typeof armor>,
+	planted = false,
+) {
 	const { width, part, spine } = body;
 	const axis = new T.Vector3(),
 		bend = axis.clone(),
@@ -58,18 +62,31 @@ export function limbs(root: T.Group, body: ReturnType<typeof armor>) {
 			forward: number,
 			lateral: number,
 		) => {
-			const stride = side * Math.sin(cycle);
 			const step = side > 0 ? m.front : m.back;
-			const reach = 0.295 + 0.119 * step + 0.103 * dash;
-			const lift = run * Math.max(0, side * Math.cos(cycle));
-			foot.position.x =
-				T.MathUtils.lerp(side * reach, stride * 0.473 * forward, run) -
-				0.144 * dash -
-				0.124 * hurt;
-			foot.position.z = side * 0.179 * width + stride * 0.27 * run * lateral;
-			foot.position.y =
-				0.275 * lift + 0.127 * (1 - run) * Math.sin(Math.PI * step);
-			foot.rotation.set(0, side * 0.15, -0.54 * lift);
+			// Combat supplies both planted foot positions relative to its moving pelvis.
+			if (planted) {
+				const lift = Math.sin(step * Math.PI);
+				foot.position.x =
+					T.MathUtils.lerp(m.start, m.goal, step) -
+					m.x +
+					side * (0.32 + 0.22 * step) -
+					0.08 * step;
+				foot.position.y = 0.21 * lift;
+				foot.rotation.set(0, side > 0 ? 0.07 : 0.55, -0.24 * lift);
+			} else {
+				const stride = side * Math.sin(cycle);
+
+				const reach = 0.295 + 0.119 * step + 0.103 * dash;
+				const lift = run * Math.max(0, side * Math.cos(cycle));
+				foot.position.x =
+					T.MathUtils.lerp(side * reach, stride * 0.473 * forward, run) -
+					0.144 * dash -
+					0.124 * hurt;
+				foot.position.z = side * 0.179 * width + stride * 0.27 * run * lateral;
+				foot.position.y =
+					0.275 * lift + 0.127 * (1 - run) * Math.sin(Math.PI * step);
+				foot.rotation.set(0, side * 0.15, -0.54 * lift);
+			}
 			ankle.copy(foot.position).y += 0.117;
 			hip.set(0, m.height, 0.133 * width * side);
 			leg(hip, ankle);

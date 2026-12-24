@@ -1,8 +1,9 @@
 // Vite entry: loads the runtime and mounts the workspace for the current URL.
 import { createRuntime } from "@genavfx/core";
 import { createRoot } from "react-dom/client";
+import armorModel from "./astral-guard.glb?inline&url";
 import { thumbnails } from "./player";
-// Stylesheets cascade in import order: Scenes, then Studio, then Lab.
+// Load the shared metal treatment after each workspace layout.
 import { Scenes } from "./scenes";
 import "./studio.css";
 import "./catalog.css";
@@ -11,6 +12,11 @@ import { Studio } from "./studio";
 import { Survival } from "./survival";
 import { loadArmor } from "./survival-hero-armor";
 
+import "./workspace-metal.css";
+import "./editor-metal.css";
+// The VFX workspace has its own skin instead of the metal one.
+import "./vfx-ink-and-flame-skin.css";
+
 const root = createRoot(document.getElementById("root") as HTMLElement);
 root.render("Loading GenaVFX…");
 createRuntime()
@@ -18,13 +24,14 @@ createRuntime()
 		if (/\/survival\/?$|\/GenaVFX-Survival\.html$/i.test(location.pathname)) {
 			runtime.disposeRuntime();
 			document.title = "GenaVFX · Survival";
-			await loadArmor();
+			await loadArmor(armorModel);
 			root.render(<Survival />);
 		} else if (
 			/\/scenes\/?$|\/GenaVFX-Scenes\.html$/i.test(location.pathname)
 		) {
 			runtime.disposeRuntime();
 			document.title = "GenaVFX · Scenes";
+			await loadArmor(armorModel);
 			root.render(<Scenes />);
 		} else if (/\/lab\/?$|\/GenaVFX-Lab\.html$/i.test(location.pathname)) {
 			runtime.disposeRuntime();

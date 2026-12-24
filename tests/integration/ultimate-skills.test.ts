@@ -1,9 +1,9 @@
 import { expect, test } from "bun:test";
 import { playbackRate } from "../../examples/three-combat/src/cinema-director";
-import { comboStage } from "../../examples/three-combat/src/combo-stage";
 import { samplePlans } from "../../examples/three-combat/src/sample-plans";
 import { Combo, isFightStep, ultimateSkills } from "../../packages/combat/src";
 import { duels, sceneSkill } from "../../packages/three/src/duel-script";
+import { comboStage } from "./armored-stage";
 
 test("All ultimate samples cover both sides and the original eight remain in directed scenes", () => {
 	const steps = Object.values(samplePlans).flat();
@@ -46,7 +46,7 @@ test("Time Fracture holds either defender during slow playback even after seekin
 			const plan = new Combo([
 				{ attack: "Time Fracture", attacker, dash: true, outcome: "hit" },
 			]);
-			stage.prepare(plan);
+			stage.prepare(plan, [0, 2]);
 			const beat = plan.beats[0];
 			const sample = (p: number) =>
 				stage.draw(beat, p, p * beat.duration).defender.clone();

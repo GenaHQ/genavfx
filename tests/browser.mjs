@@ -108,6 +108,8 @@ try {
 	await click("Pause");
 	await verifyOrbit(page, "browser");
 	await click("Tune");
+	// The draw-call and shader counts read below sit in a block that starts closed.
+	await page.locator(".stats summary").click();
 	await page.getByText("Add instance", { exact: false }).first().click();
 	await page.waitForTimeout(450);
 	console.log(await page.locator(".stats").allTextContents());

@@ -9,7 +9,13 @@ export async function verifyOrbit(page, name) {
 		width: c.clientWidth,
 		height: c.clientHeight,
 	}));
-	const read = async () => PNG.sync.read(await canvas.screenshot()).data;
+	const read = async () =>
+		PNG.sync.read(await canvas.screenshot({ animations: "disabled" })).data;
+	// The canvas screenshot includes its HTML controls. Start and end on the
+	// same patch of arena so hover highlights cannot count as camera drift.
+	const x = Math.floor(box.x + width / 3),
+		y = Math.floor(box.y + height / 2);
+	await page.mouse.move(x, y);
 	const start = await read();
 	const difference = async () => {
 		const frame = await read();
@@ -24,12 +30,12 @@ export async function verifyOrbit(page, name) {
 	let moved = 0;
 	for (let i = 1; i <= 4; i++) {
 		const next = Math.round((height * i) / 4);
-		const x = Math.floor(box.x + width / 3),
-			y = Math.floor(box.y + height / 2);
+
 		await page.mouse.move(x, y);
 		await page.mouse.down();
 		await page.mouse.move(x + next - moved, y, { steps: 3 });
 		await page.mouse.up();
+		await page.mouse.move(x, y);
 		moved = next;
 		if (i === 2)
 			await page.screenshot({ path: `test-results/${name}-reverse.png` });

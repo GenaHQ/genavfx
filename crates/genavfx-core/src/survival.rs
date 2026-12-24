@@ -15,6 +15,16 @@ const HEROES: [(i32, f32, i32, f32); 6] = [
 ];
 const DT: f32 = 1.0 / 60.0;
 
+// Keep contacts in snapshots long enough to render even after a lethal hit removes the enemy.
+#[derive(Serialize)]
+struct Hit {
+    x: f32,
+    z: f32,
+    time: f32,
+    amount: i32,
+    kind: &'static str,
+}
+
 #[derive(Serialize)]
 struct Enemy {
     x: f32,
@@ -38,6 +48,8 @@ pub struct Run {
     max_hp: i32,
     speed: f32,
     damage: i32,
+    total_damage: u32,
+    hits: Vec<Hit>,
     interval: f32,
     wave: u32,
     kills: u32,
@@ -88,6 +100,8 @@ impl Run {
             max_hp: hp,
             speed,
             damage,
+            total_damage: 0,
+            hits: Vec::new(),
             interval,
             wave: 1,
             kills: 0,
@@ -212,6 +226,7 @@ impl Run {
     }
     fn tick(&mut self, x: f32, z: f32) {
         self.time += DT;
+        self.hits.retain(|hit| self.time - hit.time < 0.85);
         for timer in [
             &mut self.dodge_cd,
             &mut self.cooldown,
@@ -274,7 +289,15 @@ impl Run {
                 }
             }
             if d < 1.16 && self.dash <= 0. && self.hurt <= 0. {
-                self.hp -= [9, 7, 16][e.kind];
+                let amount = [9, 7, 16][e.kind];
+                self.hp -= amount;
+                self.hits.push(Hit {
+                    x: self.x,
+                    z: self.z,
+                    time: self.time,
+                    amount,
+                    kind: "received",
+                });
                 self.hurt = 1.;
                 e.x -= dx / d;
                 e.z -= dz / d;

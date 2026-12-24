@@ -1,6 +1,7 @@
 // Lab preview canvas with its transport controls, layer tracks and scrubber.
 import type { DocumentVFX } from "@genavfx/core";
-import { Pause, Play, RotateCcw } from "lucide-react";
+import { ChevronDown, Pause, Play, RotateCcw } from "lucide-react";
+import { useState } from "react";
 import { bandStyle, layerKey, type View } from "./lab-view-helpers";
 import { useLabPreviewPlayback } from "./use-lab-preview-playback";
 
@@ -15,6 +16,7 @@ export function Preview({
 	view: View;
 	report: (error: string) => void;
 }) {
+	const [expanded, setExpanded] = useState(true);
 	const {
 		canvas,
 		timeline,
@@ -61,8 +63,19 @@ export function Preview({
 						<span className="lab-time" ref={readout} /> / {end.toFixed(2)} s
 					</code>
 					<h2 title={doc.name}>{doc.name}</h2>
+					<button
+						type="button"
+						className="lab-toggle-tracks"
+						aria-label="Timeline"
+						title="Timeline"
+						aria-expanded={expanded}
+						aria-controls="lab-tracks"
+						onClick={() => setExpanded(!expanded)}
+					>
+						<ChevronDown />
+					</button>
 				</div>
-				<div className="lab-track-scroll">
+				<div id="lab-tracks" className="lab-track-scroll" hidden={!expanded}>
 					<div className="lab-tracks">
 						<div className="lab-scale">
 							{[0, 1, 2, 3, 4, 5, 6, 7, 8].map((tick) => (

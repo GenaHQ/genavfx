@@ -1,4 +1,4 @@
-use super::{DT, Run};
+use super::{DT, Hit, Run};
 
 impl Run {
     pub(super) fn combat(&mut self) {
@@ -97,6 +97,15 @@ impl Run {
             if !hit {
                 continue;
             }
+            // Show the strike's power, but count only HP removed toward the run total.
+            self.total_damage += damage.min(e.hp) as u32;
+            self.hits.push(Hit {
+                x: e.x,
+                z: e.z,
+                time: self.time,
+                amount: damage,
+                kind: if ult { "ultimate" } else { "normal" },
+            });
             e.hp -= damage;
             e.hurt = 1.;
             if matches!(id, 3 | 15 | 17 | 21) {

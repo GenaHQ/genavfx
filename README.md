@@ -1,8 +1,10 @@
+<p align="center"><img src="docs/media/logo.webp" alt="GenaVFX" width="220"></p>
+
 # GenaVFX
 
 **Create Once. Render Anywhere.** · 0.1.0-alpha.1 · [Tiếng Việt](README.vi.md) · [简体中文](README.zh.md) · [Live demo](https://genahq.github.io/genavfx/)
 
-GenaVFX is a local procedural VFX runtime with a Studio for browsing and tuning effects. Thirty original presets run through one Rust simulation compiled to WebAssembly. The simulation outputs plain numeric packets, so the same effect plays in Three.js, in PixiJS and in an offscreen native wgpu prototype, or exports as a transparent sprite sheet. Everything runs on your machine, without a service, an account or telemetry. This is pre-release software and nothing has been published to a package registry.
+GenaVFX is a local procedural VFX runtime with a Studio for browsing and tuning effects. Thirty original presets run through one Rust simulation compiled to WebAssembly. The simulation outputs plain numeric packets, so the same effect plays in Three.js, in PixiJS and in an offscreen native wgpu prototype, or exports as a transparent sprite sheet. Everything runs on your machine, without a service, an account or telemetry. This is pre-release software. The SDK packages are [on npm](https://www.npmjs.com/~genavfx) as an alpha.
 
 ![GenaVFX Studio with the Ember Arc fire effect in the viewport, the effect catalog on the right and the timeline below](docs/media/studio.jpg)
 
@@ -43,7 +45,7 @@ To get standalone HTML files, run `bun run build`. Each file contains its script
 | [three-minimal](examples/three-minimal/src/main.ts) | Smallest Three.js integration | `bun x vite examples/three-minimal` | None. `bun run build-examples` makes a regular web build |
 | [pixi-minimal](examples/pixi-minimal/src/main.ts) | Smallest PixiJS integration | `bun x vite examples/pixi-minimal` | None. `bun run build-examples` makes a regular web build |
 
-Select the GenaVFX logo in VFX (the Studio), Scenes, Survival or Lab for the workspace chooser. The top tabs link Lab, VFX, Combat, Scenes and Survival. For linked development sessions run `bun run dev` and `bun run combat` in separate terminals. Offline, each HTML file runs independently, but keep the repository directory structure for links between files.
+Select the GenaVFX logo in VFX (the Studio), Scenes, Survival or Lab for the workspace chooser. The workspace tabs link Lab, VFX, Combat, Scenes and Survival. For linked development sessions run `bun run dev` and `bun run combat` in separate terminals. Offline, each HTML file runs independently, but keep the repository directory structure for links between files.
 
 ### Studio
 
@@ -54,19 +56,23 @@ Select the GenaVFX logo in VFX (the Studio), Scenes, Survival or Lab for the wor
 - Export JSON before switching machines or clearing browser storage. Autosave is a single browser-local draft, and storage for files opened from disk varies by browser.
 - **Grid** toggles a viewport backdrop. It is omitted from transparent PNG captures.
 
+To make room for the preview, collapse **Layers**, **Properties** or the timeline in Lab. In VFX use **Effects** and **Tune**, with **Detailed metrics** inside Tune. **Tools** hides Combat controls, the chevron beside the scene title hides camera controls, and **Loadout** hides Survival setup. Reopening a panel keeps its current selections.
+
 ### Lab
 
 Choose a showcase or test one primitive alone, then edit its layers. Use Save and Load to keep compositions as JSON. Save before you leave, because Lab has no autosave. Its grid is a camera-aware ground guide. See the [showcase comparisons and timings](docs/performance/visual-quality.md).
 
 ### Survival
 
-Pick one of six heroes, one of 12 auto attacks and one of 14 ultimates. Select **Begin run**. Move with **WASD**, dodge with **Space**, cast with **Q** and pause with **Esc**. On level-up, press **1–3** or select one of the three upgrades. Skills evolve at rank III. Clear the sixth wave to win.
+Pick one of six heroes, one of 12 auto attacks and one of 14 ultimates. Select **Begin run**. Move with **WASD**, dodge with **Space**, cast with **Q** and pause with **Esc**. On level-up, press **1–3** or select one of the three upgrades. Skills evolve at rank III. Clear the sixth wave to win. Floating numbers show normal hits in gold, ultimates in purple and incoming hits in red. **Damage dealt** tracks enemy HP removed during the run and on the results screen, excluding overkill.
 
 The offline build embeds the original articulated armor library in `apps/studio/src/astral-guard.glb`. After editing the model sources, run `node apps/studio/tools/survival-models/bake.mjs` from the repository root before rebuilding.
 
+To refresh the six embedded portraits after changing the armor, run `node apps/studio/tools/survival-models/capture-portraits.mjs`.
+
 ### Scenes
 
-The library holds the mage duels Vault of Embers and Afterglow, plus Samurai Duel, Dragon Boss, Floating Islands, Cyber Arena, Frozen Lake and Army Battle. Choose Play or start at an act. Switch from Cinematic to Side view to orbit freely. The arrows step through shots. Export saves the current frame as a PNG. Stars are stored locally when browser storage is available.
+The eight scenes use the six Survival heroes in roles chosen for each setting. Dragon Boss retains its dragon and Army Battle retains its supporting ranks. The library holds the mage duels Vault of Embers and Afterglow, plus Samurai Duel, Dragon Boss, Floating Islands, Cyber Arena, Frozen Lake and Army Battle. Choose Play or start at an act. Switch from Cinematic to Side view to orbit freely. The arrows step through shots. Export saves the current frame as a PNG. Stars are stored locally when browser storage is available.
 
 ### Combat
 
@@ -80,10 +86,17 @@ See the [Combat guide](docs/guides/combat.md) for the remaining controls and the
 
 ## Use it in your project
 
-The SDK is not on npm. There are two ways to use it today, both through a bundler that handles Wasm assets. The examples use Vite.
+The SDK packages are [on npm](https://www.npmjs.com/~genavfx) under the `alpha` tag. Use them through a bundler that handles Wasm assets. The examples use Vite. For Three.js:
+
+```sh
+npm install @genavfx/core@alpha @genavfx/three@alpha three@^0.188.0
+npm install --save-dev @types/three
+```
+
+For PixiJS, install `@genavfx/core@alpha`, `@genavfx/pixi@alpha` and `pixi.js@^8.24.0`. There are two ways to use the source of this repository instead:
 
 - **Inside this workspace**, packages resolve as TypeScript source. The quickest start is to edit [three-minimal](examples/three-minimal/src/main.ts) or [pixi-minimal](examples/pixi-minimal/src/main.ts). For a new app, add a folder under `apps/` whose `package.json` depends on `"@genavfx/core": "workspace:*"` and an adapter, then run `bun install`.
-- **In another project**, run `bun run build-packages` here. It writes one installable folder per package to `dist/npm/<name>` with ES modules, type declarations and, for core, the Wasm binary. Depend on those folders by path, for example `"@genavfx/core": "file:../genavfx/dist/npm/core"`, and install the adapter's peer dependency yourself (`three` with `@types/three`, or `pixi.js`). `@genavfx/recorder` depends on core and three by version, so add an `overrides` entry that points both at their folders. `bun run test-packages` checks this route: it installs the built folders in a project outside the repository, type-checks against the shipped declarations, bundles with Vite and renders with Three.js and PixiJS. The recorder, combat, Lab and Scenes entry points are type-checked there but not run in the browser.
+- **In another project, from source**, run `bun run build-packages` here. It writes one installable folder per package to `dist/npm/<name>` with ES modules, type declarations and, for core, the Wasm binary. Depend on those folders by path, for example `"@genavfx/core": "file:../genavfx/dist/npm/core"`, and install the adapter's peer dependency yourself (`three` with `@types/three`, or `pixi.js`). `@genavfx/recorder` depends on core and three by version, so add an `overrides` entry that points both at their folders. `bun run test-packages` checks this route: it installs the built folders in a project outside the repository, type-checks against the shipped declarations, bundles with Vite and renders with Three.js and PixiJS. The recorder, combat, Lab and Scenes entry points are type-checked there but not run in the browser.
 
 This is the core of three-minimal, written for a scene, camera and renderer that you already have:
 
@@ -228,7 +241,7 @@ Smoke tests start and close a preview server on 127.0.0.1 port 4286. Captures go
 - Studio needs WebAssembly and WebGL2. There is no JavaScript simulation fallback.
 - The PixiJS adapter is WebGL-only and draws an orthographic XY view. Native wgpu is an offscreen prototype, checked only on Windows with Vulkan.
 - Mobile GPUs, other browsers and sessions of several hours have not been verified.
-- Package names are proposed. Publication on npm or crates.io is undecided.
+- The npm packages are an alpha, published by hand without npm provenance. Publication on crates.io is undecided.
 
 Read more: [implementation status and evidence](docs/IMPLEMENTATION_STATUS.md) · [known limitations](docs/KNOWN_ISSUES.md) · [roadmap](ROADMAP.md) · [changelog](CHANGELOG.md) · [architecture](docs/architecture/overview.md)
 

@@ -1,0 +1,90 @@
+/* Preserve the colours of the actual effect and its layer swatches. */
+#root .lab .lab-list button[aria-pressed="true"] {
+	--face: linear-gradient(110deg, #503920, #332b24);
+	--rim: var(--brass);
+	color: #ffe7aa;
+	text-shadow: 0 1px 2px #140b05;
+}
+#root .lab .lab-list span {
+	background: var(--recess);
+	box-shadow:
+		inset 0 2px 4px #030914,
+		0 1px #9eb7cc72;
+}
+#root .lab .lab-track-scroll {
+	background: linear-gradient(#071420, #112434);
+	box-shadow: inset 0 3px 7px #020914a8;
+}
+#root .lab :is(.lab-band i, .lab-gradient, .lab-list i) {
+	box-shadow:
+		inset 0 1px 1px #fff8,
+		inset 0 -2px 3px #0006,
+		0 2px 2px #0007;
+	border-radius: 4px;
+}
+#root .lab .lab-band i {
+	opacity: 1;
+}
+#root .lab .lab-list {
+	gap: 6px;
+	padding-top: 3px;
+}
+#root .lab .lab-transport {
+	padding-bottom: 8px;
+}
+#root .lab .lab-cursor:before {
+	background: var(--gilt);
+}
+#root .lab .lab-metrics {
+	color: #e6edf0;
+}
+#root .lab .lab-help {
+	background: #0b1825df;
+	border: 1px solid var(--line);
+}
+#root .lab aside h2 {
+	color: var(--accent);
+	font-weight: 700;
+}
+#root .scenes .scene-library {
+	--line: #a8c5de42;
+	background:
+		var(--shell) padding-box,
+		var(--brass) border-box;
+}
+#root .scenes .scene-library::backdrop {
+	background: #07121ed9;
+	backdrop-filter: blur(5px);
+}
+#root .scenes .scene-library h2 {
+	background: linear-gradient(#30475a66, transparent);
+}
+#root .scenes .scene-card {
+	background:
+		linear-gradient(140deg, #253f52, #0c1b29) padding-box,
+		var(--steel) border-box;
+	border: 1px solid transparent;
+	box-shadow: var(--panel-shadow);
+	transition: translate var(--duration);
+}
+#root .scenes .scene-card:is(:hover, :focus-within) {
+	background:
+		linear-gradient(140deg, #30495c, #122334) padding-box,
+		var(--brass) border-box;
+	translate: 0 var(--lift);
+}
+#root .scenes .scene-cover {
+	border-bottom: 1px solid #b39b6b;
+}
+#root .scenes .scene-cover button {
+	border-radius: 50%;
+}
+#root .scenes .scene-id > div {
+	padding-top: 6px;
+}
+#root .scenes .scene-deck {
+	padding-bottom: 8px;
+}
+#root .scenes .scene-grade {
+	gap: 6px;
+}
