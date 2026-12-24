@@ -1,5 +1,5 @@
 /* Lab workspace: what it adds to the shared frame.
-   The Layers panel docks before the stage and Properties after it. The deck
+   The library and the layers dock before the stage, Properties after it. The deck
    carries the layer tracks under its transport row.
    The frame itself lives in workspace-frame.css. */
 .lab :is(aside, label, select, input, .lab-timeline) {
@@ -100,6 +100,9 @@
 	min-height: 0;
 	padding: 0 8px;
 }
+.lab-content[hidden] {
+	display: none;
+}
 .lab-fields {
 	display: grid;
 	gap: 8px;
@@ -170,6 +173,125 @@
 	display: block;
 	height: 100%;
 	min-width: 1px;
+}
+
+/* Library: the tabs in the head, then sections, search and items. */
+.lab [role="tablist"] {
+	display: flex;
+	gap: 4px;
+	margin-left: -6px;
+}
+.lab .frame-panel > .frame-panel-head [role="tab"] {
+	width: auto;
+	margin: 0;
+	padding: 0 10px;
+	font: inherit;
+}
+@media (max-width: 1180px) {
+	/* Leaves room for the layer count. */
+	.lab .frame-panel > .frame-panel-head [role="tab"] {
+		padding: 0 6px;
+	}
+}
+.lab-sections {
+	flex: none;
+	display: flex;
+	gap: 4px;
+	min-width: 0;
+	margin: 0;
+	padding: 12px 6px 8px;
+	border: 0;
+}
+.lab .lab-sections button {
+	flex: 1 1 auto;
+	min-width: 0;
+	padding: 0 6px;
+	font-size: 13px;
+	white-space: nowrap;
+}
+.lab .lab-search {
+	flex: none;
+	height: var(--control);
+	margin: 0 6px 8px;
+}
+.lab .lab-search input {
+	flex: 1;
+	min-width: 0;
+}
+.lab-keep {
+	flex: none;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 0 6px 8px;
+	font-size: 13px;
+}
+.lab-keep output {
+	flex: 1;
+	min-width: 0;
+}
+.lab .lab-keep button[title] {
+	width: var(--control);
+	padding: 0;
+}
+.lab-items {
+	flex: 0 1 auto;
+	min-height: 108px;
+	margin: 0;
+	padding: 0 6px 12px;
+	overflow: auto;
+	list-style: none;
+}
+.lab-items:empty {
+	display: none;
+}
+.lab-items li {
+	display: flex;
+	gap: 4px;
+}
+.lab .lab-items button {
+	flex: none;
+	width: 34px;
+	height: 34px;
+	padding: 0;
+	font-size: 13px;
+}
+.lab .lab-items button[draggable] {
+	flex: 1;
+	justify-content: start;
+	gap: 9px;
+	width: auto;
+	min-width: 0;
+	padding: 0 8px;
+}
+.lab-items [draggable="true"] {
+	cursor: grab;
+}
+.lab-items i {
+	flex: none;
+	width: 22px;
+	height: 14px;
+	border-radius: 3px;
+}
+.lab-items :is(span, small) {
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+/* Where both do not fit, the detail gives way first. */
+.lab-items small {
+	flex: 0 1000 auto;
+	min-width: 40px;
+	margin: 0 0 0 auto;
+	font: inherit;
+	font-size: 12px;
+}
+.lab-none {
+	margin: 0;
+	padding: 8px 6px 16px;
+	font-size: 13px;
+	line-height: 1.45;
 }
 
 /* Deck: the transport row, then the layer tracks. */
@@ -247,6 +369,20 @@
 	margin-left: -4px;
 	clip-path: polygon(0 0, 100% 0, 100% 60%, 50% 100%, 0 60%);
 }
+.lab-drop-line {
+	position: absolute;
+	height: 100%;
+	width: 2px;
+	pointer-events: none;
+}
+/* While an item is dragged, the places that take it are marked. */
+.lab-dragging :is(.lab-frame, .lab-track-scroll) {
+	outline: 2px dashed var(--flame);
+	outline-offset: -2px;
+}
+.lab-dragging .lab-track-scroll {
+	outline-offset: 2px;
+}
 .lab [role="alert"] {
 	z-index: 3;
 }
@@ -283,13 +419,25 @@
 /* Colours of the parts only this workspace has. The layer swatches keep the
    colours of the effect itself. */
 #root > main.lab {
+	/* The whole height of the tracks scrubs, not only a slider's own height. */
+	& .lab-scrub input[type="range"]:not(#track) {
+		height: 100%;
+	}
 	& .lab-help {
 		background: var(--surface);
 		border: 1px solid var(--line);
 		border-radius: 8px;
 		color: var(--muted);
 	}
-	& :is(.lab-stage-tools kbd, .lab-empty, .lab-discard p) {
+	&
+		:is(
+			.lab-stage-tools kbd,
+			.lab-empty,
+			.lab-discard p,
+			.lab-items small,
+			.lab-keep,
+			.lab-none
+		) {
 		color: var(--muted);
 	}
 	& .lab-discard {
@@ -312,6 +460,15 @@
 	}
 	& .lab-properties .lab-row label {
 		color: var(--muted);
+	}
+	& .lab-items button {
+		border-color: transparent;
+	}
+	& .lab-items button:enabled:hover {
+		border-color: var(--line-strong);
+	}
+	& .lab-drop-line {
+		background: var(--ink);
 	}
 	& .lab-list span {
 		background: var(--deep);
@@ -372,12 +529,12 @@
 	.lab .lab-properties input[type="number"] {
 		width: 144px;
 	}
-	.lab-list {
+	:is(.lab-list, .lab-items) {
 		max-height: 265px;
 	}
 }
 @media (max-width: 660px) {
-	.lab :is(.lab-list button, input[type="number"]) {
+	.lab :is(.lab-list button, .lab-items button, input[type="number"]) {
 		min-height: 44px;
 	}
 	.lab .lab-metrics {

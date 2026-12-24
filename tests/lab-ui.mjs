@@ -26,13 +26,25 @@ try {
 	});
 	const button = (name) => page.getByRole("button", { name, exact: true });
 	const label = (name) => page.getByLabel(name, { exact: true });
+	const tab = (name) => page.getByRole("tab", { name, exact: true });
+	const items = page.locator(".lab-items button[draggable]");
+	/** Start over with one item of the library, named like it. */
+	async function open(section, name) {
+		await button("New").click();
+		if (await page.getByRole("dialog").count())
+			await button("Discard changes").click();
+		await button(section).click();
+		await page.getByTitle(`Add ${name}`, { exact: true }).click();
+		await label("Composition name").fill(name);
+		await label("Composition name").press("Enter");
+	}
 	await page.goto("http://127.0.0.1:4286/lab");
 	await page
 		.getByText(/Draw calls/)
 		.first()
 		.waitFor();
 	await button("Pause").click();
-	await label("Showcase").selectOption("Glacial Judgment");
+	await open("Presets", "Glacial Judgment");
 	await page.waitForTimeout(500);
 	await page.screenshot({ path: "test-results/lab/lab.png" });
 	const canvas = page.locator("canvas");
@@ -45,12 +57,10 @@ try {
 		steps: 6,
 	});
 	await page.mouse.up();
-	const names = await label("Showcase")
-		.locator("option:not([disabled])")
-		.allTextContents();
+	const names = await items.locator("span").allTextContents();
 	assert.equal(names.length, 5);
 	for (const name of names) {
-		await label("Showcase").selectOption(name);
+		await open("Presets", name);
 		await label("Time").evaluate((el) => {
 			const set = Object.getOwnPropertyDescriptor(
 				HTMLInputElement.prototype,
@@ -62,9 +72,10 @@ try {
 		await page.waitForTimeout(180);
 		await page.screenshot({ path: `test-results/lab/${name}.png` });
 	}
-	await label("Primitive").selectOption("LightningBolt");
+	await open("Blocks", "LightningBolt");
 	await label("Seed").fill("473");
 	await label("Seed").press("Tab");
+	await tab("Layers").click();
 	await button("Add layer").click();
 	await button("Wireframe").click();
 	await button("Bounds").click();
@@ -76,7 +87,9 @@ try {
 	const doc = await save();
 	assert.equal(doc.layers.length, 2);
 	assert.equal(doc.layers[0].seed, 473);
-	await label("Primitive").selectOption("MagicCircle");
+	await open("Blocks", "MagicCircle");
+	await button("Undo").click();
+	await button("Undo").click();
 	await page.locator("input[type=file]").setInputFiles({
 		name: "composition.json",
 		buffer: Buffer.from(JSON.stringify(doc)),

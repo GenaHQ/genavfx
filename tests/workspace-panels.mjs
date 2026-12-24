@@ -37,7 +37,7 @@ try {
 						".html";
 			await page.goto(new URL(path, import.meta.url).href);
 			if (tab === "Lab") {
-				for (const name of ["Layers", "Properties", "Timeline"])
+				for (const name of ["Library", "Properties", "Timeline"])
 					await fold(button(name));
 			} else if (tab === "VFX") {
 				const effects = page.getByTitle("Effects", { exact: true });

@@ -34,6 +34,7 @@ try {
 	});
 	const button = (name) => page.getByRole("button", { name, exact: true });
 	const label = (name) => page.getByLabel(name, { exact: true });
+	const tab = (name) => page.getByRole("tab", { name, exact: true });
 	const layers = page.locator(".lab-list button");
 	const dialog = page.getByRole("dialog");
 	const number = async (name) => Number(await label(name).inputValue());
@@ -98,12 +99,21 @@ try {
 	await button("Pause").click();
 	await shot("opened");
 
+	// A click on the tracks goes to that time, below the ruler too.
+	const tracks = await page.locator("#lab-tracks").boundingBox();
+	const ruler = await label("Time").boundingBox();
+	await page.mouse.click(ruler.x + ruler.width * 0.7, tracks.y + 120);
+	const at =
+		(await number("Time")) / Number(await label("Time").getAttribute("max"));
+	assert(Math.abs(at - 0.7) < 0.02, `the click went to ${at}`);
+
 	// A new composition is empty. Nothing was changed, so nothing is asked.
 	await button("New").click();
 	assert.equal(await dialog.count(), 0);
 	assert.equal(await label("Composition name").inputValue(), "Untitled");
 	assert.equal(await layers.count(), 0);
 	assert(await page.getByText(/No layers yet/).isVisible());
+	await tab("Layers").click();
 	for (const name of ["Save", "Play", "Remove", "Undo", "Redo", "Move"])
 		assert(await button(name).isDisabled(), `${name} without layers`);
 	await shot("new");
@@ -211,7 +221,7 @@ try {
 	await shot("discard");
 	await page.keyboard.press("Escape");
 	await kept();
-	await label("Primitive").selectOption("MagicCircle");
+	await button("New").click();
 	await button("Keep editing").click();
 	await kept();
 	const download = page.waitForEvent("download");
@@ -225,6 +235,7 @@ try {
 	);
 	await button("New").click();
 	assert.equal(await layers.count(), 0, "saved work opens the next at once");
+	await tab("Layers").click();
 	await button("Add layer").click();
 	const input = page.locator("input[type=file]");
 	await input.setInputFiles({
@@ -242,14 +253,12 @@ try {
 	});
 	await button("Discard changes").click();
 	await kept();
-	await label("Showcase").selectOption("Glacial Judgment");
-	assert.equal(
-		await label("Composition name").inputValue(),
-		"Glacial Judgment",
-	);
+	await button("New").click();
+	assert.equal(await label("Composition name").inputValue(), "Untitled");
 
 	// The last layer can go, and comes back.
-	await label("Primitive").selectOption("MagicCircle");
+	await tab("Layers").click();
+	await button("Add layer").click();
 	await button("Remove").click();
 	assert.equal(await layers.count(), 0);
 	await button("Undo").click();

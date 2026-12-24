@@ -3,7 +3,11 @@ import {
 	DepthTexture,
 	GridHelper,
 	OrthographicCamera,
+	Plane,
+	Raycaster,
 	Scene,
+	Vector2,
+	Vector3,
 	WebGLRenderer,
 	WebGLRenderTarget,
 } from "three";
@@ -134,6 +138,31 @@ export class LabRenderer {
 	/** Outline the instances of one snapshot from the next render on, or clear the outline with null. */
 	outline(frame: Float32Array | null) {
 		this.handles.outline(frame);
+	}
+
+	/**
+	 * Find the point of the ground, where Y is 0, under a point of the page.
+	 * @param x Horizontal client coordinate, as in a pointer event.
+	 * @param y Vertical client coordinate.
+	 * @returns World X and Z, or null where the view does not reach the ground.
+	 */
+	ground(x: number, y: number): [number, number] | null {
+		const box = this.renderer.domElement.getBoundingClientRect();
+		const ray = new Raycaster();
+		ray.setFromCamera(
+			new Vector2(
+				(2 * (x - box.left)) / box.width - 1,
+				1 - (2 * (y - box.top)) / box.height,
+			),
+			this.camera,
+		);
+		const at = ray.ray.intersectPlane(
+			new Plane(new Vector3(0, 1, 0)),
+			new Vector3(),
+		);
+		return at && at.distanceTo(this.camera.position) < this.camera.far
+			? [at.x, at.z]
+			: null;
 	}
 
 	/**

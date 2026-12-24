@@ -20,7 +20,7 @@
     "combat": "vite examples/three-combat --port 4287 --strictPort",
     "character": "vite examples/three-character --port 4288 --strictPort",
     "test-workspaces": "node tests/workspaces.mjs && node tests/scenes.mjs",
-    "test-lab": "node tests/lab-ui.mjs && node tests/lab-editing.mjs && node tests/laboratory.mjs",
+    "test-lab": "node tests/lab-ui.mjs && node tests/lab-editing.mjs && node tests/lab-library.mjs && node tests/laboratory.mjs",
     "benchmark-lab": "node tests/laboratory.mjs --benchmark",
     "test-combat": "node tests/combat.mjs && node tests/combo.mjs && node tests/fight-plans.mjs",
     "test-character": "node tests/character.mjs",

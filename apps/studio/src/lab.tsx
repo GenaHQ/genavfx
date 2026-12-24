@@ -12,18 +12,22 @@ import { LabBar } from "./lab-bar";
 import { LabDiscardDialog } from "./lab-discard-dialog";
 import { Properties } from "./lab-layer-inspector";
 import { LayerSidebar } from "./lab-layer-sidebar";
-import { LabPanel } from "./lab-panel";
+import { insertItem, type LibraryItem } from "./lab-library";
+import { LibraryList } from "./lab-library-list";
+import { LabPropertiesPanel } from "./lab-panel";
 import { LabDeck, LabStage } from "./lab-preview-stage";
+import { type LabSide, LabSidePanel } from "./lab-side-panel";
 import { LabStageToolbar } from "./lab-stage-toolbar";
 import type { View } from "./lab-view-helpers";
 import type { LabPanels } from "./lab-view-toolbar";
 import { showcases } from "./showcases";
+import { useLabDrop } from "./use-lab-drop";
+import { useLabFx } from "./use-lab-fx";
 import { useLabHistory } from "./use-lab-history";
 import { useLabPreviewPlayback } from "./use-lab-preview-playback";
 import { useLabShortcuts } from "./use-lab-shortcuts";
 import { type LabTool, useLabStageTools } from "./use-lab-stage-tools";
 import { WorkspaceNav } from "./workspace-nav";
-import "./lab.css";
 
 export function Lab() {
 	const { doc, index, edit, move, select, replace, saved, ...history } =
@@ -40,11 +44,20 @@ export function Lab() {
 		copies: 1,
 	});
 	const [panels, setPanels] = useState<LabPanels>({
-		layers: true,
+		library: true,
 		properties: true,
 		tracks: true,
 	});
+	const [side, turn] = useState<LabSide>("Library");
+	const [dragged, drag] = useState<LibraryItem | null>(null);
+	const fx = useLabFx();
 	const playback = useLabPreviewPlayback({ doc, view, report, revision });
+	const insert = (
+		item: LibraryItem,
+		start: number,
+		shift?: readonly [number, number],
+	) => edit(insertItem(item, start, shift));
+	const drop = useLabDrop({ item: dragged, insert, playback });
 	const choose = useLabStageTools({
 		doc,
 		index,
@@ -64,8 +77,10 @@ export function Lab() {
 		replace(next);
 		bump((n) => n + 1);
 		report("");
-		// An empty composition starts in the Layers panel.
-		if (!next.layers.length) setPanels((now) => ({ ...now, layers: true }));
+		// An empty composition starts in the Library.
+		if (next.layers.length) return;
+		setPanels((now) => ({ ...now, library: true }));
+		turn("Library");
 	}
 	/** Open a composition, after asking when that would drop unsaved changes. */
 	function request(next: DocumentVFX) {
@@ -121,7 +136,7 @@ export function Lab() {
 		bump((n) => n + 1);
 	}
 	return (
-		<main className="frame lab">
+		<main className={`frame lab${dragged ? " lab-dragging" : ""}`}>
 			<WorkspaceNav current="Lab" />
 			<div className="frame-body">
 				<LabBar
@@ -140,30 +155,50 @@ export function Lab() {
 					canSave={layers.length > 0}
 				/>
 				<div className="frame-work">
-					<LabPanel
-						title="Layers"
+					<LabSidePanel
+						side={side}
+						turn={turn}
 						detail={`${layers.length} / 64`}
-						open={panels.layers}
-						close={() => setPanels({ ...panels, layers: false })}
+						open={panels.library}
+						close={() => setPanels({ ...panels, library: false })}
 					>
-						<LayerSidebar
-							doc={doc}
-							index={index}
-							select={choose}
-							open={request}
-							add={add}
-							remove={remove}
-						/>
-					</LabPanel>
-					<LabStage doc={doc} playback={playback} background={view.background}>
+						{{
+							Library: (
+								<LibraryList
+									doc={doc}
+									fx={fx}
+									save={() => {
+										fx.save(doc);
+										saved();
+									}}
+									add={(item) => insert(item, playback.clock.current.time)}
+									drag={drag}
+								/>
+							),
+							Layers: (
+								<LayerSidebar
+									doc={doc}
+									index={index}
+									select={choose}
+									add={add}
+									remove={remove}
+								/>
+							),
+						}}
+					</LabSidePanel>
+					<LabStage
+						doc={doc}
+						playback={playback}
+						drop={drop}
+						background={view.background}
+					>
 						<LabStageToolbar
 							tool={tool}
 							setTool={setTool}
 							empty={!layers.length}
 						/>
 					</LabStage>
-					<LabPanel
-						title="Properties"
+					<LabPropertiesPanel
 						detail={layer?.kind ?? ""}
 						open={panels.properties}
 						close={() => setPanels({ ...panels, properties: false })}
@@ -187,9 +222,14 @@ export function Lab() {
 								}
 							/>
 						)}
-					</LabPanel>
+					</LabPropertiesPanel>
 				</div>
-				<LabDeck doc={doc} playback={playback} tracks={panels.tracks} />
+				<LabDeck
+					doc={doc}
+					playback={playback}
+					drop={drop}
+					tracks={panels.tracks}
+				/>
 			</div>
 			{waiting && (
 				<LabDiscardDialog

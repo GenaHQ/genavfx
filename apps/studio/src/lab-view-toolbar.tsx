@@ -4,7 +4,7 @@ import {
 	Box,
 	BoxSelect,
 	Grid3X3,
-	Layers,
+	LibraryBig,
 	ListVideo,
 	SlidersHorizontal,
 } from "lucide-react";
@@ -12,12 +12,12 @@ import type { ReactNode } from "react";
 import type { View } from "./lab-view-helpers";
 
 export type LabPanels = {
-	layers: boolean;
+	library: boolean;
 	properties: boolean;
 	tracks: boolean;
 };
 const toggles = [
-	["Layers", "layers", Layers],
+	["Library", "library", LibraryBig],
 	["Properties", "properties", SlidersHorizontal],
 	["Timeline", "tracks", ListVideo],
 ] as const;
