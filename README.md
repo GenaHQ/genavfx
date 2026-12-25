@@ -6,6 +6,29 @@
 
 GenaVFX is a local procedural VFX runtime with a Studio for browsing and tuning effects. Thirty original presets run through one Rust simulation compiled to WebAssembly. The simulation outputs plain numeric packets, so the same effect plays in Three.js, in PixiJS and in an offscreen native wgpu prototype, or exports as a transparent sprite sheet. Everything runs on your machine, without a service, an account or telemetry. This is pre-release software. The SDK packages are [on npm](https://www.npmjs.com/~genavfx) as an alpha.
 
+<p align="center"><img src="docs/media/showcase-hero.webp" alt="Four summoned ultimates in the Scenes workspace: a dragon of fire flies across a temple court at an armored hero, a phoenix swoops out of a pillar of fire, a great bird stoops between a sun and a moon above a ring of rune stones, and a white tiger leaps over its caster" width="100%"></p>
+
+## Effects in motion
+
+Every clip here is recorded from the apps and examples in this repository.
+
+### Summoned ultimates
+
+33 ultimates call a form that is sculpted in code, with its own bones and surface shaders. The scenes Celestial Court and Astral Altar show 19 of them in duels, either fighter can cast them in Combat, and the Effects library of the Studio plays them without fighters. The [Combat guide](docs/guides/combat.md) describes all 33.
+
+| Myriad Swords | Black Tortoise | Thunder Suanni |
+|:-:|:-:|:-:|
+| ![Myriad Swords: rings of swords form behind the caster in a temple court and pour onto the target](docs/media/showcase-myriad-swords.webp) | ![Black Tortoise: a green tortoise with a snake on its shell walks across the temple court toward the other hero](docs/media/showcase-black-tortoise.webp) | ![Thunder Suanni: a golden lion gallops across a ring of rune stones under the stars](docs/media/showcase-thunder-suanni.webp) |
+| **Divine Willow** | **Six Realms Wheel** | **Heavenly Tribulation** |
+| ![Divine Willow: a willow with glowing shoots rises over the target](docs/media/showcase-divine-willow.webp) | ![Six Realms Wheel: floating worlds turn on a chained wheel around the target](docs/media/showcase-six-realms-wheel.webp) | ![Heavenly Tribulation: a storm opens above the target and lightning comes down](docs/media/showcase-heavenly-tribulation.webp) |
+
+### Workspaces
+
+| Studio | [Combat](docs/guides/combat.md) | Survival |
+|:-:|:-:|:-:|
+| ![Studio: summoned forms play one after another in the viewport, chosen from the effect library below it](docs/media/showcase-studio.webp) | ![Combat in Cinema: a dragon and a phoenix of fire meet between two fighters](docs/media/showcase-combat.webp) | ![Survival: a hero casts the Imperial Dragon ultimate among enemies in the arena, seen from above](docs/media/showcase-survival.webp) |
+| Browse and play 143 effects | 59 techniques, combos and editable Fight Plans | Six heroes, 47 ultimates and six waves |
+
 ![GenaVFX Studio with the Ember Arc fire effect in the viewport, the timeline below it and the effect catalog along the bottom](docs/media/studio.jpg)
 
 | Lab editor | Character example |
@@ -13,6 +36,16 @@ GenaVFX is a local procedural VFX runtime with a Studio for browsing and tuning 
 | ![Lab editing the Celestial Rebirth showcase: the library on the left, layered magic circles and a glowing dome in the center, layer properties on the right](docs/media/lab-editor.jpg) | ![Character example: a 3D character in a wide hat and layered clothes thrusts its right hand forward while the Ember Arc effect follows the hand](docs/media/character.jpg) |
 
 ![Contact sheet of the five Lab showcases, one per row, each sampled at 10, 30, 50, 70 and 90 percent of its timeline: Solar Rupture, Glacial Judgment, Tempest Fang, Astral Singularity and Celestial Rebirth](docs/media/lab-showcases.jpg)
+
+### Examples
+
+Each example is a small app for one family of effects. The table under **Apps and examples** lists what each one shows and how to run it.
+
+| [Skills](docs/guides/skill-effects.md) | [Parcel](docs/guides/parcel.md) | [Temporal](docs/guides/temporal-effects.md) | [Mechanical](docs/guides/mechanical.md) |
+|:-:|:-:|:-:|:-:|
+| ![Skills: combat effects go off in a crowded fight on a green field, seen from above](docs/media/showcase-skills.webp) | ![Parcel: a pile of cardboard parcels opens and then turns to glass](docs/media/showcase-parcel.webp) | ![Temporal: a rider speeds along a track through a ring portal, with speed streaks](docs/media/showcase-temporal.webp) | ![Mechanical: the sequence of effects runs on a bench](docs/media/showcase-mechanical.webp) |
+| **[Attached effects](docs/guides/attached-effects.md)** | **[Planet](docs/guides/planets.md)** | **[Drawing](docs/guides/strokes.md)** | **[Particles](docs/guides/particles.md)** |
+| ![Attached effects: a plume follows a spinning nozzle, then arcs jump between two moving points](docs/media/showcase-attached.webp) | ![Planet: a small planet with a moving ocean, then a waterfall](docs/media/showcase-planet.webp) | ![Drawing: a rune draws itself in glowing ink, then butterflies fly along a path](docs/media/showcase-drawing.webp) | ![Particles: particle presets play in a small room that turns](docs/media/showcase-particles.webp) |
 
 ## Try it
 
