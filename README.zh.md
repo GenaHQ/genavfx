@@ -6,6 +6,29 @@
 
 GenaVFX 是一个在本地运行的程序化特效（VFX）运行时，附带用于浏览和调节特效的 Studio。三十个原创预设都通过同一套编译为 WebAssembly 的 Rust 模拟运行。模拟只输出纯数值数据包，因此同一个特效既可以在 Three.js、PixiJS 和离屏的原生 wgpu 原型中播放，也可以导出为透明背景的精灵图（sprite sheet）。一切都在你自己的机器上运行，不需要任何服务或账号，也不收集遥测数据。这是预发布软件。SDK 软件包已作为 alpha 版本[发布到 npm](https://www.npmjs.com/~genavfx)。
 
+<p align="center"><img src="docs/media/showcase-hero.webp" alt="Scenes 工作区中的四种召唤技能：一条火龙飞过殿前广场扑向身披盔甲的英雄，一只凤凰从火柱中俯冲而下，一只巨鸟在符文石阵上空的日月之间俯冲，一只白虎从施法者头顶跃过" width="100%"></p>
+
+## 动态效果
+
+这里的每段动画都录制自本仓库中的应用和示例。
+
+### 召唤技能
+
+33 种终极技能会召唤一个用代码雕塑的形体，带有自己的骨骼和表面着色器。场景 Celestial Court 和 Astral Altar 在对决中展示其中 19 种，在 Combat 中双方角色都可以施放它们，Studio 的 Effects 库则在没有角色的情况下播放它们。[Combat 指南](docs/guides/combat.md)介绍了全部 33 种。
+
+| Myriad Swords | Black Tortoise | Thunder Suanni |
+|:-:|:-:|:-:|
+| ![Myriad Swords：殿前广场上，剑环在施法者身后成形，然后倾泻到目标身上](docs/media/showcase-myriad-swords.webp) | ![Black Tortoise：一只背上盘着蛇的绿色巨龟穿过殿前广场，走向另一位英雄](docs/media/showcase-black-tortoise.webp) | ![Thunder Suanni：一头金色狮子在星空下奔过符文石阵](docs/media/showcase-thunder-suanni.webp) |
+| **Divine Willow** | **Six Realms Wheel** | **Heavenly Tribulation** |
+| ![Divine Willow：一棵枝条发光的柳树在目标上方升起](docs/media/showcase-divine-willow.webp) | ![Six Realms Wheel：悬浮的世界在带锁链的轮盘上围绕目标转动](docs/media/showcase-six-realms-wheel.webp) | ![Heavenly Tribulation：目标上空风暴开启，雷电落下](docs/media/showcase-heavenly-tribulation.webp) |
+
+### 工作区
+
+| Studio | [Combat](docs/guides/combat.md) | Survival |
+|:-:|:-:|:-:|
+| ![Studio：从下方的特效库中选出的召唤形体在视口中依次播放](docs/media/showcase-studio.webp) | ![Cinema 视角下的 Combat：一条火龙和一只火凤凰在两名角色之间相撞](docs/media/showcase-combat.webp) | ![Survival：俯视视角下，一位英雄在竞技场的敌群中施放终极技能 Imperial Dragon](docs/media/showcase-survival.webp) |
+| 浏览和播放 143 个效果 | 59 种招式、连招和可编辑的 Fight Plans | 六位英雄、47 种终极技能和六波敌人 |
+
 ![GenaVFX Studio：视口中是 Ember Arc 火焰特效，其下方是时间轴，最底部是特效目录](docs/media/studio.jpg)
 
 | Lab 编辑器 | Character 示例 |
@@ -13,6 +36,16 @@ GenaVFX 是一个在本地运行的程序化特效（VFX）运行时，附带用
 | ![Lab 正在编辑 Celestial Rebirth 展示作品：左侧是素材库，中央是多层魔法阵和发光穹顶，右侧是图层属性](docs/media/lab-editor.jpg) | ![Character 示例：一个头戴宽檐斗笠、身着多层服装的 3D 角色向前推出右手，Ember Arc 特效跟随手部移动](docs/media/character.jpg) |
 
 ![五个 Lab 展示作品的缩略图总览，每行一个，分别在时间轴的 10%、30%、50%、70% 和 90% 处采样：Solar Rupture、Glacial Judgment、Tempest Fang、Astral Singularity 和 Celestial Rebirth](docs/media/lab-showcases.jpg)
+
+### 示例
+
+每个示例都是针对一类特效的小应用。**应用与示例**一节的表格列出了每个示例的内容和运行方法。
+
+| [Skills](docs/guides/skill-effects.md) | [Parcel](docs/guides/parcel.md) | [Temporal](docs/guides/temporal-effects.md) | [Mechanical](docs/guides/mechanical.md) |
+|:-:|:-:|:-:|:-:|
+| ![Skills：俯视视角下，战斗特效在绿色场地上的混战中接连释放](docs/media/showcase-skills.webp) | ![Parcel：一堆纸箱包裹打开，然后变成玻璃](docs/media/showcase-parcel.webp) | ![Temporal：一名骑行者沿赛道冲过环形传送门，带有速度线](docs/media/showcase-temporal.webp) | ![Mechanical：一组特效序列在工作台上运行](docs/media/showcase-mechanical.webp) |
+| **[Attached effects](docs/guides/attached-effects.md)** | **[Planet](docs/guides/planets.md)** | **[Drawing](docs/guides/strokes.md)** | **[Particles](docs/guides/particles.md)** |
+| ![Attached effects：尾焰跟随旋转的喷嘴，随后电弧在两个移动点之间跳动](docs/media/showcase-attached.webp) | ![Planet：一颗小行星上先是流动的海洋，然后是瀑布](docs/media/showcase-planet.webp) | ![Drawing：一个符文用发光的墨迹自行绘出，随后蝴蝶沿路径飞行](docs/media/showcase-drawing.webp) | ![Particles：粒子预设在一个旋转的小房间中播放](docs/media/showcase-particles.webp) |
 
 ## 快速体验
 
@@ -41,6 +74,10 @@ bun run dev
 | [Planet](docs/guides/planets.md) | 小行星上的海洋、河流、瀑布、摇曳和生长的植物、云、光晕、光束和粒子，带滑块 | `bun run planet`（端口 4292） | 无。`bun run build-examples` 生成常规的 Web 构建 |
 | [Drawing](docs/guides/strokes.md) | 实时墨迹、线帽、虚线、显现、溶解、符文、激光、沿路径的特效，以及蝴蝶、鱼和萤火虫的[群体](docs/guides/swarms.md) | `bun run drawing`（端口 4293） | 无。`bun run build-examples` 生成常规的 Web 构建 |
 | [Attached effects](docs/guides/attached-effects.md) | 运动部件上的特效：旋转喷嘴的尾焰、可更换的挂点、接触尘雾、气泡尾迹，以及两个移动点之间的电弧 | `bun run attached`（端口 4297） | 无。`bun run build-examples` 生成常规的 Web 构建 |
+| [Mechanical](docs/guides/mechanical.md) | 工作台上按材质区分的撞击、沿路径的脉冲、弹簧、铃铛、气流、磁场、光束、水花、尾波和拖尾，并附一段可跳转、可放慢的序列 | `bun run mechanical`（端口 4294） | 无。`bun run build-examples` 生成常规的 Web 构建 |
+| [Temporal](docs/guides/temporal-effects.md) | 速度线、飘带、冲刺、残影、时钟碎片、传送门、碎裂的地面、换装扫光、脚步扬尘和空气效果，围绕一段可倒放、跳转和平移的骑行 | `bun run temporal`（端口 4296） | 无。`bun run build-examples` 生成常规的 Web 构建 |
+| [Skills](docs/guides/skill-effects.md) | 俯视视角的战斗特效：斩击、光环、闪电、撞击、火焰、冰霜、光束、投射物、地面区域、护盾、预警和灵气，可逐个播放，也可在混战中观看 | `bun run skills`（端口 4298） | 无。`bun run build-examples` 生成常规的 Web 构建 |
+| [Parcel](docs/guides/parcel.md) | 一堆会变成玻璃、摇晃并打开的纸箱包裹，带有碎屑、胶带、泡沫填充粒、爱心和爪印 | `bun run parcel`（端口 4299） | 无。`bun run build-examples` 生成常规的 Web 构建 |
 | [three-minimal](examples/three-minimal/src/main.ts) | 最精简的 Three.js 集成 | `bun x vite examples/three-minimal` | 无。`bun run build-examples` 生成常规的 Web 构建 |
 | [pixi-minimal](examples/pixi-minimal/src/main.ts) | 最精简的 PixiJS 集成 | `bun x vite examples/pixi-minimal` | 无。`bun run build-examples` 生成常规的 Web 构建 |
 

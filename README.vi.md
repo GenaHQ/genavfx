@@ -6,6 +6,29 @@
 
 GenaVFX là runtime tạo hiệu ứng hình ảnh (VFX) theo thủ tục, chạy cục bộ, kèm Studio để duyệt và tinh chỉnh hiệu ứng. Ba mươi preset gốc cùng chạy qua một phần mô phỏng viết bằng Rust và biên dịch sang WebAssembly. Phần mô phỏng chỉ xuất ra các gói dữ liệu số (packet), nên cùng một hiệu ứng có thể phát trong Three.js, PixiJS và bản thử nghiệm wgpu native kết xuất ngoài màn hình, hoặc xuất thành sprite sheet nền trong suốt. Mọi thứ chạy trên máy của bạn, không cần dịch vụ hay tài khoản và không gửi dữ liệu sử dụng. Đây là phần mềm trước phát hành. Các package SDK đã có [trên npm](https://www.npmjs.com/~genavfx) dưới dạng bản alpha.
 
+<p align="center"><img src="docs/media/showcase-hero.webp" alt="Bốn tuyệt kỹ triệu hồi trong chế độ Scenes: một con rồng lửa bay ngang sân đền về phía một nhân vật mặc giáp, một con phượng hoàng lao xuống từ cột lửa, một con chim lớn bổ xuống giữa mặt trời và mặt trăng phía trên vòng đá khắc rune, và một con hổ trắng nhảy qua người tung chiêu" width="100%"></p>
+
+## Hiệu ứng khi chuyển động
+
+Mọi clip ở đây đều được quay từ các ứng dụng và ví dụ trong repository này.
+
+### Tuyệt kỹ triệu hồi
+
+33 tuyệt kỹ triệu hồi một hình khối được tạo hình bằng mã, có xương và shader bề mặt riêng. Hai cảnh Celestial Court và Astral Altar trình diễn 19 tuyệt kỹ trong số đó qua các trận đấu tay đôi, cả hai đấu sĩ đều tung được chúng trong Combat, còn thư viện Effects của Studio phát chúng mà không có đấu sĩ. [Hướng dẫn Combat](docs/guides/combat.md) mô tả đủ 33 tuyệt kỹ.
+
+| Myriad Swords | Black Tortoise | Thunder Suanni |
+|:-:|:-:|:-:|
+| ![Myriad Swords: các vòng kiếm hiện ra sau lưng người tung chiêu trên sân đền rồi trút xuống mục tiêu](docs/media/showcase-myriad-swords.webp) | ![Black Tortoise: một con rùa xanh có rắn trên mai bước ngang sân đền về phía nhân vật còn lại](docs/media/showcase-black-tortoise.webp) | ![Thunder Suanni: một con sư tử vàng phi qua vòng đá khắc rune dưới trời sao](docs/media/showcase-thunder-suanni.webp) |
+| **Divine Willow** | **Six Realms Wheel** | **Heavenly Tribulation** |
+| ![Divine Willow: một cây liễu với các nhánh phát sáng vươn lên phía trên mục tiêu](docs/media/showcase-divine-willow.webp) | ![Six Realms Wheel: các thế giới lơ lửng quay trên một bánh xe có xích quanh mục tiêu](docs/media/showcase-six-realms-wheel.webp) | ![Heavenly Tribulation: một cơn bão mở ra phía trên mục tiêu và sét giáng xuống](docs/media/showcase-heavenly-tribulation.webp) |
+
+### Các chế độ
+
+| Studio | [Combat](docs/guides/combat.md) | Survival |
+|:-:|:-:|:-:|
+| ![Studio: các hình khối triệu hồi lần lượt phát trong khung xem, được chọn từ thư viện hiệu ứng bên dưới](docs/media/showcase-studio.webp) | ![Combat ở chế độ Cinema: một con rồng lửa và một con phượng hoàng lửa chạm nhau giữa hai đấu sĩ](docs/media/showcase-combat.webp) | ![Survival: một nhân vật tung tuyệt kỹ Imperial Dragon giữa bầy quái trong đấu trường, nhìn từ trên xuống](docs/media/showcase-survival.webp) |
+| Duyệt và phát 143 hiệu ứng | 59 đòn đánh, combo và Fight Plans chỉnh sửa được | Sáu nhân vật, 47 tuyệt kỹ và sáu đợt quái |
+
 ![GenaVFX Studio với hiệu ứng lửa Ember Arc trong khung xem, timeline ngay bên dưới và danh mục hiệu ứng ở dưới cùng](docs/media/studio.jpg)
 
 | Trình chỉnh sửa Lab | Ví dụ Character |
@@ -13,6 +36,16 @@ GenaVFX là runtime tạo hiệu ứng hình ảnh (VFX) theo thủ tục, chạ
 | ![Lab đang chỉnh showcase Celestial Rebirth: thư viện ở bên trái, các vòng phép nhiều lớp và mái vòm phát sáng ở giữa, thuộc tính của layer ở bên phải](docs/media/lab-editor.jpg) | ![Ví dụ Character: một nhân vật 3D đội nón rộng, mặc trang phục nhiều lớp, đẩy tay phải ra trước, hiệu ứng Ember Arc đi theo bàn tay](docs/media/character.jpg) |
 
 ![Bảng ảnh năm showcase của Lab, mỗi hàng một showcase, chụp tại 10, 30, 50, 70 và 90 phần trăm timeline: Solar Rupture, Glacial Judgment, Tempest Fang, Astral Singularity và Celestial Rebirth](docs/media/lab-showcases.jpg)
+
+### Ví dụ
+
+Mỗi ví dụ là một ứng dụng nhỏ dành cho một nhóm hiệu ứng. Bảng trong mục **Ứng dụng và ví dụ** cho biết mỗi ví dụ có gì và cách chạy.
+
+| [Skills](docs/guides/skill-effects.md) | [Parcel](docs/guides/parcel.md) | [Temporal](docs/guides/temporal-effects.md) | [Mechanical](docs/guides/mechanical.md) |
+|:-:|:-:|:-:|:-:|
+| ![Skills: các hiệu ứng chiến đấu nổ ra trong một trận đánh đông đúc trên nền cỏ xanh, nhìn từ trên xuống](docs/media/showcase-skills.webp) | ![Parcel: một chồng kiện hàng bìa các-tông mở ra rồi hóa thành kính](docs/media/showcase-parcel.webp) | ![Temporal: một người lướt dọc đường chạy qua một cổng tròn, kèm vệt tốc độ](docs/media/showcase-temporal.webp) | ![Mechanical: chuỗi hiệu ứng chạy trên một bàn thử](docs/media/showcase-mechanical.webp) |
+| **[Attached effects](docs/guides/attached-effects.md)** | **[Planet](docs/guides/planets.md)** | **[Drawing](docs/guides/strokes.md)** | **[Particles](docs/guides/particles.md)** |
+| ![Attached effects: luồng phụt bám theo một vòi đang xoay, rồi tia điện nhảy giữa hai điểm di chuyển](docs/media/showcase-attached.webp) | ![Planet: một hành tinh nhỏ có đại dương chuyển động, rồi một thác nước](docs/media/showcase-planet.webp) | ![Drawing: một rune tự vẽ ra bằng nét mực phát sáng, rồi bướm bay dọc theo đường vẽ](docs/media/showcase-drawing.webp) | ![Particles: các preset hạt phát trong một căn phòng nhỏ đang xoay](docs/media/showcase-particles.webp) |
 
 ## Dùng thử
 
@@ -41,6 +74,10 @@ Truy cập http://localhost:4285 và nhấn Ctrl+C để dừng.
 | [Planet](docs/guides/planets.md) | Đại dương, sông, thác nước, cây đung đưa và mọc lên, mây, quầng sáng, chùm sáng và hạt trên một hành tinh nhỏ, có thanh trượt | `bun run planet` (cổng 4292) | Không có. `bun run build-examples` tạo bản build web thông thường |
 | [Drawing](docs/guides/strokes.md) | Nét mực vẽ trực tiếp, đầu nét, nét đứt, hiện dần, tan biến, rune, laser, hiệu ứng dọc theo đường vẽ, và [bầy đàn](docs/guides/swarms.md) bướm, cá, đom đóm | `bun run drawing` (cổng 4293) | Không có. `bun run build-examples` tạo bản build web thông thường |
 | [Attached effects](docs/guides/attached-effects.md) | Hiệu ứng trên bộ phận chuyển động: luồng phụt từ vòi đang xoay, điểm gắn thay được, bụi khi va chạm, vệt bọt khí và tia điện giữa hai điểm di chuyển | `bun run attached` (cổng 4297) | Không có. `bun run build-examples` tạo bản build web thông thường |
+| [Mechanical](docs/guides/mechanical.md) | Va chạm theo vật liệu, xung chạy dọc đường ống, lò xo, chuông, luồng khí, từ trường, chùm sáng, nước bắn, vệt sóng và vệt chuyển động trên một bàn thử, với chuỗi phát tua và làm chậm được | `bun run mechanical` (cổng 4294) | Không có. `bun run build-examples` tạo bản build web thông thường |
+| [Temporal](docs/guides/temporal-effects.md) | Vệt tốc độ, dải ruy băng, lướt nhanh, dư ảnh, mảnh đồng hồ, cổng dịch chuyển, mặt đất nứt vỡ, đổi trang phục, bụi chân và không khí quanh một chuyến đi có thể đảo ngược, tua và dịch chuyển | `bun run temporal` (cổng 4296) | Không có. `bun run build-examples` tạo bản build web thông thường |
+| [Skills](docs/guides/skill-effects.md) | Hiệu ứng chiến đấu nhìn từ trên xuống: nhát chém, vòng sáng, sét, va chạm, lửa, băng, chùm tia, đạn, vùng trên mặt đất, khiên, cảnh báo và hào quang, từng hiệu ứng một hoặc trong một trận đánh đông đúc | `bun run skills` (cổng 4298) | Không có. `bun run build-examples` tạo bản build web thông thường |
+| [Parcel](docs/guides/parcel.md) | Một chồng kiện hàng các-tông hóa thành kính, rung lắc và mở ra, với mảnh vụn, băng dính, hạt xốp, trái tim và dấu chân thú | `bun run parcel` (cổng 4299) | Không có. `bun run build-examples` tạo bản build web thông thường |
 | [three-minimal](examples/three-minimal/src/main.ts) | Cách tích hợp Three.js ngắn gọn nhất | `bun x vite examples/three-minimal` | Không có. `bun run build-examples` tạo bản build web thông thường |
 | [pixi-minimal](examples/pixi-minimal/src/main.ts) | Cách tích hợp PixiJS ngắn gọn nhất | `bun x vite examples/pixi-minimal` | Không có. `bun run build-examples` tạo bản build web thông thường |
 
