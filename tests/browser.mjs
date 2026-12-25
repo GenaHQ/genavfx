@@ -52,8 +52,9 @@ try {
 					y = Math.floor(i / 5) * 162;
 				ctx.drawImage(im, x, y, 220, 138);
 				const rgb = ctx.getImageData(x, y, 220, 138).data;
-				// The layered effects come first. Particle effects may be a few small specks.
-				const [bright, least] = i < 30 ? [100, 20] : [45, 8];
+				// 33 summoned skills and 30 layered effects come first. Particle
+				// effects may be a few small specks.
+				const [bright, least] = i < 63 ? [100, 20] : [45, 8];
 				let lit = 0;
 				for (let j = 0; j < rgb.length; j += 4)
 					if (Math.max(rgb[j], rgb[j + 1], rgb[j + 2]) > bright) lit++;
@@ -74,6 +75,15 @@ try {
 	);
 	assert.equal(catalog.count, 143);
 	assert.equal(catalog.distinct, 143);
+	// The strip starts at the summoned skills, although Ember Arc is open.
+	const strip = page.locator(".library");
+	const selected = strip.locator("[aria-pressed=true]");
+	assert.match(
+		await strip.locator("button").first().innerText(),
+		/Imperial Dragon/,
+	);
+	assert.match(await selected.innerText(), /Ember Arc/);
+	assert.equal(await strip.evaluate((e) => e.scrollLeft), 0);
 	const canvas = page.locator("canvas").first();
 	for (const name of [
 		"Ember Arc",
@@ -109,6 +119,13 @@ try {
 		console.log(name, lit);
 		assert(lit > 3000, name);
 	}
+	// It follows an effect that is not chosen in it.
+	await strip.evaluate((e) => e.scrollTo(0, 0));
+	await click("Undo");
+	await page.waitForFunction(
+		() => document.querySelector(".library").scrollLeft > 0,
+	);
+	await click("Redo");
 	await click("Pause");
 	await verifyOrbit(page, "browser");
 	await click("Tune");

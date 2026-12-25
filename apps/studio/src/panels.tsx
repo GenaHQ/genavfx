@@ -46,9 +46,14 @@ export function LibraryPanel({
 				.toLowerCase()
 				.includes(filter.toLowerCase()),
 		);
-	// Random and undo can pick an effect that is scrolled out of the strip.
+	// Random and undo can pick an effect that is scrolled out of the strip. The
+	// effect that the page opens with does not scroll it, so that it starts at
+	// the first ones.
 	const selected = current.id;
+	const shown = useRef(selected);
 	useEffect(() => {
+		if (shown.current === selected) return;
+		shown.current = selected;
 		strip.current
 			?.querySelector(`[data-effect="${CSS.escape(selected)}"]`)
 			?.scrollIntoView({ block: "nearest", inline: "nearest" });

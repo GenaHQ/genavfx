@@ -76,10 +76,11 @@ export const summons: SummonItem[] = ultimateSkills
 	}))
 	.slice(firstSummon);
 
+/** In the order of the filmstrip, which starts with the summoned skills. */
 export const library: LibraryEffect[] = [
+	...summons,
 	...presets,
 	...Object.values(particlePresets).map((document) => particleItem(document)),
-	...summons,
 ];
 
 export const tags = (effect: LibraryEffect): string[] =>

@@ -43,6 +43,11 @@ test("the library holds every bundled effect once", () => {
 	expect(new Set(library.map((e) => e.name)).size).toBe(library.length);
 });
 
+test("the library starts with the sculpted ultimates", () => {
+	expect(library.slice(0, summons.length)).toEqual(summons);
+	expect(library[summons.length]).toEqual(presets[0]);
+});
+
 test("the sculpted ultimates point at their skills", () => {
 	expect(summons.map((e) => e.name)).toEqual(ultimateSkills.slice(14));
 	for (const { name, ultimate } of summons)
