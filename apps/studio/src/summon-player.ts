@@ -27,6 +27,10 @@ const sizes: Record<string, number> = {
 	"black-tortoise": 0.68,
 	"dharma-colossus": 0.54,
 	"buddha-palm": 0.52,
+	"kun-peng": 0.52,
+	"divine-willow": 0.52,
+	"heavenly-tribulation": 0.45,
+	"ram-horn-palm": 0.56,
 };
 
 /** The canvas is transparent. Light must brighten what is behind it without making the canvas opaque. */

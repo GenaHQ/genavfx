@@ -10,6 +10,8 @@ export interface Puff {
 	/** Turn in radians and height relative to the width. */
 	spin?: number;
 	stretch?: number;
+	/** How far it thins out, from 0 to 1, for a viewer who looks down on it. A ceiling must not hide the ground. */
+	roof?: number;
 }
 
 /** Soft billboards of cloud, smoke and fire. Clear the pool, then add this frame's puffs. */
@@ -26,6 +28,11 @@ export function vapour(parent: T.Object3D) {
 		geometry.setAttribute(name, attribute);
 		return attribute;
 	});
+	const cover = new T.InstancedBufferAttribute(
+		new Float32Array(capacity),
+		1,
+	).setUsage(T.DynamicDrawUsage);
+	geometry.setAttribute("cover", cover);
 	const uniforms = { clock: { value: 0 }, opacity: { value: 1 } };
 	const mesh = new T.Mesh(
 		geometry,
@@ -37,10 +44,12 @@ export function vapour(parent: T.Object3D) {
 			blendSrc: T.OneFactor,
 			blendDst: T.OneMinusSrcAlphaFactor,
 			vertexShader: `
-attribute vec4 place,tone,trait;
+attribute vec4 place,tone,trait;attribute float cover;
 varying vec2 p;varying vec4 vTone,vTrait;
 void main(){
  p=position.xy;vTone=tone;vTrait=trait;
+ // The view-space depth of world up is the sine of the angle at which the camera looks down.
+ vTone.a*=1.-cover*smoothstep(.45,.75,viewMatrix[1].z);
  float c=cos(trait.z),s=sin(trait.z);
  vec2 q=vec2(p.x,p.y*trait.w)*place.w;
  vec4 v=modelViewMatrix*vec4(place.xyz,1.);
@@ -80,7 +89,7 @@ void main(){
 			count = geometry.instanceCount = 0;
 			uniforms.clock.value = clock;
 			uniforms.opacity.value = opacity;
-			for (const attribute of [place, tone, trait])
+			for (const attribute of [place, tone, trait, cover])
 				attribute.needsUpdate = true;
 		},
 		add(
@@ -88,13 +97,14 @@ void main(){
 			size: number,
 			color: number,
 			strength: number,
-			{ fire = 0, seed = 0, spin = 0, stretch = 1 }: Puff = {},
+			{ fire = 0, seed = 0, spin = 0, stretch = 1, roof = 0 }: Puff = {},
 		) {
 			if (count === capacity || size < 0.001 || strength < 0.004) return;
 			rgb.setHex(color, T.LinearSRGBColorSpace);
 			place.setXYZW(count, at.x, at.y, at.z, size);
 			tone.setXYZW(count, rgb.r, rgb.g, rgb.b, strength);
 			trait.setXYZW(count, fire, seed, spin, stretch);
+			cover.setX(count, roof);
 			geometry.instanceCount = ++count;
 		},
 	};

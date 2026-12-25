@@ -25,6 +25,32 @@ const lenses = [
 	[0.52, 0.16, -0.42, 2.72, 3.7], // dharma colossus
 	[-0.64, -0.36, 0.52, 2.35, 3.25], // myriad swords
 	[0.55, 0.12, -0.4, 2.85, 3.65], // buddha palm
+	[0.6, 0.24, -0.5, 2.75, 4], // kun peng
+	[0.64, 0.3, -0.5, 1.9, 2.95], // thunder suanni
+	[-0.58, -0.2, 0.46, 2.6, 3.6], // six realms wheel
+	[0.54, 0.16, -0.44, 2.5, 3.5], // bell of ages
+	[-0.56, -0.32, 0.5, 2.4, 3.55], // nine-leaf sword
+	[0.6, 0.26, -0.48, 1.9, 3.0], // mirrored selves
+	[-0.56, -0.22, 0.44, 2.75, 3.75], // divine willow
+	[0.5, 0.16, -0.4, 3.15, 4.2], // heavenly tribulation
+	[0.6, 0.22, -0.48, 2.0, 3.0], // repentant dragon palm
+	[0.58, 0.16, -0.42, 3.15, 4.3], // soaring dragon palm
+	[0.66, 0.3, -0.52, 1.6, 2.7], // field dragon palm
+	[-0.6, -0.24, 0.5, 2.35, 3.3], // wild goose palm
+	[-0.62, -0.3, 0.48, 2.2, 3.5], // hidden dragon palm
+	[0.62, 0.26, -0.5, 1.8, 3.0], // river dragon palm
+	[-0.58, -0.26, 0.46, 1.95, 2.9], // coiling dragon palm
+	[0.6, 0.2, -0.46, 2.7, 3.85], // abyss dragon palm
+	[-0.6, -0.2, 0.44, 2.2, 3.2], // twin dragon palm
+	[0.6, 0.24, -0.44, 2.25, 3.5], // tail sweep palm
+	[-0.6, -0.28, 0.4, 2.1, 3.3], // sudden dragon palm
+	[0.54, 0.14, -0.42, 2.6, 3.5], // six dragon palm
+	[-0.56, -0.2, 0.42, 3.0, 4.1], // cloud dragon palm
+	[0.6, 0.24, -0.46, 2.0, 3.0], // waning dragon palm
+	[-0.58, -0.22, 0.46, 2.3, 3.3], // warring dragon palm
+	[0.64, 0.28, -0.5, 1.8, 2.95], // frost dragon palm
+	[-0.62, -0.32, 0.5, 1.9, 2.9], // ram horn palm
+	[0.58, 0.2, -0.46, 2.75, 3.95], // quaking dragon palm
 ];
 const { smoothstep: ease, lerp } = M;
 export function ultimateShot(
@@ -40,7 +66,7 @@ export function ultimateShot(
 ) {
 	const [opening, release, end, lift, extent] = lenses[id];
 	const creature = id === 2 || id === 7 || id === 9;
-	const sky = id === 0 || id === 12 || id === 20;
+	const sky = id === 0 || id === 12 || id === 20 || id === 28;
 	// Sculpted forms tower over the fighters from the first beat to the last.
 	const giant = id >= 14;
 	const reveal = ease(p, 0.18, 0.43);

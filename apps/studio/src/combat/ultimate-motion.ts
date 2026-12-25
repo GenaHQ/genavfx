@@ -6,6 +6,29 @@ import type { Motion } from "./knight-motion";
 // The launch/contact keys belong to knight-motion and are never overwritten.
 type Pose = [number, number, number, number, number, number, number, number];
 type Skill = typeof import("@genavfx/combat").ultimateSkills[number];
+// The dragon palms share five ways to push with an open hand beside the weapon.
+const palms = {
+	thrust: [
+		[0.64, 0.1, -1.18, -0.24, 1.22, 0.54, -1.86, 0.3],
+		[0.7, 0.58, 0.72, 0.9, 1.36, -0.06, 0.34, 0.06],
+	],
+	low: [
+		[0.56, 0.44, -0.92, -0.12, 0.74, 0.56, -1.6, -0.3],
+		[0.66, 0.6, 0.66, 0.84, 0.94, -0.1, 0.4, -0.08],
+	],
+	lift: [
+		[0.6, 0.5, -0.6, 0.12, 0.7, 0.44, -0.84, -0.42],
+		[0.96, -0.2, 0.44, 0.62, 1.98, 0.02, 0.24, 1.02],
+	],
+	slam: [
+		[0.98, -0.24, -0.2, 0.16, 2.12, 0.3, -0.3, 1.5],
+		[0.58, 0.7, 0.3, 0.78, 0.64, 0.14, 0.12, -0.54],
+	],
+	sweep: [
+		[0.72, 0.26, -1.2, -0.18, 1.3, 0.56, -2, 0.36],
+		[0.76, 0.36, 1.14, 0.56, 1.3, -0.44, 1.66, 0.22],
+	],
+} satisfies Record<string, [Pose, Pose]>;
 const keys: Record<Skill, [Pose, Pose]> = {
 	"Heaven's Judgment": [
 		[0.96, -0.19, -0.26, 0.16, 2.03, 0.23, -0.18, 1.39],
@@ -91,7 +114,77 @@ const keys: Record<Skill, [Pose, Pose]> = {
 		[0.94, -0.21, -0.12, 0.24, 2.12, 0.29, -0.24, 1.44],
 		[0.61, 0.66, 0.33, 0.77, 0.71, 0.16, 0.12, -0.49],
 	],
+	"Kun Peng": [
+		[0.97, -0.22, -0.52, 0.02, 2.06, 0.38, -0.62, 1.63],
+		[0.68, 0.57, 0.72, 0.76, 1.12, -0.14, 0.52, -0.22],
+	],
+	"Thunder Suanni": [
+		[0.62, 0.52, -0.94, -0.1, 1.02, 0.55, -1.44, -0.12],
+		[0.8, 0.38, 0.88, 0.7, 1.5, -0.24, 1.02, 0.42],
+	],
+	"Six Realms Wheel": [
+		[0.84, -0.04, 0.66, 0.31, 1.62, -0.12, 0.84, 0.96],
+		[0.78, 0.3, -0.72, 0.52, 1.55, 0.5, -0.98, 0.3],
+	],
+	"Bell of Ages": [
+		[0.95, -0.18, 0.1, 0.36, 2.04, 0.2, 0.05, 1.36],
+		[0.6, 0.68, -0.06, 0.76, 0.66, 0.24, -0.1, -0.5],
+	],
+	"Nine-Leaf Sword": [
+		[0.88, -0.1, -0.7, 0.05, 1.86, 0.42, -1.08, 1.86],
+		[0.7, 0.5, 0.94, 0.66, 1.18, -0.32, 1.36, 0.02],
+	],
+	"Mirrored Selves": [
+		[0.74, 0.2, -1.02, -0.16, 1.44, 0.52, -1.7, 0.52],
+		[0.72, 0.52, 0.78, 0.78, 1.34, -0.16, 0.8, 0.12],
+	],
+	"Divine Willow": [
+		[0.94, -0.16, 0.34, 0.4, 1.96, 0.06, 0.26, 1.22],
+		[0.8, 0.28, -0.4, 0.72, 1.6, 0.34, -0.36, 0.5],
+	],
+	"Heavenly Tribulation": [
+		[0.98, -0.23, 0.06, 0.2, 2.14, 0.24, 0.02, 1.58],
+		[0.63, 0.64, 0.24, 0.74, 0.74, 0.18, 0.1, -0.46],
+	],
+	"Repentant Dragon Palm": palms.thrust,
+	"Soaring Dragon Palm": palms.slam,
+	"Field Dragon Palm": palms.low,
+	"Wild Goose Palm": palms.lift,
+	"Hidden Dragon Palm": palms.slam,
+	"River Dragon Palm": palms.low,
+	"Coiling Dragon Palm": palms.thrust,
+	"Abyss Dragon Palm": palms.lift,
+	"Twin Dragon Palm": palms.lift,
+	"Tail Sweep Palm": palms.sweep,
+	"Sudden Dragon Palm": palms.thrust,
+	"Six Dragon Palm": palms.lift,
+	"Cloud Dragon Palm": palms.slam,
+	"Waning Dragon Palm": palms.thrust,
+	"Warring Dragon Palm": palms.sweep,
+	"Frost Dragon Palm": palms.low,
+	"Ram Horn Palm": palms.thrust,
+	"Quaking Dragon Palm": palms.slam,
 };
+
+/** Blows that come down on the defender, and blows that turn them round. */
+const crushing = new Set<Technique>([
+	"Heaven's Judgment",
+	"Ice Prison",
+	"Black Tortoise",
+	"Buddha Palm",
+	"Bell of Ages",
+	"Heavenly Tribulation",
+	"Soaring Dragon Palm",
+	"Cloud Dragon Palm",
+	"Quaking Dragon Palm",
+]);
+const slashing = new Set<Technique>([
+	"Crimson Moon",
+	"Dimensional Rift",
+	"White Tiger",
+	"Nine-Leaf Sword",
+	"Tail Sweep Palm",
+]);
 
 function stance(m: Motion, hand: Group, key: Pose, weight: number) {
 	const [height, lean, twist, x, y, z, yaw, pitch] = key;
@@ -148,16 +241,10 @@ export function ultimateDefense(beat: Beat, p: number, m: Motion, hand: Group) {
 		M.smoothstep(p, 0.68, 0.759) * (1 - M.smoothstep(p, 0.79, 0.96));
 	const recovery =
 		M.smoothstep(p, 0.777, 0.87) * (1 - M.smoothstep(p, 0.87, 1));
-	const crush =
-		beat.attack === "Heaven's Judgment" ||
-		beat.attack === "Ice Prison" ||
-		beat.attack === "Black Tortoise" ||
-		beat.attack === "Buddha Palm";
-	const pull = beat.attack === "Black Hole";
-	const slash =
-		beat.attack === "Crimson Moon" ||
-		beat.attack === "Dimensional Rift" ||
-		beat.attack === "White Tiger";
+	const crush = crushing.has(beat.attack);
+	const pull =
+		beat.attack === "Black Hole" || beat.attack === "Six Realms Wheel";
+	const slash = slashing.has(beat.attack);
 	m.height -= 0.14 * brace + (crush ? 0.13 : 0) * stagger + 0.11 * recovery;
 	m.lean +=
 		(pull ? -0.2 : 0.23) * brace +

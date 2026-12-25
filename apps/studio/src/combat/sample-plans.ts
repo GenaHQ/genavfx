@@ -46,6 +46,21 @@ function duel(
 		camera: "dynamic",
 	};
 }
+/** A palm meets another form, follows an exchange, then answers a second palm. */
+function palm(
+	attacker: 0 | 1,
+	attack: Skill,
+	rival: Skill,
+	exchange: FightStep,
+	next: Skill,
+): FightStep[] {
+	return [
+		duel(attacker, attack, rival),
+		exchange,
+		move(attacker, next, "hit"),
+		duel(attacker ? 0 : 1, attack, next),
+	];
+}
 // Each sequence can be loaded as a new editable draft.
 export const samplePlans = {
 	"Solar Nova": [
@@ -156,6 +171,180 @@ export const samplePlans = {
 		move(0, "Myriad Swords", "hit"),
 		duel(1, "Buddha Palm", "Phoenix Rebirth"),
 	],
+	"Kun Peng": [
+		duel(0, "Kun Peng", "Tidal Serpent"),
+		move(1, "Rising Slash", "parry"),
+		move(0, "Thunder Suanni", "hit"),
+		duel(1, "Kun Peng", "Imperial Dragon"),
+	],
+	"Thunder Suanni": [
+		duel(1, "Thunder Suanni", "White Tiger"),
+		move(0, "Low Sweep", "guard"),
+		move(1, "Heavenly Tribulation", "hit"),
+		duel(0, "Thunder Suanni", "Kun Peng"),
+	],
+	"Six Realms Wheel": [
+		duel(0, "Six Realms Wheel", "Bell of Ages"),
+		move(1, "Whirlwind", "dodge"),
+		move(0, "Mirrored Selves", "hit"),
+		duel(1, "Six Realms Wheel", "Black Hole"),
+	],
+	"Bell of Ages": [
+		duel(1, "Bell of Ages", "Buddha Palm"),
+		move(0, "Piercing Thrust", "guard"),
+		move(1, "Divine Willow", "hit"),
+		duel(0, "Bell of Ages", "Time Fracture"),
+	],
+	"Nine-Leaf Sword": [
+		duel(0, "Nine-Leaf Sword", "Myriad Swords"),
+		move(1, "Vault Breaker", "dodge"),
+		move(0, "Kun Peng", "hit"),
+		duel(1, "Nine-Leaf Sword", "Divine Willow"),
+	],
+	"Mirrored Selves": [
+		duel(1, "Mirrored Selves", "Dharma Colossus"),
+		move(0, "Crescent Cleave", "parry"),
+		move(1, "Six Realms Wheel", "hit"),
+		duel(0, "Mirrored Selves", "Nine-Leaf Sword"),
+	],
+	"Divine Willow": [
+		duel(0, "Divine Willow", "Vermilion Phoenix"),
+		move(1, "Frost Needle", "dodge"),
+		move(0, "Bell of Ages", "hit"),
+		duel(1, "Divine Willow", "Heavenly Tribulation"),
+	],
+	"Heavenly Tribulation": [
+		duel(1, "Heavenly Tribulation", "Thunder Suanni"),
+		move(0, "Rising Slash", "guard"),
+		move(1, "Nine-Leaf Sword", "hit"),
+		duel(0, "Heavenly Tribulation", "Thunder Dragon"),
+	],
+	"Repentant Dragon Palm": palm(
+		0,
+		"Repentant Dragon Palm",
+		"Dharma Colossus",
+		move(1, "Whirlwind", "dodge"),
+		"Soaring Dragon Palm",
+	),
+	"Soaring Dragon Palm": palm(
+		1,
+		"Soaring Dragon Palm",
+		"Vermilion Phoenix",
+		move(0, "Low Sweep", "guard"),
+		"Field Dragon Palm",
+	),
+	"Field Dragon Palm": palm(
+		0,
+		"Field Dragon Palm",
+		"Divine Willow",
+		move(1, "Rising Slash", "parry"),
+		"Wild Goose Palm",
+	),
+	"Wild Goose Palm": palm(
+		1,
+		"Wild Goose Palm",
+		"Kun Peng",
+		move(0, "Frost Needle", "dodge"),
+		"Hidden Dragon Palm",
+	),
+	"Hidden Dragon Palm": palm(
+		0,
+		"Hidden Dragon Palm",
+		"Dimensional Rift",
+		move(1, "Vault Breaker", "guard"),
+		"River Dragon Palm",
+	),
+	"River Dragon Palm": palm(
+		1,
+		"River Dragon Palm",
+		"Tidal Serpent",
+		move(0, "Piercing Thrust", "parry"),
+		"Coiling Dragon Palm",
+	),
+	"Coiling Dragon Palm": palm(
+		0,
+		"Coiling Dragon Palm",
+		"Jade Cyclone",
+		move(1, "Whirlwind", "dodge"),
+		"Abyss Dragon Palm",
+	),
+	"Abyss Dragon Palm": palm(
+		1,
+		"Abyss Dragon Palm",
+		"Black Hole",
+		move(0, "Low Sweep", "guard"),
+		"Twin Dragon Palm",
+	),
+	"Twin Dragon Palm": palm(
+		0,
+		"Twin Dragon Palm",
+		"Mirrored Selves",
+		move(1, "Rising Slash", "parry"),
+		"Tail Sweep Palm",
+	),
+	"Tail Sweep Palm": palm(
+		1,
+		"Tail Sweep Palm",
+		"White Tiger",
+		move(0, "Frost Needle", "dodge"),
+		"Sudden Dragon Palm",
+	),
+	"Sudden Dragon Palm": palm(
+		0,
+		"Sudden Dragon Palm",
+		"Time Fracture",
+		move(1, "Vault Breaker", "guard"),
+		"Six Dragon Palm",
+	),
+	"Six Dragon Palm": palm(
+		1,
+		"Six Dragon Palm",
+		"Six Realms Wheel",
+		move(0, "Piercing Thrust", "parry"),
+		"Cloud Dragon Palm",
+	),
+	"Cloud Dragon Palm": palm(
+		0,
+		"Cloud Dragon Palm",
+		"Heavenly Tribulation",
+		move(1, "Whirlwind", "dodge"),
+		"Waning Dragon Palm",
+	),
+	"Waning Dragon Palm": palm(
+		1,
+		"Waning Dragon Palm",
+		"Myriad Swords",
+		move(0, "Low Sweep", "guard"),
+		"Warring Dragon Palm",
+	),
+	"Warring Dragon Palm": palm(
+		0,
+		"Warring Dragon Palm",
+		"Imperial Dragon",
+		move(1, "Rising Slash", "parry"),
+		"Frost Dragon Palm",
+	),
+	"Frost Dragon Palm": palm(
+		1,
+		"Frost Dragon Palm",
+		"Ice Prison",
+		move(0, "Frost Needle", "dodge"),
+		"Ram Horn Palm",
+	),
+	"Ram Horn Palm": palm(
+		0,
+		"Ram Horn Palm",
+		"Thunder Suanni",
+		move(1, "Vault Breaker", "guard"),
+		"Quaking Dragon Palm",
+	),
+	"Quaking Dragon Palm": palm(
+		1,
+		"Quaking Dragon Palm",
+		"Black Tortoise",
+		move(0, "Piercing Thrust", "parry"),
+		"Repentant Dragon Palm",
+	),
 	Steam: [
 		cast(0, "Frost Needle", "ice", "projectile"),
 		cast(0, "Ember Volley", "fire", "bullet"),

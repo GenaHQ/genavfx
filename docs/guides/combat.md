@@ -2,7 +2,7 @@
 
 Build from the [workspace](../../README.md) and open `apps/studio/dist/GenaVFX-Combat.html` in Chrome. For development, run `bun run dev` and open http://localhost:4285/combat.
 
-Training, automatic combos and Fight Plans share the same 33 techniques. Choose an attack from the two-column list to test it against a dummy. Low Sweep hits at a height of 0.54 and rises to 1.2 against a shield. Ember Volley converges on the first contact, including a shield interception.
+Training, automatic combos and Fight Plans share the same 59 techniques. Choose an attack from the two-column list to test it against a dummy. Low Sweep hits at a height of 0.54 and rises to 1.2 against a shield. Ember Volley converges on the first contact, including a shield interception.
 
 Select **Side** in the top bar to switch to **Cinema**. Each attack has a windup, a moving shot and a contact view that follows shield timing. Select **Cinema** to return to Side. Both views retain manual camera adjustments.
 
@@ -31,7 +31,7 @@ Time Fracture slows playback and holds the defender before the slashes land. Pho
 
 ### Summoned forms
 
-Seven ultimates call a form that is sculpted in code, with its own bones and surface shaders. All of them release at 42% of the clip and land at 68%, like the other ultimates.
+33 ultimates call a form that is sculpted in code, with its own bones and surface shaders. All of them release at 42% of the clip and land at 68%, like the other ultimates.
 
 | Ultimate | What happens |
 |---|---|
@@ -42,16 +42,49 @@ Seven ultimates call a form that is sculpted in code, with its own bones and sur
 | Dharma Colossus | A many-armed deity on a lotus stands behind the caster and pushes out a palm of light |
 | Myriad Swords | 360 swords form four rings behind the caster, then pour onto the target behind one great sword |
 | Buddha Palm | A golden hand comes out of the clouds, presses down and leaves its print in the ground |
+| Kun Peng | A giant starry fish breaches behind the caster, becomes a great bird between a sun and a moon, and stoops with its talons |
+| Thunder Suanni | A golden lion with a curled mane roars, charges ball lightning in its jaws, gallops and slams |
+| Six Realms Wheel | Six floating worlds, each before a black hole, turn on a chained wheel, surround the target and fall into one hole |
+| Bell of Ages | A bronze bell puts itself together from its pieces, drops over the target and is struck by a log |
+| Nine-Leaf Sword | A plant with nine blades for leaves grows behind the caster and sends out sweeps of grass blades |
+| Mirrored Selves | Seven armored doubles step out of mirrors and strike together |
+| Divine Willow | A half-burnt willow turns its shoots into golden chains that bind and pierce the target |
+| Heavenly Tribulation | A storm opens above the target, and an armored finger and a pillar of lightning come down |
+
+Eighteen palms call dragons. Each has its own hexagram on the ground, its own colors and its own way to strike:
+
+| Ultimate | What happens |
+|---|---|
+| Repentant Dragon Palm | The dragon stops short of the target, and the strength it held back follows as a palm of light |
+| Soaring Dragon Palm | Straight up into a cloud, then down from above |
+| Field Dragon Palm | Low over a field of grain that bows out of the way |
+| Wild Goose Palm | Wild geese rise beside the dragon and break over the target |
+| Hidden Dragon Palm | A glow runs under the ground until the dragon breaks out below the target |
+| River Dragon Palm | The dragon crosses on the crest of a river |
+| Coiling Dragon Palm | Wound up like a spring, then a leap |
+| Abyss Dragon Palm | One dragon dives into a whirlpool, and a greater one leaps out |
+| Twin Dragon Palm | Two dragons take the target between them and draw up a pillar of water |
+| Tail Sweep Palm | The dragon wheels round, and its tail follows like a whip |
+| Sudden Dragon Palm | Into one gate, and out of another behind the target |
+| Six Dragon Palm | Six dragons rise from a hexagon, open like a flower and close |
+| Cloud Dragon Palm | A bank of cloud sinks on the target with the dragon inside |
+| Waning Dragon Palm | The dragon gives away its scales on the way, and the pearl in front of it takes them in |
+| Warring Dragon Palm | A bright and a dark dragon fight in the air and fall together |
+| Frost Dragon Palm | Frost creeps ahead, and ice breaks out of the ground |
+| Ram Horn Palm | Lowered horns against a fence: once, twice and through |
+| Quaking Dragon Palm | The dragon throws itself down, and the ground carries the blow outward |
 
 A form is built when you choose its technique or load a plan that uses it, which can hold the page for a moment the first time, up to about 2 seconds.
 
-The Effects library of the Studio plays the same seven forms without fighters. Choose the category **summon** there.
+The Side view stays level with the fighters, so it cuts off the top of the tallest forms. Cinema shows them whole.
+
+The Effects library of the Studio plays the same forms without fighters. Choose the category **summon** there.
 
 ### Ultimate Clash
 
-Choose an Ultimate Skill in **Attack**, set the other knight’s response to **Ultimate Clash** and select their ultimate in the field below. Change the response before switching back to ordinary attacks. Both sides can choose any of the twenty-one ultimates, including the same one. The two streams meet in the middle and push against each other. One blocked contact triggers the burst and both fighters recoil. Time Fracture joins the exchange without freezing the opposing cast. Dynamic Cinema follows both fighters and slows at contact. Other camera choices remain available.
+Choose an Ultimate Skill in **Attack**, set the other knight’s response to **Ultimate Clash** and select their ultimate in the field below. Change the response before switching back to ordinary attacks. Both sides can choose any of the 47 ultimates, including the same one. The two streams meet in the middle and push against each other. One blocked contact triggers the burst and both fighters recoil. Time Fracture joins the exchange without freezing the opposing cast. Dynamic Cinema follows both fighters and slows at contact. Other camera choices remain available.
 
-Load Solar Nova, Tidal Serpent, Gravity Lance, Jade Cyclone, Starfall, Aurora Prism or any of the seven summoned forms for two different clashes separated by an exchange of attacks.
+Load Solar Nova, Tidal Serpent, Gravity Lance, Jade Cyclone, Starfall, Aurora Prism or any of the summoned forms for two different clashes separated by an exchange of attacks.
 
 ## Fight Plans
 
@@ -59,7 +92,7 @@ Choose a Survival hero for **Blue** and **Red** independently. Both sides can us
 
 Open **Fight Plans** to edit the selected attack or automatic combo. Use **Add attack** to copy the selected step, then choose Blue or Red, a technique, Dash or Step and the other knight's response. A successful dodge, block or perfect parry followed immediately by the defender's own attack creates a counter. Change the order by dragging rows or using the arrows. Select a row to preview it. Edits pause playback.
 
-The plan library includes 36 examples. Choose one and select **Load** to replace the current draft. Save any pending edits first. Each example opens as a copy with a blank name. Try **Vault Breaker** to see all six additional techniques in one exchange. The original twelve techniques include Rising Slash (upward sword cut), Whirlwind (spinning cut), Low Sweep (spear), Vault Breaker (jumping hammer strike), Ember Volley (three converging flames) and Storm Lance (electric thrust). Each volley has a single contact event unless dodged.
+The plan library includes 62 examples. Choose one and select **Load** to replace the current draft. Save any pending edits first. Each example opens as a copy with a blank name. Try **Vault Breaker** to see all six additional techniques in one exchange. The original twelve techniques include Rising Slash (upward sword cut), Whirlwind (spinning cut), Low Sweep (spear), Vault Breaker (jumping hammer strike), Ember Volley (three converging flames) and Storm Lance (electric thrust). Each volley has a single contact event unless dodged.
 
 Try **Perfect Parry**, **Weapon Clash**, **Shield Break**, **Air Combo**, **Teleport Strike** or **Finisher**. Each can be edited for either knight. A parry deflects the incoming strike in slow motion. Assign the next attack to the defender for a counter. A clash locks both blades and recoils both fighters. Blocks accumulate cracks independently on each shield. Only **Shield Break** shatters it and resets its cracks.
 

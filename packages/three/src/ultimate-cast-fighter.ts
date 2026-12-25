@@ -2,6 +2,7 @@ import * as T from "three";
 import type { DuelCostume } from "./duel-costume";
 import { createFootwork } from "./duel-mage-footwork";
 import { cue, sceneSkill } from "./duel-script";
+import { crushing } from "./ultimate-action";
 import { armor, joint, parts } from "./ultimate-cast-parts";
 
 // Blade pitch, lateral sweep, shoulder lift and forward lean at full draw.
@@ -21,6 +22,18 @@ const draw: Record<number, readonly [number, number, number, number]> = {
 	18: [0.94, -1.22, 0.47, 0.09],
 	19: [-0.12, 0.31, 1.34, -0.15],
 	20: [-0.26, 0.09, 1.21, -0.24],
+	21: [0.31, -0.72, 1.25, -0.14],
+	22: [1.41, 1.18, 0.09, 0.34],
+	23: [0.62, -1.42, 0.71, 0.05],
+	24: [-0.42, 0.24, 1.27, -0.19],
+	25: [0.04, 0.83, 1.02, 0.11],
+	26: [1.12, -1.05, 0.33, 0.16],
+	27: [0.52, 0.94, 0.88, -0.12],
+	28: [-0.55, -0.31, 1.38, -0.26],
+	29: [1.63, -1.27, -0.22, 0.42],
+	30: [-0.18, 0.47, 1.31, -0.21],
+	37: [1.21, 1.52, 0.18, 0.27],
+	40: [0.36, -1.08, 1.06, 0.13],
 };
 
 export function fighter(index: number, side: 1 | -1, costume?: DuelCostume) {
@@ -179,8 +192,8 @@ export function fighter(index: number, side: 1 | -1, costume?: DuelCostume) {
 		const { act, phase } = cue(index, time);
 		const skill = sceneSkill(index, act);
 		const [pitch, sweep, lift, lean] = draw[skill];
-		const crush = skill === 0 || skill === 5 || skill === 17 || skill === 20,
-			pull = skill === 1;
+		const crush = crushing.has(skill),
+			pull = skill === 1 || skill === 23;
 		const follow = cast * T.MathUtils.smoothstep(phase, 0.42, 0.548);
 		const recoil = hit * (pull ? -0.82 : crush ? 0.19 : 1);
 		const brace = guard * (crush ? 1.26 : 0.69);

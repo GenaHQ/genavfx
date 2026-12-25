@@ -57,6 +57,21 @@ const marks: Mark[][] = [
 		[3.15, -0.22, 0, 0],
 		[3.2, 0, 0, 0],
 	],
+	[
+		[3.2, 0, 0, 0],
+		[3.45, -0.16, 0, 0],
+		[3.1, 0.12, 0, 0],
+		[3.35, 0.24, 0, 0],
+		[3, -0.08, 0, 0],
+		[3.3, -0.22, 0, 0],
+		[3.15, 0.1, 0, 0],
+		[3.45, 0.2, 0, 0],
+		[3.2, -0.14, 0, 0],
+		[3.4, 0.08, 0, 0],
+		[3.05, -0.2, 0, 0],
+		[3.4, 0.14, 0, 0],
+		[3.2, 0, 0, 0],
+	],
 ];
 const attackers = [
 	[1, 0, 1, 0],
@@ -66,7 +81,12 @@ const attackers = [
 	[1, 0, 1, 0],
 	[0, 1, 0, 0],
 	[0, 1, 0, 1, 0, 1, 0],
+	[0, 1, 0, 1, 0, 1, 1, 0, 1, 0, 0, 1],
 ];
+/** Ultimates that come down on the target, so the caster swings down and the target braces. */
+export const crushing = new Set([0, 5, 17, 20, 24, 28, 30]);
+/** Ultimates that climb first, so the cast starts sooner. */
+const climbing = new Set([2, 7, 14, 15, 21, 30, 40]);
 
 export function ultimateAction(index: number, shot: ReturnType<typeof cue>) {
 	const { act, phase: t } = shot;
@@ -81,9 +101,9 @@ export function ultimateAction(index: number, shot: ReturnType<typeof cue>) {
 	const smooth = M.smoothstep;
 	const pulse = (a: number, b: number, c: number, d: number) =>
 		smooth(t, a, b) * (1 - smooth(t, c, d));
-	const crush = skill === 0 || skill === 5 || skill === 17 || skill === 20,
-		pull = skill === 1;
-	const rising = skill === 2 || skill === 7 || skill === 14 || skill === 15;
+	const crush = crushing.has(skill),
+		pull = skill === 1 || skill === 23;
+	const rising = climbing.has(skill);
 	const cast = pulse(
 		rising ? 0.26 : 0.33,
 		0.42,

@@ -4,7 +4,18 @@ import * as T from "three";
 const radii = [
 	3.9, 1.5, 2.55, 1.65, 3.35, 3.1, 3.9, 4.15, 2.55, 3.9, 2.6, 1.5, 4.8, 5.4,
 	3.25, 4, 4.6, 4.2, 3.25, 3.25, 5, 3.25, 3.25, 5, 5.2, 3.25, 3.25, 5, 4.8, 5.4,
-	3.25, 3.25, 5.4,
+	3.25, 3.25, 5.4, 3.25, 4.6, 5.4, 5, 3.25, 5, 5.2, 5.4, 3.25, 4.8, 3.25, 3.25,
+	4.6, 3.25, 3.25, 5, 4.8, 5, 4.6, 5.2, 5.4, 3.25, 3.25, 3.25, 3.25, 5.4,
+];
+/** Strikes that run along a line, beside those of the plain attacks. */
+const beams = new Set([
+	14, 18, 19, 21, 22, 25, 26, 30, 31, 33, 37, 41, 43, 44, 46, 47, 54, 55, 56,
+	57,
+]);
+/** From 33 on, each skill shares the seal of an earlier one. */
+const seals = [
+	19, 28, 13, 15, 31, 29, 27, 28, 30, 30, 16, 27, 28, 14, 21, 23, 21, 22, 24,
+	18, 22, 30, 21, 17, 28, 28,
 ];
 
 const vertexShader = `
@@ -140,7 +151,7 @@ export function groundEffects(rig: T.Scene) {
 		color: number,
 	) => {
 		uniforms.t.value = phase;
-		uniforms.skill.value = id;
+		uniforms.skill.value = seals[id - 33] ?? id;
 		uniforms.tint.value.setHex(color);
 		const sweep = id === 0 || id === 6 || id === 9;
 		const pierce = id === 1 || id === 11;
@@ -150,16 +161,7 @@ export function groundEffects(rig: T.Scene) {
 		seal.scale.set(radius, 1, radius);
 		seal.visible = phase > (id >= 12 ? 0.08 : 0.36);
 
-		const beam =
-			id === 14 ||
-			id === 18 ||
-			id === 19 ||
-			id === 21 ||
-			id === 22 ||
-			id === 25 ||
-			id === 26 ||
-			id === 30 ||
-			id === 31;
+		const beam = beams.has(id);
 		trail.visible =
 			(beam || pierce || id === 10) && phase > 0.43 && phase < 0.8;
 		if (!trail.visible) return;

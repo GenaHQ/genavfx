@@ -5,7 +5,7 @@ import { Combo, isFightStep, ultimateSkills } from "../../packages/combat/src";
 import { duels, sceneSkill } from "../../packages/three/src/duel-script";
 import { comboStage } from "./armored-stage";
 
-test("All ultimate samples cover both sides, and directed scenes show the original eight and the sculpted seven", () => {
+test("All ultimate samples cover both sides, and directed scenes show the original eight, the sculpted forms and four of the palms", () => {
 	const steps = Object.values(samplePlans).flat();
 	const ids = duels.flatMap((film, i) =>
 		film.acts.map((title, act) => {
@@ -15,7 +15,9 @@ test("All ultimate samples cover both sides, and directed scenes show the origin
 		}),
 	);
 	for (const [id, attack] of ultimateSkills.entries()) {
-		if (id < 8 || id >= 14) expect(ids).toContain(id);
+		const palm = id > 28;
+		if (palm ? [29, 30, 37, 40].includes(id) : id < 8 || id >= 14)
+			expect(ids).toContain(id);
 		for (const attacker of [0, 1] as const) {
 			expect(
 				steps.some((s) => s.attacker === attacker && s.attack === attack),

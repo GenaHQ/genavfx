@@ -34,6 +34,8 @@ export interface MarkState {
 	age?: number;
 	spin?: number;
 	color?: number;
+	/** A second number for marks that come in several kinds. */
+	kind?: number;
 }
 
 /** Shared tools of the summoned forms. The pools stay empty until a form draws. */
@@ -51,11 +53,12 @@ export function summonStage(root: T.Group, fx: Palette) {
 		const strength = { value: 0 },
 			age = { value: 0 },
 			tint = { value: new T.Color() },
-			spin = { value: 0 };
+			spin = { value: 0 },
+			kind = { value: 0 };
 		const mesh = new T.Mesh(
 			new T.PlaneGeometry(2, 2),
 			new T.ShaderMaterial({
-				uniforms: { strength, age, tint, spin, clock, opacity },
+				uniforms: { strength, age, tint, spin, kind, clock, opacity },
 				transparent: true,
 				depthWrite: false,
 				side: T.DoubleSide,
@@ -63,7 +66,7 @@ export function summonStage(root: T.Group, fx: Palette) {
 				blending: additive ? T.AdditiveBlending : T.NormalBlending,
 				vertexShader: flat ? surface : billboard,
 				fragmentShader: `varying vec2 p;
-uniform vec3 tint;uniform float strength,clock,age,opacity,spin;
+uniform vec3 tint;uniform float strength,clock,age,opacity,spin,kind;
 ${noise}
 float stroke(float d,float w){float aa=max(.0012,.7*fwidth(d));return 1.-smoothstep(w-aa,w+aa,abs(d));}
 mat2 turn(float a){float c=cos(a),s=sin(a);return mat2(c,-s,s,c);}
@@ -84,6 +87,7 @@ void main(){draw(turn(spin)*p);}`,
 			spin.value = state.spin ?? 0;
 			strength.value = state.strength;
 			age.value = state.age ?? 0;
+			kind.value = state.kind ?? 0;
 			tint.value.setHex(state.color ?? 0xffffff, T.LinearSRGBColorSpace);
 		};
 	}

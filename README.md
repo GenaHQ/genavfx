@@ -31,9 +31,9 @@ To get standalone HTML files, run `bun run build`. Each file contains its script
 
 | Name | What it shows | Development command | Standalone file after `bun run build` |
 |---|---|---|---|
-| Studio | Browse and play 117 effects, export 110 of them and tune the 30 layered ones | `bun run dev`, then [/](http://localhost:4285) | `apps/studio/dist/GenaVFX.html` |
+| Studio | Browse and play 143 effects, export 110 of them and tune the 30 layered ones | `bun run dev`, then [/](http://localhost:4285) | `apps/studio/dist/GenaVFX.html` |
 | [Lab](docs/guides/laboratory.md) | Compose layers from 20 primitives, with five showcases | `bun run dev`, then [/lab](http://localhost:4285/lab) | `apps/studio/dist/GenaVFX-Lab.html` |
-| Scenes | Nine original animated scenes with authored cameras | `bun run dev`, then [/scenes](http://localhost:4285/scenes) | `apps/studio/dist/GenaVFX-Scenes.html` |
+| Scenes | Ten original animated scenes with authored cameras | `bun run dev`, then [/scenes](http://localhost:4285/scenes) | `apps/studio/dist/GenaVFX-Scenes.html` |
 | Survival | Survive six waves | `bun run dev`, then [/survival](http://localhost:4285/survival) | `apps/studio/dist/GenaVFX-Survival.html` |
 | [Combat](docs/guides/combat.md) | Attacks, combos and editable Fight Plans | `bun run dev`, then [/combat](http://localhost:4285/combat) | `apps/studio/dist/GenaVFX-Combat.html` |
 | [Character](docs/guides/character.md) | Attach an effect to a bone of your own rigged GLB or glTF, or to a weapon in its hand | `bun run dev`, then [/character](http://localhost:4285/character) | `apps/studio/dist/GenaVFX-Character.html` |
@@ -67,7 +67,7 @@ Start an empty composition with **New**, then click items in the **Library** or 
 
 ### Survival
 
-Pick one of six heroes, one of 12 auto attacks and one of 21 ultimates. Select **Begin run**. Move with **WASD**, dodge with **Space**, cast with **Q** and pause with **Esc**. On level-up, press **1–3** or select one of the three upgrades. Skills evolve at rank III. Clear the sixth wave to win. Floating numbers show normal hits in gold, ultimates in purple and incoming hits in red. **Damage dealt** tracks enemy HP removed during the run and on the results screen, excluding overkill.
+Pick one of six heroes, one of 12 auto attacks and one of 47 ultimates. Select **Begin run**. Move with **WASD**, dodge with **Space**, cast with **Q** and pause with **Esc**. On level-up, press **1–3** or select one of the three upgrades. Skills evolve at rank III. Clear the sixth wave to win. Floating numbers show normal hits in gold, ultimates in purple and incoming hits in red. **Damage dealt** tracks enemy HP removed during the run and on the results screen, excluding overkill.
 
 The offline build embeds the original articulated armor library in `apps/studio/src/astral-guard.glb`. After editing the model sources, run `node apps/studio/tools/survival-models/bake.mjs` from the repository root before rebuilding.
 
@@ -75,14 +75,14 @@ To refresh the six embedded portraits after changing the armor, run `node apps/s
 
 ### Scenes
 
-The nine scenes use the six Survival heroes in roles chosen for each setting. Dragon Boss retains its dragon and Army Battle retains its supporting ranks. The library holds the mage duels Vault of Embers and Afterglow, plus Samurai Duel, Dragon Boss, Floating Islands, Cyber Arena, Frozen Lake, Army Battle and Celestial Court, a temple above the clouds with all seven summoned ultimates. Choose Play or start at an act. Switch from Cinematic to Side view to orbit freely. The arrows step through shots. Export saves the current frame as a PNG. Stars are stored locally when browser storage is available.
+The ten scenes use the six Survival heroes in roles chosen for each setting. Dragon Boss retains its dragon and Army Battle retains its supporting ranks. The library holds the mage duels Vault of Embers and Afterglow, plus Samurai Duel, Dragon Boss, Floating Islands, Cyber Arena, Frozen Lake, Army Battle, Celestial Court, a temple above the clouds, and Astral Altar, ruins under the stars. The last two show the summoned ultimates. Choose Play or start at an act. Switch from Cinematic to Side view to orbit freely. The arrows step through shots. Export saves the current frame as a PNG. Stars are stored locally when browser storage is available.
 
 ### Combat
 
-- **Training:** test 33 techniques, including twenty-one **Ultimate Skills**, against a dummy. Try Frost Needle with Shield enabled, then Solar Furnace against three unshielded targets. For a duel, open Fight Plans, load Crimson Moon and switch to Cinema to see Time Fracture. Both fighters can use all twenty-one Ultimate Skills. Imperial Dragon, Vermilion Phoenix, White Tiger, Black Tortoise, Dharma Colossus, Myriad Swords and Buddha Palm summon a sculpted form. Select **Side** to switch to **Cinema**, where the camera follows each attack, and **Cinema** to return.
+- **Training:** test 59 techniques, including 47 **Ultimate Skills**, against a dummy. Try Frost Needle with Shield enabled, then Solar Furnace against three unshielded targets. For a duel, open Fight Plans, load Crimson Moon and switch to Cinema to see Time Fracture. Both fighters can use every Ultimate Skill. 33 of them [summon a sculpted form](docs/guides/combat.md), from Imperial Dragon and Kun Peng to the eighteen dragon palms. Select **Side** to switch to **Cinema**, where the camera follows each attack, and **Cinema** to return.
 - **Combo:** choose 2–6 to fight a red opponent. The blue knight dodges, blocks and counters automatically. Choose 1 to return to training.
 - **Elements:** choose a pair of elements. Two training attacks then span eight seconds. A hit leaves a colored area for 4.5 seconds, and a compatible hit from either side inside it triggers a reaction. Choose **None** for the original clip.
-- **Fight Plans:** choose one of 36 examples and select **Load**. Try Solar Nova for two simultaneous casts. Choose **Ultimate Clash** as the response to an ultimate to set the opposing skill. Crimson Moon shows a Time Fracture counter, Phoenix Rebirth a phoenix that rises from the caster, Chain Lightning a strike into water left by the other knight, and Finisher a clash, teleport, shield break and air combo.
+- **Fight Plans:** choose one of 62 examples and select **Load**. Try Solar Nova for two simultaneous casts. Choose **Ultimate Clash** as the response to an ultimate to set the opposing skill. Crimson Moon shows a Time Fracture counter, Phoenix Rebirth a phoenix that rises from the caster, Chain Lightning a strike into water left by the other knight, and Finisher a clash, teleport, shield break and air combo.
 - **Edit a plan:** set the attacker, technique, movement, element and response of each step. **Add attack** adds a step, and dragging or the arrows change the order. An attack right after a successful dodge or block is a counter. Perfect Parry deflects a strike, Block adds cracks to the shield and Shield Break shatters it. **Cinema Director** sets the camera, speed, shake and depth of field per step. **Replay** plays from the start. Named saves stay in the browser.
 
 See the [Combat guide](docs/guides/combat.md) for the remaining controls and the attachment API.

@@ -61,7 +61,7 @@ export async function verifySummons(page) {
 	const ids = await page
 		.locator(".library button")
 		.evaluateAll((all) => all.map((b) => b.dataset.effect));
-	assert.equal(ids.length, 7);
+	assert.equal(ids.length, 33);
 	const pictures = new Set();
 	for (const id of ids) {
 		await choose(page, id);
@@ -72,8 +72,12 @@ export async function verifySummons(page) {
 		assert(count > 2000, `${id} is hard to see`);
 		pictures.add(png);
 	}
-	assert.equal(pictures.size, 7);
-	await verifyScrubbing(page.url(), ids);
+	assert.equal(pictures.size, 33);
+	// The palms share one dragon, so three of them stand for all.
+	await verifyScrubbing(
+		page.url(),
+		ids.filter((id, i) => !/-palm$/.test(id) || i % 6 === 0),
+	);
 
 	await choose(page, "white-tiger");
 	assert.match(

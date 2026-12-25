@@ -29,6 +29,7 @@ const cast: number[][] = [
 	[3, 2], // Frozen Lake
 	[0, 2], // Army Battle
 	[3, 5], // Celestial Court
+	[4, 2], // Astral Altar
 ];
 const styles = ["Cinema", "Natural", "Stylized", "Ink", "Cartoon", "Stepped"];
 export function Scenes() {

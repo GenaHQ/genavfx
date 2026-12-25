@@ -28,7 +28,7 @@ const meadow = [
 	"Convergence",
 	"Last light",
 ];
-// The scenes use the first eight ultimates and the seven sculpted ones.
+// The scenes use the first eight ultimates, the first fifteen sculpted ones and four of the palms.
 const skillNames: Record<number, string> = {
 	0: "Heaven's Judgment",
 	1: "Black Hole",
@@ -45,6 +45,18 @@ const skillNames: Record<number, string> = {
 	18: "Dharma Colossus",
 	19: "Myriad Swords",
 	20: "Buddha Palm",
+	21: "Kun Peng",
+	22: "Thunder Suanni",
+	23: "Six Realms Wheel",
+	24: "Bell of Ages",
+	25: "Nine-Leaf Sword",
+	26: "Mirrored Selves",
+	27: "Divine Willow",
+	28: "Heavenly Tribulation",
+	29: "Repentant Dragon Palm",
+	30: "Soaring Dragon Palm",
+	37: "Twin Dragon Palm",
+	40: "Six Dragon Palm",
 };
 function scene(
 	name: string,
@@ -94,6 +106,12 @@ const showcases = [
 		"Cloud temple",
 		["Spell duels", "Divine beasts"],
 		[14, 15, 16, 17, 19, 20, 18],
+	),
+	scene(
+		"Astral Altar",
+		"Starlit ruins",
+		["Divine beasts", "Dragon palms"],
+		[21, 30, 22, 25, 26, 37, 27, 23, 40, 24, 28, 29],
 	),
 ];
 

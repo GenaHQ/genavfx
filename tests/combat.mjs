@@ -71,8 +71,34 @@ try {
 		"Dharma Colossus",
 		"Myriad Swords",
 		"Buddha Palm",
+		"Kun Peng",
+		"Thunder Suanni",
+		"Six Realms Wheel",
+		"Bell of Ages",
+		"Nine-Leaf Sword",
+		"Mirrored Selves",
+		"Divine Willow",
+		"Heavenly Tribulation",
+		"Repentant Dragon Palm",
+		"Soaring Dragon Palm",
+		"Field Dragon Palm",
+		"Wild Goose Palm",
+		"Hidden Dragon Palm",
+		"River Dragon Palm",
+		"Coiling Dragon Palm",
+		"Abyss Dragon Palm",
+		"Twin Dragon Palm",
+		"Tail Sweep Palm",
+		"Sudden Dragon Palm",
+		"Six Dragon Palm",
+		"Cloud Dragon Palm",
+		"Waning Dragon Palm",
+		"Warring Dragon Palm",
+		"Frost Dragon Palm",
+		"Ram Horn Palm",
+		"Quaking Dragon Palm",
 	];
-	assert.equal(await buttons.count(), 33);
+	assert.equal(await buttons.count(), 59);
 	assert.equal(
 		await page.locator("#attacks h2").textContent(),
 		"Ultimate Skills",
@@ -81,7 +107,7 @@ try {
 		await page.locator("#attacks h2 ~ button").allTextContents(),
 		ultimates,
 	);
-	for (let i = 0; i < 33; i++) {
+	for (let i = 0; i < 59; i++) {
 		await buttons.nth(i).click();
 		await seek(1.25);
 		const frame = async () =>
