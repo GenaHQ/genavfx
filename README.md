@@ -78,6 +78,7 @@ To get standalone HTML files, run `bun run build`. Each file contains its script
 | [Temporal](docs/guides/temporal-effects.md) | Speed streaks, ribbon, dash, afterimages, clock fragments, portals, breaking ground, outfit sweep, foot dust and air around a ride that can be reversed, sought and shifted | `bun run temporal` (port 4296) | None. `bun run build-examples` makes a regular web build |
 | [Skills](docs/guides/skill-effects.md) | Combat effects seen from above: slashes, rings, lightning, impacts, fire, frost, beams, projectiles, ground fields, shields, warnings and auras, one at a time or in a crowded fight | `bun run skills` (port 4298) | None. `bun run build-examples` makes a regular web build |
 | [Parcel](docs/guides/parcel.md) | A pile of cardboard parcels that turns to glass, shakes and opens, with scraps, tape, foam peanuts, hearts and paw prints | `bun run parcel` (port 4299) | None. `bun run build-examples` makes a regular web build |
+| [Weather](docs/guides/weather.md) | Rain, snow, dust and leaves around a camera, with a room that stays dry and a scope, lightning, and the wake of a fast projectile | `bun run weather` (port 4300) | None. `bun run build-examples` makes a regular web build |
 | [Kicks](docs/guides/kick-effects.md) | Fifteen creatures and other forms for a ball game: an ox of lava, a golden carp, a wall of game tiles, a lotus over the goal and more | `bun run kicks` (port 4301) | None. `bun run build-examples` makes a regular web build |
 | [three-minimal](examples/three-minimal/src/main.ts) | Smallest Three.js integration | `bun x vite examples/three-minimal` | None. `bun run build-examples` makes a regular web build |
 | [pixi-minimal](examples/pixi-minimal/src/main.ts) | Smallest PixiJS integration | `bun x vite examples/pixi-minimal` | None. `bun run build-examples` makes a regular web build |
@@ -181,6 +182,7 @@ Without a scene of your own, `Preview` from `@genavfx/three` draws the same pack
 | `@genavfx/three` | `ThreeAdapter`, `Preview`, `AtlasCache` | `three` ^0.188.0 |
 | `@genavfx/three/particles` | `ParticleView` for [gameplay particles](docs/guides/particles.md), `GlowPulse` for mesh highlights | `three` ^0.187.0 or ^0.188.0 |
 | `@genavfx/three/flow`, `/water`, `/foliage`, `/atmosphere`, `/surface-presets` | [Flowing strips](docs/guides/surface-flow.md), and [water, plants and air](docs/guides/planets.md) | `three` ^0.187.0 or ^0.188.0 |
+| `@genavfx/three/weather`, `/projectile-wake` | [Weather around a camera, lightning, and the air around a projectile](docs/guides/weather.md) | `three` ^0.187.0 or ^0.188.0 |
 | `@genavfx/three/stroke`, `/swarm` | [Strokes and paths](docs/guides/strokes.md), and [swarms](docs/guides/swarms.md) | `three` ^0.187.0 or ^0.188.0 |
 | `@genavfx/three/mount` | `objectMount`, which makes an object of the scene the mount of an [effect on a moving part](docs/guides/attached-effects.md) | `three` ^0.187.0 or ^0.188.0 |
 | `@genavfx/three/mechanical` | `MechanicalEffects` for [machines and contraptions](docs/guides/mechanical.md), next to a particle stage | `three` ^0.187.0 or ^0.188.0 |

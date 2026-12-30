@@ -126,6 +126,15 @@
         "three": "0.188.0",
       },
     },
+    "examples/three-weather": {
+      "name": "@genavfx/three-weather",
+      "version": "0.1.0-alpha.1",
+      "dependencies": {
+        "@genavfx/core": "workspace:*",
+        "@genavfx/three": "workspace:*",
+        "three": "0.188.0",
+      },
+    },
     "packages/combat": {
       "name": "@genavfx/combat",
       "version": "0.1.0-alpha.1",
@@ -228,6 +237,8 @@
     "@genavfx/three-skills": ["@genavfx/three-skills@workspace:examples/three-skills"],
 
     "@genavfx/three-temporal": ["@genavfx/three-temporal@workspace:examples/three-temporal"],
+
+    "@genavfx/three-weather": ["@genavfx/three-weather@workspace:examples/three-weather"],
 
     "@oxc-project/types": ["@oxc-project/types@0.163.0", "", {}, "sha512-qhrnX/CaAe5hmDfzReWpZifJ7hJ7hfR4ChsDF355GjyoQAJjB2wXy5aFvJqpNCu1sEevUO45REl7JgtF1X+y8w=="],
 
