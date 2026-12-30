@@ -268,7 +268,14 @@ async function verifyContents() {
 			assert(!text.includes("sourcemappingurl"), `${where} has a source map`);
 		}
 	const manifest = await readJson(join(built, "three/package.json"));
-	for (const name of ["./mechanical", "./parcel", "./temporal", "./skills"]) {
+	for (const name of [
+		"./mechanical",
+		"./parcel",
+		"./projectile-wake",
+		"./skills",
+		"./temporal",
+		"./weather",
+	]) {
 		const entry = manifest.exports[name];
 		for (const path of [entry.types, entry.default])
 			assert((await readFile(join(built, "three", path), "utf8")).length > 0);
@@ -474,11 +481,13 @@ import { MechanicalEffects, type MotionTrail, type PathPulse } from "@genavfx/th
 import { objectMount } from "@genavfx/three/mount";
 import { type ParcelPoint, PanelBurst, StackRipple, XrayReveal } from "@genavfx/three/parcel";
 import { GlowPulse, ParticleView } from "@genavfx/three/particles";
+import { ProjectileWake, type ProjectileWakeOptions } from "@genavfx/three/projectile-wake";
 import { createDuelStage, cue } from "@genavfx/three/scenes";
 import { SkillEffects, type SkillHandle } from "@genavfx/three/skills";
 import { surfacePresets } from "@genavfx/three/surface-presets";
 import { ClockFragments, DashBurst, FractureFront, LayeredPortal, MaterialSweep, SpeedStreaks, TemporalEcho, TemporalGroup, TravelRibbon } from "@genavfx/three/temporal";
 import { OceanMaterial } from "@genavfx/three/water";
+import { SkyBolt, WEATHER_LOOKS, type WeatherLook, WeatherVolume } from "@genavfx/three/weather";
 
 type IsAny<T> = 0 extends 1 & T ? true : false;
 type Typed<T> = IsAny<T> extends true ? never : T;
@@ -516,6 +525,10 @@ export const entries = [
 	typed<typeof SurfaceFlow>(SurfaceFlow),
 	typed<typeof Foliage>(Foliage),
 	typed<typeof OceanMaterial>(OceanMaterial),
+	typed<typeof WeatherVolume>(WeatherVolume),
+	typed<typeof WEATHER_LOOKS>(WEATHER_LOOKS),
+	typed<typeof SkyBolt>(SkyBolt),
+	typed<typeof ProjectileWake>(ProjectileWake),
 	typed<typeof AtmosphereGlow>(AtmosphereGlow),
 	typed<typeof surfacePresets>(surfacePresets),
 	typed<typeof floorContacts>(floorContacts),
@@ -580,6 +593,15 @@ export async function mistakes(canvas: HTMLCanvasElement) {
 	ripple.hit(point, { direction: [0, 1] });
 	// @ts-expect-error An echo needs parts.
 	new TemporalEcho({ count: 3 });
+	const drizzle: WeatherLook = { ...WEATHER_LOOKS.rain, opacity: 0.2 };
+	new WeatherVolume({ look: drizzle, count: 100 }).setShelters([]);
+	const wakeOptions: ProjectileWakeOptions = { threads: 3 };
+	new ProjectileWake(wakeOptions).update(0.016);
+	new SkyBolt({ duration: 0.4 }).update(0.016);
+	// @ts-expect-error Weather needs a look.
+	new WeatherVolume({ count: 100 });
+	// @ts-expect-error There is no such shape.
+	new WeatherVolume({ look: { ...WEATHER_LOOKS.snow, shape: "hail" } });
 	// @ts-expect-error There is no such quality.
 	new LayeredPortal({ quality: "best" });
 	const aura: SkillHandle<{ at: readonly [number, number, number] }> = new SkillEffects({ quality: "low" }).aura({ kind: "stun", radius: 1, color: "#ffd23f" });

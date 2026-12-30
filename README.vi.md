@@ -78,6 +78,7 @@ Truy cập http://localhost:4285 và nhấn Ctrl+C để dừng.
 | [Temporal](docs/guides/temporal-effects.md) | Vệt tốc độ, dải ruy băng, lướt nhanh, dư ảnh, mảnh đồng hồ, cổng dịch chuyển, mặt đất nứt vỡ, đổi trang phục, bụi chân và không khí quanh một chuyến đi có thể đảo ngược, tua và dịch chuyển | `bun run temporal` (cổng 4296) | Không có. `bun run build-examples` tạo bản build web thông thường |
 | [Skills](docs/guides/skill-effects.md) | Hiệu ứng chiến đấu nhìn từ trên xuống: nhát chém, vòng sáng, sét, va chạm, lửa, băng, chùm tia, đạn, vùng trên mặt đất, khiên, cảnh báo và hào quang, từng hiệu ứng một hoặc trong một trận đánh đông đúc | `bun run skills` (cổng 4298) | Không có. `bun run build-examples` tạo bản build web thông thường |
 | [Parcel](docs/guides/parcel.md) | Một chồng kiện hàng các-tông hóa thành kính, rung lắc và mở ra, với mảnh vụn, băng dính, hạt xốp, trái tim và dấu chân thú | `bun run parcel` (cổng 4299) | Không có. `bun run build-examples` tạo bản build web thông thường |
+| [Weather](docs/guides/weather.md) | Mưa, tuyết, bụi và lá quanh camera, với một căn phòng luôn khô ráo và một ống ngắm, tia sét, và vệt không khí sau vật thể bay nhanh | `bun run weather` (cổng 4300) | Không có. `bun run build-examples` tạo bản build web thông thường |
 | [three-minimal](examples/three-minimal/src/main.ts) | Cách tích hợp Three.js ngắn gọn nhất | `bun x vite examples/three-minimal` | Không có. `bun run build-examples` tạo bản build web thông thường |
 | [pixi-minimal](examples/pixi-minimal/src/main.ts) | Cách tích hợp PixiJS ngắn gọn nhất | `bun x vite examples/pixi-minimal` | Không có. `bun run build-examples` tạo bản build web thông thường |
 
@@ -181,6 +182,7 @@ Nếu chưa có scene riêng, `Preview` từ `@genavfx/three` vẽ cùng các pa
 | `@genavfx/three/particles` | `ParticleView` cho [hạt trong gameplay](docs/guides/particles.md), `GlowPulse` để làm sáng mesh | `three` ^0.187.0 hoặc ^0.188.0 |
 | `@genavfx/three/mount` | `objectMount`, biến một object trong scene thành điểm gắn của [hiệu ứng trên bộ phận chuyển động](docs/guides/attached-effects.md) | `three` ^0.187.0 hoặc ^0.188.0 |
 | `@genavfx/three/flow`, `/water`, `/foliage`, `/atmosphere`, `/surface-presets` | [Dải chảy trên bề mặt](docs/guides/surface-flow.md), cùng [nước, cây cối và không khí](docs/guides/planets.md) | `three` ^0.187.0 hoặc ^0.188.0 |
+| `@genavfx/three/weather`, `/projectile-wake` | [Thời tiết quanh camera, tia sét, và không khí quanh vật thể bay nhanh](docs/guides/weather.md) | `three` ^0.187.0 hoặc ^0.188.0 |
 | `@genavfx/three/stroke`, `/swarm` | [Nét vẽ và đường đi](docs/guides/strokes.md), cùng [bầy đàn](docs/guides/swarms.md) | `three` ^0.187.0 hoặc ^0.188.0 |
 | `@genavfx/three/lab` | `LabRenderer` cho bản phối của Lab | `three` ^0.188.0 |
 | `@genavfx/three/scenes` | `cue`, `duels` và `createDuelStage` cho các cảnh hoạt hình | `three` ^0.188.0 |

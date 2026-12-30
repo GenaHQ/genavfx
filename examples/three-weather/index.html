@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>GenaVFX Weather Playground</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <canvas></canvas>
+    <aside>
+      <h1>Weather playground</h1>
+      <p id="about"></p>
+      <div id="list"></div>
+      <label>Speed <input id="speed" type="range" min="0" max="3" step="0.05" value="1" /></label>
+      <label>Wind <input id="wind" type="range" min="-6" max="6" step="0.1" value="1.2" /></label>
+      <label>Zoom <input id="zoom" type="range" min="1" max="8" step="0.1" value="1" /></label>
+      <output id="stats"></output>
+    </aside>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
