@@ -20,6 +20,7 @@
 | Skill effects | Verified locally | [Guide with limits](guides/skill-effects.md), [measurements](performance/skills.md), integration tests of pools, handles and seeds, a browser test that reads pixels back for every effect and quality, and usage examples that are type-checked outside the repository |
 | Parcel effects | Verified locally | [Guide with measurements and limits](guides/parcel.md), integration tests that apply both patches in every order to the installed Three.js shaders, and a browser test that reads pixels back for closed, open, shaking and opening boxes and for disposal |
 | Weather and projectile wakes | Verified locally | [Guide with limits](guides/weather.md), integration tests of seeds, wrapping, the scope, limits, the flash and disposal, and a browser test of the playground that needs a moving picture without warnings for all six entries and through the scope |
+| Kick effects | Verified locally | [Guide with costs](guides/kick-effects.md), integration tests of every form, act and level of detail, and a browser test that reads pixels back for every form in every act and checks disposal |
 | Summoned ultimates | Verified locally | [Combat guide](guides/combat.md), the checks and measurements under Summoned ultimates below, integration tests of all 33 forms, and the browser tests of the Studio, Combat, Scenes and Survival |
 | P6 onward | Planned | [Roadmap](../ROADMAP.md) |
 

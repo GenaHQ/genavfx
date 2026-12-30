@@ -119,6 +119,7 @@ For the area you touched:
 | Skill effects | `node tests/skills.mjs`. Timings: `node tests/skills.mjs --benchmark`. Contact sheets: `node tests/visual/skills-sheets.mjs` |
 | Parcel effects | `node tests/parcel.mjs`. Timings: `node tests/parcel.mjs --benchmark` |
 | Weather and projectile wakes | `bun run build-examples`, then `node tests/weather.mjs` |
+| Kick effects | `node tests/kicks.mjs`. It also writes contact sheets |
 | Water, plants and air | `bun run build-examples`, then `node tests/planet.mjs` |
 | Minimal examples | `bun run build-examples`, then `bun run test-examples` |
 | Lab | `bun run test-lab` |

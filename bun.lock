@@ -56,6 +56,14 @@
         "three": "0.188.0",
       },
     },
+    "examples/three-kicks": {
+      "name": "@genavfx/three-kicks",
+      "version": "0.1.0-alpha.1",
+      "dependencies": {
+        "@genavfx/three": "workspace:*",
+        "three": "0.188.0",
+      },
+    },
     "examples/three-mechanical": {
       "name": "@genavfx/three-mechanical",
       "version": "0.1.0-alpha.1",
@@ -213,6 +221,8 @@
     "@genavfx/three-attached": ["@genavfx/three-attached@workspace:examples/three-attached"],
 
     "@genavfx/three-drawing": ["@genavfx/three-drawing@workspace:examples/three-drawing"],
+
+    "@genavfx/three-kicks": ["@genavfx/three-kicks@workspace:examples/three-kicks"],
 
     "@genavfx/three-mechanical": ["@genavfx/three-mechanical@workspace:examples/three-mechanical"],
 
