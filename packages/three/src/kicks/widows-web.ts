@@ -176,7 +176,8 @@ export const widowsWeb: MakeForm = (stage) => {
 	}
 
 	return (moment) => {
-		const { act, t, clock, at, way } = moment;
+		const { act, t, clock, at, way, breadth = 1 } = moment,
+			wide = radius * breadth;
 		light.gather(moment);
 		body.reset();
 		dew.begin();
@@ -233,7 +234,7 @@ export const widowsWeb: MakeForm = (stage) => {
 			light.burst(at.clone().setY(0.6), t, 2.2, { fire: 0.4, count: 18 });
 			net({
 				at: v(at.x, 0.045, at.z),
-				size: radius * (1 - 0.75 * step(t, 0, 0.7)),
+				size: wide * (1 - 0.75 * step(t, 0, 0.7)),
 				strength: 1 - step(t, 0.3, 0.8),
 				age: 1,
 				color: look.tint,
@@ -246,7 +247,7 @@ export const widowsWeb: MakeForm = (stage) => {
 		const beat = 0.75 + 0.25 * sin(clock * 5);
 		net({
 			at: v(at.x, 0.045, at.z),
-			size: radius,
+			size: wide,
 			strength: gone * beat,
 			age: open,
 			color: look.tint,
@@ -259,7 +260,7 @@ export const widowsWeb: MakeForm = (stage) => {
 				u = ring / rounds;
 			if (hash(i) > 0.6 || u > open) continue;
 			const a = -0.3 + (k * 2 * PI) / arms,
-				r = radius * 0.93 * u,
+				r = wide * 0.93 * u,
 				s =
 					(0.7 + 0.8 * hash(i + 3)) * gone * (0.85 + 0.15 * sin(clock * 7 + i));
 			dew.add(
@@ -272,7 +273,7 @@ export const widowsWeb: MakeForm = (stage) => {
 		// The spider spins from the middle outwards. Then it walks round its web.
 		const walk = step(t, 0.1, 0.2),
 			round = clock * 0.55,
-			r = 4.9 * walk;
+			r = 4.9 * breadth * walk;
 		const spot = v(at.x + r * cos(round), 0.05, at.z + r * sin(round)),
 			ahead = walk > 0.02 ? v(-sin(round), 0, cos(round)) : way;
 		place(
@@ -290,9 +291,9 @@ export const widowsWeb: MakeForm = (stage) => {
 				beside(spot, ahead, -0.95, 0.65),
 				beside(spot, ahead, -1.8, 0.15),
 				v(
-					at.x + (r - 1.4) * cos(round - 0.45),
+					at.x + (r - 1.4 * breadth) * cos(round - 0.45),
 					0.06,
-					at.z + (r - 1.4) * sin(round - 0.45),
+					at.z + (r - 1.4 * breadth) * sin(round - 0.45),
 				),
 			],
 			() => 0.03,
@@ -307,9 +308,9 @@ export const widowsWeb: MakeForm = (stage) => {
 			streams.add(
 				[0, 0.33, 0.66, 1].map((u) =>
 					v(
-						at.x + (radius * 0.93 * open + 0.5 * u) * cos(a),
+						at.x + (wide * 0.93 * open + 0.5 * u) * cos(a),
 						0.05 + 0.75 * u,
-						at.z + (radius * 0.93 * open + 0.5 * u) * sin(a),
+						at.z + (wide * 0.93 * open + 0.5 * u) * sin(a),
 					),
 				),
 				(u) => 0.03 * (1 - 0.6 * u),
@@ -318,7 +319,7 @@ export const widowsWeb: MakeForm = (stage) => {
 				k / arms,
 			);
 			clouds.add(
-				v(at.x + radius * glint * cos(a), 0.12, at.z + radius * glint * sin(a)),
+				v(at.x + wide * glint * cos(a), 0.12, at.z + wide * glint * sin(a)),
 				0.22,
 				look.hot,
 				0.8 * sin(glint * PI) * gone * open,
@@ -327,7 +328,7 @@ export const widowsWeb: MakeForm = (stage) => {
 		}
 		for (let i = 0; i < 20; i++) {
 			const a = i * 2.4 + clock * 0.2,
-				q = radius * Math.sqrt(hash(i + 4)) * open;
+				q = wide * Math.sqrt(hash(i + 4)) * open;
 			clouds.add(
 				v(at.x + q * cos(a), 0.18 + 0.15 * sin(clock + i), at.z + q * sin(a)),
 				0.9 + 0.6 * hash(i),

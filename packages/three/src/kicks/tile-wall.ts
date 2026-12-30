@@ -242,7 +242,9 @@ export const tileWall: MakeForm = (stage) => {
 	}
 
 	return (moment) => {
-		const { act, t, clock, at, way } = moment;
+		const { act, t, clock, at, way, breadth = 1 } = moment;
+		// Columns to each side of the middle one.
+		const reach = Math.round(((across * breadth - 1) / 2) * 1.0001);
 		light.gather(moment);
 		if (act === "gather") {
 			// The tiles tumble in from all sides and line up behind the player like a hand of cards.
@@ -281,6 +283,10 @@ export const tileWall: MakeForm = (stage) => {
 			dust(at, way, 0.2 + 0.8 * t, 1);
 			// Broken tiles slide away and fade.
 			for (let i = 0; i < count; i++) {
+				if (Math.abs(column(i)) > reach) {
+					wall.set(i, nowhere);
+					continue;
+				}
 				stand(
 					tile,
 					beside(
@@ -310,7 +316,7 @@ export const tileWall: MakeForm = (stage) => {
 			const z = column(i),
 				start = 0.012 * Math.abs(z) * 0.8 + 0.016 * row(i),
 				fall = Math.min(1, Math.max(0, (t - start) / 0.035));
-			if (fall <= 0) {
+			if (fall <= 0 || Math.abs(z) > reach) {
 				wall.set(i, nowhere);
 				continue;
 			}
@@ -345,13 +351,13 @@ export const tileWall: MakeForm = (stage) => {
 		if (t < 0.12)
 			thud({
 				at: v(at.x, 0.04, at.z),
-				size: 6.5,
+				size: 6.5 * breadth,
 				strength: 1 - t / 0.12,
 				age: t / 0.12,
 				color: look.tint,
 			});
 		// Jade light along the foot and the top of the wall.
-		const half = (across * wide) / 2;
+		const half = ((2 * reach + 1) * wide) / 2;
 		for (const [k, y] of [0.06, 0.06, high * rows + 0.05].entries())
 			streams.add(
 				Array.from({ length: 26 }, (_, i) =>

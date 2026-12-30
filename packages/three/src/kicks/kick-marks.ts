@@ -96,3 +96,33 @@ export const web = `
  float open=1.-smoothstep(age*1.08-.05,age*1.08,r);
  emit(mix(tint,vec3(1.),.45)*line*(.75+.5*beat)+dewy*1.2,open*(line+.05*(1.-r)));
 `;
+
+/** Soft light all round, for things that shine. */
+export const halo = `
+ float r=length(p);if(r>1.)discard;
+ float d=1.-r;
+ emit(tint*(.55*d*d+.5*d*d*d*d)+.3*pow(d,6.),1.);
+`;
+
+/** Lightning that runs through a round piece of ground and licks along its edge. */
+export const storm = `
+ float r=length(p);if(r>1.)discard;
+ float beat=floor(clock*9.);
+ vec2 q=p*3.2;q+=.7*vec2(noise3(vec3(q*1.4,beat*1.7)),noise3(vec3(q*1.4,beat*1.7+9.)))-.35;
+ float a=abs(noise3(vec3(q*1.2,beat*.9))-.5),b=abs(noise3(vec3(q*2.6,beat*1.3+4.))-.5);
+ float vein=smoothstep(.05,0.,a)+.5*smoothstep(.04,0.,b);
+ float rim=stroke(r-.94-.02*(noise3(vec3(normalize(p+1e-4)*6.,clock*6.))-.5),.014);
+ float haze=.16+.3*smoothstep(.4,1.,r);
+ emit(tint*(vein*1.1+haze+1.2*rim)+.6*vein*vein+.6*rim,smoothstep(1.,.96,r));
+`;
+
+/** A ball of thin glass, seen by its edge and by the light that runs over it. `age` clouds it from 0 to 1. */
+export const bubble = `
+ float r=length(p);if(r>1.)discard;
+ float z=sqrt(1.-r*r),edge=pow(1.-z,2.4);
+ vec3 n=vec3(p,z);
+ float wave=pow(.5+.5*sin(n.y*7.-clock*2.6+2.*noise3(n*2.6+clock*.3)),8.);
+ float shine=pow(max(0.,dot(n,normalize(vec3(-.45,.65,.6)))),36.);
+ float dull=age*(.25+.5*noise3(n*7.));
+ emit(tint*(edge*1.2+.14*wave+.07+.25*dull)+.8*shine+.35*edge*edge,smoothstep(1.,.985,r));
+`;

@@ -53,8 +53,76 @@ function numbers(mesh: Mesh): number[] {
 }
 
 describe("kick effects", () => {
-	test("has fifteen forms with names of their own", () => {
-		expect(new Set(kickNames).size).toBe(15);
+	test("has twenty-one forms with names of their own", () => {
+		expect(new Set(kickNames).size).toBe(21);
+	});
+
+	test("draws a form at another size in the same place", () => {
+		const full = new KickEffects(),
+			half = new KickEffects({ size: 0.5 });
+		// Where the wall of tiles stands on the pitch, and how wide it is.
+		const reach = (kicks: KickEffects) => {
+			kicks.begin(0.5);
+			kicks.draw("tile-wall", moment("work", 0.5));
+			const { bones } = (
+				drawn(kicks).find(({ geometry }) => geometry.attributes.surface)
+					?.material as ShaderMaterial
+			).uniforms;
+			const size = kicks.object.scale.x,
+				rows = bones.value as Float32Array,
+				middles = Array.from({ length: 9 }, (_, i) => rows[i * 12 + 11] * size);
+			return {
+				middle: middles.reduce((a, b) => a + b) / 9,
+				wide: Math.max(...middles) - Math.min(...middles),
+			};
+		};
+		const [a, b] = [reach(full), reach(half)];
+		expect(b.middle).toBeCloseTo(a.middle, 4);
+		expect(b.wide).toBeCloseTo(a.wide / 2, 4);
+		full.dispose();
+		half.dispose();
+	});
+
+	test("a narrow wall has fewer tiles and the same height", () => {
+		const kicks = new KickEffects();
+		const reach = (breadth?: number) => {
+			kicks.begin(0.5);
+			kicks.draw("tile-wall", { ...moment("work", 0.5), breadth });
+			const { bones } = (
+				drawn(kicks).find(({ geometry }) => geometry.attributes.surface)
+					?.material as ShaderMaterial
+			).uniforms;
+			const rows = bones.value as Float32Array,
+				seen = Array.from({ length: 18 }, (_, i) => [
+					rows[i * 12 + 7],
+					rows[i * 12 + 11],
+				]).filter(([y]) => y > 0);
+			return {
+				count: seen.length,
+				high: Math.max(...seen.map(([y]) => y)),
+			};
+		};
+		const full = reach(),
+			narrow = reach(5 / 9);
+		expect(full.count).toBe(18);
+		expect(narrow.count).toBe(10);
+		expect(narrow.high).toBeCloseTo(full.high, 5);
+		kicks.dispose();
+	});
+
+	test("a guard that takes blows loses plates", () => {
+		const kicks = new KickEffects();
+		const plates = (wear: number) => {
+			kicks.begin(0.5);
+			kicks.draw("turtle-dome", { ...moment("work", 0.5), wear });
+			return Math.max(
+				...drawn(kicks).map((mesh) => (mesh as { count?: number }).count ?? 0),
+			);
+		};
+		const [whole, worn, broken] = [0, 0.5, 1].map(plates);
+		expect(whole).toBeGreaterThan(worn);
+		expect(worn).toBeGreaterThan(broken);
+		kicks.dispose();
 	});
 
 	for (const name of kickNames)
