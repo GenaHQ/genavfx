@@ -268,7 +268,13 @@ async function verifyContents() {
 			assert(!text.includes("sourcemappingurl"), `${where} has a source map`);
 		}
 	const manifest = await readJson(join(built, "three/package.json"));
-	for (const name of ["./mechanical", "./parcel", "./temporal", "./skills"]) {
+	for (const name of [
+		"./kicks",
+		"./mechanical",
+		"./parcel",
+		"./skills",
+		"./temporal",
+	]) {
 		const entry = manifest.exports[name];
 		for (const path of [entry.types, entry.default])
 			assert((await readFile(join(built, "three", path), "utf8")).length > 0);
@@ -469,6 +475,7 @@ import { AtlasCache, Preview, ThreeAdapter } from "@genavfx/three";
 import { AtmosphereGlow } from "@genavfx/three/atmosphere";
 import { SurfaceFlow } from "@genavfx/three/flow";
 import { Foliage } from "@genavfx/three/foliage";
+import { KickEffects, type KickMoment, type KickName, kickNames } from "@genavfx/three/kicks";
 import { LabRenderer } from "@genavfx/three/lab";
 import { MechanicalEffects, type MotionTrail, type PathPulse } from "@genavfx/three/mechanical";
 import { objectMount } from "@genavfx/three/mount";
@@ -491,6 +498,7 @@ export const entries = [
 	typed<typeof createRuntime>(createRuntime),
 	typed<typeof createParticleStage>(createParticleStage),
 	typed<typeof GlowPulse>(GlowPulse),
+	typed<typeof KickEffects>(KickEffects),
 	typed<typeof ParticleView>(ParticleView),
 	typed<typeof MechanicalEffects>(MechanicalEffects),
 	typed<typeof impactResponse>(impactResponse),
@@ -588,6 +596,15 @@ export async function mistakes(canvas: HTMLCanvasElement) {
 	new SkillEffects().ring({ kind: "water", at: [0, 0, 0], radius: 1, color: "#ffffff" });
 	// @ts-expect-error A telegraph needs to know whether it is fixed.
 	new SkillEffects().telegraph({ shape: "lane", radius: 1 }).set({ at: [0, 0, 0], dir: 0, progress: 0 });
+	const kicks = new KickEffects({ detail: 0.4 });
+	const form: KickName = kickNames[0];
+	kicks.prepare(form);
+	kicks.begin(0);
+	const act: KickMoment["act"] = "work";
+	// @ts-expect-error There is no such form.
+	kicks.prepare("golden-goose");
+	// @ts-expect-error A moment needs a place.
+	kicks.draw(form, { act, t: 0.5, clock: 0 });
 	// @ts-expect-error A host needs clear, advance and play.
 	new TemporalEventBridge({ play() {} });
 	// @ts-expect-error There is no such air.

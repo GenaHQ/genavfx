@@ -21,6 +21,7 @@
     "./atmosphere": "./src/atmosphere.ts",
     "./flow": "./src/surface-flow.ts",
     "./foliage": "./src/foliage.ts",
+    "./kicks": "./src/kicks.ts",
     "./lab": "./src/lab.ts",
     "./mechanical": "./src/mechanical.ts",
     "./mount": "./src/mount.ts",

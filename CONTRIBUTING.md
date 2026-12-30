@@ -118,6 +118,7 @@ For the area you touched:
 | Temporal effects | `node tests/temporal.mjs`. Timings: `bun tools/benchmark/temporal.ts` and `node tests/temporal.mjs --benchmark` |
 | Skill effects | `node tests/skills.mjs`. Timings: `node tests/skills.mjs --benchmark`. Contact sheets: `node tests/visual/skills-sheets.mjs` |
 | Parcel effects | `node tests/parcel.mjs`. Timings: `node tests/parcel.mjs --benchmark` |
+| Kick effects | `node tests/kicks.mjs`. It also writes contact sheets |
 | Water, plants and air | `bun run build-examples`, then `node tests/planet.mjs` |
 | Minimal examples | `bun run build-examples`, then `bun run test-examples` |
 | Lab | `bun run test-lab` |

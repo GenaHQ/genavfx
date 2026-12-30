@@ -1,6 +1,8 @@
 import * as T from "three";
 import { billboard, surface } from "../duel-spell-shaders";
 import type { Palette } from "../ultimate-palette";
+import { coarser } from "./coarser";
+import { sculpted } from "./figure";
 import { ribbons } from "./ribbons";
 import { noise } from "./spirit-shader";
 import { vapour } from "./vapour";
@@ -38,9 +40,11 @@ export interface MarkState {
 	kind?: number;
 }
 
-/** Shared tools of the summoned forms. The pools stay empty until a form draws. */
-export function summonStage(root: T.Group, fx: Palette) {
-	// The palette hides every direct child of `root` that is not one of its pools.
+/**
+ * Clouds, streams and ground marks for forms of any kind. The pools stay empty until a form draws.
+ * `detail` is the share of the triangles that sculptures keep, for small screens and weak graphics cards.
+ */
+export function formStage(root: T.Group, detail = 1) {
 	const layer = new T.Group();
 	root.add(layer);
 	const clouds = vapour(layer),
@@ -93,11 +97,15 @@ void main(){draw(turn(spin)*p);}`,
 	}
 	return {
 		layer,
-		fx,
 		clouds,
 		streams,
 		mark,
-		begin(cast: Cast) {
+		/** Build a shape once for every stage of this detail. */
+		sculpted: (name: string, build: () => T.BufferGeometry) =>
+			detail < 1
+				? sculpted(`${name} at ${detail}`, () => coarser(build(), detail))
+				: sculpted(name, build),
+		begin(cast: Pick<Cast, "clock" | "opacity">) {
 			layer.visible = true;
 			for (const child of layer.children)
 				if (child instanceof T.Group) child.visible = false;
@@ -109,4 +117,11 @@ void main(){draw(turn(spin)*p);}`,
 		},
 	};
 }
+export type FormStage = ReturnType<typeof formStage>;
+
+/** Shared tools of the summoned forms. The palette hides every direct child of `root` that is not one of its pools. */
+export const summonStage = (root: T.Group, fx: Palette) => ({
+	...formStage(root),
+	fx,
+});
 export type SummonStage = ReturnType<typeof summonStage>;

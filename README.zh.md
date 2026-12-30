@@ -78,6 +78,7 @@ bun run dev
 | [Temporal](docs/guides/temporal-effects.md) | 速度线、飘带、冲刺、残影、时钟碎片、传送门、碎裂的地面、换装扫光、脚步扬尘和空气效果，围绕一段可倒放、跳转和平移的骑行 | `bun run temporal`（端口 4296） | 无。`bun run build-examples` 生成常规的 Web 构建 |
 | [Skills](docs/guides/skill-effects.md) | 俯视视角的战斗特效：斩击、光环、闪电、撞击、火焰、冰霜、光束、投射物、地面区域、护盾、预警和灵气，可逐个播放，也可在混战中观看 | `bun run skills`（端口 4298） | 无。`bun run build-examples` 生成常规的 Web 构建 |
 | [Parcel](docs/guides/parcel.md) | 一堆会变成玻璃、摇晃并打开的纸箱包裹，带有碎屑、胶带、泡沫填充粒、爱心和爪印 | `bun run parcel`（端口 4299） | 无。`bun run build-examples` 生成常规的 Web 构建 |
+| [Kicks](docs/guides/kick-effects.md) | 用于球类游戏的十五种生物和形体：熔岩公牛、金色鲤鱼、牌墙、覆盖球门的莲花等 | `bun run kicks`（端口 4301） | 无。`bun run build-examples` 生成常规的 Web 构建 |
 | [three-minimal](examples/three-minimal/src/main.ts) | 最精简的 Three.js 集成 | `bun x vite examples/three-minimal` | 无。`bun run build-examples` 生成常规的 Web 构建 |
 | [pixi-minimal](examples/pixi-minimal/src/main.ts) | 最精简的 PixiJS 集成 | `bun x vite examples/pixi-minimal` | 无。`bun run build-examples` 生成常规的 Web 构建 |
 
