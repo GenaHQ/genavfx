@@ -17,7 +17,13 @@ export type KickName =
 	| "widows-web"
 	| "lotus-gate"
 	| "umbrella-bloom"
-	| "kraken-grip";
+	| "kraken-grip"
+	| "great-drum"
+	| "moon-hare"
+	| "sleeping-tiger"
+	| "thunder-cage"
+	| "paper-cranes"
+	| "turtle-dome";
 
 /**
  * One moment of a form. The picture derives from it alone, so any moment can be drawn again.
@@ -39,6 +45,12 @@ export interface KickMoment {
 	way: Vector3;
 	/** Forms that travel: the place at `s` from 0 to 1. */
 	path?: (s: number) => Vector3;
+	/** Guards that take blows: how much of them is used up, from 0 to 1. */
+	wear?: number;
+	/** The wall and the web at work: the share of their full width, for smaller fields. Their height stays. */
+	breadth?: number;
+	/** The two cobras at work: draw only this one, 0 or 1, and let it run along `path`. */
+	part?: number;
 }
 export type KickForm = (moment: KickMoment) => void;
 export interface KickLook {

@@ -3,15 +3,21 @@ import { type FormStage, formStage } from "../summon/stage";
 import { blackSun } from "./black-sun";
 import { blazingOx } from "./blazing-ox";
 import { dancingLion } from "./dancing-lion";
+import { greatDrum } from "./great-drum";
 import { kiteStoop } from "./kite-stoop";
 import { krakenGrip } from "./kraken-grip";
 import { leapingCarp } from "./leaping-carp";
 import { lotusGate } from "./lotus-gate";
+import { moonHare } from "./moon-hare";
 import { noodleCyclone } from "./noodle-cyclone";
+import { paperCranes } from "./paper-cranes";
 import { scorpionSting } from "./scorpion-sting";
+import { sleepingTiger } from "./sleeping-tiger";
 import { stoneRam } from "./stone-ram";
 import { swallowFlight } from "./swallow-flight";
+import { thunderCage } from "./thunder-cage";
 import { tileWall } from "./tile-wall";
+import { turtleDome } from "./turtle-dome";
 import { twinCobras } from "./twin-cobras";
 import { umbrellaBloom } from "./umbrella-bloom";
 import { widowsWeb } from "./widows-web";
@@ -33,6 +39,12 @@ const makers: Record<KickName, MakeForm> = {
 	"lotus-gate": lotusGate,
 	"umbrella-bloom": umbrellaBloom,
 	"kraken-grip": krakenGrip,
+	"great-drum": greatDrum,
+	"moon-hare": moonHare,
+	"sleeping-tiger": sleepingTiger,
+	"thunder-cage": thunderCage,
+	"paper-cranes": paperCranes,
+	"turtle-dome": turtleDome,
 };
 export const kickNames = Object.keys(makers) as KickName[];
 
@@ -46,9 +58,13 @@ export class KickEffects {
 	private readonly stage: FormStage;
 	private readonly forms = new Map<string, KickForm>();
 
-	/** `detail` is the share of the triangles that sculptures keep, from 0 to 1. */
-	constructor({ detail = 1 }: { detail?: number } = {}) {
+	/** `detail` is the share of the triangles that sculptures keep, from 0 to 1. `size` multiplies every length of the forms. */
+	constructor({
+		detail = 1,
+		size = 1,
+	}: { detail?: number; size?: number } = {}) {
 		this.stage = formStage(this.object, detail);
+		this.object.scale.setScalar(size);
 	}
 
 	/** Sculpt forms before they are needed. The first time costs up to some tenths of a second for each. */
@@ -67,7 +83,20 @@ export class KickEffects {
 	}
 	/** Draw one moment. Give two forms of the same name in one frame different keys. */
 	draw(name: KickName, moment: KickMoment, key = 0) {
-		this.prepare(name, key)(moment);
+		const size = this.object.scale.x,
+			{ at, path } = moment;
+		this.prepare(
+			name,
+			key,
+		)(
+			size === 1
+				? moment
+				: {
+						...moment,
+						at: at.clone().divideScalar(size),
+						path: path && ((s) => path(s).divideScalar(size)),
+					},
+		);
 	}
 	/** Draw every prepared form once, out of sight, so that the first use does not wait for shaders. */
 	warmUp(render: () => void) {

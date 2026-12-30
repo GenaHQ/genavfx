@@ -13,6 +13,9 @@ const tile = [384, 216];
 const moments = { gather: 0.4, work: 0.5, burst: 0.3 };
 /** Forms that show more at another time of their work. */
 const better = { "kite-stoop": 0.8, "leaping-carp": 0.65 };
+/** Share of the picture that a form has to change. The thin wings of one crane cover little of this wide view, because a game flies several at once. */
+const least = 0.01,
+	small = { "paper-cranes": 0.003 };
 
 await mkdir(output, { recursive: true });
 const server = await createServer({
@@ -41,7 +44,7 @@ try {
 	});
 	await page.waitForFunction(() => window.kicksPage);
 	const names = await page.evaluate(() => window.kicksPage.names);
-	assert.equal(names.length, 15);
+	assert.equal(names.length, 21);
 
 	for (const [act, usual] of Object.entries(moments)) {
 		const { seen, left, url } = await page.evaluate(
@@ -122,7 +125,10 @@ try {
 			`${act}: ${names.map((id) => `${id} ${(seen[id] * 100).toFixed(1)} %`).join(", ")}`,
 		);
 		for (const id of names) {
-			assert(seen[id] > 0.01, `${id} is hardly seen in ${act}: ${seen[id]}`);
+			assert(
+				seen[id] > (act === "work" ? (small[id] ?? least) : least),
+				`${id} is hardly seen in ${act}: ${seen[id]}`,
+			);
 			assert.equal(left[id], 0, `${id} leaves something behind in ${act}`);
 		}
 	}

@@ -5,7 +5,7 @@ import { muscleMesh } from "../summon/muscle-field";
 import { type Hide, pair, Sculpt } from "../summon/sculpt";
 import { ramp, type Ring, sampleRings, surface } from "../summon/sculpt-brush";
 import { fang } from "../summon/imperial-dragon-head";
-import { chain } from "./chain";
+import { chain, follow } from "./chain";
 import type { KickLook, MakeForm } from "./kick-form";
 import { bell, beside, kickLight, v } from "./kick-kit";
 import { scorch } from "./kick-marks";
@@ -236,6 +236,43 @@ export const twinCobras: MakeForm = (stage) => {
 		);
 		return line[0];
 	}
+	/** Cobra `k` winds over the ground behind its raised head, which carries the ball. */
+	function chase(
+		k: number,
+		path: (s: number) => Vector3,
+		t: number,
+		way: Vector3,
+		size: number,
+		clock: number,
+	) {
+		const line = follow(path, t, joints, body.gap * size).map((p, i) => {
+			const d = i * body.gap,
+				neck = Math.max(0, 1 - d / 1.5);
+			// The neck leans back from the ball in its mouth, and the rest of it winds from side to side.
+			const swing =
+				0.42 *
+				Math.min(1, d / 2.4) *
+				sin(d * 1.75 - clock * 11 + k * PI) *
+				size;
+			return beside(
+				p.setY(0),
+				way,
+				0.12 * size,
+				(0.16 + 0.62 * neck ** 1.5) * size,
+				swing,
+			);
+		});
+		body.lay(
+			pairOf[k],
+			line,
+			() => size,
+			(i) => {
+				const u = Math.min(1, (i * body.gap) / 1.5);
+				return v(-way.x * (1 - u), 0.35 + u, -way.z * (1 - u));
+			},
+		);
+		return line;
+	}
 	function mist(at: Vector3, power: number, reach: number, clock: number) {
 		for (let i = 0; i < 22; i++) {
 			const f = fract(hash(i) + clock * 0.55),
@@ -293,6 +330,50 @@ export const twinCobras: MakeForm = (stage) => {
 			return;
 		}
 		const form = bell(t, 0, 0.05, 0.93, 1);
+		if (moment.part !== undefined && moment.path) {
+			const k = moment.part ? 1 : 0,
+				line = chase(k, moment.path, t, way, 0.95, clock);
+			pairOf[k].show({
+				clock,
+				form: step(t, -0.03, 0.08),
+				opacity: 1 - step(t, 0.96, 1),
+				spirit: 0.35 * (1 - step(t, 0, 0.1)) + 0.05,
+				heat: 0.3,
+			});
+			// Venom drips from its mouth and stays over its track.
+			for (let i = 0; i < 16; i++) {
+				const f = fract(hash(i + 9 * k) + clock * 1.3),
+					p = line[Math.floor(f * 14)];
+				clouds.add(
+					v(
+						p.x + 0.3 * (hash(i + 2) - 0.5),
+						p.y + 0.1 + 0.35 * f,
+						p.z + 0.3 * (hash(i + 4) - 0.5),
+					),
+					0.16 + 0.3 * f,
+					i % 3 ? look.tint : look.hot,
+					0.5 * (1 - f) * form,
+					{ fire: 0.7, seed: hash(i + 5), spin: i },
+				);
+			}
+			for (const hand of [-1, 1])
+				streams.add(
+					line.slice(2, 22).map((p) => beside(p, way, 0, 0.06, 0.16 * hand)),
+					(u) => 0.06 * (1 - u) + 0.006,
+					hand > 0 ? look.hot : look.tint,
+					0.6 * form,
+					0.3 + 0.2 * hand,
+				);
+			venom({
+				at: v(at.x, 0.03, at.z),
+				size: 0.95,
+				strength: 0.6 * form,
+				age: 0.2,
+				color: look.tint,
+				spin: clock * 0.6,
+			});
+			return;
+		}
 		for (const k of [0, 1]) {
 			// They strike in turn.
 			const beat = fract(clock * 0.75 + k * 0.5),

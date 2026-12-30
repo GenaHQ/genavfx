@@ -16,6 +16,8 @@ export interface Play {
 	rides?: boolean;
 	/** Distance of the camera while it works. */
 	far?: number;
+	/** It takes blows until it breaks. */
+	wears?: boolean;
 }
 
 /** A shot from midfield that ends in the goal. `rise` bends it upwards and `side` sideways. */
@@ -95,6 +97,12 @@ export const plays: Record<KickName, Play> = {
 	"lotus-gate": guard(3.5, v(4, 0)),
 	"umbrella-bloom": guard(3.5, v(4, 0)),
 	"kraken-grip": guard(3.5, v(4, 0)),
+	"great-drum": guard(1.6, v(0, 0), 0.7),
+	"moon-hare": shot(1, () => 0.55),
+	"sleeping-tiger": guard(3.5, v(0, 0), 0.7),
+	"thunder-cage": guard(3.6, v(6, 0), 0.8),
+	"paper-cranes": shot(1.05, (s) => mix(1.2, 1, s)),
+	"turtle-dome": { ...guard(4, v(0, 0), 0.8), wears: true },
 };
 
 export type Act = KickMoment["act"];
@@ -103,7 +111,7 @@ const way = v(1, 0),
 	step = 0.01;
 /** The moment that a game would draw. */
 export function moment(
-	{ from, place, times }: Play,
+	{ from, place, times, wears }: Play,
 	act: Act,
 	t: number,
 ): KickMoment {
@@ -122,5 +130,6 @@ export function moment(
 				? heading.normalize()
 				: way.clone(),
 		path: place,
+		wear: !wears ? 0 : act === "work" ? Math.floor(t * 4) / 4 : 0.75,
 	};
 }

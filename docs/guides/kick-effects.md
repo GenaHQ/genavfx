@@ -1,10 +1,10 @@
 # Kick effects
 
-Fifteen creatures and other forms for a ball game: they carry a shot, a run, a wall or a goal. They were made for football with martial arts, but nothing in them knows about rules, players or a pitch.
+Twenty-one creatures and other forms for a ball game: they carry a shot, a run, a wall or a goal, or they guard a player. They were made for football and dodgeball with martial arts, but nothing in them knows about rules, players or a pitch.
 
 `bun run kicks` opens them on a small pitch at http://localhost:4301 with a button for each form. [Its table of plays](../../examples/three-kicks/src/plays.ts) shows what a game has to decide: how long an act lasts and where it happens.
 
-![The fifteen forms behind the player while they gather, each with its name](../media/kicks-gather.webp)
+![The forms behind the player while they gather, each with its name](../media/kicks-gather.webp)
 
 ## Quick start
 
@@ -26,7 +26,7 @@ renderer.render(scene, camera)
 
 The caller owns the clock. A picture derives from its moment alone, so pause, slow motion and replays need nothing special. A form that is not drawn after `begin` is not seen.
 
-`+Y` is up, lengths are meters and `way` is a level unit vector. Do not move, turn or scale `kicks.object`.
+`+Y` is up, lengths are meters and `way` is a level unit vector. Do not move, turn or scale `kicks.object`; [`size`](#other-sizes) sets the scale.
 
 ## Acts
 
@@ -40,7 +40,7 @@ The caller owns the clock. A picture derives from its moment alone, so pause, sl
 
 ## Forms
 
-![The fifteen forms from the side line while they work: they run and fly with the ball or stand before the goal](../media/kicks-work.webp)
+![The forms from the side line while they work: they run and fly with the ball or stand before the goal](../media/kicks-work.webp)
 
 | Name | Work | Needs `path` |
 |---|---|---|
@@ -59,6 +59,24 @@ The caller owns the clock. A picture derives from its moment alone, so pause, sl
 | `lotus-gate` | A lotus opens over a goal 5.4 m wide | No |
 | `umbrella-bloom` | Nine umbrellas spin before the goal | No |
 | `kraken-grip` | Seven arms rise out of the goal line | No |
+| `great-drum` | A festival drum stands before a player and beats twice a second. Its burst throws the last beat outwards | No |
+| `moon-hare` | A crescent 2 m wide skims over the ground at 0.55 m, and jade hares leap along beside it | Yes |
+| `sleeping-tiger` | A tiger sleeps curled round a player. Its burst is the leap when somebody wakes it | No |
+| `thunder-cage` | With `path` a ball of lightning. Without it a cage of thunder drums with a radius of 2.3 m | For the ball |
+| `paper-cranes` | A folded crane carries a ball, with charms and small cranes behind it. Its wings span 1.7 m, so that several can fly side by side | Yes |
+| `turtle-dome` | A dome of shell plates with a radius of 1.95 m. It loses plates and cracks with `wear` | No |
+
+## Other sizes
+
+`new KickEffects({ size: 0.75 })` draws every form at three quarters of its size, in the same places: `at` and `path` stay in meters of the game. A game that needs two sizes makes two `KickEffects`.
+
+Three numbers of a moment change single forms while they work:
+
+| Number | Form | Meaning |
+|---|---|---|
+| `wear` | `turtle-dome` | How much of the guard is used up, from 0 to 1 |
+| `breadth` | `tile-wall`, `widows-web` | Share of the full width. The height stays |
+| `part` | `twin-cobras` | Draw only cobra 0 or 1. It runs along `path` |
 
 ## Cost
 
