@@ -269,10 +269,12 @@ async function verifyContents() {
 		}
 	const manifest = await readJson(join(built, "three/package.json"));
 	for (const name of [
+		"./atlas-sprites",
 		"./kicks",
 		"./mechanical",
 		"./parcel",
 		"./projectile-wake",
+		"./shockwave",
 		"./skills",
 		"./temporal",
 		"./weather",
@@ -470,24 +472,26 @@ ${skillExample(name)}`,
 		join(dir, "src/entries.ts"),
 		`import { Combat, Combo } from "@genavfx/combat";
 import { AttachedEmitter, AttachedEmitterSet, type AttachedEmitterOptions, type BodyMotion, LinkEmitter, type MountPose, type MountSource, pointVelocity } from "@genavfx/core";
-import { AmbientEmitter, CameraImpulse, Composition, createParticleStage, createRuntime, floorContacts, FootImpacts, impactResponse, makeLayer, PresentationTimeline, ShiftableStage, TemporalEventBridge, type ParticleDocument, type PlayOptions, type TrailOptions } from "@genavfx/core";
+import { AmbientEmitter, CameraImpulse, Composition, createParticleStage, createRuntime, EffectBudget, EffectSequence, floorContacts, FootImpacts, impactResponse, IntensityCurve, makeLayer, mobileEffects, SequencePlayer, PresentationTimeline, ShiftableStage, TemporalEventBridge, type ParticleDocument, type PlayOptions, type TrailOptions } from "@genavfx/core";
 import { createPreview, PixiAdapter } from "@genavfx/pixi";
 import { exportSpriteSheet } from "@genavfx/recorder";
 import { AtlasCache, Preview, ThreeAdapter } from "@genavfx/three";
+import { AtlasSprites, paintAtlas } from "@genavfx/three/atlas-sprites";
 import { AtmosphereGlow } from "@genavfx/three/atmosphere";
 import { SurfaceFlow } from "@genavfx/three/flow";
 import { Foliage } from "@genavfx/three/foliage";
 import { KickEffects, type KickMoment, type KickName, kickNames } from "@genavfx/three/kicks";
 import { LabRenderer } from "@genavfx/three/lab";
 import { MechanicalEffects, type MotionTrail, type PathPulse } from "@genavfx/three/mechanical";
-import { objectMount } from "@genavfx/three/mount";
+import { matrixMount, objectMount } from "@genavfx/three/mount";
 import { type ParcelPoint, PanelBurst, StackRipple, XrayReveal } from "@genavfx/three/parcel";
 import { GlowPulse, ParticleView } from "@genavfx/three/particles";
 import { ProjectileWake, type ProjectileWakeOptions } from "@genavfx/three/projectile-wake";
 import { createDuelStage, cue } from "@genavfx/three/scenes";
+import { type ShockwaveOptions, Shockwaves } from "@genavfx/three/shockwave";
 import { SkillEffects, type SkillHandle } from "@genavfx/three/skills";
 import { surfacePresets } from "@genavfx/three/surface-presets";
-import { ClockFragments, DashBurst, FractureFront, LayeredPortal, MaterialSweep, SpeedStreaks, TemporalEcho, TemporalGroup, TravelRibbon } from "@genavfx/three/temporal";
+import { ClockFragments, DashBurst, FractureFront, LayeredPortal, MaterialSweep, SkinnedEcho, SpeedStreaks, TemporalEcho, TemporalGroup, TravelRibbon } from "@genavfx/three/temporal";
 import { OceanMaterial } from "@genavfx/three/water";
 import { SkyBolt, WEATHER_LOOKS, type WeatherLook, WeatherVolume } from "@genavfx/three/weather";
 
@@ -503,6 +507,16 @@ export const entries = [
 	typed<typeof createParticleStage>(createParticleStage),
 	typed<typeof GlowPulse>(GlowPulse),
 	typed<typeof KickEffects>(KickEffects),
+	typed<typeof AtlasSprites>(AtlasSprites),
+	typed<typeof paintAtlas>(paintAtlas),
+	typed<typeof Shockwaves>(Shockwaves),
+	typed<typeof SkinnedEcho>(SkinnedEcho),
+	typed<typeof EffectBudget>(EffectBudget),
+	typed<typeof EffectSequence>(EffectSequence),
+	typed<typeof SequencePlayer>(SequencePlayer),
+	typed<typeof IntensityCurve>(IntensityCurve),
+	typed<typeof mobileEffects>(mobileEffects),
+	typed<typeof matrixMount>(matrixMount),
 	typed<typeof ParticleView>(ParticleView),
 	typed<typeof MechanicalEffects>(MechanicalEffects),
 	typed<typeof impactResponse>(impactResponse),

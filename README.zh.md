@@ -80,6 +80,7 @@ bun run dev
 | [Parcel](docs/guides/parcel.md) | 一堆会变成玻璃、摇晃并打开的纸箱包裹，带有碎屑、胶带、泡沫填充粒、爱心和爪印 | `bun run parcel`（端口 4299） | 无。`bun run build-examples` 生成常规的 Web 构建 |
 | [Weather](docs/guides/weather.md) | 相机周围的雨、雪、沙尘和落叶，带有一个保持干燥的房间和一个瞄准镜，以及闪电和高速飞行物的尾流 | `bun run weather`（端口 4300） | 无。`bun run build-examples` 生成常规的 Web 构建 |
 | [Kicks](docs/guides/kick-effects.md) | 用于球类游戏的十五种生物和形体：熔岩公牛、金色鲤鱼、牌墙、覆盖球门的莲花等 | `bun run kicks`（端口 4301） | 无。`bun run build-examples` 生成常规的 Web 构建 |
+| [Events](docs/guides/event-effects.md) | 带着引线的角色冲刺离开：定时序列、网格冲击波、图集动画精灵、蒙皮网格残影和自适应预算 | `bun run events`（端口 4302） | 无。`bun run build-examples` 生成常规的 Web 构建 |
 | [three-minimal](examples/three-minimal/src/main.ts) | 最精简的 Three.js 集成 | `bun x vite examples/three-minimal` | 无。`bun run build-examples` 生成常规的 Web 构建 |
 | [pixi-minimal](examples/pixi-minimal/src/main.ts) | 最精简的 PixiJS 集成 | `bun x vite examples/pixi-minimal` | 无。`bun run build-examples` 生成常规的 Web 构建 |
 

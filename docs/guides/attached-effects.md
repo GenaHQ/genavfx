@@ -49,6 +49,8 @@ type MountSource = () => { position: Triple; rotation: Quadruple; scale?: Triple
 | `root` | The mount exists only while the object is below this object, usually the scene. Without it the object needs a parent |
 | `refresh` | Update the world matrix of the object and its parents on every call. Defaults to true. Pass false when the host has updated the matrices of the frame already |
 
+A bone of a skinned mesh is an `Object3D` too: `objectMount(mesh.skeleton.getBoneByName("hand"))`. For a pose without an object, `matrixMount(matrix, { offset })` takes a function that yields a world matrix, or `null` while there is none, and allocates nothing either.
+
 Any other host writes the function itself, for example from the transform of a rigid body times the local transform of the socket.
 
 ## Coordinates

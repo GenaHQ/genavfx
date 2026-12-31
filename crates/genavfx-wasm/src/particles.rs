@@ -79,6 +79,15 @@ impl Particles {
     pub fn strength(&mut self, id: u32, strength: f32) -> Result<bool, String> {
         self.0.set_strength(id, strength)
     }
+    /// Changes the share of the authored particles that an effect emits, 0–1. Returns false when it
+    /// has finished.
+    pub fn density(&mut self, id: u32, density: f32) -> Result<bool, String> {
+        self.0.set_density(id, density)
+    }
+    /// Lets an effect ignore the budget of the stage. Returns false when it has finished.
+    pub fn essential(&mut self, id: u32, essential: bool) -> bool {
+        self.0.set_essential(id, essential)
+    }
     /// Suspends emission and keeps the slot. Returns false when the effect has finished.
     pub fn pause(&mut self, id: u32) -> bool {
         self.0.pause(id)

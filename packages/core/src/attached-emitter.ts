@@ -174,8 +174,8 @@ function loops(source: ParticleSource): boolean {
  */
 export class AttachedEmitter {
 	/**
-	 * `offset`, `direction` and `inherit` can be changed while the emitter runs. `scale`, `colors`, `seed` and
-	 * `trail` apply when the effect next starts. Change the strength with `setStrength`.
+	 * `offset`, `direction` and `inherit` can be changed while the emitter runs. `scale`, `colors`, `seed`,
+	 * `density`, `essential` and `trail` apply when the effect next starts. Change the strength with `setStrength`.
 	 */
 	readonly options: AttachedEmitterOptions;
 	private effect: ParticleEffect | null = null;
@@ -255,7 +255,8 @@ export class AttachedEmitter {
 		if (!this.effect?.playing) {
 			if (this.effect) this.lost();
 			if (!this.wanted) return;
-			const { scale, strength, colors, seed } = this.options;
+			const { scale, strength, colors, seed, density, essential } =
+				this.options;
 			this.effect = this.stage.play(this.effectSource, {
 				position: this.at,
 				rotation: this.turn,
@@ -263,6 +264,8 @@ export class AttachedEmitter {
 				strength,
 				colors,
 				seed,
+				density,
+				essential,
 			});
 			this.emitting = true;
 			this.supplied = false;

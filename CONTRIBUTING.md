@@ -120,6 +120,7 @@ For the area you touched:
 | Parcel effects | `node tests/parcel.mjs`. Timings: `node tests/parcel.mjs --benchmark` |
 | Weather and projectile wakes | `bun run build-examples`, then `node tests/weather.mjs` |
 | Kick effects | `node tests/kicks.mjs`. It also writes contact sheets |
+| Event effects | `node tests/events.mjs`. It also writes pictures of a round |
 | Water, plants and air | `bun run build-examples`, then `node tests/planet.mjs` |
 | Minimal examples | `bun run build-examples`, then `bun run test-examples` |
 | Lab | `bun run test-lab` |

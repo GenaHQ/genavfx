@@ -29,6 +29,7 @@
     "examples/three-skills/src",
     "examples/three-parcel/src",
     "examples/three-kicks/src",
+    "examples/three-events/src",
     "examples/pixi-minimal/src",
     "tests/visual/render.ts",
     "tests/visual/laboratory.ts",

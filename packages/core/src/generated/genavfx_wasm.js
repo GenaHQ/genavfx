@@ -221,6 +221,30 @@ export class Particles {
         return ret[0] >>> 0;
     }
     /**
+     * Changes the share of the authored particles that an effect emits, 0–1. Returns false when it
+     * has finished.
+     * @param {number} id
+     * @param {number} density
+     * @returns {boolean}
+     */
+    density(id, density) {
+        const ret = wasm.particles_density(this.__wbg_ptr, id, density);
+        if (ret[2]) {
+            throw takeFromExternrefTable0(ret[1]);
+        }
+        return ret[0] !== 0;
+    }
+    /**
+     * Lets an effect ignore the budget of the stage. Returns false when it has finished.
+     * @param {number} id
+     * @param {boolean} essential
+     * @returns {boolean}
+     */
+    essential(id, essential) {
+        const ret = wasm.particles_essential(this.__wbg_ptr, id, essential);
+        return ret !== 0;
+    }
+    /**
      * Adds the current position of the followed object to a trail.
      * @param {number} id
      * @param {number} x
