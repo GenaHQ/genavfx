@@ -117,6 +117,15 @@ export function spriteMaterial(): ShaderMaterial {
           ovalDistance(mat2(.819, .574, -.574, .819) * (q - vec2(.64, .1)), vec2(.155, .225)));
         return min(min(pad, heel) - melt * melt * .04, toes);
       }
+      /** Five uneven lumps round a middle. */
+      float cloudDistance(vec2 p) {
+        float d = length(p) - .5;
+        d = min(d, length(p - vec2(0., .43)) - .46);
+        d = min(d, length(p - vec2(.45, .17)) - .42);
+        d = min(d, length(p - vec2(.33, -.37)) - .44);
+        d = min(d, length(p - vec2(-.24, -.44)) - .4);
+        return min(d, length(p - vec2(-.47, .05)) - .45);
+      }
       void main() {
         int sprite = int(vLook.x + .5);
         vec2 p = vCoord;
@@ -159,6 +168,12 @@ export function spriteMaterial(): ShaderMaterial {
           color = mix(color, max(color, vec3(1.)), .55 * smoothstep(.24, .1, length((p - vec2(-.42, .42)) * vec2(1., 1.35))));
         } else if (sprite == 11) {
           shape = edge(pawDistance(p));
+        } else if (sprite == 12) {
+          shape = edge(cloudDistance(p));
+          // The light comes from the top of the screen, however the cloud is turned.
+          vec2 up = normalize(dFdy(p) + vec2(0., 1e-6));
+          color *= mix(1., .8, smoothstep(-.05, .03, cloudDistance(p - up * .26)));
+          color *= mix(1., 1.12, smoothstep(-.05, .03, cloudDistance(p + up * .2)));
         } else {
           shape = exp(-4.5 * r * r) - .011;
         }

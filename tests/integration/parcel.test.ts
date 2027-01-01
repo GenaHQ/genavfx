@@ -30,7 +30,7 @@ const validate = new Ajv().compile(schema);
 const count = () => stage.packets().length / 16;
 
 test("the schema and Rust know the heart and the paw in every facing", () => {
-	expect(particleSprites.slice(-3)).toEqual(["chunk", "heart", "paw"]);
+	expect(particleSprites.slice(9, 12)).toEqual(["chunk", "heart", "paw"]);
 	const base = particlePresets["heart-puff"];
 	for (const sprite of ["heart", "paw"] as const)
 		for (const facing of ["camera", "surface", "velocity", "tumble"] as const) {

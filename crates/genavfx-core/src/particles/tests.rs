@@ -1,6 +1,7 @@
 use super::*;
 
 mod attached;
+mod budgets;
 
 fn emitter(extra: &str) -> String {
     format!(
@@ -101,6 +102,11 @@ fn out_of_range_documents_are_rejected() {
         (r#","burst":1,"sizeCurve":[]"#, "sizeCurve"),
         (r#","burst":1,"sizeCurve":[[0.5,1],[0.5,0]]"#, "sizeCurve"),
         (r#","burst":1,"endColor":"red""#, "colors"),
+        (r#","burst":1,"colorCurve":[[0,"red"]]"#, "colorCurve"),
+        (
+            r##","burst":1,"colorCurve":[[1,"#ffffff"],[0,"#000000"]]"##,
+            "colorCurve",
+        ),
     ] {
         let error = Document::parse(&document(&[emitter(extra)])).unwrap_err();
         assert!(error.contains(key), "{error}");

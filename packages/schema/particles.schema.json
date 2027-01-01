@@ -54,7 +54,8 @@
               "glow",
               "chunk",
               "heart",
-              "paw"
+              "paw",
+              "cloud"
             ]
           },
           "facing": {
@@ -308,6 +309,26 @@
           "endColor": {
             "type": "string",
             "pattern": "^#[0-9a-fA-F]{6}$"
+          },
+          "colorCurve": {
+            "type": "array",
+            "maxItems": 8,
+            "items": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                {
+                  "type": "string",
+                  "pattern": "^#[0-9a-fA-F]{6}$"
+                }
+              ]
+            }
           },
           "intensity": {
             "type": "number",

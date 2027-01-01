@@ -26,6 +26,23 @@ export {
 	pointVelocity,
 } from "./attached-emitter";
 export { AttachedEmitterSet, type SwapOptions } from "./attached-emitter-set";
+export {
+	desktopEffects,
+	EffectBudget,
+	type EffectBudgetOptions,
+	type EffectLevel,
+	type EffectLimits,
+	type EffectPriority,
+	effectLevels,
+	mobileEffects,
+} from "./effect-budget";
+export {
+	EffectSequence,
+	type SequenceOptions,
+	SequencePlayer,
+	type SequenceRun,
+	type SequenceStep,
+} from "./effect-sequence";
 export { fitScale } from "./fit-scale";
 export {
 	type ImpactMaterial,
@@ -34,6 +51,12 @@ export {
 	impactMaterials,
 	impactResponse,
 } from "./impact-response";
+export {
+	IntensityCurve,
+	type IntensityCurveOptions,
+	type IntensityEase,
+	type IntensityKey,
+} from "./intensity-curve";
 export { LinkEmitter, type LinkEmitterOptions } from "./link-emitter";
 export {
 	type ParticleDocument,

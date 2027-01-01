@@ -35,7 +35,7 @@ pub use document::{
 };
 use effect::{Effect, Particle};
 use math::{Quat, Vec3, add, between, conjugate, dot, length, multiply, normalize, rotate, sample};
-use math::{scale, sub, turn};
+use math::{scale, sub, tint_at, turn};
 use std::rc::Rc;
 use trail::Trail;
 pub use trail::TrailStyle;
@@ -537,7 +537,8 @@ impl Stage {
             let document = effect.document.clone();
             let before = effect.time;
             effect.time += dt;
-            let amount = effect.strength * self.density;
+            let shared = if effect.essential { 1.0 } else { self.density };
+            let amount = effect.strength * effect.density * shared;
             // While the time stands still a move leaves nothing behind, and nothing is owed for it.
             let travelled = if dt > 0.0 {
                 (length(sub(effect.position, effect.previous)) * share).min(MAX_TRAVEL)
@@ -568,7 +569,7 @@ impl Stage {
                     state.carry = state.carry.fract();
                 }
                 for _ in 0..count {
-                    if self.particles.len() >= self.limit {
+                    if self.particles.len() >= self.limit && !effect.essential {
                         self.dropped = self.dropped.saturating_add(1);
                         continue;
                     }
@@ -618,6 +619,13 @@ impl Stage {
             let color = match effect.end_colors[p.emitter as usize] {
                 Some(end) => add(scale(p.color, 1.0 - age), scale(end, age)),
                 None => p.color,
+            };
+            let color = match effect.tints[p.emitter as usize].as_slice() {
+                [] => color,
+                tints => {
+                    let tint = tint_at(tints, age);
+                    [0, 1, 2].map(|i| color[i] * tint[i])
+                }
             };
             self.packets.extend_from_slice(&position);
             self.packets.push(p.size * sample(&e.size_curve, age));

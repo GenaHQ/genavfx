@@ -119,3 +119,20 @@ pub(super) fn sample(keys: &[[f32; 2]], age: f32) -> f32 {
     }
     previous[1]
 }
+
+/// Piecewise linear color of validated `(age, color)` keys.
+pub(super) fn tint_at(keys: &[(f32, Vec3)], age: f32) -> Vec3 {
+    let mut previous = keys[0];
+    for &key in keys {
+        if age <= key.0 {
+            let span = key.0 - previous.0;
+            if span <= 0.0 {
+                return key.1;
+            }
+            let k = (age - previous.0) / span;
+            return add(scale(previous.1, 1.0 - k), scale(key.1, k));
+        }
+        previous = key;
+    }
+    previous.1
+}
