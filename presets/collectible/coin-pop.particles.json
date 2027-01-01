@@ -1,0 +1,107 @@
+{
+  "schemaVersion": "1.0",
+  "id": "coin-pop",
+  "name": "Coin Pop",
+  "category": "collectible",
+  "emitters": [
+    {
+      "sprite": "ring",
+      "facing": "camera",
+      "space": "world",
+      "volume": {
+        "kind": "point"
+      },
+      "burst": 1,
+      "lifetime": [
+        0.26,
+        0.26
+      ],
+      "size": [
+        0.75,
+        0.75
+      ],
+      "sizeCurve": [
+        [
+          0,
+          0.3
+        ],
+        [
+          0.5,
+          0.85
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "opacityCurve": [
+        [
+          0,
+          1
+        ],
+        [
+          0.5,
+          0.9
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "colors": [
+        "#ffd045"
+      ]
+    },
+    {
+      "sprite": "sparkle",
+      "facing": "camera",
+      "space": "world",
+      "volume": {
+        "kind": "sphere",
+        "radius": 0.14,
+        "inner": 1
+      },
+      "burst": 4,
+      "lifetime": [
+        0.26,
+        0.42
+      ],
+      "speed": [
+        1,
+        1.8
+      ],
+      "lift": [
+        0.3,
+        0.9
+      ],
+      "drag": 3,
+      "size": [
+        0.2,
+        0.32
+      ],
+      "sizeCurve": [
+        [
+          0,
+          0.2
+        ],
+        [
+          0.18,
+          1.15
+        ],
+        [
+          0.35,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "colors": [
+        "#ffc02e",
+        "#ffd45c",
+        "#ffab1f"
+      ]
+    }
+  ]
+}

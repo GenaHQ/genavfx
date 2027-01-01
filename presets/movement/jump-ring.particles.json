@@ -1,0 +1,178 @@
+{
+  "schemaVersion": "1.0",
+  "id": "jump-ring",
+  "name": "Jump Ring",
+  "category": "movement",
+  "emitters": [
+    {
+      "sprite": "ring",
+      "facing": "surface",
+      "space": "world",
+      "volume": {
+        "kind": "point"
+      },
+      "burst": 1,
+      "lifetime": [
+        0.34,
+        0.34
+      ],
+      "lift": [
+        -0.8,
+        -0.8
+      ],
+      "drag": 4,
+      "size": [
+        1.8,
+        1.8
+      ],
+      "sizeCurve": [
+        [
+          0,
+          0.3
+        ],
+        [
+          0.35,
+          0.8
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "opacityCurve": [
+        [
+          0,
+          1
+        ],
+        [
+          0.5,
+          0.85
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "colors": [
+        "#ffffff"
+      ]
+    },
+    {
+      "sprite": "ring",
+      "facing": "surface",
+      "space": "world",
+      "volume": {
+        "kind": "point"
+      },
+      "burst": 1,
+      "delay": 0.05,
+      "lifetime": [
+        0.3,
+        0.3
+      ],
+      "lift": [
+        -1.6,
+        -1.6
+      ],
+      "drag": 4,
+      "size": [
+        1.2,
+        1.2
+      ],
+      "sizeCurve": [
+        [
+          0,
+          0.3
+        ],
+        [
+          0.4,
+          0.85
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "opacityCurve": [
+        [
+          0,
+          0.9
+        ],
+        [
+          0.5,
+          0.7
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "colors": [
+        "#ffe9b0"
+      ]
+    },
+    {
+      "sprite": "puff",
+      "facing": "camera",
+      "space": "world",
+      "volume": {
+        "kind": "disc",
+        "radius": 0.3,
+        "inner": 0.9
+      },
+      "burst": 8,
+      "lifetime": [
+        0.25,
+        0.4
+      ],
+      "speed": [
+        1.6,
+        2.6
+      ],
+      "lift": [
+        -0.9,
+        -0.2
+      ],
+      "drag": 4.5,
+      "angle": [
+        -3,
+        3
+      ],
+      "size": [
+        0.16,
+        0.26
+      ],
+      "sizeCurve": [
+        [
+          0,
+          0.5
+        ],
+        [
+          0.3,
+          1
+        ],
+        [
+          1,
+          0.2
+        ]
+      ],
+      "opacityCurve": [
+        [
+          0,
+          0.95
+        ],
+        [
+          0.6,
+          0.8
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "colors": [
+        "#ffffff"
+      ]
+    }
+  ]
+}

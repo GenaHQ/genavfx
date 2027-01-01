@@ -27,7 +27,7 @@ Every clip here is recorded from the apps and examples in this repository.
 | Studio | [Combat](docs/guides/combat.md) | Survival |
 |:-:|:-:|:-:|
 | ![Studio: summoned forms play one after another in the viewport, chosen from the effect library below it](docs/media/showcase-studio.webp) | ![Combat in Cinema: a dragon and a phoenix of fire meet between two fighters](docs/media/showcase-combat.webp) | ![Survival: a hero casts the Imperial Dragon ultimate among enemies in the arena, seen from above](docs/media/showcase-survival.webp) |
-| Browse and play 143 effects | 59 techniques, combos and editable Fight Plans | Six heroes, 47 ultimates and six waves |
+| Browse and play 158 effects | 59 techniques, combos and editable Fight Plans | Six heroes, 47 ultimates and six waves |
 
 ![GenaVFX Studio with the Ember Arc fire effect in the viewport, the timeline below it and the effect catalog along the bottom](docs/media/studio.jpg)
 
@@ -64,13 +64,13 @@ To get standalone HTML files, run `bun run build`. Each file contains its script
 
 | Name | What it shows | Development command | Standalone file after `bun run build` |
 |---|---|---|---|
-| Studio | Browse and play 143 effects, export 110 of them and tune the 30 layered ones | `bun run dev`, then [/](http://localhost:4285) | `apps/studio/dist/GenaVFX.html` |
+| Studio | Browse and play 158 effects, export 125 of them and tune the 30 layered ones | `bun run dev`, then [/](http://localhost:4285) | `apps/studio/dist/GenaVFX.html` |
 | [Lab](docs/guides/laboratory.md) | Compose layers from 20 primitives, with five showcases | `bun run dev`, then [/lab](http://localhost:4285/lab) | `apps/studio/dist/GenaVFX-Lab.html` |
 | Scenes | Ten original animated scenes with authored cameras | `bun run dev`, then [/scenes](http://localhost:4285/scenes) | `apps/studio/dist/GenaVFX-Scenes.html` |
 | Survival | Survive six waves | `bun run dev`, then [/survival](http://localhost:4285/survival) | `apps/studio/dist/GenaVFX-Survival.html` |
 | [Combat](docs/guides/combat.md) | Attacks, combos and editable Fight Plans | `bun run dev`, then [/combat](http://localhost:4285/combat) | `apps/studio/dist/GenaVFX-Combat.html` |
 | [Character](docs/guides/character.md) | Attach an effect to a bone of your own rigged GLB or glTF, or to a weapon in its hand | `bun run dev`, then [/character](http://localhost:4285/character) | `apps/studio/dist/GenaVFX-Character.html` |
-| [Particles](docs/guides/particles.md) | Gameplay effects: play, tune and edit 80 particle presets, and watch them in a room that turns | `bun run particles` (port 4291) | None. `bun run build-examples` makes a regular web build |
+| [Particles](docs/guides/particles.md) | Gameplay effects: play, tune and edit 95 particle presets, and watch them in a room that turns | `bun run particles` (port 4291) | None. `bun run build-examples` makes a regular web build |
 | [Planet](docs/guides/planets.md) | Ocean, rivers, waterfall, swaying and growing plants, clouds, halo, light beam and particles on a small planet, with sliders | `bun run planet` (port 4292) | None. `bun run build-examples` makes a regular web build |
 | [Drawing](docs/guides/strokes.md) | Live ink, caps, dashes, reveal, dissolve, rune, laser, effects along a path, and [swarms](docs/guides/swarms.md) of butterflies, fish and fireflies | `bun run drawing` (port 4293) | None. `bun run build-examples` makes a regular web build |
 | [Attached effects](docs/guides/attached-effects.md) | Effects on moving parts: a plume on a spinning nozzle, sockets that are swapped, contact puffs, a bubble wake and arcs between two moving points | `bun run attached` (port 4297) | None. `bun run build-examples` makes a regular web build |

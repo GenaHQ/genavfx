@@ -127,7 +127,9 @@ impl Effect {
         };
         velocity = add(velocity, scale(normal, noise.range(4, e.lift)));
         velocity = add(velocity, scale(cross(up, radial), noise.range(5, e.swirl)));
-        velocity = scale(velocity, self.scale * self.strength.sqrt());
+        let reach = self.scale * self.strength.sqrt();
+        velocity = scale(velocity, reach);
+        position = add(position, scale(e.offset, reach));
 
         let mut spin = noise.range(6, e.spin);
         let (mut rotation, axis) = if e.facing == Facing::Tumble {

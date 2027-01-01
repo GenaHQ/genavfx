@@ -111,7 +111,7 @@ For the area you touched:
 | Studio | `bun run smoke` |
 | Combat | `bun run test-combat` |
 | Character | `bun run test-character` |
-| Gameplay particles | `bun run build-examples`, then `node tests/particles.mjs` |
+| Gameplay particles | `bun run build-examples`, then `node tests/particles.mjs`. Contact sheets of the festival presets: `node tests/visual/particle-sheets.mjs` |
 | Strokes, paths and swarms | `bun run build-examples`, then `node tests/drawing.mjs` |
 | Effects on moving parts | `bun run build-examples`, then `node tests/attached.mjs`. For timings `bun tools/benchmark/attached.ts` |
 | Mechanical effects | `bun run build-examples`, then `node tests/mechanical.mjs`. Timings: `bun tools/benchmark/mechanical.ts` and `node tests/mechanical.mjs --benchmark` |

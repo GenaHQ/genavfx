@@ -41,6 +41,11 @@ export interface ParticleEmitter {
 	/** Emission volume. */
 	volume: ParticleVolume;
 	/**
+	 * Middle of the volume in the emitter frame, in meters. Like the distance that a particle covers, it grows with the
+	 * square root of the strength, so that a burst stays where a rising particle of the same effect ends.
+	 */
+	offset?: [number, number, number];
+	/**
 	 * Surface normal particles are born with: the emitter's, or straight out of a sphere, hemisphere or cone.
 	 * `lift` and the `surface` facing follow it. Defaults to `emitter`.
 	 */

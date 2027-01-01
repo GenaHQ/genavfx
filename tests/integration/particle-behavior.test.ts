@@ -328,6 +328,7 @@ test("omitted options and fields equal their documented defaults", () => {
 			delay: 0,
 			duration: 0,
 			loop: false,
+			offset: [0, 0, 0],
 			speed: [0, 0],
 			swirl: [0, 0],
 			inheritVelocity: 0,
@@ -449,6 +450,31 @@ test("a view frees every GPU resource it made and nothing of the host", () => {
 		const kept = [...made].filter((resource) => !freed.has(resource));
 		expect(kept).toEqual("chunkMaterial" in options ? [chunkMaterial] : []);
 	}
+});
+
+test("sprites and trails share the distances at which they fade in front of the camera", () => {
+	const distances = (options?: { nearFade: [number, number] }) => {
+		const view = new ParticleView(options);
+		const found = view.object.children.flatMap((child) => {
+			const { uniforms } = (child as Mesh).material as {
+				uniforms?: { nearFade: { value: { x: number; y: number } } };
+			};
+			return uniforms
+				? [[uniforms.nearFade.value.x, uniforms.nearFade.value.y]]
+				: [];
+		});
+		view.dispose();
+		return found;
+	};
+	// Without the option nothing fades, as before.
+	expect(distances()).toEqual([
+		[0, 0],
+		[0, 0],
+	]);
+	expect(distances({ nearFade: [0.8, 2.5] })).toEqual([
+		[0.8, 2.5],
+		[0.8, 2.5],
+	]);
 });
 
 test("a glow frees its material copies", () => {

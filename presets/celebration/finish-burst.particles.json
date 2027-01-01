@@ -1,0 +1,231 @@
+{
+  "schemaVersion": "1.0",
+  "id": "finish-burst",
+  "name": "Finish Burst",
+  "category": "celebration",
+  "emitters": [
+    {
+      "sprite": "glow",
+      "facing": "camera",
+      "space": "world",
+      "volume": {
+        "kind": "point"
+      },
+      "offset": [
+        0,
+        1.4,
+        0
+      ],
+      "burst": 1,
+      "lifetime": [
+        0.35,
+        0.35
+      ],
+      "aspect": 2.6,
+      "additive": 0.2,
+      "size": [
+        13,
+        13
+      ],
+      "sizeCurve": [
+        [
+          0,
+          0.5
+        ],
+        [
+          0.3,
+          1
+        ],
+        [
+          1,
+          0.95
+        ]
+      ],
+      "opacityCurve": [
+        [
+          0,
+          0.8
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "colors": [
+        "#ffe08a"
+      ]
+    },
+    {
+      "sprite": "streak",
+      "facing": "velocity",
+      "space": "world",
+      "volume": {
+        "kind": "box",
+        "size": [
+          9,
+          0.2,
+          0.8
+        ]
+      },
+      "burst": 18,
+      "lifetime": [
+        0.4,
+        0.7
+      ],
+      "lift": [
+        11,
+        20
+      ],
+      "gravity": 0.3,
+      "drag": 2.4,
+      "aspect": 9,
+      "additive": 0.1,
+      "size": [
+        1.1,
+        1.8
+      ],
+      "sizeCurve": [
+        [
+          0,
+          0.4
+        ],
+        [
+          0.2,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "colors": [
+        "#ffd045",
+        "#ffb01f",
+        "#fff1b8"
+      ]
+    },
+    {
+      "sprite": "square",
+      "facing": "tumble",
+      "space": "world",
+      "volume": {
+        "kind": "box",
+        "size": [
+          9,
+          0.3,
+          1.2
+        ]
+      },
+      "burst": 46,
+      "lifetime": [
+        1.6,
+        2.6
+      ],
+      "speed": [
+        -1,
+        1
+      ],
+      "lift": [
+        7,
+        17
+      ],
+      "gravity": 0.6,
+      "drag": 1.7,
+      "wind": 0.8,
+      "turbulence": {
+        "strength": 6,
+        "frequency": 0.7
+      },
+      "aspect": 3.2,
+      "spin": [
+        4,
+        12
+      ],
+      "size": [
+        0.42,
+        0.7
+      ],
+      "sizeCurve": [
+        [
+          0,
+          0.4
+        ],
+        [
+          0.08,
+          1
+        ],
+        [
+          0.85,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "colors": [
+        "#ff4f58",
+        "#ffd045",
+        "#ff9130",
+        "#4fcf9a",
+        "#ff7fa8",
+        "#fff7e0"
+      ]
+    },
+    {
+      "sprite": "star",
+      "facing": "camera",
+      "space": "world",
+      "volume": {
+        "kind": "box",
+        "size": [
+          8.4,
+          0.3,
+          1
+        ]
+      },
+      "burst": 14,
+      "lifetime": [
+        1,
+        1.7
+      ],
+      "lift": [
+        9,
+        16
+      ],
+      "gravity": 0.5,
+      "drag": 1.9,
+      "spin": [
+        -5,
+        5
+      ],
+      "size": [
+        0.45,
+        0.75
+      ],
+      "sizeCurve": [
+        [
+          0,
+          0.2
+        ],
+        [
+          0.18,
+          1.15
+        ],
+        [
+          0.35,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "colors": [
+        "#ffd045",
+        "#ffe48a",
+        "#ff9130"
+      ]
+    }
+  ]
+}

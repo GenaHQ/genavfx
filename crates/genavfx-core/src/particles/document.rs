@@ -163,6 +163,11 @@ pub struct Emitter {
     pub space: Space,
     /// Where particles start.
     pub volume: Volume,
+    /// Middle of the volume in the emitter frame, in meters, each −100–100. Like the distance that a
+    /// particle covers, it grows with the square root of the strength, so that a burst stays where a
+    /// rising particle of the same effect ends.
+    #[serde(default)]
+    pub offset: [f32; 3],
     /// Normal that particles are born with.
     #[serde(default)]
     pub align: Align,
@@ -395,6 +400,9 @@ impl Emitter {
         };
         if !volume {
             return Err("volume is outside its range".into());
+        }
+        if !self.offset.iter().all(|v| (-100.0..=100.0).contains(v)) {
+            return Err("offset must hold values in −100–100".into());
         }
         if let Some(t) = self.turbulence
             && !((0.0..=200.0).contains(&t.strength) && (0.0..=20.0).contains(&t.frequency))

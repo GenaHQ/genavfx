@@ -86,7 +86,7 @@ trail.release()         // fades out and frees itself
 - Add `view.object` to the scene itself. The streams are in world space, so the object and its parents need an identity transform.
 - One view draws a whole stage. Create both once and keep them between levels.
 - Call `stage.update` once per frame, then `view.update`, then render. The streams are borrowed from Wasm memory, so do not keep them.
-- `ParticleView` takes `castShadow` for solid chunks and `chunkMaterial` for a material of your own, which it does not dispose.
+- `ParticleView` takes `castShadow` for solid chunks and `chunkMaterial` for a material of your own, which it does not dispose. `nearFade: [0.8, 2.5]` lets sprites and trails fade right in front of a camera that flies through them.
 - `view.warmUp(() => renderer.render(scene, camera))` compiles the shaders before the first effect.
 - Free the stage and the view when the page or the game closes, after the last frame.
 
@@ -140,20 +140,21 @@ stage.setGround([0, 0, 0], 5)           // land on a ball of radius 5
 | Category | Presets |
 |---|---|
 | impact | `landing-dust`, `settling-dust`, `impact-ring`, `debris-burst`, `impact-burst`, `cartoon-star`, `wood-debris`, `wood-dust`, `rubber-puff`, `snap-sparks` |
-| collectible | `sparkle` (loop), `collect-burst`, `key-unlock`, `fruit-bits` |
-| celebration | `confetti` |
-| movement | `foot-strike`, `rotation-wind`, `speed-lines` (loop, needs movement), `respawn-burst`, `spring-pop`, `motion-streaks` (loop, needs movement), `skid-dust` (loop), `foot-puff`, `spring-ring` (stays with its emitter), `wing-ribbons` (loop, needs movement), `paw-steps` (loop, needs movement, see [below](#paw-prints)) |
+| collectible | `sparkle` (loop), `collect-burst`, `key-unlock`, `fruit-bits`, `coin-pop`, `ready-glint` (stays with its emitter) |
+| celebration | `confetti`, `firework-shell`, `firework-burst`, `firework-fountain` (loop), `sky-lantern-rise` (loop), `envelope-open`, `finish-burst`, see [below](#fireworks-and-festivals) |
+| movement | `foot-strike`, `rotation-wind`, `speed-lines` (loop, needs movement), `respawn-burst`, `spring-pop`, `motion-streaks` (loop, needs movement), `skid-dust` (loop), `foot-puff`, `spring-ring` (stays with its emitter), `wing-ribbons` (loop, needs movement), `paw-steps` (loop, needs movement, see [below](#paw-prints)), `cloud-puff-trail` (loop, needs movement), `jump-ring` |
 | propulsion | `thruster-plume` (loop), `nozzle-glow` (loop, stays with its emitter) |
 | magic | `portal` (loop), `portal-open` |
-| environment | `floating-dust` (loop), `floating-pollen` (loop, fills a shell of about 6 meters around its origin), `fireflies` (loop), `wind-stream` (loop), `chimney-smoke` (loop), `steam-train` (loop, denser while it moves), `blowing-sand` (loop), `autumn-leaves` (loop), `wind-streak` (loop, blows along the emitter normal) |
-| water | `water-splash`, `water-ripple`, `water-mist` (loop), `water-foam` (loop), `surface-wake` (loop, needs movement), `bubble-wake` (loop, bubbles rise against gravity) |
+| environment | `floating-dust` (loop), `floating-pollen` (loop, fills a shell of about 6 meters around its origin), `fireflies` (loop), `wind-stream` (loop), `chimney-smoke` (loop), `steam-train` (loop, denser while it moves), `blowing-sand` (loop), `autumn-leaves` (loop), `wind-streak` (loop, blows along the emitter normal), `petal-wind` (loop, follows the wind of the stage) |
+| water | `water-splash`, `water-ripple`, `water-mist` (loop), `water-foam` (loop), `surface-wake` (loop, needs movement), `bubble-wake` (loop, bubbles rise against gravity), `geyser-jet` |
 | vegetation | `tree-growth`, `flower-bloom`, `falling-leaves`, `leaf-burst` |
 | planetary | `orbital-particles` (loop), `spherical-emission` (loop), `radial-gravity` (loop, needs a gravity center and a ground) |
-| energy | `energy-charge` (loop), `energy-burst`, `merge-flare`, `bell-resonance`, `beam-spark` (loop), `magnet-arcs` (loop, needs movement, made for a [`LinkEmitter`](attached-effects.md#links)) |
+| energy | `energy-charge` (loop), `energy-burst`, `merge-flare`, `bell-resonance`, `beam-spark` (loop), `magnet-arcs` (loop, needs movement, made for a [`LinkEmitter`](attached-effects.md#links)), `sound-wave` |
 | combat | `leech-drops` (loop, runs into its origin), `web-threads`, `part-pop`, `stink-bubbles` (loop), `goo-bubbles` (loop) |
 | ice | `frost-flakes` (loop) |
 | transition | `cloud-wipe` (covers about six meters for a moment, so swap the scene behind it), `pixel-dissolve`, `swap-poof` |
-| status | `dizzy-stars`, `sweat-drop`, `surprise-lines` |
+| defense | `shield-shimmer` (loop, stays with its emitter) |
+| status | `dizzy-stars`, `dizzy-halo` (loop, stays with its emitter), `sweat-drop`, `surprise-lines` |
 | ink | `ink-drop`, `ink-splash`, `ink-trail` (loop, needs movement), `ink-dust` |
 | honey | `honey-splash`, `honey-drip` (loop) |
 | packaging | `cardboard-scraps`, `tape-snap` (under 0.4 seconds), `packing-peanuts` |
@@ -175,6 +176,34 @@ steps.place(cat.position.toArray(), cat.quaternion.toArray()) // every frame
 ```
 
 Without a rotation all prints point the same way, because no field of a document turns flat particles along the movement. The prints wander a little to both sides at random and do not alternate between left and right.
+
+### Fireworks and festivals
+
+Fifteen presets for celebrations and cheerful games, most of them in gold, orange and red. Sizes and distances are those at `scale` 1 and `strength` 1, and the last column is the most particles that live at once.
+
+| Preset | Length | What it shows | Particles |
+|---|---|---|---|
+| `firework-shell` | 2.4 s | A spark with a thin tail climbs 12 m in 0.9 s and opens into a round flower about 9 m wide | 90 |
+| `firework-burst` | 1.5 s | Only the flower, around the emitter | 90 |
+| `firework-fountain` | loop | Sparks from the ground, up to 2.5 m high | 62 |
+| `sky-lantern-rise` | loop | Paper lanterns that rise for 9 s from an area of about 10 × 7 m | 33 |
+| `envelope-open` | 1.3 s | Scraps of red paper, golden flecks and three coins | 32 |
+| `finish-burst` | 2.6 s | Paper strips, stars and sparks from a line of about 10 m along X, up to 7 m high | 79 |
+| `coin-pop` | 0.42 s | A ring and four sparkles for something that is picked up often | 5 |
+| `ready-glint` | 0.54 s | A glint and a ring for something that can be used again | 6 |
+| `dizzy-halo` | loop | Five stars that circle a head at 0.4 m | 8 |
+| `shield-shimmer` | loop | A rim and glints on a sphere of radius 0.9 m | 16 |
+| `petal-wind` | loop | Petals in an area of 14 × 14 m | 54 |
+| `cloud-puff-trail` | loop | Round white puffs behind something that flies, at 5 m/s | 23 |
+| `sound-wave` | 0.6 s | Three rings on the ground, one after the other, out to 13 m | 3 |
+| `geyser-jet` | 0.86 s | A jet of water 5 m high with drops and mist | 56 |
+| `jump-ring` | 0.4 s | A flat ring of air with puffs under a jump in the air | 10 |
+
+- `firework-shell` climbs along the normal of the emitter. Its height grows with `scale` and with the square root of `strength`, and the flower opens where the spark ends. If the host draws the rise itself, play `firework-burst` at its end.
+- `petal-wind` only sinks in still air. Give the stage a wind, for example `stage.setWind([3, 0, 0])`. It also moves the lanterns a little.
+- `dizzy-stars` is the short version of `dizzy-halo`. It plays once and ends after about a second.
+- `coin-pop` and `jump-ring` stay where they started. `ready-glint`, `dizzy-halo` and `shield-shimmer` follow their emitter.
+- A single entry in `colors` paints all parts of an effect alike, also the flame and the paper of a lantern.
 
 ## Your own effects
 
@@ -209,6 +238,7 @@ The [JSON Schema](../../packages/schema/particles.schema.json) lists every field
 - `additive` runs from 0, which covers the background like paint, to 1, which only adds light. Both kinds share one draw call.
 - `cloud` is the crisp, shaded puff of a comic. `puff` is its soft relative. Give both a range of `angle`, so that no two look alike.
 - `chunk` is a solid rounded box that the lights of the scene shade. All other sprites are flat and unlit.
+- `offset` moves the middle of the volume away from the emitter, in its frame. It grows like the distance that a particle covers: with `scale`, and with the square root of `strength`. Use it with `delay` to let one emitter begin where the particles of another arrive.
 - `facing: "surface"` lies on the emitter surface. `tumble` starts at a random angle and turns about a random axis.
 
 ## Playground

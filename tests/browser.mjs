@@ -73,8 +73,8 @@ try {
 		"test-results/catalog.png",
 		Buffer.from(catalog.png, "base64"),
 	);
-	assert.equal(catalog.count, 143);
-	assert.equal(catalog.distinct, 143);
+	assert.equal(catalog.count, 158);
+	assert.equal(catalog.distinct, 158);
 	// The strip starts at the summoned skills, although Ember Arc is open.
 	const strip = page.locator(".library");
 	const selected = strip.locator("[aria-pressed=true]");

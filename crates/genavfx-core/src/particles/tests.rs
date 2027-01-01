@@ -99,6 +99,7 @@ fn out_of_range_documents_are_rejected() {
         (r#","burst":1,"lifetimes":[1,1]"#, "unknown field"),
         (r#","burst":1,"speed":[2,1]"#, "speed"),
         (r#","burst":1,"additive":1.5"#, "additive"),
+        (r#","burst":1,"offset":[0,101,0]"#, "offset"),
         (r#","burst":1,"sizeCurve":[]"#, "sizeCurve"),
         (r#","burst":1,"sizeCurve":[[0.5,1],[0.5,0]]"#, "sizeCurve"),
         (r#","burst":1,"endColor":"red""#, "colors"),
@@ -112,6 +113,24 @@ fn out_of_range_documents_are_rejected() {
         assert!(error.contains(key), "{error}");
     }
     assert!(Document::parse(&document(&[])).is_err());
+}
+
+#[test]
+fn an_offset_turns_with_the_emitter_and_grows_like_a_distance() {
+    for space in ["world", "local"] {
+        let json = document(&[emitter(r#","burst":1,"offset":[1,2,3]"#)]).replace("world", space);
+        let at = Placement {
+            position: [10.0, 0.0, 0.0],
+            rotation: QUARTER,
+            scale: 2.0,
+            strength: 4.0,
+            ..AT
+        };
+        let (mut stage, _) = playing(&json, at);
+        stage.update(0.0).unwrap();
+        // Twice as large, and twice as far from the square root of the strength.
+        near(position(&stage), [10.0 - 8.0, 4.0, 12.0], 1e-3);
+    }
 }
 
 #[test]
