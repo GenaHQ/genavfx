@@ -80,6 +80,7 @@ To get standalone HTML files, run `bun run build`. Each file contains its script
 | [Parcel](docs/guides/parcel.md) | A pile of cardboard parcels that turns to glass, shakes and opens, with scraps, tape, foam peanuts, hearts and paw prints | `bun run parcel` (port 4299) | None. `bun run build-examples` makes a regular web build |
 | [Weather](docs/guides/weather.md) | Rain, snow, dust and leaves around a camera, with a room that stays dry and a scope, lightning, and the wake of a fast projectile | `bun run weather` (port 4300) | None. `bun run build-examples` makes a regular web build |
 | [Kicks](docs/guides/kick-effects.md) | Twenty-one creatures and other forms for a ball game: an ox of lava, a golden carp, a wall of game tiles, a sleeping tiger and more | `bun run kicks` (port 4301) | None. `bun run build-examples` makes a regular web build |
+| [Events](docs/guides/event-effects.md) | A runner with a burning fuse dashes away: a timed sequence, a mesh shockwave, animated atlas sprites, silhouettes of a skinned mesh and an adaptive budget | `bun run events` (port 4302) | None. `bun run build-examples` makes a regular web build |
 | [three-minimal](examples/three-minimal/src/main.ts) | Smallest Three.js integration | `bun x vite examples/three-minimal` | None. `bun run build-examples` makes a regular web build |
 | [pixi-minimal](examples/pixi-minimal/src/main.ts) | Smallest PixiJS integration | `bun x vite examples/pixi-minimal` | None. `bun run build-examples` makes a regular web build |
 
@@ -190,6 +191,8 @@ Without a scene of your own, `Preview` from `@genavfx/three` draws the same pack
 | `@genavfx/three/skills` | `SkillEffects` for [combat](docs/guides/skill-effects.md): instanced slashes, rings, lightning, impacts, cones, beams, projectiles, fields, shields, warnings and auras | `three` ^0.187.0 or ^0.188.0 |
 | `@genavfx/three/parcel` | `XrayReveal`, `StackRipple` and `PanelBurst` for [piles of boxes](docs/guides/parcel.md) | `three` ^0.187.0 or ^0.188.0 |
 | `@genavfx/three/kicks` | `KickEffects` for [ball games](docs/guides/kick-effects.md): forms that carry a shot, a run, a wall or a goal | `three` ^0.187.0 or ^0.188.0 |
+| `@genavfx/three/shockwave` | `Shockwaves`: [waves as meshes](docs/guides/event-effects.md) in one draw call | `three` ^0.187.0 or ^0.188.0 |
+| `@genavfx/three/atlas-sprites` | `AtlasSprites` and `paintAtlas`: [animated sprites](docs/guides/event-effects.md) from one texture | `three` ^0.187.0 or ^0.188.0 |
 | `@genavfx/three/lab` | `LabRenderer` for Lab compositions | `three` ^0.188.0 |
 | `@genavfx/three/scenes` | `cue`, `duels` and `createDuelStage` for the animated scenes | `three` ^0.188.0 |
 | `@genavfx/pixi` | `PixiAdapter`, `createPreview` for PixiJS WebGL | `pixi.js` ^8.24.0 |

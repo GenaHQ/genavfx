@@ -40,6 +40,8 @@ pub(super) struct Effect {
     pub(super) id: u32,
     pub(super) document: Rc<Document>,
     pub(super) end_colors: Vec<Option<Vec3>>,
+    /// Linear tints over life of every emitter. Mostly empty, which allocates nothing.
+    pub(super) tints: Vec<Vec<(f32, Vec3)>>,
     pub(super) position: Vec3,
     pub(super) rotation: Quat,
     pub(super) previous: Vec3,
@@ -48,6 +50,10 @@ pub(super) struct Effect {
     pub(super) supplied: Option<Vec3>,
     scale: f32,
     pub(super) strength: f32,
+    /// Share of the authored particles that this effect emits, next to the one of the stage.
+    pub(super) density: f32,
+    /// Emits whatever the density and the limit of the stage say.
+    pub(super) essential: bool,
     seed: u32,
     /// Palette override. Empty keeps the authored colors.
     pub(super) colors: Vec<Vec3>,
@@ -66,9 +72,14 @@ impl Effect {
             let color = e.end_color.as_deref()?;
             Some(scale(linear(color), e.intensity))
         };
+        let tints = |e: &Emitter| {
+            let keys = e.color_curve.iter();
+            keys.map(|(age, color)| (*age, linear(color))).collect()
+        };
         Self {
             id,
             end_colors: document.emitters.iter().map(end).collect(),
+            tints: document.emitters.iter().map(tints).collect(),
             progress: vec![Progress::default(); document.emitters.len()],
             document,
             position: at.position,
@@ -78,6 +89,8 @@ impl Effect {
             supplied: None,
             scale: at.scale,
             strength: at.strength,
+            density: 1.0,
+            essential: false,
             seed: at.seed,
             colors: Vec::new(),
             time: 0.0,

@@ -23,6 +23,10 @@ export {
 	type MaterialSweepState,
 } from "./temporal/material-sweep";
 export {
+	SkinnedEcho,
+	type SkinnedEchoOptions,
+} from "./temporal/skinned-echo";
+export {
 	SpeedStreaks,
 	type SpeedStreaksOptions,
 	type SpeedStreaksState,

@@ -87,6 +87,15 @@ export class Particles {
      */
     define(json: string): number;
     /**
+     * Changes the share of the authored particles that an effect emits, 0–1. Returns false when it
+     * has finished.
+     */
+    density(id: number, density: number): boolean;
+    /**
+     * Lets an effect ignore the budget of the stage. Returns false when it has finished.
+     */
+    essential(id: number, essential: boolean): boolean;
+    /**
      * Adds the current position of the followed object to a trail.
      */
     extendTrail(id: number, x: number, y: number, z: number): boolean;
@@ -397,6 +406,8 @@ export interface InitOutput {
     readonly particles_clear: (a: number) => void;
     readonly particles_cutTrail: (a: number, b: number) => void;
     readonly particles_define: (a: number, b: number, c: number) => [number, number, number];
+    readonly particles_density: (a: number, b: number, c: number) => [number, number, number];
+    readonly particles_essential: (a: number, b: number, c: number) => number;
     readonly particles_extendTrail: (a: number, b: number, c: number, d: number, e: number) => [number, number, number];
     readonly particles_finished: (a: number) => [number, number];
     readonly particles_gravity: (a: number, b: number, c: number, d: number) => [number, number];

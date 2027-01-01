@@ -66,6 +66,36 @@ impl Stage {
         }))
     }
 
+    /// Changes the share of the authored particles that an effect emits from now on, 0–1.
+    ///
+    /// It multiplies the density of the stage. Unlike the strength it leaves the speeds alone, so
+    /// an effect far away can be thinned without looking weaker. Returns false when the effect
+    /// has already finished.
+    ///
+    /// # Errors
+    ///
+    /// Fails for a value outside 0–1.
+    pub fn set_density(&mut self, id: u32, density: f32) -> Result<bool, String> {
+        if !(0.0..=1.0).contains(&density) {
+            return Err("density must be 0–1".into());
+        }
+        Ok(self.effect(id).is_some_and(|e| {
+            e.density = density;
+            true
+        }))
+    }
+
+    /// Lets an effect emit whatever the density and the particle limit of [`Stage::budget`] say.
+    ///
+    /// Its particles still count, so the others find less room. Returns false when the effect has
+    /// already finished.
+    pub fn set_essential(&mut self, id: u32, essential: bool) -> bool {
+        self.effect(id).is_some_and(|e| {
+            e.essential = essential;
+            true
+        })
+    }
+
     /// Suspends emission. Living particles finish, the clock of the effect stands still and its
     /// slot stays until [`Stage::resume`], [`Stage::stop`] or [`Stage::kill`].
     ///

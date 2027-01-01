@@ -32,6 +32,8 @@ pub enum Sprite {
     Heart,
     /// Print of a cat's paw: a pad and four toes.
     Paw,
+    /// Lumpy cloud of a comic with a crisp edge, a lit top and a shaded belly.
+    Cloud,
 }
 
 /// How a particle is oriented.
@@ -242,6 +244,10 @@ pub struct Emitter {
     /// Optional `#RRGGBB` color reached at the end of life.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub end_color: Option<String>,
+    /// Tint over life as `[age, "#RRGGBB"]` keys, multiplied with the color of the particle. Put
+    /// `#ffffff` into `colors` to see it as it is. Empty leaves the color alone.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub color_curve: Vec<(f32, String)>,
     /// Multiplier of the linear color, 0–8.
     #[serde(default = "one")]
     pub intensity: f32,
@@ -411,6 +417,17 @@ impl Emitter {
                 .all(|c| crate::valid_color(c))
         {
             return Err("colors must be 1–8 #RRGGBB values".into());
+        }
+        let tints = &self.color_curve;
+        if tints.len() > 8
+            || !tints.windows(2).all(|pair| pair[0].0 < pair[1].0)
+            || !tints
+                .iter()
+                .all(|(age, color)| (0.0..=1.0).contains(age) && crate::valid_color(color))
+        {
+            return Err(
+                "colorCurve must contain up to 8 #RRGGBB keys with rising ages in 0–1".into(),
+            );
         }
         curve("sizeCurve", &self.size_curve)?;
         curve("opacityCurve", &self.opacity_curve)

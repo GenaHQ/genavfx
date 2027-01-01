@@ -236,6 +236,7 @@ A document holds 1–16 emitters that play together. Give them a `delay` for a s
 The [JSON Schema](../../packages/schema/particles.schema.json) lists every field with its range, and the TypeScript type `ParticleEmitter` explains them. Rust checks documents again and throws the first problem as a string.
 
 - `additive` runs from 0, which covers the background like paint, to 1, which only adds light. Both kinds share one draw call.
+- `cloud` is the crisp, shaded puff of a comic. `puff` is its soft relative. Give both a range of `angle`, so that no two look alike.
 - `chunk` is a solid rounded box that the lights of the scene shade. All other sprites are flat and unlit.
 - `offset` moves the middle of the volume away from the emitter, in its frame. It grows like the distance that a particle covers: with `scale`, and with the square root of `strength`. Use it with `delay` to let one emitter begin where the particles of another arrive.
 - `facing: "surface"` lies on the emitter surface. `tumble` starts at a random angle and turns about a random axis.
@@ -272,6 +273,8 @@ Effects never feed back into the game. The simulation of the room does not impor
 ## Cost and limits
 
 `setBudget(density, maxParticles)` emits only a share of the authored particles and caps how many live. A burst keeps at least one particle. `getStatistics().dropped` counts the ones the cap refused.
+
+`play(effect, { density })` and `effect.setDensity(share)` thin a single effect, for example far away, without changing its speeds. `essential: true` lets one ignore the budget. [`EffectBudget`](event-effects.md#budgets) sets all of this from the frame time, the load, the distance and a priority.
 
 A view needs up to three draw calls: flat sprites, solid chunks and trails. The simulation alone, without drawing, measured with `bun tools/benchmark/particles.ts` on 2026-12-22 on an Intel Core i5-9400F with Windows x64 and Bun 1.4.4:
 

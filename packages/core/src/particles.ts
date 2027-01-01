@@ -20,6 +20,7 @@ export const particleSprites = [
 	"chunk",
 	"heart",
 	"paw",
+	"cloud",
 ] as const;
 
 /** Where particles start, in the emitter frame whose surface normal is +Y. */
@@ -102,6 +103,11 @@ export interface ParticleEmitter {
 	colors: string[];
 	/** Color reached at the end of life. */
 	endColor?: string;
+	/**
+	 * Tint over life as up to eight `[age, "#RRGGBB"]` keys, multiplied with the color of the particle. Use `#ffffff`
+	 * in `colors` to see it as it is, and other colors or a palette of `play` to vary it.
+	 */
+	colorCurve?: [age: number, color: string][];
 	/** Multiplier of the linear color. */
 	intensity?: number;
 	/** 0 covers what is behind it, 1 only adds light. */
@@ -147,6 +153,13 @@ export interface PlayOptions {
 	colors?: readonly string[];
 	/** Unsigned 32-bit seed. By default every call gets the next seed of the stage. */
 	seed?: number;
+	/**
+	 * Share of the authored particles, 0–1. Unlike `strength` it leaves the speeds alone, so it suits an effect that is
+	 * far away. Defaults to 1.
+	 */
+	density?: number;
+	/** Ignore the density and the limit of `ParticleStage.setBudget`. For the few effects that must be seen. */
+	essential?: boolean;
 }
 
 /** Options of `ParticleStage.trail`. */
@@ -224,6 +237,10 @@ export class ParticleEffect {
 	 */
 	setStrength(strength: number): void {
 		this.world().strength(this.id, strength);
+	}
+	/** Change the share of the authored particles, 0–1, for particles emitted from now on. Speeds stay. */
+	setDensity(density: number): void {
+		this.world().density(this.id, density);
 	}
 	/**
 	 * Suspend emission. Living particles finish, and the effect keeps its slot until `resume`, `stop` or `kill`.
@@ -322,6 +339,15 @@ export class ParticleStage {
 			seed,
 		);
 		if (palette) world.tint(id, new Uint32Array(palette));
+		const { density = 1, essential = false } = options;
+		if (density !== 1)
+			try {
+				world.density(id, density);
+			} catch (error) {
+				world.kill(id);
+				throw error;
+			}
+		if (essential) world.essential(id, true);
 		return new ParticleEffect(this.world, id);
 	}
 	/** Start a ribbon that follows the points given to `ParticleTrail.extend`. */

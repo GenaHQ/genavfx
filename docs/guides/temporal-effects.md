@@ -229,7 +229,7 @@ Add the offset to the camera for drawing only, after the rules have used the cam
 
 - Three.js with WebGL2 only.
 - `DashBurst` shows one dash, and a new one replaces it. To go back to an earlier dash, trigger that one again with its own time and seed.
-- `TemporalEcho` draws rigid parts. For a skinned mesh pass simple shapes and the matrices of its bones.
+- `TemporalEcho` draws rigid parts. For a skinned mesh pass simple shapes and the matrices of its bones, or use [`SkinnedEcho`](event-effects.md#silhouettes-of-a-skinned-mesh), which cannot run backward.
 - `MaterialSweep` does not mask shadows, and a change to the original material during a sweep does not show.
 - `FractureFront` breaks along a straight line on flat ground.
 - `ShiftableStage` moves the frame around its particles, not the particles. Use the inner stage only through it. Very long offsets cost precision until the stage is empty, which `clear` and most pauses between effects are enough for.

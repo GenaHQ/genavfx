@@ -18,6 +18,7 @@
   },
   "exports": {
     ".": "./src/index.ts",
+    "./atlas-sprites": "./src/atlas-sprites.ts",
     "./atmosphere": "./src/atmosphere.ts",
     "./flow": "./src/surface-flow.ts",
     "./foliage": "./src/foliage.ts",
@@ -29,6 +30,7 @@
     "./particles": "./src/particles.ts",
     "./projectile-wake": "./src/projectile-wake.ts",
     "./scenes": "./src/scenes.ts",
+    "./shockwave": "./src/shockwave.ts",
     "./skills": "./src/skills.ts",
     "./stroke": "./src/stroke.ts",
     "./surface-presets": "./src/surface-presets.ts",
