@@ -11,7 +11,7 @@
 | Rendering laboratory | Verified locally | [Audit](audits/phase-02-audit.md), [20 primitives and five showcases](guides/laboratory.md), [browser measurements](performance/laboratory.md) |
 | Character example | Verified locally | [Bone attachment guide and limitations](guides/character.md) |
 | Minimal integrations | Verified locally | [Three.js](../examples/three-minimal/src/main.ts) and [PixiJS](../examples/pixi-minimal/src/main.ts) |
-| Gameplay particles | Verified locally | [Guide with measurements and limits](guides/particles.md), fifteen Rust tests, SDK tests, a browser test of the playground at desktop and phone width, and generated usage examples that run outside the repository |
+| Gameplay particles | Verified locally | [Guide with measurements and limits](guides/particles.md), sixteen Rust tests, SDK tests, a browser test of the playground at desktop and phone width, and generated usage examples that run outside the repository |
 | Water, plants and air | Verified locally | [Guide and limits](guides/planets.md), tests that apply every patch to the installed Three.js shaders, and a browser test of the playground that needs a moving picture without warnings |
 | Strokes, paths and swarms | Verified locally | [Stroke guide](guides/strokes.md) and [swarm guide](guides/swarms.md) with their limits, integration tests of the strip, the effects, path emission and every swarm style, five Rust tests, and a browser test of the playground that draws a line with the mouse |
 | Effects on moving parts | Verified locally | [Guide with measurements and limits](guides/attached-effects.md), eleven Rust tests, 32 SDK tests, a browser test of the playground in Chrome on one Windows computer with software rendering, and nine generated usage examples that type-check against the built packages, five of which run outside the repository. Not checked on phones or other browsers |
@@ -51,7 +51,7 @@ The Wasm runtime now pools instance slots, bounds work by priority and applies v
 
 ## Library and combat
 
-Rust playback checks cover all 30 authored documents. Studio smoke compares the pixels of 143 decoded thumbnails and saves test-results/catalog.png. Chrome exercises six attacks in the standalone build, compares charge and travel frames, checks hit and block markers, verifies a three-target event sequence and loads embedded glTF and GLB. Captures are in test-results/combat. Cross-engine comparisons still cover the original three proof effects.
+Rust playback checks cover all 30 authored documents. Studio smoke compares the pixels of 158 decoded thumbnails and saves test-results/catalog.png. Chrome exercises six attacks in the standalone build, compares charge and travel frames, checks hit and block markers, verifies a three-target event sequence and loads embedded glTF and GLB. Captures are in test-results/combat. Cross-engine comparisons still cover the original three proof effects.
 
 ## Character and minimal examples
 
@@ -81,6 +81,16 @@ Lab, VFX, Combat, Scenes, Survival and Character use one layout from [workspace-
 - `node tests/survival-damage.mjs` failed again while the machine was busy, on the first hit as well as after Play again. The version before the change failed on the first hit in the same way when both ran side by side, and the new one then passed twice.
 - Leaving the Lab for another workspace still drops a composition that was not saved, without asking.
 - No other browser, no physical phone and no screen reader was tested.
+
+## Festival presets
+
+Fifteen particle presets and the emitter field `offset` were checked on 2026-12-31 on one Windows 11 machine with a GeForce RTX 2060, while other programs kept its processor busy.
+
+- `bun test tests/integration` passed with 319 tests. The eleven in `festival-presets.test.ts` check every preset against the schema and Rust, its length or its loop, its most particles at once, equal output for equal seeds and one color for all parts. They also check that a shell opens where its spark ends at four strengths and scales, the reach of the sound wave, the circle of the stars, the sphere of the shield, that the parts of a lantern stay together in wind, and that petals follow the wind.
+- `cargo test`, `cargo clippy` and `cargo doc` passed for the workspace, and the Wasm module was rebuilt. `node tests/particles.mjs` and `bun run test-packages` passed.
+- `node tests/visual/particle-sheets.mjs` draws each preset at three to five moments with `ParticleView` in Chrome on the graphics card, by day or by night. All fifteen were looked at in both lights and saved under test-results/particle-sheets.
+- `node tests/browser.mjs` passed twice, the second time on 2027-01-01, and failed three times while the processor was at 90 to 100%: twice the software-rendered library took longer than the 30 s limit, and once the picture after a full turn of the camera differed slightly too much. Loading that library took 2.4 to 6.6 s in four measurements, against 2.9 to 5.5 s without the new presets.
+- No phone and no other browser was tested, and the time that the effects take on the graphics card was not measured.
 
 ## Summoned ultimates
 

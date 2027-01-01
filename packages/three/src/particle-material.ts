@@ -5,6 +5,7 @@ import {
 	OneFactor,
 	OneMinusSrcAlphaFactor,
 	ShaderMaterial,
+	Vector2,
 } from "three";
 
 /**
@@ -29,11 +30,21 @@ export const output = `
   }
 `;
 
+/** Lets what is right in front of the camera fade, so that no particle covers the picture. `y` 0 turns it off. */
+const nearness = `
+      uniform vec2 nearFade;
+      float nearness(float reach) {
+        return nearFade.y > 0. ? smoothstep(nearFade.x, nearFade.y, reach) : 1.;
+      }
+`;
+
 /** Instanced material of all flat particles. The caller disposes it. */
-export function spriteMaterial(): ShaderMaterial {
+export function spriteMaterial(nearFade = new Vector2()): ShaderMaterial {
 	const material = new ShaderMaterial({
 		...blending,
+		uniforms: { nearFade: { value: nearFade } },
 		vertexShader: `
+      ${nearness}
       attribute vec4 centerSize;
       attribute vec4 orientation;
       attribute vec4 tint;
@@ -70,7 +81,7 @@ export function spriteMaterial(): ShaderMaterial {
           // Tumbling paper catches the light. Surface effects keep their color.
           if (facing > 2.5) light = .74 + .34 * abs(normal.z);
         }
-        vTint = vec4(tint.rgb * light, tint.a);
+        vTint = vec4(tint.rgb * light, tint.a * nearness(-view.z));
         vCoord = position.xy;
         vLook = vec4(look.x - facing * 16., look.yzw);
         gl_Position = projectionMatrix * view;
@@ -173,10 +184,12 @@ export function spriteMaterial(): ShaderMaterial {
 }
 
 /** Material of camera-facing trails. The caller disposes it. */
-export function ribbonMaterial(): ShaderMaterial {
+export function ribbonMaterial(nearFade = new Vector2()): ShaderMaterial {
 	const material = new ShaderMaterial({
 		...blending,
+		uniforms: { nearFade: { value: nearFade } },
 		vertexShader: `
+      ${nearness}
       attribute float side;
       attribute vec3 tangentDirection;
       attribute float width;
@@ -191,7 +204,7 @@ export function ribbonMaterial(): ShaderMaterial {
         float reach = length(along);
         along = reach > 1e-4 ? along / reach : vec2(0., 1.);
         view.xy += vec2(-along.y, along.x) * side * width * .5;
-        vTint = tint;
+        vTint = vec4(tint.rgb, tint.a * nearness(-view.z));
         vSide = side;
         vAdditive = additive;
         gl_Position = projectionMatrix * view;

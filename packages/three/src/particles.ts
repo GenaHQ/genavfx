@@ -14,6 +14,7 @@ import {
 	Mesh,
 	MeshStandardMaterial,
 	Quaternion,
+	Vector2,
 	Vector3,
 } from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
@@ -45,6 +46,11 @@ export interface ParticleViewOptions {
 	chunkMaterial?: Material;
 	/** Let `chunk` particles cast shadows. Defaults to false. */
 	castShadow?: boolean;
+	/**
+	 * Sprites and trails fade between these two distances from the camera, in world units, and are gone
+	 * below the first one. For cameras that fly through their particles. Off by default.
+	 */
+	nearFade?: readonly [gone: number, full: number];
 }
 
 const capacityFor = (count: number) =>
@@ -135,8 +141,9 @@ export class ParticleView {
 	constructor(options: ParticleViewOptions = {}) {
 		if (!options.chunkMaterial)
 			this.ownMaterial = new MeshStandardMaterial({ roughness: 0.7 });
-		this.spriteMesh = new Mesh(this.sprites.geometry, spriteMaterial());
-		this.ribbonMesh = new Mesh(this.ribbon.geometry, ribbonMaterial());
+		const nearFade = new Vector2(...(options.nearFade ?? [0, 0]));
+		this.spriteMesh = new Mesh(this.sprites.geometry, spriteMaterial(nearFade));
+		this.ribbonMesh = new Mesh(this.ribbon.geometry, ribbonMaterial(nearFade));
 		this.chunks = new InstancedMesh(
 			new RoundedBoxGeometry(1, 1, 1, 1, 0.18),
 			options.chunkMaterial ?? this.ownMaterial,

@@ -1,0 +1,263 @@
+{
+  "schemaVersion": "1.0",
+  "id": "geyser-jet",
+  "name": "Geyser Jet",
+  "category": "water",
+  "emitters": [
+    {
+      "sprite": "puff",
+      "facing": "camera",
+      "space": "world",
+      "volume": {
+        "kind": "disc",
+        "radius": 0.3,
+        "inner": 0.5
+      },
+      "rate": 30,
+      "duration": 0.3,
+      "lifetime": [
+        0.35,
+        0.55
+      ],
+      "speed": [
+        1.4,
+        3
+      ],
+      "lift": [
+        0.3,
+        1.4
+      ],
+      "drag": 3.5,
+      "angle": [
+        -3,
+        3
+      ],
+      "size": [
+        0.5,
+        0.85
+      ],
+      "sizeCurve": [
+        [
+          0,
+          0.4
+        ],
+        [
+          0.4,
+          1
+        ],
+        [
+          1,
+          0.4
+        ]
+      ],
+      "opacityCurve": [
+        [
+          0,
+          0.95
+        ],
+        [
+          0.7,
+          0.85
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "colors": [
+        "#ffffff",
+        "#dff6ff"
+      ]
+    },
+    {
+      "sprite": "streak",
+      "facing": "velocity",
+      "space": "world",
+      "volume": {
+        "kind": "cone",
+        "radius": 0.22,
+        "angle": 0.05
+      },
+      "rate": 70,
+      "duration": 0.4,
+      "lifetime": [
+        0.32,
+        0.42
+      ],
+      "speed": [
+        14,
+        18
+      ],
+      "gravity": 0.9,
+      "drag": 1.2,
+      "aspect": 5,
+      "size": [
+        1.6,
+        2.5
+      ],
+      "sizeCurve": [
+        [
+          0,
+          0.4
+        ],
+        [
+          0.2,
+          1
+        ],
+        [
+          0.7,
+          0.9
+        ],
+        [
+          1,
+          0.3
+        ]
+      ],
+      "opacityCurve": [
+        [
+          0,
+          0.95
+        ],
+        [
+          0.7,
+          0.9
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "colors": [
+        "#a6e2ff",
+        "#d4f4ff",
+        "#ffffff"
+      ]
+    },
+    {
+      "sprite": "puff",
+      "facing": "camera",
+      "space": "world",
+      "volume": {
+        "kind": "sphere",
+        "radius": 0.4,
+        "inner": 0
+      },
+      "offset": [
+        0,
+        4.5,
+        0
+      ],
+      "rate": 40,
+      "delay": 0.24,
+      "duration": 0.2,
+      "lifetime": [
+        0.32,
+        0.42
+      ],
+      "speed": [
+        1,
+        2.4
+      ],
+      "lift": [
+        0,
+        1
+      ],
+      "drag": 2.5,
+      "angle": [
+        -3,
+        3
+      ],
+      "size": [
+        0.6,
+        1
+      ],
+      "sizeCurve": [
+        [
+          0,
+          0.3
+        ],
+        [
+          0.35,
+          1
+        ],
+        [
+          1,
+          0.35
+        ]
+      ],
+      "opacityCurve": [
+        [
+          0,
+          0.9
+        ],
+        [
+          0.7,
+          0.85
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "colors": [
+        "#ffffff",
+        "#dff6ff"
+      ]
+    },
+    {
+      "sprite": "disc",
+      "facing": "camera",
+      "space": "world",
+      "volume": {
+        "kind": "sphere",
+        "radius": 0.35,
+        "inner": 0.5
+      },
+      "offset": [
+        0,
+        4.4,
+        0
+      ],
+      "rate": 60,
+      "delay": 0.24,
+      "duration": 0.2,
+      "lifetime": [
+        0.3,
+        0.42
+      ],
+      "speed": [
+        1.5,
+        3.8
+      ],
+      "lift": [
+        0,
+        1.6
+      ],
+      "gravity": 1.6,
+      "drag": 0.6,
+      "size": [
+        0.12,
+        0.27
+      ],
+      "sizeCurve": [
+        [
+          0,
+          0.6
+        ],
+        [
+          0.2,
+          1
+        ],
+        [
+          1,
+          0.3
+        ]
+      ],
+      "colors": [
+        "#ffffff",
+        "#aee6ff",
+        "#7fd6ff"
+      ]
+    }
+  ]
+}

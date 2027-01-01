@@ -87,7 +87,7 @@ export const video = [
 	},
 	{
 		cut: ["studio", 3.3, 5.6],
-		caption: ["Studio", "browse and play 143 effects"],
+		caption: ["Studio", "browse and play 158 effects"],
 	},
 	{
 		cut: ["survival", 0.5, 5.5],

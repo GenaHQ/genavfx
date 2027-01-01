@@ -1,0 +1,168 @@
+{
+  "schemaVersion": "1.0",
+  "id": "firework-fountain",
+  "name": "Firework Fountain",
+  "category": "celebration",
+  "emitters": [
+    {
+      "sprite": "streak",
+      "facing": "velocity",
+      "space": "world",
+      "volume": {
+        "kind": "cone",
+        "radius": 0.04,
+        "angle": 0.26
+      },
+      "rate": 48,
+      "loop": true,
+      "lifetime": [
+        0.7,
+        1.15
+      ],
+      "speed": [
+        5.4,
+        7.7
+      ],
+      "gravity": 1,
+      "drag": 0.35,
+      "aspect": 8,
+      "additive": 0.15,
+      "size": [
+        0.4,
+        0.62
+      ],
+      "sizeCurve": [
+        [
+          0,
+          0.5
+        ],
+        [
+          0.15,
+          1
+        ],
+        [
+          0.65,
+          0.7
+        ],
+        [
+          1,
+          0.1
+        ]
+      ],
+      "colors": [
+        "#ffd045",
+        "#ffb01f",
+        "#ff7430",
+        "#fff1b8"
+      ]
+    },
+    {
+      "sprite": "sparkle",
+      "facing": "camera",
+      "space": "world",
+      "volume": {
+        "kind": "cone",
+        "radius": 0.05,
+        "angle": 0.34
+      },
+      "rate": 7,
+      "loop": true,
+      "lifetime": [
+        0.7,
+        1
+      ],
+      "speed": [
+        4.8,
+        7
+      ],
+      "gravity": 0.8,
+      "drag": 0.5,
+      "spin": [
+        -5,
+        5
+      ],
+      "additive": 0.2,
+      "size": [
+        0.22,
+        0.38
+      ],
+      "sizeCurve": [
+        [
+          0,
+          0.2
+        ],
+        [
+          0.18,
+          1.15
+        ],
+        [
+          0.35,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "colors": [
+        "#ffe08a",
+        "#ffc02e"
+      ]
+    },
+    {
+      "sprite": "glow",
+      "facing": "camera",
+      "space": "local",
+      "volume": {
+        "kind": "point"
+      },
+      "offset": [
+        0,
+        0.18,
+        0
+      ],
+      "rate": 6,
+      "loop": true,
+      "lifetime": [
+        0.3,
+        0.45
+      ],
+      "additive": 0.5,
+      "size": [
+        0.9,
+        1.2
+      ],
+      "sizeCurve": [
+        [
+          0,
+          0.6
+        ],
+        [
+          0.4,
+          1
+        ],
+        [
+          1,
+          0.6
+        ]
+      ],
+      "opacityCurve": [
+        [
+          0,
+          0
+        ],
+        [
+          0.4,
+          0.8
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "colors": [
+        "#ffd98a"
+      ]
+    }
+  ]
+}

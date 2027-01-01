@@ -53,6 +53,8 @@ test("the schema and Rust reject the same documents", () => {
 		{ burst: 1.5 },
 		{ lifetime: [0, 1] },
 		{ additive: 2 },
+		{ offset: [0, 101, 0] },
+		{ offset: [0, 1] },
 		{ colors: [] },
 		{ colors: ["red"] },
 		{ sizeCurve: [] },

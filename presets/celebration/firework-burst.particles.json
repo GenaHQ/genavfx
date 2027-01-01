@@ -1,0 +1,210 @@
+{
+  "schemaVersion": "1.0",
+  "id": "firework-burst",
+  "name": "Firework Burst",
+  "category": "celebration",
+  "emitters": [
+    {
+      "sprite": "glow",
+      "facing": "camera",
+      "space": "world",
+      "volume": {
+        "kind": "point"
+      },
+      "burst": 1,
+      "lifetime": [
+        0.32,
+        0.32
+      ],
+      "additive": 0.6,
+      "size": [
+        7,
+        7
+      ],
+      "sizeCurve": [
+        [
+          0,
+          0.35
+        ],
+        [
+          0.25,
+          1
+        ],
+        [
+          1,
+          0.85
+        ]
+      ],
+      "opacityCurve": [
+        [
+          0,
+          0.95
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "colors": [
+        "#ffd98a"
+      ]
+    },
+    {
+      "sprite": "streak",
+      "facing": "velocity",
+      "space": "world",
+      "volume": {
+        "kind": "sphere",
+        "radius": 0.4,
+        "inner": 1
+      },
+      "burst": 54,
+      "lifetime": [
+        1.15,
+        1.5
+      ],
+      "speed": [
+        12.4,
+        13.4
+      ],
+      "gravity": 0.34,
+      "drag": 3,
+      "aspect": 9,
+      "additive": 0.15,
+      "size": [
+        1.5,
+        1.9
+      ],
+      "sizeCurve": [
+        [
+          0,
+          0.35
+        ],
+        [
+          0.1,
+          1
+        ],
+        [
+          0.45,
+          0.8
+        ],
+        [
+          1,
+          0.2
+        ]
+      ],
+      "opacityCurve": [
+        [
+          0,
+          1
+        ],
+        [
+          0.6,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "colors": [
+        "#ffb01f",
+        "#ffd045",
+        "#ff7430"
+      ]
+    },
+    {
+      "sprite": "disc",
+      "facing": "camera",
+      "space": "world",
+      "volume": {
+        "kind": "sphere",
+        "radius": 0.25,
+        "inner": 1
+      },
+      "burst": 22,
+      "lifetime": [
+        0.95,
+        1.25
+      ],
+      "speed": [
+        6.6,
+        7.4
+      ],
+      "gravity": 0.32,
+      "drag": 3,
+      "additive": 0.15,
+      "size": [
+        0.24,
+        0.34
+      ],
+      "sizeCurve": [
+        [
+          0,
+          0.5
+        ],
+        [
+          0.15,
+          1
+        ],
+        [
+          0.6,
+          0.9
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "colors": [
+        "#ff4f58",
+        "#ff7fa8",
+        "#fff1b8"
+      ]
+    },
+    {
+      "sprite": "sparkle",
+      "facing": "camera",
+      "space": "world",
+      "volume": {
+        "kind": "sphere",
+        "radius": 4,
+        "inner": 0.8
+      },
+      "burst": 14,
+      "delay": 0.65,
+      "lifetime": [
+        0.3,
+        0.75
+      ],
+      "gravity": 0.1,
+      "additive": 0.3,
+      "size": [
+        0.45,
+        0.85
+      ],
+      "sizeCurve": [
+        [
+          0,
+          0.2
+        ],
+        [
+          0.18,
+          1.15
+        ],
+        [
+          0.35,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "colors": [
+        "#ffe08a",
+        "#ffc02e"
+      ]
+    }
+  ]
+}

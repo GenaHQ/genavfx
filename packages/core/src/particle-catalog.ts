@@ -1,13 +1,22 @@
 import confetti from "../../../presets/celebration/confetti.particles.json";
+import envelopeOpen from "../../../presets/celebration/envelope-open.particles.json";
+import finishBurst from "../../../presets/celebration/finish-burst.particles.json";
+import fireworkBurst from "../../../presets/celebration/firework-burst.particles.json";
+import fireworkFountain from "../../../presets/celebration/firework-fountain.particles.json";
+import fireworkShell from "../../../presets/celebration/firework-shell.particles.json";
+import skyLanternRise from "../../../presets/celebration/sky-lantern-rise.particles.json";
+import coinPop from "../../../presets/collectible/coin-pop.particles.json";
 import collectBurst from "../../../presets/collectible/collect-burst.particles.json";
 import fruitBits from "../../../presets/collectible/fruit-bits.particles.json";
 import keyUnlock from "../../../presets/collectible/key-unlock.particles.json";
+import readyGlint from "../../../presets/collectible/ready-glint.particles.json";
 import sparkle from "../../../presets/collectible/sparkle.particles.json";
 import gooBubbles from "../../../presets/combat/goo-bubbles.particles.json";
 import leechDrops from "../../../presets/combat/leech-drops.particles.json";
 import partPop from "../../../presets/combat/part-pop.particles.json";
 import stinkBubbles from "../../../presets/combat/stink-bubbles.particles.json";
 import webThreads from "../../../presets/combat/web-threads.particles.json";
+import shieldShimmer from "../../../presets/defense/shield-shimmer.particles.json";
 import heartPuff from "../../../presets/emotion/heart-puff.particles.json";
 import beamSpark from "../../../presets/energy/beam-spark.particles.json";
 import bellResonance from "../../../presets/energy/bell-resonance.particles.json";
@@ -15,12 +24,14 @@ import energyBurst from "../../../presets/energy/energy-burst.particles.json";
 import energyCharge from "../../../presets/energy/energy-charge.particles.json";
 import magnetArcs from "../../../presets/energy/magnet-arcs.particles.json";
 import mergeFlare from "../../../presets/energy/merge-flare.particles.json";
+import soundWave from "../../../presets/energy/sound-wave.particles.json";
 import autumnLeaves from "../../../presets/environment/autumn-leaves.particles.json";
 import blowingSand from "../../../presets/environment/blowing-sand.particles.json";
 import chimneySmoke from "../../../presets/environment/chimney-smoke.particles.json";
 import fireflies from "../../../presets/environment/fireflies.particles.json";
 import floatingDust from "../../../presets/environment/floating-dust.particles.json";
 import floatingPollen from "../../../presets/environment/floating-pollen.particles.json";
+import petalWind from "../../../presets/environment/petal-wind.particles.json";
 import steamTrain from "../../../presets/environment/steam-train.particles.json";
 import windStreak from "../../../presets/environment/wind-streak.particles.json";
 import windStream from "../../../presets/environment/wind-stream.particles.json";
@@ -43,8 +54,10 @@ import inkSplash from "../../../presets/ink/ink-splash.particles.json";
 import inkTrail from "../../../presets/ink/ink-trail.particles.json";
 import portal from "../../../presets/magic/portal.particles.json";
 import portalOpen from "../../../presets/magic/portal-open.particles.json";
+import cloudPuffTrail from "../../../presets/movement/cloud-puff-trail.particles.json";
 import footPuff from "../../../presets/movement/foot-puff.particles.json";
 import footStrike from "../../../presets/movement/foot-strike.particles.json";
+import jumpRing from "../../../presets/movement/jump-ring.particles.json";
 import motionStreaks from "../../../presets/movement/motion-streaks.particles.json";
 import pawSteps from "../../../presets/movement/paw-steps.particles.json";
 import respawnBurst from "../../../presets/movement/respawn-burst.particles.json";
@@ -62,6 +75,7 @@ import radialGravity from "../../../presets/planetary/radial-gravity.particles.j
 import sphericalEmission from "../../../presets/planetary/spherical-emission.particles.json";
 import nozzleGlow from "../../../presets/propulsion/nozzle-glow.particles.json";
 import thrusterPlume from "../../../presets/propulsion/thruster-plume.particles.json";
+import dizzyHalo from "../../../presets/status/dizzy-halo.particles.json";
 import dizzyStars from "../../../presets/status/dizzy-stars.particles.json";
 import surpriseLines from "../../../presets/status/surprise-lines.particles.json";
 import sweatDrop from "../../../presets/status/sweat-drop.particles.json";
@@ -73,6 +87,7 @@ import flowerBloom from "../../../presets/vegetation/flower-bloom.particles.json
 import leafBurst from "../../../presets/vegetation/leaf-burst.particles.json";
 import treeGrowth from "../../../presets/vegetation/tree-growth.particles.json";
 import bubbleWake from "../../../presets/water/bubble-wake.particles.json";
+import geyserJet from "../../../presets/water/geyser-jet.particles.json";
 import surfaceWake from "../../../presets/water/surface-wake.particles.json";
 import waterFoam from "../../../presets/water/water-foam.particles.json";
 import waterMist from "../../../presets/water/water-mist.particles.json";
@@ -162,6 +177,21 @@ export const particlePresets = {
 	"packing-peanuts": packingPeanuts,
 	"heart-puff": heartPuff,
 	"paw-steps": pawSteps,
+	"firework-shell": fireworkShell,
+	"firework-burst": fireworkBurst,
+	"firework-fountain": fireworkFountain,
+	"sky-lantern-rise": skyLanternRise,
+	"envelope-open": envelopeOpen,
+	"coin-pop": coinPop,
+	"dizzy-halo": dizzyHalo,
+	"shield-shimmer": shieldShimmer,
+	"petal-wind": petalWind,
+	"cloud-puff-trail": cloudPuffTrail,
+	"ready-glint": readyGlint,
+	"sound-wave": soundWave,
+	"geyser-jet": geyserJet,
+	"finish-burst": finishBurst,
+	"jump-ring": jumpRing,
 } as unknown as Record<ParticlePresetName, ParticleDocument>;
 
 /** Identifier of a bundled particle document. */
@@ -245,4 +275,19 @@ export type ParticlePresetName =
 	| "tape-snap"
 	| "packing-peanuts"
 	| "heart-puff"
-	| "paw-steps";
+	| "paw-steps"
+	| "firework-shell"
+	| "firework-burst"
+	| "firework-fountain"
+	| "sky-lantern-rise"
+	| "envelope-open"
+	| "coin-pop"
+	| "dizzy-halo"
+	| "shield-shimmer"
+	| "petal-wind"
+	| "cloud-puff-trail"
+	| "ready-glint"
+	| "sound-wave"
+	| "geyser-jet"
+	| "finish-burst"
+	| "jump-ring";
