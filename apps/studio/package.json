@@ -10,7 +10,7 @@
     "@genavfx/three": "workspace:*",
     "react": "^19",
     "react-dom": "^19",
-    "lucide-react": "^1.95.0",
+    "lucide-react": "^1.96.0",
     "three": "0.188.0"
   }
 }
